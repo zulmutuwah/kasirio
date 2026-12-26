@@ -29,7 +29,7 @@ packages/contoh_hitungan  menguji keduanya
 | Aplikasi Kasir | Flutter (Dart) | Diputuskan |
 | Back Office | TypeScript, React, Vite | Usulan |
 | Server | TypeScript, Node.js | Usulan |
-| Data di perangkat | SQLite | Usulan |
+| Data di perangkat | SQLite, lewat paket `drift` | Diputuskan |
 | Database server | PostgreSQL | Usulan |
 
 ## Susunan file aplikasi Kasir
@@ -64,7 +64,7 @@ apps/kasir/
 | `pembelian` | Pembelian supplier dan supplier | 3 |
 | `kasbon`, `keuangan` | Kasbon, hutang, kas, dan bank | 4 |
 
-Fitur tahap 6 mendapat foldernya sendiri saat dibuat. `perangkat/` dimulai di tahap 2, dan `kirim_data/` di tahap 5.
+Fitur tahap 6 mendapat foldernya sendiri saat dibuat. `perangkat/` dimulai di tahap 1 untuk folder data, dan `kirim_data/` di tahap 5.
 
 Contoh isi satu fitur:
 
@@ -129,6 +129,9 @@ Layar hanya menampilkan "Mode Online", "Mode Offline", dan jumlah data yang belu
 
 ## Penyimpanan perangkat
 
+- Setiap simpanan ditulis sampai ke disk sebelum dianggap selesai, supaya data tidak hilang saat baterai habis.
+- Data toko tidak ikut cadangan otomatis Android. Kalau ikut, datanya terkirim ke akun Google, dan dua perangkat bisa memakai kode yang sama. Pindah perangkat memakai cadangan Kasirio atau akun.
+- Data dari aplikasi yang lebih baru tidak dibuka oleh aplikasi lama, supaya tidak rusak.
 - Kasirio menyisihkan ruang khusus, supaya nota tetap bisa disimpan saat perangkat penuh. Sasarannya sekitar 5.000 nota. Ukurannya perlu diukur dengan data sungguhan.
 - Pengingat muncul saat ruang mulai sedikit. Saat genting, foto barang baru belum disimpan, tetapi jualan tetap jalan.
 

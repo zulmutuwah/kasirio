@@ -57,6 +57,11 @@ jobs:
           cache: true
       - run: flutter pub get --enforce-lockfile
       - run: dart format --output=none --set-exit-if-changed .
+      - name: Kode database sesuai tabelnya
+        run: |
+          dart run build_runner build
+          dart run drift_dev schema dump lib/data/data_kasirio.dart drift_schemas/
+          git diff --exit-code
       - run: flutter analyze
       - run: flutter test
       - run: flutter build apk --debug

@@ -4,7 +4,7 @@ import 'package:kasir/main.dart';
 import 'package:kasir/tampilan/tampilan.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'alat.dart';
+import '../alat.dart';
 
 void main() {
   setUpAll(muatHuruf);

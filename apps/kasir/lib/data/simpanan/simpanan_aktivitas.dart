@@ -1,0 +1,61 @@
+import 'package:drift/drift.dart';
+
+import '../data_kasirio.dart';
+import '../tabel/umum.dart';
+import 'umum.dart';
+
+/// Tindakan yang dicatat. Kodenya tidak boleh diganti setelah dipakai.
+enum Tindakan implements Berkode {
+  tokoDibuat('toko_dibuat'),
+  tokoDiubah('toko_diubah'),
+  stafDitambah('staf_ditambah'),
+  stafDiubah('staf_diubah'),
+  stafDinonaktifkan('staf_dinonaktifkan'),
+  stafDiaktifkan('staf_diaktifkan'),
+  stafDihapus('staf_dihapus'),
+  pengaturanDiubah('pengaturan_diubah');
+
+  const Tindakan(this.kode);
+
+  @override
+  final String kode;
+}
+
+class SimpananAktivitas {
+  SimpananAktivitas(this._data);
+
+  final DataKasirio _data;
+
+  /// Dipanggil di dalam transaksi yang sama dengan perubahannya.
+  Future<void> catat(
+    Tempat tempat,
+    Pelaku pelaku,
+    Tindakan tindakan, {
+    String? keterangan,
+  }) => _data
+      .into(_data.tabelAktivitas)
+      .insert(
+        TabelAktivitasCompanion.insert(
+          id: idBaru(),
+          usahaId: tempat.usahaId,
+          tokoId: tempat.tokoId,
+          perangkatId: tempat.perangkatId,
+          stafId: pelaku.stafId,
+          disetujuiOleh: Value(pelaku.disetujuiOleh),
+          tindakan: tindakan.kode,
+          keterangan: Value(keterangan),
+          dibuatPada: _data.sekarang(),
+        ),
+      );
+
+  /// Catatan terbaru lebih dulu.
+  Stream<List<Aktivitas>> pantau(String usahaId, {int paling = 100}) =>
+      (_data.select(_data.tabelAktivitas)
+            ..where((t) => t.usahaId.equals(usahaId))
+            ..orderBy([
+              (t) => OrderingTerm.desc(t.dibuatPada),
+              (t) => OrderingTerm.desc(t.id),
+            ])
+            ..limit(paling))
+          .watch();
+}
