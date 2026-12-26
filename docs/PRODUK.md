@@ -79,7 +79,7 @@ Menu yang tidak diizinkan untuk seorang staf tidak ditampilkan. PPOB masih berup
 
 | Bagian | Isi |
 |---|---|
-| Toko | Identitas, jenis usaha, Fitur Toko, lokasi, metode modal, mode stok pesanan, kode barang otomatis |
+| Toko | Identitas, jenis usaha, Fitur Toko, lokasi, metode modal, kurangi stok yang sudah dipesan, mode stok pesanan, kode barang otomatis |
 | Transaksi | Jual menurut nominal, transaksi terlewat, tab Tersedia, scan terus, nomor meja, daftar atau kotak, keterangan barang, pencarian kode, pilihan tipe harga, perkiraan untung, nomor urut struk |
 | Pembayaran | Cara bayar dan MDR, pajak bawaan, biaya layanan, pembulatan |
 | Printer dan struk | Printer, isi struk, struk dapur |

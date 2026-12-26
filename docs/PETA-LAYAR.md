@@ -1,6 +1,6 @@
 # Peta Layar
 
-Semua halaman di prototipe versi 1, ditambah layar awal dari versi 2, layar gangguan dari versi 3, layar tambah barang dari versi 4, dan layar memecah satuan dari versi 6 dan 7. Pilihan satuan di Back Office ada di versi 8, dan [kebutuhan khusus toko](#kebutuhan-khusus-toko) di versi 9. Halaman yang tidak ada di sini tidak dibuat sebelum disetujui pemilik. Layar yang masih perlu digambar ada di [KEPUTUSAN.md](KEPUTUSAN.md#belum-ada-di-prototipe).
+Semua halaman di prototipe versi 1, ditambah layar awal dari versi 2, layar gangguan dari versi 3, layar tambah barang dari versi 4, dan layar memecah satuan dari versi 6 dan 7. Pilihan satuan di Back Office ada di versi 8, dan [kebutuhan khusus toko](#kebutuhan-khusus-toko) di versi 9, serta [modal, promosi, dan izin rinci](#modal-promosi-dan-izin-rinci) di versi 10. Halaman yang tidak ada di sini tidak dibuat sebelum disetujui pemilik. Layar yang masih perlu digambar ada di [KEPUTUSAN.md](KEPUTUSAN.md#belum-ada-di-prototipe).
 
 - **Kode** adalah nama halaman di dalam berkas prototipe.
 - **Izin** adalah izin yang dibutuhkan staf. Tanda "-" berarti terbuka untuk semua.
@@ -116,6 +116,21 @@ Disetujui 26 Desember 2026, prototipe versi 9. Setiap berkas berhuruf ketiga `H`
 | Promosi hari dan jam | `promoform` | `TLHPromo` | Promosi dan poin | 6 |
 | Data obat, Resep, Etiket Obat, Obat Racikan | `barangform`, `resep`, `etiket`, `racik` | `TAHBarang`, `TAHKasir`, `TAHResep`, `TAHDaftar`, `TAHEtiket`, `TAHRacik` | Jualan; data obat: Tambah dan ubah barang | 6, setelah [diperiksa apoteker](KEPUTUSAN.md#perlu-diperiksa-apoteker) |
 | Rekap psikotropika dan narkotika | `lobat` | `TLHObat` | Lihat laporan | 6, setelah diperiksa apoteker |
+
+## Modal, promosi, dan izin rinci
+
+Disetujui 26 Desember 2026, prototipe versi 10. Setiap berkas `TLH` (HP) punya pasangan `TLP` (komputer).
+
+| Layar | Kode | Berkas | Izin | Tahap |
+|---|---|---|---|---|
+| Metode Modal | `modalset` | `TLHModal` | Lihat: Ubah pengaturan toko. Ganti: Pemilik | 2 |
+| Lapisan stok, ubah harga beli | `barang` | `TLHLapis` | Lihat harga beli dan laba. Ubah: Pemilik | 2 |
+| Nomor urut struk | `strukset` | `TLHUrut` | Atur printer dan struk | 2 |
+| Pilih nomor seri yang kembali | `retur` | `TLHKembali` | Retur barang | 3 |
+| Stok yang masih bebas dijual | `kasir`, `trxset` | `TLHBebas` | Jualan; Ubah pengaturan toko | 4 |
+| Izin saat membuat nota | `akses` | `TLHRinci` | Pemilik | 5 |
+| Promosi dua barang | `promoform` | `TLHDua` | Promosi dan poin | 6 |
+| Ukuran tukar poin | `poin` | `TLHPoin` | Promosi dan poin | 6 |
 
 ## Transaksi (Kasir)
 
@@ -323,3 +338,14 @@ Papan **Ubah barang** (`BOPForm`, `BOHForm`) berubah di prototipe versi 5: sekar
 | `TOHLaba` | Laba rugi dengan potongan bank | 5 |
 | `TOHIzin` | Izin staf lebih rinci | 5 |
 | `TOHResep`, `TOHObat` | Buku resep dan rekap obat khusus | 6, setelah diperiksa apoteker |
+
+**Modal, promosi, dan izin rinci** disetujui 26 Desember 2026, prototipe versi 10.
+
+| Berkas | Isi | Tahap |
+|---|---|---|
+| `TOHJasa` | Tambah jasa | 5 |
+| `TOHModal`, `TOHLapis` | Metode modal, dan harga beli tiap barang masuk. Mengganti hanya untuk pemilik | 5 |
+| `TOHUrut` | Nomor urut struk | 5 |
+| `TOHIzinRinci` | Izin saat membuat nota | 5 |
+| `TOHPromo`, `TOHPromoIsi` | Pelanggan, Promosi | 6 |
+| `TOHPoin` | Ukuran tukar poin | 6 |

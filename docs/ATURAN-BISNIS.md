@@ -176,7 +176,7 @@ Toko memilih satu metode. Metode bisa berbeda antar toko, tetapi hanya pemilik y
 | Masuk terakhir, keluar pertama (LIFO) | Harga dari stok yang paling baru | Hanya berlaku untuk stok yang baru datang |
 | Rata-rata | Rata-rata tertimbang dari sisa stok | Mengubah rata-rata |
 
-- Setiap stok masuk membuat satu **lapisan**: tanggal, jumlah, dan harga beli. Barang keluar mengurangi lapisan menurut metodenya. Metode rata-rata mengurangi lapisan paling lama.
+- Setiap stok masuk membuat satu **lapisan**: tanggal, jumlah, dan harga beli. Barang keluar mengurangi lapisan menurut metodenya. Metode rata-rata mengurangi jumlah di lapisan paling lama, tetapi modalnya selalu [rata-rata semua lapisan](#metode-rata-rata).
 - Satu baris nota bisa memakai beberapa lapisan. Modal tiap lapisan disimpan di nota.
 - Lapisan dicatat untuk semua metode, supaya umur stok bisa dibaca dan metode bisa diganti.
 - Stok yang belum punya lapisan memakai harga beli di data barang.
@@ -184,7 +184,21 @@ Toko memilih satu metode. Metode bisa berbeda antar toko, tetapi hanya pemilik y
 - Mengganti metode hanya berlaku untuk nota berikutnya.
 - Metode awal toko baru: **rata-rata**.
 
-Dengan metode selain harga terakhir, harga beli hanya berubah lewat pembelian atau Manajemen Stok, bukan lewat ubah barang.
+Selama ada stok, harga beli hanya berubah lewat pembelian, Manajemen Stok, atau perbaikan lapisan, bukan lewat ubah barang. Metode harga terakhir boleh lewat ubah barang.
+
+**Memperbaiki lapisan:** pemilik bisa membetulkan harga beli untuk stok yang belum terjual. Aplikasi Kasir meminta PIN, dan perubahannya masuk catatan aktivitas. Nota lama tidak berubah. Mengganti metode modal juga meminta PIN pemilik di aplikasi Kasir.
+
+### Metode rata-rata
+
+Setiap lapisan menyimpan dua angka: **harga beli asli**, dan **modal** yang dipakai menghitung untung. Sebelum barang keluar, modal semua lapisan disamakan menjadi rata-ratanya. Jadi rata-rata hanya berubah saat barang masuk, kembali, atau harga belinya diperbaiki, dan tidak berubah karena penjualan.
+
+| Contoh | Stok | Modal per barang | Nilai stok |
+|---|---|---|---|
+| Beli 10 seharga Rp 100, lalu 10 seharga Rp 200 | 20 | Rp 150 | Rp 3.000 |
+| Terjual 10, modalnya Rp 1.500 | 10 | Rp 150 | Rp 1.500 |
+| Terjual 10 lagi, modalnya Rp 1.500 | 0 | - | Rp 0 |
+
+Modal yang terjual ditambah nilai sisa stok harus selalu sama dengan nilai belinya. Contoh ini masuk soal di `packages/contoh_hitungan`.
 
 ## Pembayaran
 
@@ -198,7 +212,7 @@ Saat nota selesai, dalam satu kesatuan: nota tersimpan, stok berkurang, kasbon d
 
 ### Nomor nota
 
-Selain nomor yang tidak pernah kembar ([MODEL-DATA.md](MODEL-DATA.md#aturan-umum)), struk menampilkan **nomor urut** yang pendek. Nomor urut bisa mulai lagi dari 1 setiap hari, minggu, bulan, atau tahun, atau tidak pernah.
+Selain nomor yang tidak pernah kembar ([MODEL-DATA.md](MODEL-DATA.md#aturan-umum)), struk menampilkan **nomor urut** yang pendek. Nomor urut mulai lagi dari 1 setiap hari (bawaan), minggu (mulai Senin), bulan, atau tahun, atau tidak pernah. Di aplikasi Kasir, nomornya juga bisa dimulai lagi dari 1 kapan saja. Dua perangkat bisa punya nomor urut yang sama.
 
 ### Kasbon
 
@@ -227,6 +241,7 @@ Untuk barang yang dipesan sekarang dan diambil nanti. Berbeda dari pesanan terta
 
 - Isinya: nama pemesan, tanggal diambil, dan uang muka yang boleh kosong. Uang muka tidak boleh melebihi total.
 - **Stok baru berkurang saat diambil.** Selama menunggu, barang menampilkan jumlah yang sudah dipesan dan yang bebas dijual. Menjual barang yang sudah dipesan hanya diberi peringatan.
+- Toko bisa memilih angka stok di kasir langsung dikurangi pesanan. Bawaannya mati.
 - **Uang muka** masuk uang tunai, laci, atau bank, tetapi belum masuk omzet dan untung.
 - **Saat diambil**, nota dibuat dan uang muka menjadi salah satu cara bayarnya. Uang muka tidak dihitung masuk laci dua kali, dan tidak kena MDR lagi.
 - Kalau total saat diambil lebih kecil daripada uang muka, kelebihannya dikembalikan dan dicatat.
@@ -420,7 +435,7 @@ Makin besar nilainya, makin lama barang mengendap.
 
 ### Promosi
 
-- **Syarat:** belanja minimal, ditambah paling banyak dua syarat barang atau kategori dengan jumlah minimum. Dua syarat dihubungkan dengan **dan** atau **atau**.
+- **Syarat:** belanja minimal, ditambah paling banyak dua syarat barang atau kategori dengan jumlah minimum. Dua syarat dihubungkan dengan **dan** atau **atau**. Jumlahnya dihitung dari seluruh isi nota, dalam satuan terkecil. Dengan **atau**, diskon hanya mengenai barang yang syaratnya terpenuhi.
 - **Pelanggan:** semua, atau satu tipe pelanggan.
 - **Waktu:** tanggal mulai dan selesai, hari tertentu, dan jam tertentu. Jam mulai ikut berlaku, jam selesai tidak: 15.00 sampai 18.00 berakhir tepat pukul 18.00. Jam boleh melewati tengah malam.
 - Belanja minimal, syarat barang, pelanggan, dan waktu harus terpenuhi semua.
@@ -437,7 +452,7 @@ Makin besar nilainya, makin lama barang mengendap.
 - Hanya kalau pelanggan dipilih dan notanya lunas.
 - **Dari belanja:** nota yang mencapai minimal memberi sejumlah poin, sekali atau setiap kelipatan. Dasarnya subtotal − diskon nota, tanpa layanan, pajak, biaya lain, dan pembulatan.
 - **Dari barang:** poin barang × jumlah. Tidak berlaku untuk barang hadiah.
-- **Ditukar potongan:** sejumlah poin menjadi diskon nota persen atau rupiah. Potongan tidak melebihi subtotal.
+- **Ditukar potongan:** sejumlah poin menjadi diskon nota persen atau rupiah. Potongan rupiah bisa beberapa kali tukar dalam satu nota, persen hanya sekali. Potongan tidak melebihi subtotal.
 - **Ditukar barang:** dicatat sebagai penukaran, stok berkurang, dan tidak masuk omzet.
 - Poin awal dan perbaikan poin bisa diisi manual oleh staf berizin. Semua perubahan tercatat.
 
@@ -493,7 +508,7 @@ Ada 21 izin utama. Izin utama membuka halaman. Izin rinci mengatur tindakan di d
 | Barang | Lihat stok, Ubah stok, Stok opname, Tambah dan ubah barang, Hapus barang | |
 | Pembelian | Pembelian, Bayar hutang | Ubah, hapus, dan teruskan draf; retur pembelian |
 | Pelanggan | (ikut Jualan) | Lihat, tambah, dan ubah poin |
-| Laporan | Lihat laporan, Lihat harga beli dan laba, Unduh laporan | Lihat omzet, lihat jumlah nota, batas waktu laporan (hari ini, bulan ini, tahun ini, semua), hanya nota sendiri, bagikan laporan |
+| Laporan | Lihat laporan, Lihat harga beli dan laba, Unduh laporan | Lihat omzet, lihat jumlah nota, batas laporan dalam hari ke belakang, lihat nota kasir lain, bagikan laporan |
 | Keuangan | Keuangan, Batalkan catatan keuangan | |
 | Pengaturan | Promosi dan poin (termasuk diskon dan komisi), Ubah pengaturan toko, Atur printer dan struk | |
 

@@ -57,7 +57,7 @@ Sudah dibuat di tahap 1: `usaha`, `toko`, `perangkat`, `perangkat_ini`, `staf`, 
 | Tabel | Isi penting |
 |---|---|
 | `stok_riwayat` **T** | Barang, **toko**, jumlah (+/−), satuan yang dipakai dan isinya, alasan, rujukan, pelaku |
-| `stok_lapisan` | Barang, toko, tanggal masuk, jumlah awal, sisa, harga beli, rujukan |
+| `stok_lapisan` | Barang, toko, tanggal masuk, jumlah awal, sisa, harga beli asli, modal, rujukan |
 | `stok_kiriman` | Barang, toko, tanggal kedaluwarsa, nomor batch, jumlah, sisa, rujukan. Terpisah dari `stok_lapisan`, karena urutan keluarnya berbeda |
 | `pesanan_supplier`, `pesanan_supplier_baris` | Supplier, barang, satuan, jumlah, status, pembelian yang dihasilkan |
 | `titipan_bayar` **T** | Penitip, jumlah, sumber uang |
