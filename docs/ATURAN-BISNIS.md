@@ -1,69 +1,176 @@
 # Aturan Bisnis
 
-Hitungan dan aturan yang dipakai prototipe. Ini acuan untuk menulis `packages/inti_dart`, `packages/inti_ts`, dan contoh pengujinya. Hal yang belum diputuskan ada di [KEPUTUSAN.md](KEPUTUSAN.md).
+Hitungan dan aturan Kasirio. Ini acuan untuk menulis `packages/inti_dart`, `packages/inti_ts`, dan contoh pengujinya. Logikanya mengikuti aplikasi acuan yang ditetapkan pemilik, kecuali di bagian yang melanggar [aturan utama](PRODUK.md#aturan-utama). Perbedaannya dengan prototipe dan hal yang belum diputuskan ada di [KEPUTUSAN.md](KEPUTUSAN.md).
+
+Tanda **[?]** berarti menunggu jawaban pemilik. Jangan membuat bagian itu sebelum dijawab.
 
 ## Angka
 
 - Uang selalu rupiah bulat. Tidak ada pecahan rupiah yang disimpan.
 - Jumlah barang boleh pecahan sampai tiga angka di belakang koma, misalnya 22,5 kg.
-- Pembulatan hasil persen memakai pembulatan biasa ke rupiah terdekat.
+- Hasil persen dibulatkan ke rupiah terdekat, sekali untuk setiap bagian total nota. Pecahan tepat setengah dibulatkan ke atas.
+
+## Jenis barang
+
+| Jenis | Stok | Catatan |
+|---|---|---|
+| Barang biasa | Dihitung | |
+| Jasa | Tidak dihitung | |
+| Satuan bertingkat | Dihitung dalam satuan terkecil | Pcs, lusin, dus. Setiap satuan punya isi, harga, dan kode |
+| Varian | Dihitung per varian | Setiap varian punya harga beli, harga jual, stok, dan kode. Di kasir tampil sebagai satu barang |
+| Bernomor seri (IMEI) | Satu nomor = satu stok | Setiap nomor punya catatan dan tanggal. Nomor yang terjual tidak bisa dijual lagi |
+| Paket | Tidak punya stok sendiri | Saat terjual, stok isinya berkurang |
+| Berbahan baku | Tidak punya stok sendiri | Saat terjual, stok bahannya berkurang sesuai resep |
+| Tambahan (add on) | Dihitung | Menempel ke barang utama, atau dijual sendiri |
+
+- Barang biasa bisa ditandai **stok tidak dihitung**. Barang itu selalu bisa dijual.
+- Stok paket dan barang berbahan baku yang tampil = jumlah yang masih bisa dibuat dari isi yang paling sedikit.
+- Nama dan kode tidak boleh sama dengan barang lain. Kode hanya berisi huruf, angka, dan strip, paling panjang 20. Kode bisa dibuat sendiri oleh aplikasi.
+- Isi paket dan bahan baku tidak bisa dihapus sebelum dikeluarkan dari barang yang memakainya.
+- Barang yang dihapus hilang dari daftar, tetapi nota dan laporan lamanya tetap ada.
+- **Pilihan** (dingin atau panas) tidak punya stok dan tidak mengubah harga.
 
 ## Harga satu baris barang
 
-Harga normal ditentukan berurutan:
+1. **Tipe harga.** Kalau tipe pelanggan yang dipilih sama dengan tipe harga di barang itu, tipe itu yang dipakai. Kalau tidak ada, kasir bisa memilih sendiri. Kalau tidak dipilih, berlaku harga biasa.
+2. **Harga beli banyak.** Harga biasa dan setiap tipe harga punya daftar jumlah minimum dan harga. Yang dipakai adalah tingkat tertinggi yang tercapai. Jumlah dihitung dalam satuan terkecil.
+3. **Satuan besar** memakai harganya sendiri. Kalau tipe harga berlaku, harganya = harga tipe per satuan terkecil × isi.
+4. **Harga sementara.** Kasir yang berizin bisa mengganti harga untuk nota itu saja.
 
-1. **Tipe harga** yang dipilih kasir. Kalau tidak dipilih, ikut tipe pelanggan. Kalau tidak ada, Eceran.
-2. Untuk tipe selain Eceran, pakai **harga khusus barang** di tipe itu (hanya untuk satuan dasar). Kalau tidak ada, harga dihitung dari persen tipe harga dan dibulatkan ke Rp 100 terdekat.
-3. Untuk Eceran dengan satuan dasar, kalau jumlahnya mencapai batas, pakai **harga beli banyak**.
-4. **Tambahan** (misalnya telur) ditambahkan ke harga.
+Mengganti pelanggan menghitung ulang semua harga di keranjang, kecuali yang memakai harga sementara. Aplikasi meminta persetujuan dulu.
 
-Kasir yang berizin bisa mengganti harga untuk nota itu saja. Satuan besar, misalnya dus, punya harga sendiri dan isi yang tetap.
+**Jual menurut nominal** (bisa dinyalakan): kasir mengetik Rp 10.000, lalu jumlahnya dihitung. Hanya untuk barang biasa dan tambahan yang dijual sendiri, tanpa diskon baris.
 
-**Jual menurut nominal** (bisa dinyalakan): kasir mengetik Rp 10.000, lalu jumlah barangnya dihitung.
+### Diskon baris
 
-### Potongan per baris
+- Persen atau rupiah **per satuan**, tidak boleh melebihi harga satuannya.
+- Diskon bawaan barang terisi sendiri dan bisa diganti kasir.
+- Promosi pada barang itu **menggantikan** diskon baris, tidak ditambahkan.
 
-Potongan kasir + potongan promosi + diskon tetap barang. Jumlahnya tidak boleh melebihi harga kotor baris. Diskon tetap barang tidak dipakai kalau kasir mengisi diskon sendiri.
+```
+subtotal baris = (harga − diskon) × jumlah + tambahan
+untung baris   = (harga − diskon − modal) × jumlah + untung tambahan
+```
+
+Jumlah tambahan = jumlah per barang × jumlah barang utama. Diskon baris tidak mengenai tambahan.
+
+### Batas harga modal
+
+Kalau pengamannya menyala (bawaan menyala untuk staf, tidak berlaku untuk pemilik), staf tidak bisa menjual di bawah modal tanpa PIN pemilik. Modal dibaca menurut metode modal toko.
 
 ## Total nota
 
 | Urutan | Bagian | Cara hitung |
 |---|---|---|
-| 1 | Subtotal | Jumlah semua baris setelah potongan baris |
-| 2 | Diskon nota | Rupiah atau persen dari subtotal, paling banyak sebesar subtotal |
-| 3 | Potongan poin | Poin dipakai × nilai poin, paling banyak sebesar sisa setelah diskon |
-| 4 | **Dasar** | Subtotal − diskon − potongan poin |
-| 5 | Biaya layanan | Persen dari dasar, kalau dinyalakan |
-| 6 | Pajak | Persen dari dasar. Biaya layanan tidak ikut dikenai pajak |
-| 7 | Biaya lain | Rupiah tetap, atau persen dari dasar |
-| 8 | Pembulatan | Hanya untuk bayar tunai penuh, kalau dinyalakan |
-| 9 | **Total** | Dasar + layanan + pajak + biaya lain + pembulatan |
+| 1 | Subtotal | Jumlah semua baris |
+| 2 | Diskon nota | Persen dari subtotal atau rupiah, paling banyak sebesar subtotal |
+| 3 | Biaya layanan | Persen dari (subtotal − diskon) |
+| 4 | Pajak | Persen dari (subtotal − diskon **+ biaya layanan**) |
+| 5 | Biaya lain | Rupiah tetap, misalnya ongkos kirim. Tidak didiskon dan tidak dikenai pajak |
+| 6 | Pembulatan | Selalu **ke atas** ke kelipatan yang dipilih, untuk semua cara bayar |
+| 7 | **Total** | Jumlah semuanya |
 
-Pembulatan punya kelipatan (bawaan Rp 100) dan arah: terdekat, ke bawah, atau ke atas.
+- Satu nota hanya punya **satu diskon nota**: pilihan kasir, promosi, atau penukaran poin. Penukaran poin mengalahkan promosi.
+- Kalau total sudah pas dengan kelipatan, pembulatannya nol.
+- Pajak, layanan, dan pembulatan bawaan diatur per toko. Kasir berizin bisa mengganti pajak dan diskon di nota itu.
 
-**Untung nota** = total − pajak − modal barang. Belum dikurangi biaya toko seperti listrik dan gaji.
+### Untung nota
+
+```
+untung nota   = jumlah untung baris − diskon nota + biaya layanan + pembulatan
+untung bersih = untung nota − biaya MDR − komisi
+```
+
+Pajak dan biaya lain bukan untung. Laporan memakai untung bersih.
+
+### Contoh
+
+Subtotal Rp 100.000, modal Rp 60.000, diskon 10%, layanan 5%, pajak 11%, biaya lain Rp 2.000, kelipatan Rp 500, dibayar dengan cara bayar ber-MDR 0,7%.
+
+| Bagian | Nilai |
+|---|---|
+| Diskon | 10.000 |
+| Layanan | 5% × 90.000 = 4.500 |
+| Pajak | 11% × 94.500 = 10.395 |
+| Biaya lain | 2.000 |
+| Sebelum pembulatan | 106.895 |
+| Pembulatan | 105 |
+| **Total** | **107.000** |
+| Untung nota | 40.000 − 10.000 + 4.500 + 105 = 34.605 |
+| MDR | 0,7% × 107.000 = 749 |
+| Untung bersih | 33.856 |
+
+Contoh ini menjadi soal pertama di `packages/contoh_hitungan`.
+
+## Modal barang
+
+Toko memilih satu metode. Metode bisa berbeda antar toko, tetapi hanya pemilik yang bisa menggantinya.
+
+| Metode | Modal saat terjual | Harga beli baru |
+|---|---|---|
+| Harga terakhir | Harga beli di data barang | Mengganti modal semua stok |
+| Masuk pertama, keluar pertama (FIFO) | Harga dari stok yang paling lama | Hanya berlaku untuk stok yang baru datang |
+| Masuk terakhir, keluar pertama (LIFO) | Harga dari stok yang paling baru | Hanya berlaku untuk stok yang baru datang |
+| Rata-rata | Rata-rata tertimbang dari sisa stok | Mengubah rata-rata |
+
+- Setiap stok masuk membuat satu **lapisan**: tanggal, jumlah, dan harga beli. Barang keluar mengurangi lapisan menurut metodenya. Metode rata-rata mengurangi lapisan paling lama.
+- Satu baris nota bisa memakai beberapa lapisan. Modal tiap lapisan disimpan di nota.
+- Lapisan dicatat untuk semua metode, supaya umur stok bisa dibaca dan metode bisa diganti.
+- Stok yang belum punya lapisan memakai harga beli di data barang.
+- Barang tambahan dan barang tanpa hitungan stok selalu memakai harga beli di data barang.
+- Mengganti metode hanya berlaku untuk nota berikutnya.
+- Metode awal toko baru: **rata-rata**.
+
+Dengan metode selain harga terakhir, harga beli hanya berubah lewat pembelian atau Manajemen Stok, bukan lewat ubah barang.
 
 ## Pembayaran
 
-- Cara bayar: Tunai, QRIS, Transfer, Kartu debit, Kasbon, dan cara lain yang ditambahkan toko. Minimal satu harus menyala.
-- **Pisah bayar:** satu nota dengan dua cara bayar.
-- **Kasbon** wajib memilih pelanggan. Jatuh temponya tanpa batas, 7, 14, atau 30 hari.
-- Tunai yang kurang bisa dicatat sebagai kasbon.
-- **Pisah nota:** sebagian barang dibayar, sisanya masuk Pesanan Tertahan.
-- **Catat transaksi terlewat** untuk nota yang ditulis tangan. Stok tidak berubah.
+- Cara bayar bawaan: Tunai, QRIS, Transfer, Kartu, dan cara lain yang ditambahkan toko. Minimal satu harus menyala.
+- **Tunai** boleh lebih dan menghasilkan kembalian. **Selain tunai** tidak boleh melebihi total.
+- **Bagi dua cara bayar:** jumlah pertama harus kurang dari total, keduanya tidak boleh nol, dan jumlahnya minimal sebesar total. Kembalian hanya dari bagian tunai.
+- **MDR** adalah potongan dari penyedia pembayaran: persen dari jumlah yang dibayar lewat cara itu, ditambah rupiah tetap. MDR ditanggung toko, jadi tidak menambah total. Pembayaran ber-MDR harus tepat sebesar tagihan.
+- Selesai setelah pelanggan, meja, keterangan, dan kasir pelayan diisi kalau perlu. Pelanggan bisa diwajibkan lewat hak akses.
 
-Saat nota selesai, dalam satu kesatuan: nota tersimpan, stok berkurang, kasbon dan poin pelanggan berubah, dan uang tunai masuk hitungan shift.
+Saat nota selesai, dalam satu kesatuan: nota tersimpan, stok berkurang, kasbon dan poin berubah, dan uang tunai masuk hitungan shift.
+
+### Nomor nota
+
+Selain nomor yang tidak pernah kembar ([MODEL-DATA.md](MODEL-DATA.md#aturan-umum)), struk menampilkan **nomor urut** yang pendek. Nomor urut bisa mulai lagi dari 1 setiap hari, minggu, bulan, atau tahun, atau tidak pernah.
+
+### Kasbon
+
+- Wajib memilih pelanggan. Uang muka harus kurang dari total. Jatuh tempo boleh kosong.
+- Tidak bisa memakai cara bayar ber-MDR, dan tidak memberi poin.
+- Uang yang masuk menutup biaya lain dulu, lalu barangnya.
+- Pembayaran dari semua nota sekaligus melunasi yang paling dulu jatuh tempo. Satu nota juga bisa dipilih langsung.
+- Pelanggan di nota tidak bisa diganti setelah ada pembayaran.
+
+## Pesanan tertahan
+
+- Jenis: Umum, Makan di tempat (bernomor meja), Toko online, dan QR meja. Pesanan yang dihapus masuk **Arsip**.
+- **Mode stok** dipilih toko:
+  - **Stok fisik:** pesanan belum mengurangi stok yang tampil. Stok diperiksa lagi saat dibayar.
+  - **Stok dipesan:** isi pesanan langsung mengurangi stok yang tampil. Stok sebenarnya baru berkurang saat dibayar.
+- **Pisah nota:** pilih barang dan jumlah yang dibayar, sisanya tetap menjadi pesanan. Satuan besar diubah ke satuan terkecil. Diskon baris, diskon nota, layanan, dan biaya dikosongkan, dan pajak kembali ke bawaan.
+- **Gabung pesanan:** barang yang sama dijumlahkan. Diskon, layanan, pajak, biaya, harga sementara, dan catatan barang itu kembali ke bawaan. Aplikasi meminta persetujuan dulu.
+- Staf bisa diberi izin terpisah untuk membuat, mengubah, menghapus, dan membayar pesanan.
+
+## Catat transaksi terlewat
+
+- Untuk nota yang ditulis tangan. Tanggalnya di masa lalu, dan **stok tidak berubah**.
+- Tidak memakai biaya layanan, pembulatan, promosi, atau poin.
+- Jatuh tempo kasbon harus setelah tanggal nota itu.
 
 ## PIN pemilik
 
-PIN terdiri dari 4 sampai 6 angka. Diminta saat:
+PIN terdiri dari 4 sampai 6 angka. Diminta saat staf:
 
 - membatalkan nota atau meretur barang
-- potongan lebih dari 10%, termasuk kalau harga diturunkan langsung
+- memberi potongan lebih dari 10%, termasuk kalau harga diturunkan langsung
+- menjual di bawah modal
 - membatalkan catatan keuangan
 - memperbaiki jam absen
 - menghapus semua data di perangkat
-- menjual di bawah harga beli, **kalau pengamannya dinyalakan** (bawaan mati)
 
 Kalau pemilik lupa PIN, ada dua cara membuat yang baru:
 
@@ -75,44 +182,60 @@ Kode pemulihan hanya ditampilkan sekali, hanya bisa dipakai sekali, dan diganti 
 ## Pembatalan dan retur
 
 - Dicatat sebagai nota baru dengan alasan. Nota asal tidak berubah.
-- Stok kembali, untung dan pajak berkurang, dan kasbon ikut disesuaikan.
-- Nilai retur satu barang adalah bagiannya dari total nota, termasuk potongan. Retur terakhir memakai sisa nilai, supaya jumlah semua retur sama persis dengan total nota.
+- Alasan: pelanggan batal, barang rusak, salah input, atau alasan lain.
+- Kasir memilih barang, satuan, varian, atau nomor seri yang kembali. Tambahan ikut kembali bersama barang utamanya.
+- Nilai retur satu barang adalah bagiannya dari total nota, termasuk diskon, pajak, layanan, dan pembulatan. Biaya lain hanya kembali kalau notanya dibatalkan. Retur yang menghabiskan barang memakai sisa nilai, supaya jumlah semua retur sama persis dengan total nota tanpa biaya lain.
+- Stok kembali dengan modal yang tercatat di nota asal.
+- Untung, pajak, MDR, dan komisi dihitung ulang. Kasbon berkurang dulu, baru sisanya dikembalikan sebagai uang.
+- Uang tunai yang dikembalikan mengurangi isi laci. Kalau laci tidak cukup, aplikasi memberi tahu.
+- Promosi yang syaratnya tidak lagi terpenuhi tidak dihitung ulang.
+- Poin dari nota itu: **[?]**.
 - Nota yang sudah diretur sebagian tidak bisa dibatalkan. Sisanya diretur.
 - **Tukar barang** adalah retur yang dilanjutkan dengan nota baru.
-
-## Barang
-
-| Jenis | Stok |
-|---|---|
-| Barang | Dihitung |
-| Jasa | Tidak dihitung |
-| Paket | Tidak punya stok sendiri. Saat terjual, stok isinya yang berkurang |
-
-- Kode dan nama barang tidak boleh sama dengan barang lain. Satuan besar bisa punya kode sendiri.
-- **Varian** punya harga, stok, dan kode masing-masing. Di kasir tampil sebagai satu barang.
-- **Pilihan** (dingin atau panas) tidak punya stok sendiri. **Tambahan** punya harga jual dan modal.
-- Barang yang menjadi isi paket tidak bisa dihapus sebelum dikeluarkan dari paket itu.
-- Barang yang dihapus hilang dari daftar, tetapi nota dan laporan lamanya tetap ada.
 
 ## Stok
 
 - Alasan perubahan: stok awal, terjual, pembelian, retur, retur ke supplier, barang datang, rusak, kedaluwarsa, hilang, dipakai sendiri, koreksi, stok opname, dikirim, diterima.
-- **Stok opname:** isi hitungan fisik, lihat selisih dan nilainya, lalu simpan. Hanya barang yang berbeda yang disesuaikan.
+- **Barang datang** lewat Manajemen Stok wajib mengisi harga beli, karena membuat lapisan baru.
+- **Stok kurang saat jualan:** kasir melihat sisa stok dan peringatan. Penjualan tetap boleh diteruskan, dan stoknya menjadi minus. Modal untuk jumlah yang minus memakai harga beli di data barang. Barang yang diperiksa termasuk isi paket, bahan baku, dan tambahan.
+- **Stok opname:** isi hitungan fisik, lihat selisih dan nilainya, lalu simpan. Hanya barang yang berbeda yang disesuaikan. Penjualan yang terjadi selama menghitung tidak boleh hilang dari hasilnya.
+- **Stok hampir habis:** stok di bawah batas minimum barang.
 - **Impor Excel:** tampilkan hasilnya dulu. Kode yang sudah ada diperbarui, tetapi stoknya tidak berubah.
+
+### Umur stok
+
+Dihitung dari tanggal lapisan yang masih tersisa: 0–30, 31–60, 61–90, 91–120, dan lebih dari 120 hari.
+
+```
+nilai umur = jumlah (stok × bobot) ÷ total stok
+bobot      = 0,5 · 1,5 · 2,5 · 3,5 · 5
+```
+
+Makin besar nilainya, makin lama barang mengendap.
 
 ## Pembelian
 
-- Bisa per satuan dasar atau satuan besar. Ada potongan per barang, potongan nota, pajak, dan biaya.
-- Potongan, pajak, dan biaya **dibagi ke harga beli tiap barang** menurut nilainya.
-- Setelah disimpan, stok bertambah dan harga beli barang diganti dengan yang terbaru. Kalau berubah, aplikasi menawarkan penyesuaian harga jual.
-- Pembayaran tunai, transfer, hutang, atau sebagian. Hutang wajib memilih supplier.
-- **Draf** belum mengubah stok atau hutang.
-- Nota pembelian tidak bisa diubah. Koreksinya lewat retur ke supplier, yang lebih dulu mengurangi sisa hutang nota itu.
+| Urutan | Bagian | Cara hitung |
+|---|---|---|
+| 1 | Subtotal | Jumlah (harga beli − diskon) × jumlah |
+| 2 | Diskon nota | Persen dari subtotal atau rupiah |
+| 3 | Pajak | Persen dari (subtotal − diskon) |
+| 4 | Biaya lain | Rupiah tetap |
+
+- **Harga beli baru per barang** = harga − diskon baris − bagian diskon nota. Pajak dan biaya lain **tidak** masuk harga beli.
+- Bisa per satuan terkecil atau satuan besar. Varian dan nomor seri diisi satu per satu.
+- Setelah disimpan, stok dan lapisan bertambah. Kalau harga beli berubah, aplikasi menawarkan penyesuaian harga jual dan mengingatkan barang yang belum disesuaikan.
+- Pembayaran tunai, transfer, hutang, atau sebagian. Hutang wajib memilih supplier, dan uang mukanya harus kurang dari total.
+- Bayar tunai bisa diambil dari laci. Kalau laci tidak cukup, pilih sumber uang lain atau catat kas masuk dulu.
+- **Draf** belum mengubah stok atau hutang. Satu staf bisa membuat draf, dan staf lain meneruskannya.
+- Nota pembelian tidak bisa diubah. Koreksinya lewat retur ke supplier, yang lebih dulu mengurangi sisa hutang nota itu. Retur tidak boleh melebihi stok yang tersisa.
 
 ## Kasbon dan hutang
 
 - Sisa selalu sama dengan jumlah catatannya.
-- Pembayaran hutang ke supplier melunasi nota yang paling dulu jatuh tempo, kecuali satu nota dipilih langsung.
+- Pembayaran melunasi nota yang paling dulu jatuh tempo, kecuali satu nota dipilih langsung.
+- Pembayaran tunai bisa dimasukkan ke hitungan laci.
+- Penagihan memakai template pesan yang bisa diubah toko.
 
 ## Keuangan
 
@@ -124,27 +247,73 @@ Kode pemulihan hanya ditampilkan sekali, hanya bisa dipakai sekali, dan diganti 
 - Pajak dan tambahan modal bukan untung.
 - **Modal toko** = uang + nilai stok + kasbon pelanggan − hutang ke supplier.
 
+## Laporan
+
+| Angka | Cara hitung |
+|---|---|
+| Omzet | Total nota, termasuk pajak dan layanan, dikurangi retur |
+| Untung | Untung bersih semua nota, dikurangi retur |
+| Pendapatan penjualan (Laba Rugi) | Omzet − pajak |
+| **Untung bersih toko** | Pendapatan penjualan − modal barang terjual − biaya lain yang dititipkan pelanggan + pemasukan lain − pengeluaran lain − MDR − komisi |
+| Nilai stok | Jumlah stok × modal menurut metode toko |
+
+- Penukaran poin menjadi barang dan catatan keuangan tidak dihitung sebagai penjualan.
+- Laba Rugi bisa dilihat untuk semua nota, atau hanya uang yang sudah diterima.
+- Persen naik turun dibandingkan dengan masa sebelumnya yang sama panjang.
+- Margin = (harga jual − harga beli) ÷ harga jual. Markup = (harga jual − harga beli) ÷ harga beli.
+- Semua laporan bisa disaring menurut waktu, staf, dan cara bayar.
+
 ## Shift
 
-- Seharusnya di laci = uang awal + penjualan tunai + kas masuk − kas keluar.
+- Satu laci hanya dipakai satu staf dalam satu waktu. Satu staf hanya punya satu shift berjalan.
+- Seharusnya di laci = uang awal + penjualan tunai + pembayaran kasbon tunai + kas masuk − kas keluar − pengembalian tunai − pembelian tunai dari laci.
+- Pembayaran selain tunai tidak menambah isi laci. Untuk nota dengan dua cara bayar, hanya bagian tunainya yang dihitung.
+- Setiap gerakan uang laci tercatat: waktu, jenis, jumlah, dan saldo setelahnya.
 - Uang awal terisi dari uang yang ditinggal shift sebelumnya.
-- Tutup shift bisa mengetik jumlah atau menghitung lembar. Uang yang ditinggal tidak boleh melebihi isi laci.
+- Tutup shift bisa mengetik jumlah atau menghitung lembar, dengan catatan. Uang yang ditinggal tidak boleh melebihi isi laci.
 - Selisih masuk catatan aktivitas dan menyesuaikan saldo uang tunai.
 - Hitungan bisa disembunyikan dari kasir sampai shift ditutup.
-- Belum buka shift hanya menampilkan pengingat.
+- Rekap shift bisa dicetak dan diunduh.
+- Buka dan tutup shift tidak butuh internet. Belum buka shift hanya menampilkan pengingat.
 
 ## Absensi
 
-- Absen masuk dan pulang, dengan foto dan lokasi kalau dinyalakan.
-- Di luar area toko tetap bisa absen, tetapi wajib mengisi keterangan.
+- Hanya untuk staf. Absen masuk dan pulang, dengan foto dan lokasi kalau dinyalakan.
+- Absen masuk paling cepat 30 menit sebelum jam kerja.
+- Tidak absen pulang sampai 24 jam setelah jam masuk tercatat sebagai "Tidak absen pulang".
 - Telat dihitung kalau melewati toleransi (bawaan 10 menit).
+- Absen di luar area toko: **[?]**.
 - Izin, sakit, cuti, dan tidak hadir dicatat terpisah. Perbaikan jam menyimpan jam lamanya.
+- Belum absen tidak menghalangi jualan.
 
 ## Promosi, poin, komisi
 
-- **Promosi:** diskon persen, potongan rupiah per barang, atau beli X gratis 1. Berlaku untuk semua barang, satu kategori, atau satu barang, dengan belanja minimal dan waktu berlaku. Bisa berjalan sendiri atau dipilih kasir.
-- **Poin:** 1 poin per kelipatan belanja, atau sekali per nota. Dipakai sebagai potongan atau ditukar hadiah.
-- **Komisi:** persen dari omzet tanpa pajak, persen dari untung, atau rupiah per nota. Tidak pernah minus.
+### Promosi
+
+- **Syarat:** belanja minimal, ditambah paling banyak dua syarat barang atau kategori dengan jumlah minimum. Dua syarat dihubungkan dengan **dan** atau **atau**.
+- **Waktu:** tanggal mulai dan selesai, hari tertentu, dan jam tertentu.
+- **Hadiah:** barang dengan jumlah dan harga khusus (boleh Rp 0), atau diskon persen atau rupiah. Diskon mengenai barang syaratnya. Kalau syaratnya hanya belanja minimal, diskonnya menjadi diskon nota.
+- Belanja minimal dihitung dari subtotal setelah diskon baris, termasuk tambahan.
+- Barang bernomor seri dan varian tidak ikut promosi barang.
+- Hadiah bisa berlaku sekali per nota atau setiap kelipatan syaratnya.
+- Barang hadiah mengurangi stok dan tercatat sebagai baris promosi.
+- Kasir melihat promosi yang memenuhi syarat dan bisa mematikannya untuk nota itu.
+- Promosi diperiksa ulang setiap keranjang berubah.
+
+### Poin
+
+- Hanya kalau pelanggan dipilih dan notanya lunas.
+- **Dari belanja:** nota yang mencapai minimal memberi sejumlah poin, sekali atau setiap kelipatan. Dasarnya subtotal − diskon nota, tanpa layanan, pajak, biaya lain, dan pembulatan.
+- **Dari barang:** poin barang × jumlah. Tidak berlaku untuk barang hadiah.
+- **Ditukar potongan:** sejumlah poin menjadi diskon nota persen atau rupiah. Potongan tidak melebihi subtotal.
+- **Ditukar barang:** dicatat sebagai penukaran, stok berkurang, dan tidak masuk omzet.
+- Poin awal dan perbaikan poin bisa diisi manual oleh staf berizin. Semua perubahan tercatat.
+
+### Komisi
+
+- Satu nota diberikan ke satu staf yang dipilih kasir.
+- Persen dari subtotal, sebelum atau sesudah diskon nota, atau rupiah tetap per nota.
+- Mengurangi untung bersih. Mengubah isi nota sebelum dibayar mengosongkan pilihan komisi.
 
 ## Toko online
 
@@ -154,7 +323,8 @@ Status: Baru → Diproses → Dikirim (kalau diantar) → Selesai. Bisa Ditolak 
 - Nota dibuat dan stok berkurang **saat uang diterima**. Sebelum itu, barangnya ditandai sedang dipesan.
 - Stok yang kurang memberi peringatan, tetapi toko tetap boleh menerima.
 - Ongkos ke kurir dicatat sebagai pengeluaran.
-- QR meja: pembeli memesan dari meja, lalu dibayar di kasir.
+- QR meja: pembeli memesan dari meja, lalu dibayar di kasir. Menolak atau memisah pesanan mematikan QR itu.
+- Toko bisa memilih: hanya katalog, katalog dan pesanan, atau mati.
 
 ## Cabang
 
@@ -162,17 +332,25 @@ Status: Baru → Diproses → Dikirim (kalau diantar) → Selesai. Bisa Ditolak 
 - Saat stok dikirim, stok toko asal langsung berkurang. Stok toko tujuan bertambah setelah dihitung dan diterima.
 - Jumlah diterima tidak boleh melebihi yang dikirim. Kekurangannya tercatat.
 - Kiriman yang belum diterima bisa dibatalkan, dan stoknya kembali.
+- Lapisan modal ikut berpindah bersama stoknya.
 
 ## Hak akses
 
-| Kelompok | Izin |
-|---|---|
-| Kasir | Jualan, Beri diskon, Ubah harga saat jualan, Batalkan nota, Terima kasbon |
-| Barang | Lihat stok, Ubah stok, Tambah dan ubah barang, Hapus barang, Pembelian |
-| Laporan | Lihat laporan, Lihat harga beli dan laba, Unduh laporan |
-| Keuangan | Keuangan, Batalkan catatan keuangan |
-| Pengaturan | Ubah pengaturan toko, Atur printer dan struk |
+Izin utama membuka halaman. Izin rinci mengatur tindakan di dalamnya.
 
+| Kelompok | Izin utama | Izin rinci |
+|---|---|---|
+| Kasir | Jualan | Ganti pajak, tukar poin, komisi, tambah biaya, tambah barang di luar daftar, wajib pilih pelanggan, tipe harga terkunci ke tipe pelanggan |
+| | Beri diskon, Ubah harga saat jualan, Batalkan nota, Terima kasbon | Jual di bawah modal, ubah pembayaran kasbon |
+| Pesanan | (ikut Jualan) | Buat, ubah, hapus, dan bayar pesanan |
+| Barang | Lihat stok, Ubah stok, Tambah dan ubah barang, Hapus barang | |
+| Pembelian | Pembelian | Ubah, hapus, dan teruskan draf; retur pembelian |
+| Pelanggan | (ikut Jualan) | Lihat, tambah, dan ubah poin |
+| Laporan | Lihat laporan, Lihat harga beli dan laba, Unduh laporan | Lihat omzet, lihat jumlah nota, batas waktu laporan (hari ini, bulan ini, tahun ini, semua), hanya nota sendiri, bagikan laporan |
+| Keuangan | Keuangan, Batalkan catatan keuangan | |
+| Pengaturan | Ubah pengaturan toko, Atur printer dan struk | |
+
+- **Hanya pemilik:** staf dan hak akses, metode modal, dan plugin.
 - Tanpa izin **Lihat harga beli dan laba**, modal dan untung tidak tampil di mana pun, kecuali di Pembelian.
 - Halaman terkunci bisa dibuka sekali dengan PIN pemilik. Pembukaannya tercatat, lalu terkunci lagi setelah pindah halaman.
 - Staf yang dinonaktifkan tidak bisa masuk, tetapi catatannya tetap ada.

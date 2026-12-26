@@ -1,6 +1,6 @@
 # Peta Layar
 
-Semua halaman di prototipe versi 1. Halaman yang tidak ada di sini tidak dibuat sebelum disetujui pemilik.
+Semua halaman di prototipe versi 1. Halaman yang tidak ada di sini tidak dibuat sebelum disetujui pemilik. Layar yang masih perlu digambar ada di [KEPUTUSAN.md](KEPUTUSAN.md#belum-ada-di-prototipe).
 
 - **Kode** adalah nama halaman di dalam berkas prototipe.
 - **Izin** adalah izin yang dibutuhkan staf. Tanda "-" berarti terbuka untuk semua.

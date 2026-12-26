@@ -22,6 +22,8 @@ Layar tiap tahap ada di [PETA-LAYAR.md](PETA-LAYAR.md).
 
 - [x] Prototipe versi 1 disimpan di repo
 - [x] Dokumen baru ditulis dari prototipe
+- [x] Logika aplikasi acuan dipelajari dan ditulis di [ATURAN-BISNIS.md](ATURAN-BISNIS.md)
+- [ ] Hitungan di prototipe disesuaikan ([KEPUTUSAN.md](KEPUTUSAN.md#yang-berubah-dari-prototipe))
 - [ ] Pemilik menyetujui dokumen
 - [x] Pertanyaan yang menghalangi tahap 1 dijawab ([KEPUTUSAN.md](KEPUTUSAN.md))
 - [ ] Layar yang belum ada di prototipe digambar
@@ -39,9 +41,10 @@ Layar tiap tahap ada di [PETA-LAYAR.md](PETA-LAYAR.md).
 ## Tahap 2: Jualan
 
 - [ ] Barang dasar: nama, kode, harga, satuan, stok
-- [ ] Kasir: cari, scan, keranjang, diskon, pajak, biaya
-- [ ] Bayar: tunai, QRIS, transfer, kartu, kasbon, pisah bayar, pisah nota
-- [ ] Pesanan tertahan, batal nota, retur, dan tukar barang
+- [ ] Kasir: cari, scan, keranjang, diskon, pajak, biaya layanan, biaya, pembulatan
+- [ ] Lapisan stok dan metode modal
+- [ ] Bayar: tunai, QRIS, transfer, kartu, MDR, kasbon, pisah bayar, pisah nota
+- [ ] Pesanan tertahan dengan mode stok, gabung pesanan, batal nota, retur, dan tukar barang
 - [ ] Struk di layar dan printer
 - [ ] Shift dan uang laci
 - [ ] Laporan penjualan dan ringkasan harian sederhana
@@ -50,7 +53,7 @@ Layar tiap tahap ada di [PETA-LAYAR.md](PETA-LAYAR.md).
 
 ## Tahap 3: Barang
 
-- [ ] Satuan besar, varian, pilihan, tambahan, paket, jasa
+- [ ] Satuan bertingkat, varian, nomor seri, pilihan, tambahan, paket, bahan baku, jasa
 - [ ] Harga beli banyak, tipe harga, tipe pelanggan
 - [ ] Impor dan unduh Excel
 - [ ] Stok opname dan riwayat stok
