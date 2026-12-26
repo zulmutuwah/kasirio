@@ -4,7 +4,8 @@ Salinan dari kanvas "Desain ulang Kasirio". Mulai versi 6, layar memecah satuan 
 
 | Versi | Diambil | Tempat | Isi |
 |---|---|---|---|
-| **9, berlaku** | 26 Des 2026, setelah kebutuhan kelontong, grosir, dan apotek disetujui | [`versi-9/`](versi-9), lalu `versi-8/`, `versi-7/`, `versi-6/`, `versi-5/`, `versi-4/`, `versi-3/`, dan `versi-2/` | 90 papan baru, 4 berkas utama yang berubah (aplikasi Kasir dan Back Office), dan `canvas-pecah-satuan.json` yang terbaru |
+| **10, berlaku** | 26 Des 2026, setelah metode modal, promosi dua barang, dan pelengkap lain disetujui | [`versi-10/`](versi-10), lalu `versi-9/`, `versi-8/`, `versi-7/`, `versi-6/`, `versi-5/`, `versi-4/`, `versi-3/`, dan `versi-2/` | 32 papan baru, 4 berkas utama yang berubah (aplikasi Kasir dan Back Office), dan `canvas-pecah-satuan.json` yang terbaru |
+| 9 | 26 Des 2026, setelah kebutuhan kelontong, grosir, dan apotek disetujui | [`versi-9/`](versi-9) | 90 papan baru, 4 berkas utama yang berubah (aplikasi Kasir dan Back Office), dan `canvas-pecah-satuan.json` |
 | 8 | 26 Des 2026, setelah pilihan satuan di stok dan pembelian Back Office disetujui | [`versi-8/`](versi-8) | 10 papan baru, 2 berkas utama Back Office yang berubah, dan `canvas-pecah-satuan.json` |
 | 7 | 26 Des 2026, setelah memecah satuan di Back Office disetujui | [`versi-7/`](versi-7) | 14 papan baru, 2 berkas utama Back Office yang berubah, 14 papan aplikasi Kasir yang contohnya dibetulkan, dan `canvas-pecah-satuan.json` |
 | 6 | 26 Des 2026, setelah layar memecah satuan disetujui | [`versi-6/`](versi-6) | 14 papan baru, 2 berkas utama aplikasi Kasir yang berubah, dan `canvas-pecah-satuan.json` |
@@ -14,8 +15,14 @@ Salinan dari kanvas "Desain ulang Kasirio". Mulai versi 6, layar memecah satuan 
 | 2 | 26 Des 2026, setelah layar awal disetujui | [`versi-2/`](versi-2) | Seluruh kanvas saat itu: 456 papan dan `canvas.json` |
 | 1 | 26 Des 2026 | folder ini | Empat berkas utama dan `canvas.json` |
 
-Versi 3 sampai 9 hanya menyimpan berkas yang baru atau berubah. Untuk mencari sebuah berkas, mulai dari `versi-9`, lalu `versi-8`, `versi-7`, `versi-6`, `versi-5`, `versi-4`, `versi-3`, dan `versi-2`. Yang pertama ditemukan adalah yang berlaku, termasuk untuk `canvas.json`. Kanvas kedua punya daftar papan sendiri, yaitu `versi-9/canvas-pecah-satuan.json`.
+Versi 3 sampai 10 hanya menyimpan berkas yang baru atau berubah. Untuk mencari sebuah berkas, mulai dari `versi-10`, lalu `versi-9`, `versi-8`, `versi-7`, `versi-6`, `versi-5`, `versi-4`, `versi-3`, dan `versi-2`. Yang pertama ditemukan adalah yang berlaku, termasuk untuk `canvas.json`. Kanvas kedua punya daftar papan sendiri, yaitu `versi-10/canvas-pecah-satuan.json`.
 
+- **Baru di versi 10:** 16 papan aplikasi Kasir (`TL…`) dan 16 papan Back Office (`TO…`), untuk HP dan komputer.
+  - Metode modal: rata-rata, barang lama dulu (FIFO), barang baru dulu (LIFO), dan harga beli terakhir. Harga beli tiap barang masuk terlihat dan bisa diperbaiki.
+  - Promosi dengan dua barang (harus beli keduanya, atau salah satu saja), ukuran tukar poin, dan nomor urut struk yang bisa kembali ke 1.
+  - Izin saat membuat nota: ganti pajak, tambah biaya, tukar poin, ganti tipe harga, jual di bawah harga beli, wajib pilih pelanggan, dan batas hari laporan.
+  - Aplikasi Kasir: memilih nomor seri yang kembali saat retur, dan stok yang sudah dikurangi pesanan pelanggan.
+  - Back Office: membuat jasa, dan halaman promosi.
 - **Baru di versi 9:** kebutuhan toko kelontong, grosir sembako, dan apotek. Setiap papan ada untuk HP (`…H…`) dan komputer (`…P…`).
   - Kelontong (`TK…`): jual timbangan, daftar belanja, titipan, dan pilihan jenis toko.
   - Grosir (`TG…`): harga bertingkat, batas kasbon, surat jalan, dan faktur.
@@ -32,7 +39,7 @@ Versi 3 sampai 9 hanya menyimpan berkas yang baru atau berubah. Untuk mencari se
 
 ## Berkas utama
 
-Delapan berkas memuat seluruh alur. Aplikasi Kasir dan Back Office ada di `versi-9`, layar awal di `versi-4`, dan layar gangguan di `versi-3`:
+Delapan berkas memuat seluruh alur. Aplikasi Kasir dan Back Office ada di `versi-10`, layar awal di `versi-4`, dan layar gangguan di `versi-3`:
 
 | Berkas | Isi |
 |---|---|
