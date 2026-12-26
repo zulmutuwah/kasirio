@@ -7,7 +7,28 @@ Wajib dibaca oleh semua agen AI dan pengembang sebelum mengubah apa pun.
 1. Baca [docs/README.md](docs/README.md) dan [docs/PRODUK.md](docs/PRODUK.md).
 2. Lihat tahap yang sedang berjalan di [docs/RENCANA.md](docs/RENCANA.md).
 3. Lihat pekerjaan yang sedang berjalan: `git fetch origin` dan `gh pr list`.
-4. Buka layar terkait di [prototipe](prototipe/README.md) dan aturannya di [docs/ATURAN-BISNIS.md](docs/ATURAN-BISNIS.md).
+4. Baca aturan terkait di [docs/ATURAN-BISNIS.md](docs/ATURAN-BISNIS.md), lalu buka layarnya di [prototipe](prototipe/README.md).
+5. Pakai panduan kerja yang sesuai:
+
+| Pekerjaan | Panduan |
+|---|---|
+| Apa pun, sebelum mulai | [kasirio-rencana](.claude/skills/kasirio-rencana/SKILL.md) |
+| Harga, nota, modal, stok, retur, laporan | [kasirio-hitungan](.claude/skills/kasirio-hitungan/SKILL.md) |
+| Layar dan teks | [kasirio-layar](.claude/skills/kasirio-layar/SKILL.md) |
+| Tabel, penyimpanan, pengiriman data | [kasirio-data](.claude/skills/kasirio-data/SKILL.md) |
+
+## Kalau acuan berbeda
+
+Aturan utama di [PRODUK.md](docs/PRODUK.md#aturan-utama) menang, lalu ATURAN-BISNIS.md, lalu prototipe. Hitungan di prototipe sudah tidak berlaku di bagian yang tercatat di [KEPUTUSAN.md](docs/KEPUTUSAN.md#yang-berubah-dari-prototipe). Bagian bertanda **[?]** tidak dibuat sebelum pemilik menjawab.
+
+## Folder `referensi/`
+
+Folder ini hanya ada di komputer pemilik dan diabaikan git. Isinya catatan rinci tentang aplikasi acuan.
+
+- Pakai hanya untuk memahami alur yang belum jelas di ATURAN-BISNIS.md.
+- Jangan menyalin kode, teks, gambar, atau nama dari aplikasi acuan.
+- Jangan memindahkan isinya ke repo, PR, atau pesan commit. Tulis ulang aturannya dengan kata sendiri di ATURAN-BISNIS.md.
+- Kalau folder ini tidak ada, lanjutkan dengan dokumen di `docs/`.
 
 ## Persetujuan
 
@@ -42,6 +63,8 @@ Jangan pernah menyimpan:
 - Kasir memakai Flutter. Back Office dan server diusulkan memakai TypeScript.
 - Hitungan uang dan stok ditulis sebagai fungsi murni di `packages/inti_dart` dan `packages/inti_ts`. Keduanya wajib lulus soal yang sama di `packages/contoh_hitungan`.
 - Uang selalu rupiah bulat.
+- Setiap aturan hitungan baru dimulai dari contoh soal, lalu kodenya.
+- Stok berubah hanya lewat riwayat stok dan lapisan stok, dalam satu kesatuan dengan notanya.
 - Nota selesai, riwayat stok, dan catatan uang hanya ditambah, tidak diubah.
 - Tidak ada jalur yang menghalangi kasir berjualan.
 - Izin diperiksa di aplikasi dan di server.

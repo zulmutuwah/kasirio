@@ -17,5 +17,6 @@ coverage/
 *.csv
 
 # Folder kerja lokal
+referensi/
 .claude/worktrees/
 .claude/settings.local.json

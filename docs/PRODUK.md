@@ -1,6 +1,6 @@
 # Produk Kasirio
 
-Apa yang dibangun, untuk siapa, dan aturan yang tidak boleh dilanggar. Acuan fitur dan tampilan adalah [prototipe](../prototipe/README.md). Kalau dokumen ini dan prototipe berbeda, tanyakan pemilik.
+Apa yang dibangun, untuk siapa, dan aturan yang tidak boleh dilanggar. Logikanya ditulis di [ATURAN-BISNIS.md](ATURAN-BISNIS.md), dan tampilannya mengikuti [prototipe](../prototipe/README.md).
 
 ## Ringkasan
 
@@ -63,6 +63,34 @@ Kalau dua aturan bertentangan, nomor yang lebih kecil menang.
 
 Menu yang tidak diizinkan untuk seorang staf tidak ditampilkan. PPOB masih berupa halaman "Segera hadir".
 
+### Isi Manajemen
+
+| Bagian | Isi |
+|---|---|
+| Barang | Barang dan jasa, kategori, tipe harga, cek data |
+| Stok | Manajemen stok, stok opname |
+| Orang | Pelanggan, tipe pelanggan, supplier |
+| Uang | Kasbon, hutang, diskon, pajak, biaya |
+| Penjualan | Promosi, poin, komisi |
+
+### Isi Pengaturan
+
+| Bagian | Isi |
+|---|---|
+| Toko | Identitas, jenis usaha, lokasi, metode modal, mode stok pesanan, kode barang otomatis |
+| Transaksi | Jual menurut nominal, transaksi terlewat, tab Tersedia, scan terus, nomor meja, daftar atau kotak, keterangan barang, pencarian kode, pilihan tipe harga, perkiraan untung, nomor urut struk |
+| Pembayaran | Cara bayar dan MDR, pajak bawaan, biaya layanan, pembulatan |
+| Printer dan struk | Printer, isi struk, struk dapur |
+| Staf | Staf, hak akses (hanya pemilik) |
+| Lainnya | Template pesan, notifikasi, data, versi, keluar, hapus data |
+
+### Alur jualan
+
+1. **Barang:** cari, scan, atau pilih kategori. Barang yang punya pilihan membuka dialog satuan, varian, nomor seri, tipe harga, atau tambahan.
+2. **Keranjang:** ubah jumlah, harga, diskon, dan catatan. Lihat promosi, diskon, pajak, layanan, dan biaya. Dari sini nota bisa ditahan sebagai pesanan.
+3. **Bayar:** pilih pelanggan, cara bayar, kasbon, poin, dan komisi. Isi uang diterima.
+4. **Selesai:** kembalian, cetak, kirim struk, dan nota baru.
+
 ## Menu Back Office
 
 Dasbor, Transaksi, Barang, Stok, Pelanggan, Keuangan, Laporan, Cabang, Toko online, Staf, Plugin, Integrasi, Pengaturan.
@@ -76,6 +104,7 @@ Dasbor, Transaksi, Barang, Stok, Pelanggan, Keuangan, Laporan, Cabang, Toko onli
 - Langganan, koin, atau fitur yang dikunci berbayar.
 - Iklan, misi berhadiah, dan survei di dalam aplikasi.
 - Pinjaman atau pembiayaan.
+- Menolak nota lama untuk dilunasi atau diretur karena umurnya.
 - Mengubah atau menghapus nota yang sudah selesai.
 
 ## Ukuran berhasil

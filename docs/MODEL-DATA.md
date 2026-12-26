@@ -1,6 +1,6 @@
 # Model Data
 
-Semua data yang dibutuhkan layar di prototipe. Dirancang lengkap sejak tahap 1, walaupun layarnya dibuat bertahap. Nama tabel di sini adalah usulan dan ditetapkan saat tahap 1.
+Semua data yang dibutuhkan [aturan bisnis](ATURAN-BISNIS.md) dan layar di prototipe. Dirancang lengkap sejak tahap 1, walaupun layarnya dibuat bertahap. Nama tabel di sini adalah usulan dan ditetapkan saat tahap 1.
 
 ## Aturan umum
 
@@ -28,34 +28,37 @@ Semua data yang dibutuhkan layar di prototipe. Dirancang lengkap sejak tahap 1, 
 | Tabel | Isi penting |
 |---|---|
 | `kategori` | Nama |
-| `barang` | Nama, kode, jenis (barang, jasa, paket), satuan, harga beli, harga jual, stok minimum, diskon tetap, rak, tampil di kasir, foto |
+| `barang` | Nama, kode, jenis (biasa, jasa, satuan bertingkat, varian, nomor seri, paket, bahan baku, tambahan), stok dihitung atau tidak, satuan, berat, keterangan, poin didapat, poin tukar, harga beli, harga jual, stok minimum, diskon tetap, rak, tampil di kasir, foto |
 | `barang_varian` | Induk, nama varian. Setiap varian adalah satu `barang` dengan harga, stok, dan kode sendiri |
 | `barang_satuan` | Nama satuan besar, isi, harga jual, kode |
-| `barang_pilihan`, `barang_tambahan` | Pilihan tanpa stok; tambahan dengan harga dan modal |
-| `barang_isi` | Isi paket dan jumlahnya |
-| `harga_banyak` | Jumlah minimum dan harga |
-| `tipe_harga`, `barang_tipe_harga` | Persen bawaan dan harga khusus per barang |
+| `barang_pilihan`, `barang_tambahan` | Pilihan tanpa stok; tambahan yang boleh dipilih untuk barang itu, merujuk `barang` jenis tambahan |
+| `barang_isi` | Isi paket atau bahan baku, dan jumlahnya |
+| `barang_seri` | Nomor seri, tanggal, catatan, status (ada, terjual, keluar), nota |
+| `tipe_harga` | Nama tipe |
+| `harga_banyak` | Barang, tipe harga (kosong = harga biasa), jumlah minimum, harga |
 
 ## Stok
 
 | Tabel | Isi penting |
 |---|---|
 | `stok_riwayat` **T** | Barang, **toko**, jumlah (+/−), alasan, rujukan, pelaku |
+| `stok_lapisan` | Barang, toko, tanggal masuk, jumlah awal, sisa, harga beli, rujukan |
 | `stok_opname`, `stok_opname_baris` | Tercatat, terhitung, selisih, nilai |
 | `pindah_stok`, `pindah_stok_baris` | Toko asal dan tujuan, status, dikirim, diterima |
 
-**Stok = jumlah `stok_riwayat` per barang per toko.** Angka stok yang ditampilkan adalah salinan yang bisa dihitung ulang. Kolom toko ada sejak awal, supaya menu Cabang tidak membongkar data lama.
+**Stok = jumlah `stok_riwayat` per barang per toko.** Angka stok yang ditampilkan adalah salinan yang bisa dihitung ulang. Jumlah sisa `stok_lapisan` juga harus sama dengan stok, kecuali saat stok minus. Kolom toko ada sejak awal, supaya menu Cabang tidak membongkar data lama.
 
 ## Penjualan
 
 | Tabel | Isi penting |
 |---|---|
-| `nota` **T** | Nomor, jenis (jual, batal, retur), nota asal, alasan, toko, perangkat, kasir, shift, pelanggan, semua bagian total, untung |
-| `nota_baris` **T** | Barang, nama, satuan dan isi, jumlah, harga, potongan, modal, pilihan, tambahan, promosi, catatan |
-| `nota_bayar` **T** | Cara bayar dan jumlah. Satu nota bisa punya dua baris |
+| `nota` **T** | Nomor, nomor urut struk, jenis (jual, batal, retur, tukar poin, terlewat), nota asal, alasan, toko, perangkat, kasir, shift, pelanggan, staf pelayan, semua bagian total beserta persennya, tipe pelanggan, untung, MDR, komisi |
+| `nota_baris` **T** | Barang, nama, satuan dan isi, jumlah, harga, potongan, modal, tipe harga, harga sementara atau tidak, pilihan, tambahan, nomor seri, promosi, catatan |
+| `nota_modal` **T** | Baris nota, lapisan, jumlah, harga beli. Dipakai untuk untung dan retur |
+| `nota_bayar` **T** | Cara bayar, jumlah, dan MDR. Satu nota bisa punya dua baris |
 | `nota_biaya` **T** | Nama biaya dan jumlah |
-| `pesanan_tertahan` | Nama, meja, catatan, isi keranjang |
-| `cara_bayar` | Nama, aktif, masuk ke akun uang mana |
+| `pesanan_tertahan` | Jenis (umum, makan di tempat, online, QR meja), nama, meja, catatan, isi keranjang, pembuat, diarsipkan |
+| `cara_bayar` | Nama, aktif, masuk ke akun uang mana, MDR persen, MDR rupiah |
 | `diskon`, `pajak`, `biaya` | Pilihan cepat di kasir |
 
 ## Pembelian
@@ -85,7 +88,7 @@ Pembatalan catatan ditulis sebagai catatan pembalik. Sisa kasbon, hutang, dan sa
 | Tabel | Isi penting |
 |---|---|
 | `laci`, `shift` | Laci, staf, uang awal, seharusnya, terhitung, ditinggal, catatan |
-| `shift_kas` **T** | Kas masuk dan keluar selama shift |
+| `shift_kas` **T** | Semua gerakan uang laci: waktu, jenis, jumlah, saldo setelahnya, rujukan |
 | `jam_kerja`, `jadwal` | Nama jam kerja, jam mulai dan selesai, jadwal per hari |
 | `absensi`, `absensi_perbaikan` **T** | Jam masuk dan pulang, foto, jarak, keterangan, izin; jam lama dan baru |
 
@@ -93,8 +96,12 @@ Pembatalan catatan ditulis sebagai catatan pembalik. Sisa kasbon, hutang, dan sa
 
 | Tabel | Isi penting |
 |---|---|
-| `promosi` | Jenis, nilai, sasaran, belanja minimal, waktu, otomatis |
-| `poin_catatan` **T**, `poin_hadiah` | Poin didapat dan dipakai; hadiah yang bisa ditukar |
+| `promosi` | Nama, belanja minimal, penghubung syarat (dan, atau), kelipatan, tanggal, jam, hari, aktif |
+| `promosi_syarat` | Barang atau kategori, jumlah minimum. Paling banyak dua |
+| `promosi_hadiah` | Barang, jumlah, dan harga; atau diskon persen atau rupiah |
+| `poin_aturan` | Belanja minimal, jumlah poin, kelipatan; ukuran penukaran menjadi potongan |
+| `poin_catatan` **T** | Poin didapat, dipakai, dan diperbaiki, dengan saldo setelahnya |
+| `komisi` | Nama, persen atau rupiah, sebelum atau sesudah diskon, staf |
 | `pesanan_online`, `pesanan_online_baris`, `pesanan_online_riwayat` **T** | Pembeli, cara kirim, ongkos, kurir, resi, harga terkunci, status, nota |
 | `meja_qr` | Meja, jumlah orang, aktif |
 
@@ -113,6 +120,10 @@ Pembatalan catatan ditulis sebagai catatan pembalik. Sisa kasbon, hutang, dan sa
 3. Jumlah `nota_bayar` = total nota.
 4. Total semua retur satu nota tidak melebihi total nota itu.
 5. Saldo akun = saldo awal + semua catatan dan pindahan.
-6. Jumlah stok keluar dan masuk pada pindah stok hanya berbeda sebesar kekurangan yang tercatat.
+6. Jumlah `nota_modal` satu baris = jumlah barang baris itu, untuk barang yang stoknya dihitung.
+7. Nomor seri yang berstatus ada = stok barang itu.
+8. Saldo poin tidak pernah minus dan sama dengan jumlah catatannya.
+9. Isi laci = jumlah `shift_kas` shift itu.
+10. Jumlah stok keluar dan masuk pada pindah stok hanya berbeda sebesar kekurangan yang tercatat.
 
 Setiap butir wajib punya test.

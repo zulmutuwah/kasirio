@@ -11,4 +11,10 @@
 | Apa yang dikerjakan sekarang? | [RENCANA.md](RENCANA.md) |
 | Apa yang sudah dan belum diputuskan? | [KEPUTUSAN.md](KEPUTUSAN.md) |
 
-Acuan utama adalah [prototipe](../prototipe/README.md). Kalau dokumen dan prototipe berbeda, tanyakan pemilik, lalu catat jawabannya di KEPUTUSAN.md.
+Kalau dua acuan berbeda, yang lebih atas menang:
+
+1. Aturan utama di [PRODUK.md](PRODUK.md#aturan-utama)
+2. Hitungan dan alur di [ATURAN-BISNIS.md](ATURAN-BISNIS.md)
+3. Tampilan dan bahasa di [prototipe](../prototipe/README.md) dan [DESAIN.md](DESAIN.md)
+
+Kalau jawabannya tidak ada di ketiganya, tanyakan pemilik, lalu catat jawabannya di KEPUTUSAN.md.

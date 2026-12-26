@@ -13,14 +13,52 @@
 | 26 Des 2026 | Pemilik masuk dengan email dan kata sandi. |
 | 26 Des 2026 | Aplikasi Kasir dibuat untuk Android dulu, lalu Windows. iPhone belum dijadwalkan. |
 | 26 Des 2026 | Aplikasi memberi kode pemulihan saat PIN pemilik dibuat, supaya toko tanpa akun tetap bisa membuat ulang PIN. |
+| 26 Des 2026 | Logika, menu, dan alur mengikuti aplikasi acuan yang ditetapkan pemilik. Prototipe tetap menjadi acuan tampilan dan bahasa. |
 
-Isi [PRODUK.md](PRODUK.md) dan [ATURAN-BISNIS.md](ATURAN-BISNIS.md) mengikuti prototipe. Bagian yang masih usulan di [ARSITEKTUR.md](ARSITEKTUR.md) dan isi [RENCANA.md](RENCANA.md) menunggu persetujuan pemilik.
+Urutan acuan kalau berbeda: aturan utama di [PRODUK.md](PRODUK.md#aturan-utama), lalu [ATURAN-BISNIS.md](ATURAN-BISNIS.md), lalu prototipe. Bagian yang masih usulan di [ARSITEKTUR.md](ARSITEKTUR.md) dan isi [RENCANA.md](RENCANA.md) menunggu persetujuan pemilik.
+
+## Yang berubah dari prototipe
+
+Hitungan di prototipe perlu disesuaikan dengan tabel ini.
+
+| Bagian | Di prototipe | Sekarang |
+|---|---|---|
+| Pajak | Biaya layanan tidak dikenai pajak | Biaya layanan ikut dikenai pajak |
+| Pembulatan | Hanya tunai, arah bisa dipilih | Semua cara bayar, selalu ke atas |
+| Diskon nota dan poin | Bisa dipakai bersama | Hanya satu diskon nota |
+| Promosi barang | Ditambahkan ke diskon baris | Menggantikan diskon baris |
+| Tipe harga | Persen dari harga biasa, atau harga khusus | Harga per barang untuk setiap tipe, lengkap dengan harga beli banyak |
+| Untung nota | Biaya lain ikut dihitung | Biaya lain bukan untung. MDR dan komisi mengurangi untung |
+| Modal | Harga beli terakhir | Empat metode yang dipilih toko |
+| Harga beli dari pembelian | Pajak dan biaya ikut dibagi | Hanya diskon yang dibagi |
+| Jual di bawah modal | Pengaman bawaan mati | Pengaman bawaan menyala untuk staf |
+| Poin dari belanja | Satu poin per kelipatan | Jumlah poin bisa diatur, ditambah poin per barang |
+| Komisi | Dari omzet, untung, atau rupiah | Dari subtotal sebelum atau sesudah diskon, atau rupiah |
+| Jenis barang | Barang, jasa, paket | Ditambah nomor seri, bahan baku, dan tambahan berstok |
+
+## Tidak diikuti dari aplikasi acuan
+
+Bagian ini melanggar aturan utama, jadi tidak dibangun:
+
+- wajib internet, wajib shift, atau wajib absen sebelum jualan
+- mengubah atau menghapus nota yang sudah selesai
+- shift dan absensi yang tidak bisa dipakai tanpa internet
+- fitur berbayar, koin, iklan, misi, survei, dan pembiayaan
+- layanan dan pembulatan dikembalikan utuh pada retur sebagian
+- pesanan berisi tambahan yang tidak bisa dipisah
+- cicilan dan retur yang ditolak karena nota lebih tua dari 5 tahun
+
+## Perlu dijawab sebelum tahap 2
+
+| Pertanyaan | Saran |
+|---|---|
+| Stok kurang saat jualan: ditolak, atau boleh diteruskan dengan peringatan? Aplikasi acuan menolak. Prototipe membolehkan, dan stoknya menjadi minus | Boleh dengan peringatan, karena catatan stok sering terlambat dari barang di rak |
+| Metode modal awal untuk toko baru? | Rata-rata, supaya untung dan nilai stok tidak meloncat saat harga beli naik |
 
 ## Perlu dijawab sebelum tahap 3
 
 | Pertanyaan | Saran |
 |---|---|
-| Modal barang memakai harga beli terakhir atau rata-rata? Prototipe memakai harga terakhir, sehingga nilai stok lama ikut berubah saat harga naik | Rata-rata, supaya untung dan nilai stok lebih tepat |
 | Tanggal kedaluwarsa dicatat per barang datang? Di prototipe baru menjadi alasan stok berkurang dan retur | Ya, kalau toko obat menjadi pemakai pertama |
 
 ## Perlu dijawab sebelum tahap 5
@@ -35,6 +73,8 @@ Isi [PRODUK.md](PRODUK.md) dan [ATURAN-BISNIS.md](ATURAN-BISNIS.md) mengikuti pr
 |---|---|
 | Ambil seluruh riwayat nota dari aplikasi lama, atau hanya barang, pelanggan, dan saldo? | 3 |
 | Alamat toko online untuk pembeli | 6 |
+| Poin ditarik kembali saat nota diretur? Di aplikasi acuan tidak otomatis | 6, saran: ya, sebesar bagian yang diretur |
+| Absen di luar area toko: ditolak, atau boleh dengan keterangan? Aplikasi acuan menolak, prototipe membolehkan | 6, saran: boleh dengan keterangan |
 | Penyedia WhatsApp otomatis dan PPOB, beserta biayanya | 6 |
 | Harga berbeda per cabang? Di prototipe semua cabang memakai harga yang sama | 6 |
 | Lisensi repo publik. Tanpa berkas lisensi, orang lain tidak diberi izin memakai isinya | Sebelum promosi |
@@ -50,3 +90,14 @@ Layar ini perlu digambar sebelum dibuat:
 - data yang ditolak server
 - penyimpanan perangkat hampir penuh
 - versi baru tersedia
+- barang bernomor seri: isi nomor, pilih nomor di kasir, retur
+- barang berbahan baku: resep dan perkiraan modal
+- metode modal dan lapisan stok per barang
+- mode stok pesanan: stok fisik atau stok dipesan
+- MDR per cara bayar, dan laporan MDR
+- gabung pesanan
+- syarat promosi ganda, hari, dan jam
+- poin per barang dan ukuran penukaran poin
+- pilihan staf penerima komisi di layar bayar
+- mulai ulang nomor urut struk
+- izin rinci di Hak Akses
