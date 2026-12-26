@@ -1,6 +1,6 @@
 # Peta Layar
 
-Semua halaman di prototipe versi 1, ditambah layar awal dari versi 2. Halaman yang tidak ada di sini tidak dibuat sebelum disetujui pemilik. Layar yang masih perlu digambar ada di [KEPUTUSAN.md](KEPUTUSAN.md#belum-ada-di-prototipe).
+Semua halaman di prototipe versi 1, ditambah layar awal dari versi 2 dan layar gangguan dari versi 3. Halaman yang tidak ada di sini tidak dibuat sebelum disetujui pemilik. Layar yang masih perlu digambar ada di [KEPUTUSAN.md](KEPUTUSAN.md#belum-ada-di-prototipe).
 
 - **Kode** adalah nama halaman di dalam berkas prototipe.
 - **Izin** adalah izin yang dibutuhkan staf. Tanda "-" berarti terbuka untuk semua.
@@ -39,6 +39,28 @@ Rincian di gambar yang belum ditanyakan khusus ke pemilik:
 - Staf tanpa PIN langsung masuk. Kalau staf lupa PIN, pemilik membuatkan yang baru.
 - Perangkat baru mengambil nota 30 hari terakhir.
 - Panduan "Langkah pertama" berisi 4 langkah dan bisa dibuka lagi dari menu.
+
+## Layar gangguan
+
+Disetujui 26 Desember 2026. Setiap berkas `LGH` (HP) punya pasangan `LGP` (layar lebar). Seluruh alurnya ada di `LGHPrinter` dan `LGPPrinter`.
+
+| Layar | Berkas | Isi | Tahap |
+|---|---|---|---|
+| Struk tidak tercetak | `LGHPrinter`, `LGHKertas`, `LGHTercetak`, `LGHPilih`, `LGHAntre` | Cetak lagi, pakai printer lain, atau lanjut jualan | 2 |
+| Struk Belum Tercetak | `LGHBelum` | Pilih struk yang mau dicetak | 2 |
+| Periksa printer | `LGHBantu` | Langkah memeriksa printer | 2 |
+| Nota lama dan cetak ulang | `LGHRinci`, `LGHUlang` | Cetak ulang dari rincian nota | 2 |
+| Data perlu diperiksa | `LGHData`, `LGHPeriksa`, `LGHKode`, `LGHIzin`, `LGHHapus`, `LGHSelisih` | Data yang ditolak server dan pilihannya | 5 |
+| Penyimpanan perangkat | `LGHRuang`, `LGHKritis` | Pengingat saat ruang hampir penuh dan hampir habis | 2 |
+| Versi aplikasi | `LGHVersi`, `LGHBaru`, `LGHPasang`, `LGHLama` | Versi baru tersedia, isinya, siap dipasang, dan terlalu lama | 5 |
+
+Rincian di gambar yang belum ditanyakan khusus ke pemilik:
+
+- Struk bisa dicetak di printer lain untuk satu kali, tanpa mengubah printer utama.
+- Cetak ulang bisa 1 sampai 3 lembar. Cetak ulang yang gagal tidak masuk daftar Struk Belum Tercetak.
+- Pengingat penyimpanan mulai muncul di bawah 300 MB, dan genting di bawah 50 MB.
+- Pengingat versi baru hanya muncul saat pesanan kosong. Unduhannya berjalan sambil jualan.
+- Hanya satu pita pengingat yang tampil pada satu waktu.
 
 ## Transaksi (Kasir)
 

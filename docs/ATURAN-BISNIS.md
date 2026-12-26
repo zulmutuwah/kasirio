@@ -157,6 +157,13 @@ Selain nomor yang tidak pernah kembar ([MODEL-DATA.md](MODEL-DATA.md#aturan-umum
 - **Gabung pesanan:** barang yang sama dijumlahkan. Diskon, layanan, pajak, biaya, harga sementara, dan catatan barang itu kembali ke bawaan. Aplikasi meminta persetujuan dulu.
 - Staf bisa diberi izin terpisah untuk membuat, mengubah, menghapus, dan membayar pesanan.
 
+## Struk
+
+- Struk yang gagal tidak menghalangi nota berikutnya. Notanya sudah tersimpan sebelum struk dicetak.
+- Struk yang gagal masuk daftar **Struk Belum Tercetak**. Struk tidak dicetak sendiri saat printer tersambung lagi. Kasir memilih yang mau dicetak.
+- Kalau struk pertama sudah terkirim ke printer, struk berikutnya diberi tulisan **CETAK ULANG**. Kalau belum pernah terkirim, tidak diberi tulisan.
+- Tidak semua printer bisa melaporkan kertas habis, jadi tombol **Cetak lagi** selalu ada.
+
 ## Catat transaksi terlewat
 
 - Untuk nota yang ditulis tangan. Tanggalnya di masa lalu, dan **stok tidak berubah**.
@@ -349,6 +356,21 @@ Status: Baru → Diproses → Dikirim (kalau diantar) → Selesai. Bisa Ditolak 
 - Jumlah diterima tidak boleh melebihi yang dikirim. Kekurangannya tercatat.
 - Kiriman yang belum diterima bisa dibatalkan, dan stoknya kembali.
 - Lapisan modal ikut berpindah bersama stoknya.
+
+## Data yang perlu diperiksa
+
+Perubahan yang ditolak server dikumpulkan di satu daftar. Nota tidak pernah ditolak. Kalau hitungannya berbeda, notanya diterima dan ditandai.
+
+Hanya pemilik yang menyelesaikannya. Staf bisa membuka daftar ini dengan PIN pemilik, lalu terkunci lagi setelah pindah halaman.
+
+| Masalah | Pilihan |
+|---|---|
+| Dua barang berkode sama | Gabungkan, isi kode baru, atau simpan tanpa kode |
+| Perubahan tanpa izin | Pakai perubahan itu, atau kembalikan seperti semula |
+| Barang sudah dihapus di perangkat lain | Pakai lagi, atau biarkan terhapus |
+| Hitungan nota berbeda | Tandai sudah diperiksa |
+
+**Menggabungkan barang:** stok dan lapisan modalnya dijumlahkan, dan pemilik memilih harga yang dipakai. Nota lama tidak berubah. Barang yang sudah digabung tidak bisa dipisah lagi, jadi akibatnya dijelaskan dulu.
 
 ## Hak akses
 

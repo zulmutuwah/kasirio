@@ -45,7 +45,8 @@ Layar tiap tahap ada di [PETA-LAYAR.md](PETA-LAYAR.md).
 - [ ] Lapisan stok dan metode modal
 - [ ] Bayar: tunai, QRIS, transfer, kartu, MDR, kasbon, pisah bayar, pisah nota
 - [ ] Pesanan tertahan dengan mode stok, gabung pesanan, batal nota, retur, dan tukar barang
-- [ ] Struk di layar dan printer
+- [ ] Struk di layar dan printer, struk yang gagal, dan cetak ulang
+- [ ] Ruang khusus nota dan pengingat penyimpanan
 - [ ] Shift dan uang laci
 - [ ] Laporan penjualan dan ringkasan harian sederhana
 - [ ] Kasir yang masih kosong, langkah pertama, dan Ketik harga saja
@@ -75,6 +76,8 @@ Layar tiap tahap ada di [PETA-LAYAR.md](PETA-LAYAR.md).
 
 - [ ] Inti TypeScript yang lulus semua contoh hitungan
 - [ ] Akun, server, dan pengiriman data
+- [ ] Data yang perlu diperiksa pemilik
+- [ ] Pengingat versi baru, dan pengiriman yang ditahan untuk versi terlalu lama
 - [ ] Menghubungkan toko tanpa akun ke akun baru
 - [ ] Banyak perangkat dalam satu toko
 - [ ] Hak akses di aplikasi dan di server
