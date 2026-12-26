@@ -1,0 +1,178 @@
+# Peta Layar
+
+Semua halaman di prototipe versi 1. Halaman yang tidak ada di sini tidak dibuat sebelum disetujui pemilik.
+
+- **Kode** adalah nama halaman di dalam berkas prototipe.
+- **Izin** adalah izin yang dibutuhkan staf. Tanda "-" berarti terbuka untuk semua.
+- **Tahap** mengikuti [RENCANA.md](RENCANA.md).
+
+# Aplikasi Kasir
+
+## Transaksi (Kasir)
+
+| Layar | Kode | Isi | Izin | Tahap |
+|---|---|---|---|---|
+| Transaksi Kasir | `kasir` | Daftar barang, cari, scan, pesanan, bayar, dan layar selesai. Pesanan Tertahan dan menu titik tiga ada di kanan atas | Jualan | 2 |
+| Pisah Nota | `pisah` | Pilih barang yang dibayar sekarang, sisanya ditahan | Jualan | 2 |
+| Batalkan Transaksi | `batal` | Kosongkan pesanan atau batalkan nota | Batalkan nota | 2 |
+| Retur Barang | `retur` | Pilih barang dan jumlah yang dikembalikan, atau tukar | Batalkan nota | 2 |
+
+## Manajemen
+
+| Layar | Kode | Isi | Izin | Tahap |
+|---|---|---|---|---|
+| Manajemen | `manajemen` | Pintu ke semua data barang, orang, uang, dan penjualan | - | 2 |
+| Barang dan Jasa | `produk` | Cari, saring, dan urutkan barang | Lihat stok | 2 |
+| Rincian Barang | `barang` | Harga, stok, untung, riwayat stok, dan penjualan satu barang | Lihat stok | 2 |
+| Isi Data Barang | `barangform` | Isian singkat dulu, bagian lengkap dibuka kalau perlu | Tambah dan ubah barang | 2 |
+| Tambah Cepat | `instan` | Isi banyak barang dengan cepat | Tambah dan ubah barang | 3 |
+| Tampilan Daftar Barang | `dbset` | Pilih keterangan yang tampil di daftar barang | Ubah pengaturan toko | 3 |
+| Kategori Barang | `kategori` | Tambah, ubah nama, dan hapus kategori | Lihat stok | 2 |
+| Manajemen Stok | `stok` | Tambah dan kurangi stok dengan alasan | Lihat stok | 2 |
+| Stok Opname | `opname` | Riwayat hitung stok | Ubah stok | 3 |
+| Hitung Stok | `opbaru` | Isi hitungan fisik, lihat selisih | Ubah stok | 3 |
+| Hasil Hitung Stok | `opdet` | Selisih dan nilainya per barang | Ubah stok | 3 |
+| Cek Data Barang | `cekdata` | Barang dengan harga janggal | Tambah dan ubah barang | 3 |
+| Tipe Harga | `tipeharga` | Eceran, grosir, dan tipe lain | Tambah dan ubah barang | 3 |
+| Harga per Barang | `tipedet` | Harga khusus tiap barang untuk satu tipe | Tambah dan ubah barang | 3 |
+| Pelanggan | `pelanggan` | Daftar dan pencarian pelanggan | Jualan | 2 |
+| Rincian Pelanggan | `pdetail` | Belanja, kasbon, dan poin satu pelanggan | Jualan | 4 |
+| Tipe Pelanggan | `tipepel` | Tipe pelanggan dan tipe harganya | Ubah pengaturan toko | 3 |
+| Supplier | `supplier` | Daftar supplier | Pembelian | 3 |
+| Rincian Supplier | `sdetail` | Pembelian dan hutang satu supplier | Pembelian | 3 |
+| Kasbon Pelanggan | `kasbon` | Kasbon, jatuh tempo, ingatkan, dan bayar | Terima kasbon | 4 |
+| Rincian Kasbon | `kdetail` | Buku kasbon satu pelanggan | Terima kasbon | 4 |
+| Hutang ke Supplier | `hutang` | Hutang per supplier, jatuh tempo, dan bayar | Pembelian | 4 |
+| Diskon, Pajak, Biaya | `potongan` | Pilihan cepat diskon, pajak, dan biaya | Ubah pengaturan toko | 2 |
+| Promosi | `promosi` | Daftar promosi | Ubah pengaturan toko | 6 |
+| Isi Promosi | `promoform` | Jenis, sasaran, syarat, dan waktu | Ubah pengaturan toko | 6 |
+| Poin Pelanggan | `poin` | Aturan, hadiah, dan riwayat poin | Ubah pengaturan toko | 6 |
+| Komisi Staf | `komisi` | Cara hitung dan jumlah komisi staf | Ubah pengaturan toko | 6 |
+
+## Pembelian Supplier
+
+| Layar | Kode | Isi | Izin | Tahap |
+|---|---|---|---|---|
+| Pembelian | `pembelian` | Pilih barang, isi jumlah, periksa, dan bayar | Pembelian | 3 |
+| Riwayat Pembelian | `belirwt` | Semua pembelian dan retur | Pembelian | 3 |
+| Nota Pembelian | `belidet` | Rincian, bayar hutang, retur, dan beli lagi | Pembelian | 3 |
+| Retur ke Supplier | `beliretur` | Pilih barang yang dikembalikan | Pembelian | 3 |
+| Sesuaikan Harga Jual | `beliharga` | Sesuaikan harga jual setelah harga beli berubah | Tambah dan ubah barang | 3 |
+| Draf Pembelian | `belidraf` | Pembelian yang belum disimpan | Pembelian | 3 |
+| Rincian Draf | `belidd` | Isi satu draf | Pembelian | 3 |
+
+## Keuangan
+
+| Layar | Kode | Isi | Izin | Tahap |
+|---|---|---|---|---|
+| Keuangan | `keuangan` | Pemasukan, pengeluaran, dan ringkasannya | Keuangan | 4 |
+| Catat Keuangan | `keucatat` | Catat uang masuk atau keluar, termasuk yang belum dibayar | Keuangan | 4 |
+| Rincian Catatan | `keudet` | Rincian dan pembatalan catatan | Keuangan | 4 |
+| Kas dan Bank | `keukas` | Saldo tiap tempat uang, pindah, dan sesuaikan | Keuangan | 4 |
+| Uang Masuk Keluar | `keuakun` | Uang masuk dan keluar satu tempat uang | Keuangan | 4 |
+
+## Shift
+
+| Layar | Kode | Isi | Izin | Tahap |
+|---|---|---|---|---|
+| Shift Kasir | `shiftp` | Buka shift, uang laci, kas masuk dan keluar | - | 2 |
+| Tutup Shift | `shiftt` | Ketik jumlah atau hitung lembar | - | 2 |
+| Rincian Shift | `shiftd` | Rincian satu shift | - | 2 |
+| Pengaturan Shift | `shatur` | Laci, pengingat, dan hitungan tersembunyi | Ubah pengaturan toko | 2 |
+
+## Laporan
+
+| Layar | Kode | Isi | Izin | Tahap |
+|---|---|---|---|---|
+| Laporan | `laphub` | Daftar laporan dengan kotak cari | Lihat laporan | 2 |
+| Laporan Penjualan | `laporan` | Riwayat nota | Lihat laporan | 2 |
+| Ringkasan Harian | `lharian` | Ringkasan satu hari | Lihat laporan | 2 |
+| Laporan Transaksi | `lnota` | Cari nota, atau buka per tahun, bulan, dan tanggal | Lihat laporan | 2 |
+| Laporan Shift | `lshift` | Riwayat shift dan selisih | Lihat laporan | 2 |
+| Laporan Umum | `lumum` | Nota, omzet, untung, jam, dan cara bayar | Lihat laporan | 4 |
+| Ringkasan Mingguan | `lminggu` | Barang terlaris, jam ramai, dan kasbon terdekat | Lihat laporan | 4 |
+| Laba Rugi | `llaba` | Omzet sampai untung bersih | Lihat harga beli dan laba | 4 |
+| Arus Keuangan | `larus` | Semua uang masuk dan keluar | Keuangan | 4 |
+| Metode Pembayaran | `lmetode` | Jumlah per cara bayar | Lihat laporan | 4 |
+| Rincian Pembayaran | `lmdet` | Nota untuk satu cara bayar | Lihat laporan | 4 |
+| Penjualan per Barang | `lbarang` | Jumlah, omzet, dan untung per barang | Lihat laporan | 4 |
+| Rincian Penjualan | `lbdet` | Grafik dan nota satu barang | Lihat laporan | 4 |
+| Penjualan per Kategori | `lkat` | Penjualan per kategori | Lihat laporan | 4 |
+| Arus Stok | `lstok` | Stok masuk, keluar, dan sisa | Lihat laporan | 4 |
+| Riwayat Stok | `lsdet` | Riwayat stok satu barang | Lihat laporan | 4 |
+| Laporan Pembelian | `lbeli` | Pembelian per supplier dan barang | Lihat laporan | 4 |
+| Sisa Modal | `lmodal` | Modal yang masih berupa stok | Lihat harga beli dan laba | 4 |
+| Umur Stok | `lumur` | Lama barang tersimpan | Lihat laporan | 4 |
+| Rincian Umur Stok | `ludet` | Umur stok satu barang | Lihat laporan | 4 |
+| Bahan dan Isi Paket | `lbahan` | Pemakaian isi paket | Lihat laporan | 4 |
+| Cicilan Kasbon | `lcicil` | Pembayaran kasbon | Lihat laporan | 4 |
+| Laporan Pajak | `lpajak` | Pajak yang diterima | Lihat laporan | 4 |
+| Biaya dan Pembulatan | `lbiaya` | Biaya tambahan, layanan, dan pembulatan | Lihat laporan | 4 |
+| Tambahan Pilihan | `ltambah` | Tambahan yang terjual | Lihat laporan | 4 |
+| Tipe Pelanggan | `ltipe` | Penjualan per tipe pelanggan | Lihat laporan | 4 |
+| Pengunjung | `lramai` | Pembeli per jam, hari, dan tanggal | Lihat laporan | 4 |
+| Unduh Laporan | `lunduh` | Unduh laporan per bulan | Unduh laporan | 4 |
+| Laporan Promosi | `lpromo` | Pemakaian promosi | Lihat laporan | 6 |
+| Laporan Poin | `lpoin` | Poin didapat dan dipakai | Lihat laporan | 6 |
+| Laporan Komisi | `lkomisi` | Komisi per staf | Lihat laporan | 6 |
+| Rincian Komisi | `lkdet` | Nota yang memberi komisi | Lihat laporan | 6 |
+| Laporan PPOB | `lppob` | Halaman "Segera hadir" | Lihat laporan | 6 |
+
+## Pengaturan
+
+| Layar | Kode | Isi | Izin | Tahap |
+|---|---|---|---|---|
+| Pengaturan | `sethub` | Daftar pengaturan dengan kotak cari | - | 1 |
+| Toko | `pengaturan` | Identitas toko yang tampil di struk | Ubah pengaturan toko | 1 |
+| Profil dan PIN | `profil` | Profil, PIN, dan ganti kasir | - | 1 |
+| Transaksi | `trxset` | Tampilan kasir, pengaman harga, dan nota terlewat | Ubah pengaturan toko | 2 |
+| Pembayaran | `bayarset` | Cara bayar, biaya layanan, dan pembulatan | Ubah pengaturan toko | 2 |
+| Printer | `printer` | Daftar printer | Atur printer dan struk | 2 |
+| Tambah Printer | `prnadd` | Tambah lewat Bluetooth, USB, atau jaringan | Atur printer dan struk | 2 |
+| Atur Printer | `prnedit` | Kertas, lembar, cetak otomatis, dan kategori | Atur printer dan struk | 2 |
+| Struk | `strukset` | Isi struk dengan contoh langsung | Atur printer dan struk | 2 |
+| Template Pesan | `pesan` | Isi pesan setelah belanja dan penagihan | Ubah pengaturan toko | 4 |
+| Notifikasi | `notif` | Pilihan pemberitahuan | Ubah pengaturan toko | 4 |
+| Staf dan Hak Akses | `staf` | Daftar staf, PIN, dan status aktif | Pemilik | 5 |
+| Hak Akses | `akses` | Izin per staf | Pemilik | 5 |
+| Data dan Sinkronisasi | `data` | Kirim data, cadangan, dan perangkat toko | - | 5 |
+| Lainnya | `tentang` | Versi, keluar, dan hapus data | - | 1 |
+
+## Absensi
+
+| Layar | Kode | Isi | Izin | Tahap |
+|---|---|---|---|---|
+| Absensi | `absensi` | Absensi hari ini, riwayat, jadwal, dan rekap | - | 6 |
+| Absen | `absf` | Foto, lokasi, dan keterangan | - | 6 |
+| Rincian Absensi | `absd` | Rincian dan perbaikan jam | - | 6 |
+| Pengaturan Absensi | `absatur` | Foto, lokasi, jarak, dan toleransi telat | Ubah pengaturan toko | 6 |
+
+## Toko Online
+
+| Layar | Kode | Isi | Izin | Tahap |
+|---|---|---|---|---|
+| Toko Online | `online` | Pesanan, barang yang tampil, dan status toko | Jualan | 6 |
+| Rincian Pesanan | `olrinci` | Terima, tolak, kirim, dan selesaikan pesanan | Jualan | 6 |
+| Atur Toko Online | `olatur` | Cara kirim, ongkos, cara bayar, dan rekening | Ubah pengaturan toko | 6 |
+| QR Pesan di Meja | `olqr` | QR untuk memesan dari meja | Jualan | 6 |
+| Lihat sebagai Pembeli | `olcoba` | Tampilan dari sisi pembeli | Jualan | 6 |
+
+## Lainnya
+
+| Layar | Kode | Isi | Izin | Tahap |
+|---|---|---|---|---|
+| PPOB | `ppob` | Halaman "Segera hadir" | Jualan | 6 |
+| Status Akun | `akun` | Paket gratis dan fitur aktif | - | 1 |
+| Ajak Teman | `ajak` | Bagikan tautan Kasirio | - | 6 |
+| Pusat Bantuan | `bantuan` | Panduan dan hubungi kami | - | 1 |
+
+# Back Office
+
+Semua layar juga ada dalam versi HP.
+
+| Bagian | Layar | Tahap |
+|---|---|---|
+| Inti | Dasbor; Dasbor, sebulan; Daftar barang; Pilih banyak barang; Ubah harga sekaligus; Cetak label; Impor Excel; Periksa hasil impor; Ubah barang; Stok barang; Ubah stok; Riwayat stok; Stok opname; Laba rugi; Penjualan barang; Rincian nota; Laporan shift; Nilai stok; Daftar staf; Hak akses staf; Catatan aktivitas; Data toko; Isi struk; Perangkat; Tanpa internet | 5 |
+| Transaksi, keuangan, dan pelanggan | Transaksi, penjualan; Transaksi, pembelian; Rincian pembelian; Catat pembelian; Transaksi, retur; Retur ke supplier; Catatan keuangan; Catat pengeluaran; Hutang ke supplier; Bayar hutang; Piutang pelanggan; Kas dan bank; Daftar pelanggan; Rincian pelanggan; Poin dan hadiah | 5 |
+| Laporan, cabang, dan absensi | Semua laporan; Laporan pajak; Laporan modal toko; Laporan jam ramai; Laporan poin; Cabang, ringkasan; Pindah stok; Pindahkan stok; Terima kiriman; Stok tiap toko; Daftar toko; Rekap absensi; Absensi satu hari; Pembayaran dan pajak | 5, kecuali laporan poin, cabang, dan absensi di tahap 6 |
+| Toko online, plugin, dan integrasi | Pesanan online; Jawab pesanan; Barang di toko online; Pengaturan toko online; Plugin; Integrasi; Sambungkan layanan; Kunci API dan webhook; Atur webhook; Riwayat kiriman | 6 |

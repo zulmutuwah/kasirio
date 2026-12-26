@@ -1,0 +1,3965 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Bayar.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "v1",
+   "title": "Pembayaran",
+   "w": 360,
+   "x": 0,
+   "y": 940
+  },
+  "HPAbsensi.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p4",
+   "title": "Absensi",
+   "w": 360,
+   "x": 880,
+   "y": 900
+  },
+  "HPBayar.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p2",
+   "title": "Bayar",
+   "w": 360,
+   "x": 440,
+   "y": 0
+  },
+  "HPBayarPoin.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p6",
+   "title": "4. Bayar, poin, dan meja",
+   "w": 360,
+   "x": 1320,
+   "y": 0
+  },
+  "HPDetail.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p6",
+   "title": "1. Ubah barang di pesanan",
+   "w": 360,
+   "x": 0,
+   "y": 0
+  },
+  "HPHarian.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p4",
+   "title": "Ringkasan harian",
+   "w": 360,
+   "x": 440,
+   "y": 900
+  },
+  "HPKasir.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p2",
+   "title": "Kasir",
+   "w": 360,
+   "x": 0,
+   "y": 0
+  },
+  "HPKeuangan.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p4",
+   "title": "Keuangan",
+   "w": 360,
+   "x": 1320,
+   "y": 0
+  },
+  "HPLapMenu.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p4",
+   "title": "Semua laporan",
+   "w": 360,
+   "x": 0,
+   "y": 900
+  },
+  "HPLaporan.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p2",
+   "title": "Laporan",
+   "w": 360,
+   "x": 2200,
+   "y": 0
+  },
+  "HPManajemen.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p4",
+   "title": "Manajemen",
+   "w": 360,
+   "x": 440,
+   "y": 0
+  },
+  "HPMendatar.dc.html": {
+   "h": 360,
+   "is_interactive": true,
+   "page": "p4",
+   "title": "Kasir, layar diputar",
+   "w": 780,
+   "x": 1760,
+   "y": 1800
+  },
+  "HPMenu.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p4",
+   "title": "Menu samping",
+   "w": 360,
+   "x": 0,
+   "y": 0
+  },
+  "HPOnline.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p4",
+   "title": "Toko online",
+   "w": 360,
+   "x": 2200,
+   "y": 0
+  },
+  "HPOpname.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p4",
+   "title": "Stok opname",
+   "w": 360,
+   "x": 440,
+   "y": 1800
+  },
+  "HPPPOB.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p4",
+   "title": "PPOB",
+   "w": 360,
+   "x": 1760,
+   "y": 0
+  },
+  "HPPelanggan.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p2",
+   "title": "Pelanggan dan kasbon",
+   "w": 360,
+   "x": 1760,
+   "y": 0
+  },
+  "HPPembelian.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p4",
+   "title": "Pembelian dari supplier",
+   "w": 360,
+   "x": 880,
+   "y": 0
+  },
+  "HPPengaturan.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p2",
+   "title": "Pengaturan",
+   "w": 360,
+   "x": 2640,
+   "y": 0
+  },
+  "HPPisahBayar.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p6",
+   "title": "5. Pisah bayar dan kasbon",
+   "w": 360,
+   "x": 1760,
+   "y": 0
+  },
+  "HPPisahNota.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p6",
+   "title": "3. Pisah nota",
+   "w": 360,
+   "x": 880,
+   "y": 0
+  },
+  "HPProduk.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p2",
+   "title": "Produk dan stok",
+   "w": 360,
+   "x": 1320,
+   "y": 0
+  },
+  "HPReturB.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p6",
+   "title": "7. Retur atau tukar barang",
+   "w": 360,
+   "x": 2640,
+   "y": 0
+  },
+  "HPSelesai2.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p6",
+   "title": "6. Selesai, bagikan struk",
+   "w": 360,
+   "x": 2200,
+   "y": 0
+  },
+  "HPSesudah.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p2",
+   "title": "Sesudah checkout",
+   "w": 360,
+   "x": 880,
+   "y": 0
+  },
+  "HPSetMenu.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p4",
+   "title": "Pengaturan",
+   "w": 360,
+   "x": 1760,
+   "y": 900
+  },
+  "HPShift.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p4",
+   "title": "Shift",
+   "w": 360,
+   "x": 1320,
+   "y": 900
+  },
+  "HPSimpan.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p6",
+   "title": "2. Pesanan tersimpan",
+   "w": 360,
+   "x": 440,
+   "y": 0
+  },
+  "HPSinkron.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p4",
+   "title": "Update data",
+   "w": 360,
+   "x": 0,
+   "y": 1800
+  },
+  "HPTitik3.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p4",
+   "title": "Menu titik tiga",
+   "w": 360,
+   "x": 2200,
+   "y": 900
+  },
+  "HariIni.dc.html": {
+   "h": 780,
+   "page": "v1",
+   "title": "Laporan hari ini",
+   "w": 360,
+   "x": 880,
+   "y": 940
+  },
+  "Kasbon.dc.html": {
+   "h": 780,
+   "page": "v1",
+   "title": "Kasbon pelanggan",
+   "w": 360,
+   "x": 1760,
+   "y": 940
+  },
+  "KasirLebar.dc.html": {
+   "expand": "fill",
+   "h": 820,
+   "is_interactive": true,
+   "page": "v1",
+   "title": "Kasir di tablet dan komputer",
+   "w": 1366,
+   "x": 440,
+   "y": 0
+  },
+  "Main.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "v1",
+   "title": "Kasir di HP",
+   "w": 360,
+   "x": 0,
+   "y": 0
+  },
+  "PCAbsensi.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p3",
+   "title": "Absensi",
+   "w": 1366,
+   "x": 2892,
+   "y": 1776
+  },
+  "PCBayar.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p1",
+   "title": "Bayar",
+   "w": 1366,
+   "x": 1446,
+   "y": 0
+  },
+  "PCBayarPoin.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p5",
+   "title": "4. Bayar, poin, dan meja",
+   "w": 1366,
+   "x": 0,
+   "y": 888
+  },
+  "PCDetail.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p5",
+   "title": "1. Ubah barang di pesanan",
+   "w": 1366,
+   "x": 0,
+   "y": 0
+  },
+  "PCHarian.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p3",
+   "title": "Ringkasan harian",
+   "w": 1366,
+   "x": 1446,
+   "y": 1776
+  },
+  "PCKasir.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p1",
+   "title": "Kasir",
+   "w": 1366,
+   "x": 0,
+   "y": 0
+  },
+  "PCKeuangan.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p3",
+   "title": "Keuangan",
+   "w": 1366,
+   "x": 0,
+   "y": 888
+  },
+  "PCLapMenu.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p3",
+   "title": "Semua laporan",
+   "w": 1366,
+   "x": 0,
+   "y": 1776
+  },
+  "PCLaporan.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p1",
+   "title": "Laporan",
+   "w": 1366,
+   "x": 2892,
+   "y": 888
+  },
+  "PCManajemen.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p3",
+   "title": "Manajemen",
+   "w": 1366,
+   "x": 1446,
+   "y": 0
+  },
+  "PCMenu.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p3",
+   "title": "Menu samping",
+   "w": 1366,
+   "x": 0,
+   "y": 0
+  },
+  "PCOnline.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p3",
+   "title": "Toko online",
+   "w": 1366,
+   "x": 2892,
+   "y": 888
+  },
+  "PCOpname.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p3",
+   "title": "Stok opname",
+   "w": 1366,
+   "x": 1446,
+   "y": 3552
+  },
+  "PCPPOB.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p3",
+   "title": "PPOB",
+   "w": 1366,
+   "x": 1446,
+   "y": 888
+  },
+  "PCPelanggan.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p1",
+   "title": "Pelanggan dan kasbon",
+   "w": 1366,
+   "x": 1446,
+   "y": 888
+  },
+  "PCPembelian.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p3",
+   "title": "Pembelian dari supplier",
+   "w": 1366,
+   "x": 2892,
+   "y": 0
+  },
+  "PCPengaturan.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p1",
+   "title": "Pengaturan",
+   "w": 1366,
+   "x": 0,
+   "y": 1776
+  },
+  "PCPisahBayar.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p5",
+   "title": "5. Pisah bayar dan kasbon",
+   "w": 1366,
+   "x": 1446,
+   "y": 888
+  },
+  "PCPisahNota.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p5",
+   "title": "3. Pisah nota",
+   "w": 1366,
+   "x": 2892,
+   "y": 0
+  },
+  "PCProduk.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p1",
+   "title": "Produk dan stok",
+   "w": 1366,
+   "x": 0,
+   "y": 888
+  },
+  "PCReturB.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p5",
+   "title": "7. Retur atau tukar barang",
+   "w": 1366,
+   "x": 0,
+   "y": 1776
+  },
+  "PCSelesai2.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p5",
+   "title": "6. Selesai, bagikan struk",
+   "w": 1366,
+   "x": 2892,
+   "y": 888
+  },
+  "PCSesudah.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p1",
+   "title": "Sesudah checkout",
+   "w": 1366,
+   "x": 2892,
+   "y": 0
+  },
+  "PCSetMenu.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p3",
+   "title": "Pengaturan",
+   "w": 1366,
+   "x": 1446,
+   "y": 2664
+  },
+  "PCShift.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p3",
+   "title": "Shift",
+   "w": 1366,
+   "x": 0,
+   "y": 2664
+  },
+  "PCSimpan.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p5",
+   "title": "2. Pesanan tersimpan",
+   "w": 1366,
+   "x": 1446,
+   "y": 0
+  },
+  "PCSinkron.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p3",
+   "title": "Update data",
+   "w": 1366,
+   "x": 0,
+   "y": 3552
+  },
+  "PCTitik3.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p3",
+   "title": "Menu titik tiga",
+   "w": 1366,
+   "x": 2892,
+   "y": 2664
+  },
+  "Selesai.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "v1",
+   "title": "Selesai",
+   "w": 360,
+   "x": 440,
+   "y": 940
+  },
+  "SesudahKasbon.dc.html": {
+   "h": 780,
+   "page": "v3",
+   "title": "HP, kasbon",
+   "w": 360,
+   "x": 440,
+   "y": 0
+  },
+  "SesudahLebar.dc.html": {
+   "expand": "fill",
+   "h": 820,
+   "page": "v3",
+   "title": "Tablet dan komputer",
+   "w": 1366,
+   "x": 880,
+   "y": 0
+  },
+  "SesudahTunai.dc.html": {
+   "h": 780,
+   "page": "v3",
+   "title": "HP, bayar tunai",
+   "w": 360,
+   "x": 0,
+   "y": 0
+  },
+  "Stok.dc.html": {
+   "h": 780,
+   "page": "v1",
+   "title": "Stok satu barang",
+   "w": 360,
+   "x": 1320,
+   "y": 940
+  },
+  "PCMBarang.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "1. Isi data barang",
+   "page": "p7",
+   "is_interactive": true
+  },
+  "HPMBarang.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "1. Isi data barang",
+   "page": "p8",
+   "is_interactive": true
+  },
+  "PCMDetail.dc.html": {
+   "x": 1446,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "2. Detail dan harga barang",
+   "page": "p7",
+   "is_interactive": true
+  },
+  "HPMDetail.dc.html": {
+   "x": 440,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "2. Detail dan harga barang",
+   "page": "p8",
+   "is_interactive": true
+  },
+  "PCMStok.dc.html": {
+   "x": 2892,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "3. Manajemen stok",
+   "page": "p7",
+   "is_interactive": true
+  },
+  "HPMStok.dc.html": {
+   "x": 880,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "3. Manajemen stok",
+   "page": "p8",
+   "is_interactive": true
+  },
+  "PCMCepat.dc.html": {
+   "x": 0,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "4. Tambah barang cepat",
+   "page": "p7",
+   "is_interactive": true
+  },
+  "HPMCepat.dc.html": {
+   "x": 1320,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "4. Tambah barang cepat",
+   "page": "p8",
+   "is_interactive": true
+  },
+  "PCMTipe.dc.html": {
+   "x": 1446,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "5. Harga grosir per barang",
+   "page": "p7",
+   "is_interactive": true
+  },
+  "HPMTipe.dc.html": {
+   "x": 1760,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "5. Harga grosir per barang",
+   "page": "p8",
+   "is_interactive": true
+  },
+  "PCMPelanggan.dc.html": {
+   "x": 2892,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "6. Detail pelanggan",
+   "page": "p7",
+   "is_interactive": true
+  },
+  "HPMPelanggan.dc.html": {
+   "x": 2200,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "6. Detail pelanggan",
+   "page": "p8",
+   "is_interactive": true
+  },
+  "PCMKasbon.dc.html": {
+   "x": 0,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "7. Kasbon dan jatuh tempo",
+   "page": "p7",
+   "is_interactive": true
+  },
+  "HPMKasbon.dc.html": {
+   "x": 0,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "7. Kasbon dan jatuh tempo",
+   "page": "p8",
+   "is_interactive": true
+  },
+  "PCMBiaya.dc.html": {
+   "x": 1446,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "8. Diskon, pajak, biaya",
+   "page": "p7",
+   "is_interactive": true
+  },
+  "HPMBiaya.dc.html": {
+   "x": 440,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "8. Diskon, pajak, biaya",
+   "page": "p8",
+   "is_interactive": true
+  },
+  "PCMPromo.dc.html": {
+   "x": 2892,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "9. Isi promosi",
+   "page": "p7",
+   "is_interactive": true
+  },
+  "HPMPromo.dc.html": {
+   "x": 880,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "9. Isi promosi",
+   "page": "p8",
+   "is_interactive": true
+  },
+  "PCMPoin.dc.html": {
+   "x": 0,
+   "y": 2664,
+   "w": 1366,
+   "h": 768,
+   "title": "10. Hadiah poin",
+   "page": "p7",
+   "is_interactive": true
+  },
+  "HPMPoin.dc.html": {
+   "x": 1320,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "10. Hadiah poin",
+   "page": "p8",
+   "is_interactive": true
+  },
+  "PCMKomisi.dc.html": {
+   "x": 1446,
+   "y": 2664,
+   "w": 1366,
+   "h": 768,
+   "title": "11. Komisi staf",
+   "page": "p7",
+   "is_interactive": true
+  },
+  "HPMKomisi.dc.html": {
+   "x": 1760,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "11. Komisi staf",
+   "page": "p8",
+   "is_interactive": true
+  },
+  "PCMCek.dc.html": {
+   "x": 2892,
+   "y": 2664,
+   "w": 1366,
+   "h": 768,
+   "title": "12. Cek data barang",
+   "page": "p7",
+   "is_interactive": true
+  },
+  "HPMCek.dc.html": {
+   "x": 2200,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "12. Cek data barang",
+   "page": "p8",
+   "is_interactive": true
+  },
+  "PCBPilih.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "1. Pilih barang yang dibeli",
+   "page": "p9",
+   "is_interactive": true
+  },
+  "HPBPilih.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "1. Pilih barang yang dibeli",
+   "page": "p10",
+   "is_interactive": true
+  },
+  "PCBStok.dc.html": {
+   "x": 1446,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "2. Tambah stok, muncul saat barang ditekan",
+   "page": "p9",
+   "is_interactive": true
+  },
+  "HPBStok.dc.html": {
+   "x": 440,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "2. Tambah stok, muncul saat barang ditekan",
+   "page": "p10",
+   "is_interactive": true
+  },
+  "PCBCek.dc.html": {
+   "x": 2892,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "3. Barang yang dibeli",
+   "page": "p9",
+   "is_interactive": true
+  },
+  "HPBCek.dc.html": {
+   "x": 880,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "3. Barang yang dibeli",
+   "page": "p10",
+   "is_interactive": true
+  },
+  "PCBBayar.dc.html": {
+   "x": 0,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "4. Bayar",
+   "page": "p9",
+   "is_interactive": true
+  },
+  "HPBBayar.dc.html": {
+   "x": 1320,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "4. Bayar",
+   "page": "p10",
+   "is_interactive": true
+  },
+  "PCBSukses.dc.html": {
+   "x": 1446,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "5. Transaksi berhasil",
+   "page": "p9",
+   "is_interactive": true
+  },
+  "HPBSukses.dc.html": {
+   "x": 1760,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "5. Transaksi berhasil",
+   "page": "p10",
+   "is_interactive": true
+  },
+  "PCBHarga.dc.html": {
+   "x": 2892,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "6. Sesuaikan harga jual",
+   "page": "p9",
+   "is_interactive": true
+  },
+  "HPBHarga.dc.html": {
+   "x": 0,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "6. Sesuaikan harga jual",
+   "page": "p10",
+   "is_interactive": true
+  },
+  "PCBNota.dc.html": {
+   "x": 0,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "7. Nota pembelian",
+   "page": "p9",
+   "is_interactive": true
+  },
+  "HPBNota.dc.html": {
+   "x": 440,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "7. Nota pembelian",
+   "page": "p10",
+   "is_interactive": true
+  },
+  "PCBRetur.dc.html": {
+   "x": 1446,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "8. Retur ke supplier",
+   "page": "p9",
+   "is_interactive": true
+  },
+  "HPBRetur.dc.html": {
+   "x": 880,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "8. Retur ke supplier",
+   "page": "p10",
+   "is_interactive": true
+  },
+  "PCBDraf.dc.html": {
+   "x": 2892,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "9. Draf pembelian",
+   "page": "p9",
+   "is_interactive": true
+  },
+  "HPBDraf.dc.html": {
+   "x": 1320,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "9. Draf pembelian",
+   "page": "p10",
+   "is_interactive": true
+  },
+  "PCBDetDraf.dc.html": {
+   "x": 0,
+   "y": 2664,
+   "w": 1366,
+   "h": 768,
+   "title": "10. Detail draf",
+   "page": "p9",
+   "is_interactive": true
+  },
+  "HPBDetDraf.dc.html": {
+   "x": 1760,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "10. Detail draf",
+   "page": "p10",
+   "is_interactive": true
+  },
+  "PCBRiwayat.dc.html": {
+   "x": 1446,
+   "y": 2664,
+   "w": 1366,
+   "h": 768,
+   "title": "11. Riwayat pembelian",
+   "page": "p9",
+   "is_interactive": true
+  },
+  "HPBRiwayat.dc.html": {
+   "x": 0,
+   "y": 1800,
+   "w": 360,
+   "h": 780,
+   "title": "11. Riwayat pembelian",
+   "page": "p10",
+   "is_interactive": true
+  },
+  "PCBForm.dc.html": {
+   "x": 2892,
+   "y": 2664,
+   "w": 1366,
+   "h": 768,
+   "title": "12. Tambah produk, isian singkat",
+   "page": "p9",
+   "is_interactive": true
+  },
+  "HPBForm.dc.html": {
+   "x": 440,
+   "y": 1800,
+   "w": 360,
+   "h": 780,
+   "title": "12. Tambah produk, isian singkat",
+   "page": "p10",
+   "is_interactive": true
+  },
+  "PCBVarian.dc.html": {
+   "x": 0,
+   "y": 3552,
+   "w": 1366,
+   "h": 768,
+   "title": "13. Tambah produk dengan varian",
+   "page": "p9",
+   "is_interactive": true
+  },
+  "HPBVarian.dc.html": {
+   "x": 880,
+   "y": 1800,
+   "w": 360,
+   "h": 780,
+   "title": "13. Tambah produk dengan varian",
+   "page": "p10",
+   "is_interactive": true
+  },
+  "PCBKasir.dc.html": {
+   "x": 1446,
+   "y": 3552,
+   "w": 1366,
+   "h": 768,
+   "title": "14. Varian di kasir",
+   "page": "p9",
+   "is_interactive": true
+  },
+  "HPBKasir.dc.html": {
+   "x": 1320,
+   "y": 1800,
+   "w": 360,
+   "h": 780,
+   "title": "14. Varian di kasir",
+   "page": "p10",
+   "is_interactive": true
+  },
+  "PCRMenu.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "1. Menu Laporan",
+   "page": "p11",
+   "is_interactive": true
+  },
+  "HPRMenu.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "1. Menu Laporan",
+   "page": "p12",
+   "is_interactive": true
+  },
+  "PCRUmum.dc.html": {
+   "x": 1446,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "2. Laporan Umum",
+   "page": "p11",
+   "is_interactive": true
+  },
+  "HPRUmum.dc.html": {
+   "x": 440,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "2. Laporan Umum",
+   "page": "p12",
+   "is_interactive": true
+  },
+  "PCRTrx.dc.html": {
+   "x": 2892,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "3. Laporan Transaksi per tanggal",
+   "page": "p11",
+   "is_interactive": true
+  },
+  "HPRTrx.dc.html": {
+   "x": 880,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "3. Laporan Transaksi per tanggal",
+   "page": "p12",
+   "is_interactive": true
+  },
+  "PCRBarang.dc.html": {
+   "x": 0,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "4. Penjualan per barang",
+   "page": "p11",
+   "is_interactive": true
+  },
+  "HPRBarang.dc.html": {
+   "x": 1320,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "4. Penjualan per barang",
+   "page": "p12",
+   "is_interactive": true
+  },
+  "PCRBDet.dc.html": {
+   "x": 1446,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "5. Detail penjualan barang",
+   "page": "p11",
+   "is_interactive": true
+  },
+  "HPRBDet.dc.html": {
+   "x": 1760,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "5. Detail penjualan barang",
+   "page": "p12",
+   "is_interactive": true
+  },
+  "PCRKat.dc.html": {
+   "x": 2892,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "6. Penjualan per kategori",
+   "page": "p11",
+   "is_interactive": true
+  },
+  "HPRKat.dc.html": {
+   "x": 0,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "6. Penjualan per kategori",
+   "page": "p12",
+   "is_interactive": true
+  },
+  "PCRMetode.dc.html": {
+   "x": 0,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "7. Metode pembayaran",
+   "page": "p11",
+   "is_interactive": true
+  },
+  "HPRMetode.dc.html": {
+   "x": 440,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "7. Metode pembayaran",
+   "page": "p12",
+   "is_interactive": true
+  },
+  "PCRLaba.dc.html": {
+   "x": 1446,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "8. Laba rugi",
+   "page": "p11",
+   "is_interactive": true
+  },
+  "HPRLaba.dc.html": {
+   "x": 880,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "8. Laba rugi",
+   "page": "p12",
+   "is_interactive": true
+  },
+  "PCRArus.dc.html": {
+   "x": 2892,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "9. Arus keuangan",
+   "page": "p11",
+   "is_interactive": true
+  },
+  "HPRArus.dc.html": {
+   "x": 1320,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "9. Arus keuangan",
+   "page": "p12",
+   "is_interactive": true
+  },
+  "PCRRamai.dc.html": {
+   "x": 0,
+   "y": 2664,
+   "w": 1366,
+   "h": 768,
+   "title": "10. Pengunjung",
+   "page": "p11",
+   "is_interactive": true
+  },
+  "HPRRamai.dc.html": {
+   "x": 1760,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "10. Pengunjung",
+   "page": "p12",
+   "is_interactive": true
+  },
+  "PCRStok.dc.html": {
+   "x": 1446,
+   "y": 2664,
+   "w": 1366,
+   "h": 768,
+   "title": "11. Arus stok",
+   "page": "p11",
+   "is_interactive": true
+  },
+  "HPRStok.dc.html": {
+   "x": 0,
+   "y": 1800,
+   "w": 360,
+   "h": 780,
+   "title": "11. Arus stok",
+   "page": "p12",
+   "is_interactive": true
+  },
+  "PCRModal.dc.html": {
+   "x": 2892,
+   "y": 2664,
+   "w": 1366,
+   "h": 768,
+   "title": "12. Sisa modal",
+   "page": "p11",
+   "is_interactive": true
+  },
+  "HPRModal.dc.html": {
+   "x": 440,
+   "y": 1800,
+   "w": 360,
+   "h": 780,
+   "title": "12. Sisa modal",
+   "page": "p12",
+   "is_interactive": true
+  },
+  "PCRUmur.dc.html": {
+   "x": 0,
+   "y": 3552,
+   "w": 1366,
+   "h": 768,
+   "title": "13. Umur stok",
+   "page": "p11",
+   "is_interactive": true
+  },
+  "HPRUmur.dc.html": {
+   "x": 880,
+   "y": 1800,
+   "w": 360,
+   "h": 780,
+   "title": "13. Umur stok",
+   "page": "p12",
+   "is_interactive": true
+  },
+  "PCRPromo.dc.html": {
+   "x": 1446,
+   "y": 3552,
+   "w": 1366,
+   "h": 768,
+   "title": "14. Laporan promosi",
+   "page": "p11",
+   "is_interactive": true
+  },
+  "HPRPromo.dc.html": {
+   "x": 1320,
+   "y": 1800,
+   "w": 360,
+   "h": 780,
+   "title": "14. Laporan promosi",
+   "page": "p12",
+   "is_interactive": true
+  },
+  "PCRUnduh.dc.html": {
+   "x": 2892,
+   "y": 3552,
+   "w": 1366,
+   "h": 768,
+   "title": "15. Unduh laporan",
+   "page": "p11",
+   "is_interactive": true
+  },
+  "HPRUnduh.dc.html": {
+   "x": 1760,
+   "y": 1800,
+   "w": 360,
+   "h": 780,
+   "title": "15. Unduh laporan",
+   "page": "p12",
+   "is_interactive": true
+  },
+  "PCFUtama.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "1. Menu Keuangan",
+   "page": "p13",
+   "is_interactive": true
+  },
+  "HPFUtama.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "1. Menu Keuangan",
+   "page": "p14",
+   "is_interactive": true
+  },
+  "PCFCatat.dc.html": {
+   "x": 1446,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "2. Catat pengeluaran",
+   "page": "p13",
+   "is_interactive": true
+  },
+  "HPFCatat.dc.html": {
+   "x": 440,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "2. Catat pengeluaran",
+   "page": "p14",
+   "is_interactive": true
+  },
+  "PCFHutang.dc.html": {
+   "x": 2892,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "3. Pengeluaran belum dibayar",
+   "page": "p13",
+   "is_interactive": true
+  },
+  "HPFHutang.dc.html": {
+   "x": 880,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "3. Pengeluaran belum dibayar",
+   "page": "p14",
+   "is_interactive": true
+  },
+  "PCFDetail.dc.html": {
+   "x": 0,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "4. Rincian catatan",
+   "page": "p13",
+   "is_interactive": true
+  },
+  "HPFDetail.dc.html": {
+   "x": 1320,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "4. Rincian catatan",
+   "page": "p14",
+   "is_interactive": true
+  },
+  "PCFKelompok.dc.html": {
+   "x": 1446,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "5. Pengeluaran per kelompok",
+   "page": "p13",
+   "is_interactive": true
+  },
+  "HPFKelompok.dc.html": {
+   "x": 1760,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "5. Pengeluaran per kelompok",
+   "page": "p14",
+   "is_interactive": true
+  },
+  "PCFKas.dc.html": {
+   "x": 2892,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "6. Kas dan bank",
+   "page": "p13",
+   "is_interactive": true
+  },
+  "HPFKas.dc.html": {
+   "x": 0,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "6. Kas dan bank",
+   "page": "p14",
+   "is_interactive": true
+  },
+  "PCFAkun.dc.html": {
+   "x": 0,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "7. Uang masuk dan keluar",
+   "page": "p13",
+   "is_interactive": true
+  },
+  "HPFAkun.dc.html": {
+   "x": 440,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "7. Uang masuk dan keluar",
+   "page": "p14",
+   "is_interactive": true
+  },
+  "PCFArus.dc.html": {
+   "x": 1446,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "8. Arus keuangan",
+   "page": "p13",
+   "is_interactive": true
+  },
+  "HPFArus.dc.html": {
+   "x": 880,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "8. Arus keuangan",
+   "page": "p14",
+   "is_interactive": true
+  },
+  "PCSBuka.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "1. Buka shift",
+   "page": "p15",
+   "is_interactive": true
+  },
+  "HPSBuka.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "1. Buka shift",
+   "page": "p16",
+   "is_interactive": true
+  },
+  "PCSJalan.dc.html": {
+   "x": 1446,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "2. Shift berjalan",
+   "page": "p15",
+   "is_interactive": true
+  },
+  "HPSJalan.dc.html": {
+   "x": 440,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "2. Shift berjalan",
+   "page": "p16",
+   "is_interactive": true
+  },
+  "PCSTutup.dc.html": {
+   "x": 2892,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "3. Tutup shift, hitung lembar",
+   "page": "p15",
+   "is_interactive": true
+  },
+  "HPSTutup.dc.html": {
+   "x": 880,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "3. Tutup shift, hitung lembar",
+   "page": "p16",
+   "is_interactive": true
+  },
+  "PCSDetail.dc.html": {
+   "x": 0,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "4. Rincian shift",
+   "page": "p15",
+   "is_interactive": true
+  },
+  "HPSDetail.dc.html": {
+   "x": 1320,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "4. Rincian shift",
+   "page": "p16",
+   "is_interactive": true
+  },
+  "PCSRiwayat.dc.html": {
+   "x": 1446,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "5. Riwayat shift",
+   "page": "p15",
+   "is_interactive": true
+  },
+  "HPSRiwayat.dc.html": {
+   "x": 1760,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "5. Riwayat shift",
+   "page": "p16",
+   "is_interactive": true
+  },
+  "PCSAtur.dc.html": {
+   "x": 2892,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "6. Pengaturan shift",
+   "page": "p15",
+   "is_interactive": true
+  },
+  "HPSAtur.dc.html": {
+   "x": 2200,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "6. Pengaturan shift",
+   "page": "p16",
+   "is_interactive": true
+  },
+  "PCSAbsen.dc.html": {
+   "x": 0,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "7. Absensi hari ini",
+   "page": "p15",
+   "is_interactive": true
+  },
+  "HPSAbsen.dc.html": {
+   "x": 0,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "7. Absensi hari ini",
+   "page": "p16",
+   "is_interactive": true
+  },
+  "PCSFoto.dc.html": {
+   "x": 1446,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "8. Absen, di luar area toko",
+   "page": "p15",
+   "is_interactive": true
+  },
+  "HPSFoto.dc.html": {
+   "x": 440,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "8. Absen, di luar area toko",
+   "page": "p16",
+   "is_interactive": true
+  },
+  "PCSAbRiw.dc.html": {
+   "x": 2892,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "9. Riwayat absensi",
+   "page": "p15",
+   "is_interactive": true
+  },
+  "HPSAbRiw.dc.html": {
+   "x": 880,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "9. Riwayat absensi",
+   "page": "p16",
+   "is_interactive": true
+  },
+  "PCSAbDet.dc.html": {
+   "x": 0,
+   "y": 2664,
+   "w": 1366,
+   "h": 768,
+   "title": "10. Rincian absensi",
+   "page": "p15",
+   "is_interactive": true
+  },
+  "HPSAbDet.dc.html": {
+   "x": 1320,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "10. Rincian absensi",
+   "page": "p16",
+   "is_interactive": true
+  },
+  "PCSJadwal.dc.html": {
+   "x": 1446,
+   "y": 2664,
+   "w": 1366,
+   "h": 768,
+   "title": "11. Jadwal kerja",
+   "page": "p15",
+   "is_interactive": true
+  },
+  "HPSJadwal.dc.html": {
+   "x": 1760,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "11. Jadwal kerja",
+   "page": "p16",
+   "is_interactive": true
+  },
+  "PCSRekap.dc.html": {
+   "x": 2892,
+   "y": 2664,
+   "w": 1366,
+   "h": 768,
+   "title": "12. Rekap jam kerja",
+   "page": "p15",
+   "is_interactive": true
+  },
+  "HPSRekap.dc.html": {
+   "x": 2200,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "12. Rekap jam kerja",
+   "page": "p16",
+   "is_interactive": true
+  },
+  "PCGMenu.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "1. Menu Pengaturan",
+   "page": "p17",
+   "is_interactive": true
+  },
+  "HPGMenu.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "1. Menu Pengaturan",
+   "page": "p18",
+   "is_interactive": true
+  },
+  "PCGToko.dc.html": {
+   "x": 1446,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "2. Toko",
+   "page": "p17",
+   "is_interactive": true
+  },
+  "HPGToko.dc.html": {
+   "x": 440,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "2. Toko",
+   "page": "p18",
+   "is_interactive": true
+  },
+  "PCGProfil.dc.html": {
+   "x": 2892,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "3. Profil dan PIN",
+   "page": "p17",
+   "is_interactive": true
+  },
+  "HPGProfil.dc.html": {
+   "x": 880,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "3. Profil dan PIN",
+   "page": "p18",
+   "is_interactive": true
+  },
+  "PCGStaf.dc.html": {
+   "x": 0,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "4. Staf dan hak akses",
+   "page": "p17",
+   "is_interactive": true
+  },
+  "HPGStaf.dc.html": {
+   "x": 1320,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "4. Staf dan hak akses",
+   "page": "p18",
+   "is_interactive": true
+  },
+  "PCGAkses.dc.html": {
+   "x": 1446,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "5. Hak akses per staf",
+   "page": "p17",
+   "is_interactive": true
+  },
+  "HPGAkses.dc.html": {
+   "x": 1760,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "5. Hak akses per staf",
+   "page": "p18",
+   "is_interactive": true
+  },
+  "PCGTrx.dc.html": {
+   "x": 2892,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "6. Transaksi",
+   "page": "p17",
+   "is_interactive": true
+  },
+  "HPGTrx.dc.html": {
+   "x": 0,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "6. Transaksi",
+   "page": "p18",
+   "is_interactive": true
+  },
+  "PCGBayar.dc.html": {
+   "x": 0,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "7. Pembayaran",
+   "page": "p17",
+   "is_interactive": true
+  },
+  "HPGBayar.dc.html": {
+   "x": 440,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "7. Pembayaran",
+   "page": "p18",
+   "is_interactive": true
+  },
+  "PCGPrinter.dc.html": {
+   "x": 1446,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "8. Printer",
+   "page": "p17",
+   "is_interactive": true
+  },
+  "HPGPrinter.dc.html": {
+   "x": 880,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "8. Printer",
+   "page": "p18",
+   "is_interactive": true
+  },
+  "PCGTambah.dc.html": {
+   "x": 2892,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "9. Tambah printer",
+   "page": "p17",
+   "is_interactive": true
+  },
+  "HPGTambah.dc.html": {
+   "x": 1320,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "9. Tambah printer",
+   "page": "p18",
+   "is_interactive": true
+  },
+  "PCGEdit.dc.html": {
+   "x": 0,
+   "y": 2664,
+   "w": 1366,
+   "h": 768,
+   "title": "10. Atur printer dapur",
+   "page": "p17",
+   "is_interactive": true
+  },
+  "HPGEdit.dc.html": {
+   "x": 1760,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "10. Atur printer dapur",
+   "page": "p18",
+   "is_interactive": true
+  },
+  "PCGStruk.dc.html": {
+   "x": 1446,
+   "y": 2664,
+   "w": 1366,
+   "h": 768,
+   "title": "11. Isi struk dan contohnya",
+   "page": "p17",
+   "is_interactive": true
+  },
+  "HPGStruk.dc.html": {
+   "x": 0,
+   "y": 1800,
+   "w": 360,
+   "h": 780,
+   "title": "11. Isi struk dan contohnya",
+   "page": "p18",
+   "is_interactive": true
+  },
+  "PCGPesan.dc.html": {
+   "x": 2892,
+   "y": 2664,
+   "w": 1366,
+   "h": 768,
+   "title": "12. Template pesan",
+   "page": "p17",
+   "is_interactive": true
+  },
+  "HPGPesan.dc.html": {
+   "x": 440,
+   "y": 1800,
+   "w": 360,
+   "h": 780,
+   "title": "12. Template pesan",
+   "page": "p18",
+   "is_interactive": true
+  },
+  "PCGNotif.dc.html": {
+   "x": 0,
+   "y": 3552,
+   "w": 1366,
+   "h": 768,
+   "title": "13. Notifikasi",
+   "page": "p17",
+   "is_interactive": true
+  },
+  "HPGNotif.dc.html": {
+   "x": 880,
+   "y": 1800,
+   "w": 360,
+   "h": 780,
+   "title": "13. Notifikasi",
+   "page": "p18",
+   "is_interactive": true
+  },
+  "PCGData.dc.html": {
+   "x": 1446,
+   "y": 3552,
+   "w": 1366,
+   "h": 768,
+   "title": "14. Data dan sinkronisasi",
+   "page": "p17",
+   "is_interactive": true
+  },
+  "HPGData.dc.html": {
+   "x": 1320,
+   "y": 1800,
+   "w": 360,
+   "h": 780,
+   "title": "14. Data dan sinkronisasi",
+   "page": "p18",
+   "is_interactive": true
+  },
+  "PCGLain.dc.html": {
+   "x": 2892,
+   "y": 3552,
+   "w": 1366,
+   "h": 768,
+   "title": "15. Lainnya",
+   "page": "p17",
+   "is_interactive": true
+  },
+  "HPGLain.dc.html": {
+   "x": 1760,
+   "y": 1800,
+   "w": 360,
+   "h": 780,
+   "title": "15. Lainnya",
+   "page": "p18",
+   "is_interactive": true
+  },
+  "PCIAtur.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "1. Pemilik mengatur izin",
+   "page": "p19",
+   "is_interactive": true
+  },
+  "HPIAtur.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "1. Pemilik mengatur izin",
+   "page": "p20",
+   "is_interactive": true
+  },
+  "PCIKMenu.dc.html": {
+   "x": 1446,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "2. Kasir: menu samping",
+   "page": "p19",
+   "is_interactive": true
+  },
+  "HPIKMenu.dc.html": {
+   "x": 440,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "2. Kasir: menu samping",
+   "page": "p20",
+   "is_interactive": true
+  },
+  "PCIKKasir.dc.html": {
+   "x": 2892,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "3. Kasir: layar jualan",
+   "page": "p19",
+   "is_interactive": true
+  },
+  "HPIKKasir.dc.html": {
+   "x": 880,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "3. Kasir: layar jualan",
+   "page": "p20",
+   "is_interactive": true
+  },
+  "PCIKBarang.dc.html": {
+   "x": 0,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "4. Kasir: barang tanpa harga beli",
+   "page": "p19",
+   "is_interactive": true
+  },
+  "HPIKBarang.dc.html": {
+   "x": 1320,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "4. Kasir: barang tanpa harga beli",
+   "page": "p20",
+   "is_interactive": true
+  },
+  "PCIKKunci.dc.html": {
+   "x": 1446,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "5. Kasir: halaman dikunci",
+   "page": "p19",
+   "is_interactive": true
+  },
+  "HPIKKunci.dc.html": {
+   "x": 0,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "5. Kasir: halaman dikunci",
+   "page": "p20",
+   "is_interactive": true
+  },
+  "PCIAMenu.dc.html": {
+   "x": 2892,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "6. Admin stok: menu samping",
+   "page": "p19",
+   "is_interactive": true
+  },
+  "HPIAMenu.dc.html": {
+   "x": 440,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "6. Admin stok: menu samping",
+   "page": "p20",
+   "is_interactive": true
+  },
+  "PCIAManaj.dc.html": {
+   "x": 0,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "7. Admin stok: Manajemen",
+   "page": "p19",
+   "is_interactive": true
+  },
+  "HPIAManaj.dc.html": {
+   "x": 880,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "7. Admin stok: Manajemen",
+   "page": "p20",
+   "is_interactive": true
+  },
+  "PCIAAtur.dc.html": {
+   "x": 1446,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "8. Admin stok: Pengaturan",
+   "page": "p19",
+   "is_interactive": true
+  },
+  "HPIAAtur.dc.html": {
+   "x": 1320,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "8. Admin stok: Pengaturan",
+   "page": "p20",
+   "is_interactive": true
+  },
+  "PCOPesan.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "1. Pesanan masuk",
+   "page": "p21",
+   "is_interactive": true
+  },
+  "HPOPesan.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "1. Pesanan masuk",
+   "page": "p22",
+   "is_interactive": true
+  },
+  "PCORinci.dc.html": {
+   "x": 1446,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "2. Rincian pesanan baru",
+   "page": "p21",
+   "is_interactive": true
+  },
+  "HPORinci.dc.html": {
+   "x": 440,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "2. Rincian pesanan baru",
+   "page": "p22",
+   "is_interactive": true
+  },
+  "PCOBayar.dc.html": {
+   "x": 2892,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "3. Menunggu uang masuk",
+   "page": "p21",
+   "is_interactive": true
+  },
+  "HPOBayar.dc.html": {
+   "x": 880,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "3. Menunggu uang masuk",
+   "page": "p22",
+   "is_interactive": true
+  },
+  "PCOAntar.dc.html": {
+   "x": 0,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "4. Sedang diantar",
+   "page": "p21",
+   "is_interactive": true
+  },
+  "HPOAntar.dc.html": {
+   "x": 1320,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "4. Sedang diantar",
+   "page": "p22",
+   "is_interactive": true
+  },
+  "PCOBarang.dc.html": {
+   "x": 1446,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "5. Barang yang tampil",
+   "page": "p21",
+   "is_interactive": true
+  },
+  "HPOBarang.dc.html": {
+   "x": 1760,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "5. Barang yang tampil",
+   "page": "p22",
+   "is_interactive": true
+  },
+  "PCOToko.dc.html": {
+   "x": 2892,
+   "y": 888,
+   "w": 1366,
+   "h": 768,
+   "title": "6. Tautan dan status toko",
+   "page": "p21",
+   "is_interactive": true
+  },
+  "HPOToko.dc.html": {
+   "x": 0,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "6. Tautan dan status toko",
+   "page": "p22",
+   "is_interactive": true
+  },
+  "PCOCoba.dc.html": {
+   "x": 0,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "7. Dilihat dari sisi pembeli",
+   "page": "p21",
+   "is_interactive": true
+  },
+  "HPOCoba.dc.html": {
+   "x": 440,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "7. Dilihat dari sisi pembeli",
+   "page": "p22",
+   "is_interactive": true
+  },
+  "PCOQr.dc.html": {
+   "x": 1446,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "8. QR pesan di meja",
+   "page": "p21",
+   "is_interactive": true
+  },
+  "HPOQr.dc.html": {
+   "x": 880,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "8. QR pesan di meja",
+   "page": "p22",
+   "is_interactive": true
+  },
+  "PCOAtur.dc.html": {
+   "x": 2892,
+   "y": 1776,
+   "w": 1366,
+   "h": 768,
+   "title": "9. Atur toko online",
+   "page": "p21",
+   "is_interactive": true
+  },
+  "HPOAtur.dc.html": {
+   "x": 1320,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "9. Atur toko online",
+   "page": "p22",
+   "is_interactive": true
+  },
+  "BOPDasbor.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "1. Dasbor",
+   "w": 1366,
+   "x": 0,
+   "y": 0
+  },
+  "BOPDasborBulan.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "2. Dasbor, sebulan",
+   "w": 1366,
+   "x": 1456,
+   "y": 0
+  },
+  "BOPBarang.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "3. Daftar barang",
+   "w": 1366,
+   "x": 2912,
+   "y": 0
+  },
+  "BOPPilih.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "4. Pilih banyak barang",
+   "w": 1366,
+   "x": 0,
+   "y": 918
+  },
+  "BOPHarga.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "5. Ubah harga sekaligus",
+   "w": 1366,
+   "x": 1456,
+   "y": 918
+  },
+  "BOPLabel.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "6. Cetak label",
+   "w": 1366,
+   "x": 2912,
+   "y": 918
+  },
+  "BOPImpor.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "7. Impor Excel",
+   "w": 1366,
+   "x": 0,
+   "y": 1836
+  },
+  "BOPPeriksa.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "8. Periksa hasil impor",
+   "w": 1366,
+   "x": 1456,
+   "y": 1836
+  },
+  "BOPForm.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "9. Ubah barang",
+   "w": 1366,
+   "x": 2912,
+   "y": 1836
+  },
+  "BOPStok.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "10. Stok barang",
+   "w": 1366,
+   "x": 0,
+   "y": 2754
+  },
+  "BOPUbahStok.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "11. Ubah stok",
+   "w": 1366,
+   "x": 1456,
+   "y": 2754
+  },
+  "BOPRiwayat.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "12. Riwayat stok",
+   "w": 1366,
+   "x": 2912,
+   "y": 2754
+  },
+  "BOPOpname.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "13. Stok opname",
+   "w": 1366,
+   "x": 0,
+   "y": 3672
+  },
+  "BOPLaba.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "14. Laba rugi",
+   "w": 1366,
+   "x": 1456,
+   "y": 3672
+  },
+  "BOPLapBarang.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "15. Penjualan barang",
+   "w": 1366,
+   "x": 2912,
+   "y": 3672
+  },
+  "BOPNota.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "16. Rincian nota",
+   "w": 1366,
+   "x": 0,
+   "y": 4590
+  },
+  "BOPLapShift.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "17. Laporan shift",
+   "w": 1366,
+   "x": 1456,
+   "y": 4590
+  },
+  "BOPNilai.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "18. Nilai stok",
+   "w": 1366,
+   "x": 2912,
+   "y": 4590
+  },
+  "BOPStaf.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "19. Daftar staf",
+   "w": 1366,
+   "x": 0,
+   "y": 5508
+  },
+  "BOPAkses.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "20. Hak akses staf",
+   "w": 1366,
+   "x": 1456,
+   "y": 5508
+  },
+  "BOPAktif.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "21. Catatan aktivitas",
+   "w": 1366,
+   "x": 2912,
+   "y": 5508
+  },
+  "BOPToko.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "22. Data toko",
+   "w": 1366,
+   "x": 0,
+   "y": 6426
+  },
+  "BOPStruk.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "23. Isi struk",
+   "w": 1366,
+   "x": 1456,
+   "y": 6426
+  },
+  "BOPPerangkat.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "24. Perangkat",
+   "w": 1366,
+   "x": 2912,
+   "y": 6426
+  },
+  "BOPLuring.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p23",
+   "title": "25. Tanpa internet",
+   "w": 1366,
+   "x": 0,
+   "y": 7344
+  },
+  "BOPJual.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p25",
+   "title": "1. Transaksi, penjualan",
+   "w": 1366,
+   "x": 0,
+   "y": 0
+  },
+  "BOPBeli.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p25",
+   "title": "2. Transaksi, pembelian",
+   "w": 1366,
+   "x": 1456,
+   "y": 0
+  },
+  "BOPBeliIsi.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p25",
+   "title": "3. Rincian pembelian",
+   "w": 1366,
+   "x": 2912,
+   "y": 0
+  },
+  "BOPCatatBeli.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p25",
+   "title": "4. Catat pembelian",
+   "w": 1366,
+   "x": 4368,
+   "y": 0
+  },
+  "BOPRetur.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p25",
+   "title": "5. Transaksi, retur",
+   "w": 1366,
+   "x": 0,
+   "y": 918
+  },
+  "BOPBuatRetur.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p25",
+   "title": "6. Retur ke supplier",
+   "w": 1366,
+   "x": 1456,
+   "y": 918
+  },
+  "BOPUang.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p25",
+   "title": "7. Catatan keuangan",
+   "w": 1366,
+   "x": 2912,
+   "y": 918
+  },
+  "BOPCatatUang.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p25",
+   "title": "8. Catat pengeluaran",
+   "w": 1366,
+   "x": 4368,
+   "y": 918
+  },
+  "BOPHutang.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p25",
+   "title": "9. Hutang ke supplier",
+   "w": 1366,
+   "x": 0,
+   "y": 1836
+  },
+  "BOPBayarHutang.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p25",
+   "title": "10. Bayar hutang",
+   "w": 1366,
+   "x": 1456,
+   "y": 1836
+  },
+  "BOPPiutang.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p25",
+   "title": "11. Piutang pelanggan",
+   "w": 1366,
+   "x": 2912,
+   "y": 1836
+  },
+  "BOPKas.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p25",
+   "title": "12. Kas dan bank",
+   "w": 1366,
+   "x": 4368,
+   "y": 1836
+  },
+  "BOPPelanggan.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p25",
+   "title": "13. Daftar pelanggan",
+   "w": 1366,
+   "x": 0,
+   "y": 2754
+  },
+  "BOPPelangganIsi.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p25",
+   "title": "14. Rincian pelanggan",
+   "w": 1366,
+   "x": 1456,
+   "y": 2754
+  },
+  "BOPPoin.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p25",
+   "title": "15. Poin dan hadiah",
+   "w": 1366,
+   "x": 2912,
+   "y": 2754
+  },
+  "BOPLapMenu.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p27",
+   "title": "1. Semua laporan",
+   "w": 1366,
+   "x": 0,
+   "y": 0
+  },
+  "BOPLapPajak.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p27",
+   "title": "2. Laporan pajak",
+   "w": 1366,
+   "x": 1456,
+   "y": 0
+  },
+  "BOPLapModal.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p27",
+   "title": "3. Laporan modal toko",
+   "w": 1366,
+   "x": 2912,
+   "y": 0
+  },
+  "BOPLapJam.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p27",
+   "title": "4. Laporan jam ramai",
+   "w": 1366,
+   "x": 4368,
+   "y": 0
+  },
+  "BOPLapPoin.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p27",
+   "title": "5. Laporan poin",
+   "w": 1366,
+   "x": 0,
+   "y": 918
+  },
+  "BOPCabang.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p27",
+   "title": "6. Cabang, ringkasan",
+   "w": 1366,
+   "x": 1456,
+   "y": 918
+  },
+  "BOPPindah.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p27",
+   "title": "7. Pindah stok",
+   "w": 1366,
+   "x": 2912,
+   "y": 918
+  },
+  "BOPBuatPindah.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p27",
+   "title": "8. Pindahkan stok",
+   "w": 1366,
+   "x": 4368,
+   "y": 918
+  },
+  "BOPTerima.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p27",
+   "title": "9. Terima kiriman",
+   "w": 1366,
+   "x": 0,
+   "y": 1836
+  },
+  "BOPStokToko.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p27",
+   "title": "10. Stok tiap toko",
+   "w": 1366,
+   "x": 1456,
+   "y": 1836
+  },
+  "BOPDaftarToko.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p27",
+   "title": "11. Daftar toko",
+   "w": 1366,
+   "x": 2912,
+   "y": 1836
+  },
+  "BOPAbsen.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p27",
+   "title": "12. Rekap absensi",
+   "w": 1366,
+   "x": 4368,
+   "y": 1836
+  },
+  "BOPAbsenHari.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p27",
+   "title": "13. Absensi satu hari",
+   "w": 1366,
+   "x": 0,
+   "y": 2754
+  },
+  "BOPBayar.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p27",
+   "title": "14. Pembayaran dan pajak",
+   "w": 1366,
+   "x": 1456,
+   "y": 2754
+  },
+  "BOPPesanan.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p29",
+   "title": "1. Pesanan online",
+   "w": 1366,
+   "x": 0,
+   "y": 0
+  },
+  "BOPJawab.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p29",
+   "title": "2. Jawab pesanan",
+   "w": 1366,
+   "x": 1456,
+   "y": 0
+  },
+  "BOPOlBarang.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p29",
+   "title": "3. Barang di toko online",
+   "w": 1366,
+   "x": 2912,
+   "y": 0
+  },
+  "BOPOlAtur.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p29",
+   "title": "4. Pengaturan toko online",
+   "w": 1366,
+   "x": 4368,
+   "y": 0
+  },
+  "BOPPlugin.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p29",
+   "title": "5. Plugin",
+   "w": 1366,
+   "x": 0,
+   "y": 918
+  },
+  "BOPIntegrasi.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p29",
+   "title": "6. Integrasi",
+   "w": 1366,
+   "x": 1456,
+   "y": 918
+  },
+  "BOPSambung.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p29",
+   "title": "7. Sambungkan layanan",
+   "w": 1366,
+   "x": 2912,
+   "y": 918
+  },
+  "BOPKunci.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p29",
+   "title": "8. Kunci API dan webhook",
+   "w": 1366,
+   "x": 4368,
+   "y": 918
+  },
+  "BOPWebhook.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p29",
+   "title": "9. Atur webhook",
+   "w": 1366,
+   "x": 0,
+   "y": 1836
+  },
+  "BOPIntRiwayat.dc.html": {
+   "h": 768,
+   "is_interactive": true,
+   "page": "p29",
+   "title": "10. Riwayat kiriman",
+   "w": 1366,
+   "x": 1456,
+   "y": 1836
+  },
+  "BOHDasbor.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "1. Dasbor",
+   "w": 360,
+   "x": 0,
+   "y": 0
+  },
+  "BOHDasborBulan.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "2. Dasbor, sebulan",
+   "w": 360,
+   "x": 440,
+   "y": 0
+  },
+  "BOHBarang.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "3. Daftar barang",
+   "w": 360,
+   "x": 880,
+   "y": 0
+  },
+  "BOHPilih.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "4. Pilih banyak barang",
+   "w": 360,
+   "x": 1320,
+   "y": 0
+  },
+  "BOHHarga.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "5. Ubah harga sekaligus",
+   "w": 360,
+   "x": 1760,
+   "y": 0
+  },
+  "BOHLabel.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "6. Cetak label",
+   "w": 360,
+   "x": 0,
+   "y": 900
+  },
+  "BOHImpor.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "7. Impor Excel",
+   "w": 360,
+   "x": 440,
+   "y": 900
+  },
+  "BOHPeriksa.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "8. Periksa hasil impor",
+   "w": 360,
+   "x": 880,
+   "y": 900
+  },
+  "BOHForm.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "9. Ubah barang",
+   "w": 360,
+   "x": 1320,
+   "y": 900
+  },
+  "BOHStok.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "10. Stok barang",
+   "w": 360,
+   "x": 1760,
+   "y": 900
+  },
+  "BOHUbahStok.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "11. Ubah stok",
+   "w": 360,
+   "x": 0,
+   "y": 1800
+  },
+  "BOHRiwayat.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "12. Riwayat stok",
+   "w": 360,
+   "x": 440,
+   "y": 1800
+  },
+  "BOHOpname.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "13. Stok opname",
+   "w": 360,
+   "x": 880,
+   "y": 1800
+  },
+  "BOHLaba.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "14. Laba rugi",
+   "w": 360,
+   "x": 1320,
+   "y": 1800
+  },
+  "BOHLapBarang.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "15. Penjualan barang",
+   "w": 360,
+   "x": 1760,
+   "y": 1800
+  },
+  "BOHNota.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "16. Rincian nota",
+   "w": 360,
+   "x": 0,
+   "y": 2700
+  },
+  "BOHLapShift.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "17. Laporan shift",
+   "w": 360,
+   "x": 440,
+   "y": 2700
+  },
+  "BOHNilai.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "18. Nilai stok",
+   "w": 360,
+   "x": 880,
+   "y": 2700
+  },
+  "BOHStaf.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "19. Daftar staf",
+   "w": 360,
+   "x": 1320,
+   "y": 2700
+  },
+  "BOHAkses.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "20. Hak akses staf",
+   "w": 360,
+   "x": 1760,
+   "y": 2700
+  },
+  "BOHAktif.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "21. Catatan aktivitas",
+   "w": 360,
+   "x": 0,
+   "y": 3600
+  },
+  "BOHToko.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "22. Data toko",
+   "w": 360,
+   "x": 440,
+   "y": 3600
+  },
+  "BOHStruk.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "23. Isi struk",
+   "w": 360,
+   "x": 880,
+   "y": 3600
+  },
+  "BOHPerangkat.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "24. Perangkat",
+   "w": 360,
+   "x": 1320,
+   "y": 3600
+  },
+  "BOHLuring.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "25. Tanpa internet",
+   "w": 360,
+   "x": 1760,
+   "y": 3600
+  },
+  "BOHJual.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p26",
+   "title": "1. Transaksi, penjualan",
+   "w": 360,
+   "x": 0,
+   "y": 0
+  },
+  "BOHBeli.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p26",
+   "title": "2. Transaksi, pembelian",
+   "w": 360,
+   "x": 440,
+   "y": 0
+  },
+  "BOHBeliIsi.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p26",
+   "title": "3. Rincian pembelian",
+   "w": 360,
+   "x": 880,
+   "y": 0
+  },
+  "BOHCatatBeli.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p26",
+   "title": "4. Catat pembelian",
+   "w": 360,
+   "x": 1320,
+   "y": 0
+  },
+  "BOHRetur.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p26",
+   "title": "5. Transaksi, retur",
+   "w": 360,
+   "x": 1760,
+   "y": 0
+  },
+  "BOHBuatRetur.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p26",
+   "title": "6. Retur ke supplier",
+   "w": 360,
+   "x": 2200,
+   "y": 0
+  },
+  "BOHUang.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p26",
+   "title": "7. Catatan keuangan",
+   "w": 360,
+   "x": 0,
+   "y": 900
+  },
+  "BOHCatatUang.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p26",
+   "title": "8. Catat pengeluaran",
+   "w": 360,
+   "x": 440,
+   "y": 900
+  },
+  "BOHHutang.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p26",
+   "title": "9. Hutang ke supplier",
+   "w": 360,
+   "x": 880,
+   "y": 900
+  },
+  "BOHBayarHutang.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p26",
+   "title": "10. Bayar hutang",
+   "w": 360,
+   "x": 1320,
+   "y": 900
+  },
+  "BOHPiutang.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p26",
+   "title": "11. Piutang pelanggan",
+   "w": 360,
+   "x": 1760,
+   "y": 900
+  },
+  "BOHKas.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p26",
+   "title": "12. Kas dan bank",
+   "w": 360,
+   "x": 2200,
+   "y": 900
+  },
+  "BOHPelanggan.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p26",
+   "title": "13. Daftar pelanggan",
+   "w": 360,
+   "x": 0,
+   "y": 1800
+  },
+  "BOHPelangganIsi.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p26",
+   "title": "14. Rincian pelanggan",
+   "w": 360,
+   "x": 440,
+   "y": 1800
+  },
+  "BOHPoin.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p26",
+   "title": "15. Poin dan hadiah",
+   "w": 360,
+   "x": 880,
+   "y": 1800
+  },
+  "BOHLapMenu.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p28",
+   "title": "1. Semua laporan",
+   "w": 360,
+   "x": 0,
+   "y": 0
+  },
+  "BOHLapPajak.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p28",
+   "title": "2. Laporan pajak",
+   "w": 360,
+   "x": 440,
+   "y": 0
+  },
+  "BOHLapModal.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p28",
+   "title": "3. Laporan modal toko",
+   "w": 360,
+   "x": 880,
+   "y": 0
+  },
+  "BOHLapJam.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p28",
+   "title": "4. Laporan jam ramai",
+   "w": 360,
+   "x": 1320,
+   "y": 0
+  },
+  "BOHLapPoin.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p28",
+   "title": "5. Laporan poin",
+   "w": 360,
+   "x": 1760,
+   "y": 0
+  },
+  "BOHCabang.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p28",
+   "title": "6. Cabang, ringkasan",
+   "w": 360,
+   "x": 2200,
+   "y": 0
+  },
+  "BOHPindah.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p28",
+   "title": "7. Pindah stok",
+   "w": 360,
+   "x": 0,
+   "y": 900
+  },
+  "BOHBuatPindah.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p28",
+   "title": "8. Pindahkan stok",
+   "w": 360,
+   "x": 440,
+   "y": 900
+  },
+  "BOHTerima.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p28",
+   "title": "9. Terima kiriman",
+   "w": 360,
+   "x": 880,
+   "y": 900
+  },
+  "BOHStokToko.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p28",
+   "title": "10. Stok tiap toko",
+   "w": 360,
+   "x": 1320,
+   "y": 900
+  },
+  "BOHDaftarToko.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p28",
+   "title": "11. Daftar toko",
+   "w": 360,
+   "x": 1760,
+   "y": 900
+  },
+  "BOHAbsen.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p28",
+   "title": "12. Rekap absensi",
+   "w": 360,
+   "x": 2200,
+   "y": 900
+  },
+  "BOHAbsenHari.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p28",
+   "title": "13. Absensi satu hari",
+   "w": 360,
+   "x": 0,
+   "y": 1800
+  },
+  "BOHBayar.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p28",
+   "title": "14. Pembayaran dan pajak",
+   "w": 360,
+   "x": 440,
+   "y": 1800
+  },
+  "BOHPesanan.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p30",
+   "title": "1. Pesanan online",
+   "w": 360,
+   "x": 0,
+   "y": 0
+  },
+  "BOHJawab.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p30",
+   "title": "2. Jawab pesanan",
+   "w": 360,
+   "x": 440,
+   "y": 0
+  },
+  "BOHOlBarang.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p30",
+   "title": "3. Barang di toko online",
+   "w": 360,
+   "x": 880,
+   "y": 0
+  },
+  "BOHOlAtur.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p30",
+   "title": "4. Pengaturan toko online",
+   "w": 360,
+   "x": 1320,
+   "y": 0
+  },
+  "BOHPlugin.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p30",
+   "title": "5. Plugin",
+   "w": 360,
+   "x": 1760,
+   "y": 0
+  },
+  "BOHIntegrasi.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p30",
+   "title": "6. Integrasi",
+   "w": 360,
+   "x": 2200,
+   "y": 0
+  },
+  "BOHSambung.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p30",
+   "title": "7. Sambungkan layanan",
+   "w": 360,
+   "x": 0,
+   "y": 900
+  },
+  "BOHKunci.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p30",
+   "title": "8. Kunci API dan webhook",
+   "w": 360,
+   "x": 440,
+   "y": 900
+  },
+  "BOHWebhook.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p30",
+   "title": "9. Atur webhook",
+   "w": 360,
+   "x": 880,
+   "y": 900
+  },
+  "BOHIntRiwayat.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p30",
+   "title": "10. Riwayat kiriman",
+   "w": 360,
+   "x": 1320,
+   "y": 900
+  },
+  "BOHMenu.dc.html": {
+   "h": 780,
+   "is_interactive": true,
+   "page": "p24",
+   "title": "26. Menu",
+   "w": 360,
+   "x": 0,
+   "y": 4500
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-25T03:00:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "page": "p1",
+  "view": "canvas"
+ },
+ "notes": {},
+ "order": [
+  "Main.dc.html",
+  "KasirLebar.dc.html",
+  "Bayar.dc.html",
+  "Selesai.dc.html",
+  "HariIni.dc.html",
+  "Stok.dc.html",
+  "Kasbon.dc.html",
+  "SesudahTunai.dc.html",
+  "SesudahKasbon.dc.html",
+  "SesudahLebar.dc.html",
+  "PCKasir.dc.html",
+  "HPKasir.dc.html",
+  "PCBayar.dc.html",
+  "HPBayar.dc.html",
+  "PCSesudah.dc.html",
+  "HPSesudah.dc.html",
+  "PCProduk.dc.html",
+  "HPProduk.dc.html",
+  "PCPelanggan.dc.html",
+  "HPPelanggan.dc.html",
+  "PCLaporan.dc.html",
+  "HPLaporan.dc.html",
+  "PCPengaturan.dc.html",
+  "HPPengaturan.dc.html",
+  "PCMenu.dc.html",
+  "HPMenu.dc.html",
+  "PCManajemen.dc.html",
+  "HPManajemen.dc.html",
+  "PCPembelian.dc.html",
+  "HPPembelian.dc.html",
+  "PCKeuangan.dc.html",
+  "HPKeuangan.dc.html",
+  "PCPPOB.dc.html",
+  "HPPPOB.dc.html",
+  "PCOnline.dc.html",
+  "HPOnline.dc.html",
+  "PCLapMenu.dc.html",
+  "HPLapMenu.dc.html",
+  "PCHarian.dc.html",
+  "HPHarian.dc.html",
+  "PCAbsensi.dc.html",
+  "HPAbsensi.dc.html",
+  "PCShift.dc.html",
+  "HPShift.dc.html",
+  "PCSetMenu.dc.html",
+  "HPSetMenu.dc.html",
+  "PCTitik3.dc.html",
+  "HPTitik3.dc.html",
+  "PCSinkron.dc.html",
+  "HPSinkron.dc.html",
+  "PCOpname.dc.html",
+  "HPOpname.dc.html",
+  "PCDetail.dc.html",
+  "HPDetail.dc.html",
+  "PCSimpan.dc.html",
+  "HPSimpan.dc.html",
+  "PCPisahNota.dc.html",
+  "HPPisahNota.dc.html",
+  "PCBayarPoin.dc.html",
+  "HPBayarPoin.dc.html",
+  "PCPisahBayar.dc.html",
+  "HPPisahBayar.dc.html",
+  "PCSelesai2.dc.html",
+  "HPSelesai2.dc.html",
+  "PCReturB.dc.html",
+  "HPReturB.dc.html",
+  "HPMendatar.dc.html",
+  "PCMBarang.dc.html",
+  "HPMBarang.dc.html",
+  "PCMDetail.dc.html",
+  "HPMDetail.dc.html",
+  "PCMStok.dc.html",
+  "HPMStok.dc.html",
+  "PCMCepat.dc.html",
+  "HPMCepat.dc.html",
+  "PCMTipe.dc.html",
+  "HPMTipe.dc.html",
+  "PCMPelanggan.dc.html",
+  "HPMPelanggan.dc.html",
+  "PCMKasbon.dc.html",
+  "HPMKasbon.dc.html",
+  "PCMBiaya.dc.html",
+  "HPMBiaya.dc.html",
+  "PCMPromo.dc.html",
+  "HPMPromo.dc.html",
+  "PCMPoin.dc.html",
+  "HPMPoin.dc.html",
+  "PCMKomisi.dc.html",
+  "HPMKomisi.dc.html",
+  "PCMCek.dc.html",
+  "HPMCek.dc.html",
+  "PCBPilih.dc.html",
+  "HPBPilih.dc.html",
+  "PCBStok.dc.html",
+  "HPBStok.dc.html",
+  "PCBCek.dc.html",
+  "HPBCek.dc.html",
+  "PCBBayar.dc.html",
+  "HPBBayar.dc.html",
+  "PCBSukses.dc.html",
+  "HPBSukses.dc.html",
+  "PCBHarga.dc.html",
+  "HPBHarga.dc.html",
+  "PCBNota.dc.html",
+  "HPBNota.dc.html",
+  "PCBRetur.dc.html",
+  "HPBRetur.dc.html",
+  "PCBDraf.dc.html",
+  "HPBDraf.dc.html",
+  "PCBDetDraf.dc.html",
+  "HPBDetDraf.dc.html",
+  "PCBRiwayat.dc.html",
+  "HPBRiwayat.dc.html",
+  "PCBForm.dc.html",
+  "HPBForm.dc.html",
+  "PCBVarian.dc.html",
+  "HPBVarian.dc.html",
+  "PCBKasir.dc.html",
+  "HPBKasir.dc.html",
+  "PCRMenu.dc.html",
+  "HPRMenu.dc.html",
+  "PCRUmum.dc.html",
+  "HPRUmum.dc.html",
+  "PCRTrx.dc.html",
+  "HPRTrx.dc.html",
+  "PCRBarang.dc.html",
+  "HPRBarang.dc.html",
+  "PCRBDet.dc.html",
+  "HPRBDet.dc.html",
+  "PCRKat.dc.html",
+  "HPRKat.dc.html",
+  "PCRMetode.dc.html",
+  "HPRMetode.dc.html",
+  "PCRLaba.dc.html",
+  "HPRLaba.dc.html",
+  "PCRArus.dc.html",
+  "HPRArus.dc.html",
+  "PCRRamai.dc.html",
+  "HPRRamai.dc.html",
+  "PCRStok.dc.html",
+  "HPRStok.dc.html",
+  "PCRModal.dc.html",
+  "HPRModal.dc.html",
+  "PCRUmur.dc.html",
+  "HPRUmur.dc.html",
+  "PCRPromo.dc.html",
+  "HPRPromo.dc.html",
+  "PCRUnduh.dc.html",
+  "HPRUnduh.dc.html",
+  "PCFUtama.dc.html",
+  "HPFUtama.dc.html",
+  "PCFCatat.dc.html",
+  "HPFCatat.dc.html",
+  "PCFHutang.dc.html",
+  "HPFHutang.dc.html",
+  "PCFDetail.dc.html",
+  "HPFDetail.dc.html",
+  "PCFKelompok.dc.html",
+  "HPFKelompok.dc.html",
+  "PCFKas.dc.html",
+  "HPFKas.dc.html",
+  "PCFAkun.dc.html",
+  "HPFAkun.dc.html",
+  "PCFArus.dc.html",
+  "HPFArus.dc.html",
+  "PCSBuka.dc.html",
+  "HPSBuka.dc.html",
+  "PCSJalan.dc.html",
+  "HPSJalan.dc.html",
+  "PCSTutup.dc.html",
+  "HPSTutup.dc.html",
+  "PCSDetail.dc.html",
+  "HPSDetail.dc.html",
+  "PCSRiwayat.dc.html",
+  "HPSRiwayat.dc.html",
+  "PCSAtur.dc.html",
+  "HPSAtur.dc.html",
+  "PCSAbsen.dc.html",
+  "HPSAbsen.dc.html",
+  "PCSFoto.dc.html",
+  "HPSFoto.dc.html",
+  "PCSAbRiw.dc.html",
+  "HPSAbRiw.dc.html",
+  "PCSAbDet.dc.html",
+  "HPSAbDet.dc.html",
+  "PCSJadwal.dc.html",
+  "HPSJadwal.dc.html",
+  "PCSRekap.dc.html",
+  "HPSRekap.dc.html",
+  "PCGMenu.dc.html",
+  "HPGMenu.dc.html",
+  "PCGToko.dc.html",
+  "HPGToko.dc.html",
+  "PCGProfil.dc.html",
+  "HPGProfil.dc.html",
+  "PCGStaf.dc.html",
+  "HPGStaf.dc.html",
+  "PCGAkses.dc.html",
+  "HPGAkses.dc.html",
+  "PCGTrx.dc.html",
+  "HPGTrx.dc.html",
+  "PCGBayar.dc.html",
+  "HPGBayar.dc.html",
+  "PCGPrinter.dc.html",
+  "HPGPrinter.dc.html",
+  "PCGTambah.dc.html",
+  "HPGTambah.dc.html",
+  "PCGEdit.dc.html",
+  "HPGEdit.dc.html",
+  "PCGStruk.dc.html",
+  "HPGStruk.dc.html",
+  "PCGPesan.dc.html",
+  "HPGPesan.dc.html",
+  "PCGNotif.dc.html",
+  "HPGNotif.dc.html",
+  "PCGData.dc.html",
+  "HPGData.dc.html",
+  "PCGLain.dc.html",
+  "HPGLain.dc.html",
+  "PCIAtur.dc.html",
+  "HPIAtur.dc.html",
+  "PCIKMenu.dc.html",
+  "HPIKMenu.dc.html",
+  "PCIKKasir.dc.html",
+  "HPIKKasir.dc.html",
+  "PCIKBarang.dc.html",
+  "HPIKBarang.dc.html",
+  "PCIKKunci.dc.html",
+  "HPIKKunci.dc.html",
+  "PCIAMenu.dc.html",
+  "HPIAMenu.dc.html",
+  "PCIAManaj.dc.html",
+  "HPIAManaj.dc.html",
+  "PCIAAtur.dc.html",
+  "HPIAAtur.dc.html",
+  "PCOPesan.dc.html",
+  "HPOPesan.dc.html",
+  "PCORinci.dc.html",
+  "HPORinci.dc.html",
+  "PCOBayar.dc.html",
+  "HPOBayar.dc.html",
+  "PCOAntar.dc.html",
+  "HPOAntar.dc.html",
+  "PCOBarang.dc.html",
+  "HPOBarang.dc.html",
+  "PCOToko.dc.html",
+  "HPOToko.dc.html",
+  "PCOCoba.dc.html",
+  "HPOCoba.dc.html",
+  "PCOQr.dc.html",
+  "HPOQr.dc.html",
+  "PCOAtur.dc.html",
+  "HPOAtur.dc.html",
+  "BOPDasbor.dc.html",
+  "BOPDasborBulan.dc.html",
+  "BOPBarang.dc.html",
+  "BOPPilih.dc.html",
+  "BOPHarga.dc.html",
+  "BOPLabel.dc.html",
+  "BOPImpor.dc.html",
+  "BOPPeriksa.dc.html",
+  "BOPForm.dc.html",
+  "BOPStok.dc.html",
+  "BOPUbahStok.dc.html",
+  "BOPRiwayat.dc.html",
+  "BOPOpname.dc.html",
+  "BOPLaba.dc.html",
+  "BOPLapBarang.dc.html",
+  "BOPNota.dc.html",
+  "BOPLapShift.dc.html",
+  "BOPNilai.dc.html",
+  "BOPStaf.dc.html",
+  "BOPAkses.dc.html",
+  "BOPAktif.dc.html",
+  "BOPToko.dc.html",
+  "BOPStruk.dc.html",
+  "BOPPerangkat.dc.html",
+  "BOPLuring.dc.html",
+  "BOPJual.dc.html",
+  "BOPBeli.dc.html",
+  "BOPBeliIsi.dc.html",
+  "BOPCatatBeli.dc.html",
+  "BOPRetur.dc.html",
+  "BOPBuatRetur.dc.html",
+  "BOPUang.dc.html",
+  "BOPCatatUang.dc.html",
+  "BOPHutang.dc.html",
+  "BOPBayarHutang.dc.html",
+  "BOPPiutang.dc.html",
+  "BOPKas.dc.html",
+  "BOPPelanggan.dc.html",
+  "BOPPelangganIsi.dc.html",
+  "BOPPoin.dc.html",
+  "BOPLapMenu.dc.html",
+  "BOPLapPajak.dc.html",
+  "BOPLapModal.dc.html",
+  "BOPLapJam.dc.html",
+  "BOPLapPoin.dc.html",
+  "BOPCabang.dc.html",
+  "BOPPindah.dc.html",
+  "BOPBuatPindah.dc.html",
+  "BOPTerima.dc.html",
+  "BOPStokToko.dc.html",
+  "BOPDaftarToko.dc.html",
+  "BOPAbsen.dc.html",
+  "BOPAbsenHari.dc.html",
+  "BOPBayar.dc.html",
+  "BOPPesanan.dc.html",
+  "BOPJawab.dc.html",
+  "BOPOlBarang.dc.html",
+  "BOPOlAtur.dc.html",
+  "BOPPlugin.dc.html",
+  "BOPIntegrasi.dc.html",
+  "BOPSambung.dc.html",
+  "BOPKunci.dc.html",
+  "BOPWebhook.dc.html",
+  "BOPIntRiwayat.dc.html",
+  "BOHDasbor.dc.html",
+  "BOHDasborBulan.dc.html",
+  "BOHBarang.dc.html",
+  "BOHPilih.dc.html",
+  "BOHHarga.dc.html",
+  "BOHLabel.dc.html",
+  "BOHImpor.dc.html",
+  "BOHPeriksa.dc.html",
+  "BOHForm.dc.html",
+  "BOHStok.dc.html",
+  "BOHUbahStok.dc.html",
+  "BOHRiwayat.dc.html",
+  "BOHOpname.dc.html",
+  "BOHLaba.dc.html",
+  "BOHLapBarang.dc.html",
+  "BOHNota.dc.html",
+  "BOHLapShift.dc.html",
+  "BOHNilai.dc.html",
+  "BOHStaf.dc.html",
+  "BOHAkses.dc.html",
+  "BOHAktif.dc.html",
+  "BOHToko.dc.html",
+  "BOHStruk.dc.html",
+  "BOHPerangkat.dc.html",
+  "BOHLuring.dc.html",
+  "BOHJual.dc.html",
+  "BOHBeli.dc.html",
+  "BOHBeliIsi.dc.html",
+  "BOHCatatBeli.dc.html",
+  "BOHRetur.dc.html",
+  "BOHBuatRetur.dc.html",
+  "BOHUang.dc.html",
+  "BOHCatatUang.dc.html",
+  "BOHHutang.dc.html",
+  "BOHBayarHutang.dc.html",
+  "BOHPiutang.dc.html",
+  "BOHKas.dc.html",
+  "BOHPelanggan.dc.html",
+  "BOHPelangganIsi.dc.html",
+  "BOHPoin.dc.html",
+  "BOHLapMenu.dc.html",
+  "BOHLapPajak.dc.html",
+  "BOHLapModal.dc.html",
+  "BOHLapJam.dc.html",
+  "BOHLapPoin.dc.html",
+  "BOHCabang.dc.html",
+  "BOHPindah.dc.html",
+  "BOHBuatPindah.dc.html",
+  "BOHTerima.dc.html",
+  "BOHStokToko.dc.html",
+  "BOHDaftarToko.dc.html",
+  "BOHAbsen.dc.html",
+  "BOHAbsenHari.dc.html",
+  "BOHBayar.dc.html",
+  "BOHPesanan.dc.html",
+  "BOHJawab.dc.html",
+  "BOHOlBarang.dc.html",
+  "BOHOlAtur.dc.html",
+  "BOHPlugin.dc.html",
+  "BOHIntegrasi.dc.html",
+  "BOHSambung.dc.html",
+  "BOHKunci.dc.html",
+  "BOHWebhook.dc.html",
+  "BOHIntRiwayat.dc.html",
+  "BOHMenu.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "p1",
+   "name": "Prototipe komputer"
+  },
+  {
+   "id": "p2",
+   "name": "Prototipe HP"
+  },
+  {
+   "id": "p23",
+   "name": "Back Office, komputer"
+  },
+  {
+   "id": "p24",
+   "name": "Back Office, HP"
+  },
+  {
+   "id": "p25",
+   "name": "Back Office transaksi dan keuangan, komputer"
+  },
+  {
+   "id": "p26",
+   "name": "Back Office transaksi dan keuangan, HP"
+  },
+  {
+   "id": "p27",
+   "name": "Back Office laporan dan cabang, komputer"
+  },
+  {
+   "id": "p28",
+   "name": "Back Office laporan dan cabang, HP"
+  },
+  {
+   "id": "p29",
+   "name": "Back Office toko online, plugin, dan integrasi, komputer"
+  },
+  {
+   "id": "p30",
+   "name": "Back Office toko online, plugin, dan integrasi, HP"
+  },
+  {
+   "id": "p5",
+   "name": "Alur transaksi, komputer"
+  },
+  {
+   "id": "p6",
+   "name": "Alur transaksi, HP"
+  },
+  {
+   "id": "p7",
+   "name": "Manajemen, komputer"
+  },
+  {
+   "id": "p8",
+   "name": "Manajemen, HP"
+  },
+  {
+   "id": "p9",
+   "name": "Pembelian dan produk, komputer"
+  },
+  {
+   "id": "p10",
+   "name": "Pembelian dan produk, HP"
+  },
+  {
+   "id": "p11",
+   "name": "Laporan, komputer"
+  },
+  {
+   "id": "p12",
+   "name": "Laporan, HP"
+  },
+  {
+   "id": "p13",
+   "name": "Keuangan, komputer"
+  },
+  {
+   "id": "p14",
+   "name": "Keuangan, HP"
+  },
+  {
+   "id": "p15",
+   "name": "Shift dan Absensi, komputer"
+  },
+  {
+   "id": "p16",
+   "name": "Shift dan Absensi, HP"
+  },
+  {
+   "id": "p17",
+   "name": "Pengaturan, komputer"
+  },
+  {
+   "id": "p18",
+   "name": "Pengaturan, HP"
+  },
+  {
+   "id": "p19",
+   "name": "Hak akses, komputer"
+  },
+  {
+   "id": "p20",
+   "name": "Hak akses, HP"
+  },
+  {
+   "id": "p21",
+   "name": "Toko Online, komputer"
+  },
+  {
+   "id": "p22",
+   "name": "Toko Online, HP"
+  },
+  {
+   "id": "p3",
+   "name": "Semua menu, komputer"
+  },
+  {
+   "id": "p4",
+   "name": "Semua menu, HP"
+  },
+  {
+   "id": "v3",
+   "name": "Sesudah checkout"
+  },
+  {
+   "id": "v1",
+   "name": "Versi pertama"
+  }
+ ],
+ "title": "Desain ulang Kasirio"
+}
