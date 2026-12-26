@@ -14,6 +14,8 @@ Status: ✅ selesai · 🟡 berjalan · ⚪ belum mulai
 | 5. Tim | Server, banyak perangkat, hak akses, Back Office | ⚪ |
 | 6. Tambahan | Promosi, poin, komisi, absensi, toko online, cabang, integrasi | ⚪ |
 
+Aplikasi Kasir dibuat dan diuji di Android dulu. Versi Windows menyusul setelah tahap 2 lulus di Android.
+
 Layar tiap tahap ada di [PETA-LAYAR.md](PETA-LAYAR.md).
 
 ## Tahap 0: Persiapan
@@ -21,7 +23,7 @@ Layar tiap tahap ada di [PETA-LAYAR.md](PETA-LAYAR.md).
 - [x] Prototipe versi 1 disimpan di repo
 - [x] Dokumen baru ditulis dari prototipe
 - [ ] Pemilik menyetujui dokumen
-- [ ] Pertanyaan yang menghalangi tahap 1 dijawab ([KEPUTUSAN.md](KEPUTUSAN.md))
+- [x] Pertanyaan yang menghalangi tahap 1 dijawab ([KEPUTUSAN.md](KEPUTUSAN.md))
 - [ ] Layar yang belum ada di prototipe digambar
 
 ## Tahap 1: Kerangka
@@ -29,10 +31,10 @@ Layar tiap tahap ada di [PETA-LAYAR.md](PETA-LAYAR.md).
 - [ ] Proyek Flutter untuk Kasir, inti Dart, dan contoh hitungan, beserta pemeriksaan otomatis
 - [ ] Model data di perangkat, sudah siap untuk banyak toko dan pengiriman data
 - [ ] Warna, huruf, dan komponen dasar
-- [ ] Menu samping, profil, ganti kasir dengan PIN
+- [ ] Menu samping, profil, ganti kasir dengan PIN, kode pemulihan PIN
 - [ ] Toko baru yang masih kosong
 
-**Selesai jika:** aplikasi bisa dipasang di HP, dibuka tanpa internet, dan berganti kasir dengan PIN.
+**Selesai jika:** aplikasi bisa dipasang di HP Android, dibuka tanpa internet, dan berganti kasir dengan PIN.
 
 ## Tahap 2: Jualan
 

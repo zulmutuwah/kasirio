@@ -11,15 +11,10 @@
 | 26 Des 2026 | Browser hanya melayani Back Office. Untuk saat ini tidak ada Kasir versi browser. |
 | 26 Des 2026 | Membuat akun ditawarkan di awal, tetapi boleh dilewati dengan "Nanti saja". |
 | 26 Des 2026 | Pemilik masuk dengan email dan kata sandi. |
+| 26 Des 2026 | Aplikasi Kasir dibuat untuk Android dulu, lalu Windows. iPhone belum dijadwalkan. |
+| 26 Des 2026 | Aplikasi memberi kode pemulihan saat PIN pemilik dibuat, supaya toko tanpa akun tetap bisa membuat ulang PIN. |
 
 Isi [PRODUK.md](PRODUK.md) dan [ATURAN-BISNIS.md](ATURAN-BISNIS.md) mengikuti prototipe. Bagian yang masih usulan di [ARSITEKTUR.md](ARSITEKTUR.md) dan isi [RENCANA.md](RENCANA.md) menunggu persetujuan pemilik.
-
-## Perlu dijawab sebelum tahap 1
-
-| Pertanyaan | Saran |
-|---|---|
-| Kasir dibuat untuk perangkat apa dulu? Flutter bisa untuk Android, Windows, dan iPhone, tetapi tiap tambahan perlu diuji sendiri | Android dulu, lalu Windows |
-| Bagaimana kalau pemilik lupa PIN dan belum punya akun? Di prototipe, PIN dibuat ulang dengan masuk ke akun | Beri kode pemulihan saat PIN dibuat, untuk disimpan pemilik |
 
 ## Perlu dijawab sebelum tahap 3
 
@@ -48,6 +43,7 @@ Isi [PRODUK.md](PRODUK.md) dan [ATURAN-BISNIS.md](ATURAN-BISNIS.md) mengikuti pr
 
 Layar ini perlu digambar sebelum dibuat:
 
+- kode pemulihan saat PIN dibuat, dan membuat ulang PIN dengan kode itu
 - daftar akun, masuk, lupa kata sandi, dan menghubungkan perangkat
 - toko baru yang masih kosong dan panduan langkah pertama
 - printer gagal, kertas habis, dan cetak ulang

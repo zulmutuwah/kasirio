@@ -65,7 +65,12 @@ PIN terdiri dari 4 sampai 6 angka. Diminta saat:
 - menghapus semua data di perangkat
 - menjual di bawah harga beli, **kalau pengamannya dinyalakan** (bawaan mati)
 
-Lupa PIN: masuk ulang dengan akun pemilik, lalu buat yang baru. Cara untuk toko yang belum punya akun belum diputuskan.
+Kalau pemilik lupa PIN, ada dua cara membuat yang baru:
+
+- masuk ulang dengan akun pemilik, atau
+- memakai **kode pemulihan** yang diberikan saat PIN dibuat. Cara ini tidak butuh akun atau internet.
+
+Kode pemulihan hanya ditampilkan sekali, hanya bisa dipakai sekali, dan diganti kode baru setiap PIN pemilik dibuat ulang. Di perangkat, PIN dan kode disimpan sebagai hash. Pembuatan ulang PIN masuk catatan aktivitas.
 
 ## Pembatalan dan retur
 

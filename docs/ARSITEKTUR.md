@@ -73,6 +73,8 @@ Layar hanya menampilkan "Mode Online", "Mode Offline", dan jumlah data yang belu
 
 ## Perangkat
 
+Android dibuat lebih dulu, lalu Windows. iPhone belum dijadwalkan.
+
 Printer, kamera, scanner, lokasi, dan tombol bagikan diakses lewat satu lapisan. Layar tidak memanggil perangkat langsung.
 
 | Fitur | Android | Komputer Windows | iPhone |
