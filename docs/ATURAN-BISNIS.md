@@ -74,8 +74,9 @@ Pemilik mengisi nama satuan kecil, isinya (bilangan bulat, minimal 2), dan harga
 
 **Syaratnya**
 
-- Hanya pemilik, dan masuk catatan aktivitas.
+- Hanya pemilik, diminta PIN sebelum disimpan, dan masuk catatan aktivitas.
 - Tidak bisa dibatalkan, jadi hasilnya ditampilkan dulu. Kalau isinya salah, betulkan isi satuannya, lalu cocokkan stok lewat stok opname.
+- Mengganti pilihan Satuan di Ubah barang hanya mengganti nama dan tidak mengubah stok. Keterangan di sana mengarahkan ke Pecah satuan.
 - Perlu internet kalau toko memakai lebih dari satu perangkat. Jualan tidak terhalang: penjualan 2 Kotak dari perangkat yang belum menerima kabarnya tetap dihitung 20 Strip.
 
 ## Harga satu baris barang

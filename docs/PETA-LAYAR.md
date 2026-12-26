@@ -1,6 +1,6 @@
 # Peta Layar
 
-Semua halaman di prototipe versi 1, ditambah layar awal dari versi 2, layar gangguan dari versi 3, dan layar tambah barang dari versi 4. Halaman yang tidak ada di sini tidak dibuat sebelum disetujui pemilik. Layar yang masih perlu digambar ada di [KEPUTUSAN.md](KEPUTUSAN.md#belum-ada-di-prototipe).
+Semua halaman di prototipe versi 1, ditambah layar awal dari versi 2, layar gangguan dari versi 3, layar tambah barang dari versi 4, dan layar memecah satuan dari versi 6. Halaman yang tidak ada di sini tidak dibuat sebelum disetujui pemilik. Layar yang masih perlu digambar ada di [KEPUTUSAN.md](KEPUTUSAN.md#belum-ada-di-prototipe).
 
 - **Kode** adalah nama halaman di dalam berkas prototipe.
 - **Izin** adalah izin yang dibutuhkan staf. Tanda "-" berarti terbuka untuk semua.
@@ -74,6 +74,23 @@ Disetujui 26 Desember 2026. Setiap berkas `TBH` (HP) punya pasangan `TBP` (kompu
 | `TBHHarga` | Harga setiap satuan di Rincian Barang (`barang`) | 3 |
 | `TBHKasir` | Pilih satuan saat jualan | 3 |
 
+## Memecah satuan
+
+Disetujui 26 Desember 2026. Setiap berkas `PSH` (HP) punya pasangan `PSP` (komputer).
+
+| Berkas | Isi | Tahap |
+|---|---|---|
+| `PSHRincian` | Tombol Pecah satuan di Rincian Barang. Tombolnya juga ada di Ubah barang | 3 |
+| `PSHIsi` | Isian satuan kecil | 3 |
+| `PSHCek`, `PSHBagi` | Periksa hasil, termasuk modal yang tidak habis dibagi | 3 |
+| `PSHLuring` | Tanpa internet: belum bisa memecah, tetapi jualan tetap jalan | 3 |
+| `PSHRiwayat` | Riwayat stok setelah dipecah | 3 |
+| `PSHKasir` | Pilih satuan di kasir setelah dipecah | 3 |
+
+Rincian di gambar yang belum ditanyakan khusus ke pemilik:
+
+- Poin untuk menukar hadiah dibulatkan ke atas kalau tidak habis dibagi: 45 poin per Kotak menjadi 5 poin per Strip.
+
 ## Transaksi (Kasir)
 
 | Layar | Kode | Isi | Izin | Tahap |
@@ -91,6 +108,8 @@ Disetujui 26 Desember 2026. Setiap berkas `TBH` (HP) punya pasangan `TBP` (kompu
 | Barang dan Jasa | `produk` | Cari, saring, dan urutkan barang | Lihat stok | 2 |
 | Rincian Barang | `barang` | Harga, stok, untung, riwayat stok, dan penjualan satu barang | Lihat stok | 2 |
 | Isi Data Barang | `barangform` | Jenis barang dulu, lalu isian yang sesuai. Isian yang jarang dipakai ada di "Isian lain" | Tambah dan ubah barang | 2 |
+| Pecah Satuan | `pecah` | Isi nama satuan kecil, isi, harga jual, dan kode | Pemilik | 3 |
+| Periksa Hasil | `pecahcek` | Angka sebelum dan sesudah. Harga beli banyak dan harga tipe bisa dibetulkan, lalu isi PIN pemilik | Pemilik | 3 |
 | Tambah Cepat | `instan` | Isi banyak barang dengan cepat | Tambah dan ubah barang | 3 |
 | Tampilan Daftar Barang | `dbset` | Pilih keterangan yang tampil di daftar barang | Ubah pengaturan toko | 3 |
 | Kategori Barang | `kategori` | Tambah, ubah nama, dan hapus kategori | Lihat stok | 2 |
