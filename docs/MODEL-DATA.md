@@ -1,13 +1,13 @@
 # Model Data
 
-Semua data yang dibutuhkan [aturan bisnis](ATURAN-BISNIS.md) dan layar di prototipe. Dirancang lengkap sejak tahap 1, walaupun layarnya dibuat bertahap. Nama tabel di sini adalah usulan dan ditetapkan saat tahap 1.
+Semua data yang dibutuhkan [aturan bisnis](ATURAN-BISNIS.md) dan layar di prototipe. Dirancang lengkap sejak tahap 1, tetapi tabelnya dibuat saat tahapnya membutuhkan. Nama tabel di sini adalah usulan dan ditetapkan saat tabelnya dibuat.
 
 ## Aturan umum
 
 - **ID** dibuat di perangkat (UUID v7), supaya bisa dibuat tanpa internet.
 - **Nomor untuk manusia** terpisah dari ID. Nota: `TRX-YYYYMMDD-<kode perangkat>-<urut>`, misalnya `TRX-20261225-A1-0004`.
 - Setiap tabel punya `usaha_id`, `dibuat_pada`, `diubah_pada`, dan `dihapus_pada`. Data dihapus dengan ditandai, tidak dibuang.
-- Uang disimpan sebagai bilangan bulat rupiah. Jumlah barang disimpan sebagai desimal tiga angka.
+- Uang disimpan sebagai bilangan bulat rupiah. Jumlah barang disimpan sebagai bilangan bulat per seribu, misalnya 22,5 kg = 22500.
 - Tabel bertanda **T** hanya boleh ditambah, tidak pernah diubah atau dihapus.
 - Nama, harga, dan modal barang disalin ke baris nota, supaya nota lama tidak ikut berubah.
 

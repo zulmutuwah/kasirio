@@ -1,3 +1,14 @@
 # Aplikasi Kasir
 
-Dibangun dengan Flutter. Belum ada kode. Layar dan urutannya ada di [PETA-LAYAR.md](../../docs/PETA-LAYAR.md). Dimulai di tahap 1.
+Dibangun dengan Flutter, untuk Android dulu. Saat ini baru ada kerangka dan satu halaman sementara. Layar dan urutannya ada di [PETA-LAYAR.md](../../docs/PETA-LAYAR.md).
+
+## Menjalankan
+
+Butuh Flutter versi yang tertulis di [periksa.yml](../../.github/workflows/periksa.yml), SDK Android, dan HP Android 7 atau lebih baru.
+
+```
+flutter pub get
+flutter run
+```
+
+APK percobaan juga dibuat otomatis di setiap PR, di bagian Artifacts pada halaman pemeriksaannya.

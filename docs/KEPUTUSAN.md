@@ -37,6 +37,8 @@
 | 26 Des 2026 | Di perangkat baru, jualan bisa dimulai setelah pengaturan, staf, dan barang selesai diambil. |
 | 26 Des 2026 | PIN pemilik wajib dibuat sebelum menambah staf pertama. |
 | 26 Des 2026 | Penjualan lewat "Ketik harga saja" masuk omzet, tetapi untungnya tidak dihitung. |
+| 26 Des 2026 | Nama paket aplikasi Android adalah `com.kasirio.kasir`. Tidak bisa diganti setelah terbit di Play Store. |
+| 26 Des 2026 | Halaman staf sederhana (nama, peran, PIN) dibuat di tahap 1, supaya ganti kasir bisa dipakai. Hak akses rinci tetap di tahap 5. |
 | 26 Des 2026 | Salinan prototipe versi 2, termasuk layar awal, disimpan di samping versi 1 ([prototipe](../prototipe/README.md)). |
 
 Urutan acuan kalau berbeda: aturan utama di [PRODUK.md](PRODUK.md#aturan-utama), lalu [ATURAN-BISNIS.md](ATURAN-BISNIS.md), lalu prototipe. Bagian yang masih usulan di [ARSITEKTUR.md](ARSITEKTUR.md) dan isi [RENCANA.md](RENCANA.md) menunggu persetujuan pemilik.

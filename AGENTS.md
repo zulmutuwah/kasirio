@@ -74,7 +74,14 @@ Jangan pernah menyimpan:
 
 ## Selesai berarti
 
-- Pemeriksaan tipe, test, dan build lulus. Perintahnya ditulis di sini setelah tahap 1.
+- Pemeriksaan di bawah lulus. GitHub menjalankannya lagi di setiap PR.
+
+| Folder | Perintah |
+|---|---|
+| `packages/inti_dart` | `dart format --output=none --set-exit-if-changed .`, `dart analyze --fatal-infos`, `dart test` |
+| `apps/kasir` | `dart format --output=none --set-exit-if-changed .`, `flutter analyze`, `flutter test`, `flutter build apk --debug` |
+
+- Versi Flutter mengikuti `FLUTTER_VERSI` di [periksa.yml](.github/workflows/periksa.yml).
 - Perubahan tampilan diperiksa di lebar 360 px dan komputer, dan tangkapan layarnya ada di PR.
 - Dokumen yang terpengaruh ikut diperbarui.
 - Yang belum selesai atau belum diuji ditulis apa adanya.

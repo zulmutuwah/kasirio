@@ -14,7 +14,7 @@ Disetujui 26 Desember 2026. Setiap berkas `LAH` (HP) punya pasangan `LAP` (layar
 
 | Layar | Berkas | Isi | Tahap |
 |---|---|---|---|
-| Pembuka | `LAHPembuka` | Buat akun, masuk, Nanti saja, atau kembalikan dari cadangan | 1 |
+| Pembuka | `LAHPembuka` | Buat akun, masuk, Nanti saja, atau kembalikan dari cadangan | 2 |
 | Buat akun | `LAHDaftar`, `LAHDaftarSalah`, `LAHDaftarAda`, `LAHDaftarLuring` | Email dan kata sandi, termasuk salah isi, email sudah dipakai, dan tanpa internet | 5 |
 | Masuk | `LAHMasuk`, `LAHMasukSalah` | Email dan kata sandi | 5 |
 | Lupa kata sandi | `LAHLupa`, `LAHTerkirim` | Kirim tautan ke email | 5 |
@@ -187,7 +187,7 @@ Rincian di gambar yang belum ditanyakan khusus ke pemilik:
 | Struk | `strukset` | Isi struk dengan contoh langsung | Atur printer dan struk | 2 |
 | Template Pesan | `pesan` | Isi pesan setelah belanja dan penagihan | Ubah pengaturan toko | 4 |
 | Notifikasi | `notif` | Pilihan pemberitahuan | Ubah pengaturan toko | 4 |
-| Staf dan Hak Akses | `staf` | Daftar staf, PIN, dan status aktif | Pemilik | 5 |
+| Staf dan Hak Akses | `staf` | Daftar staf, PIN, dan status aktif | Pemilik | 1: nama, peran, dan PIN. Sisanya 5 |
 | Hak Akses | `akses` | Izin per staf | Pemilik | 5 |
 | Data dan Sinkronisasi | `data` | Kirim data, cadangan, dan perangkat toko | - | 5 |
 | Lainnya | `tentang` | Versi, keluar, dan hapus data | - | 1 |
