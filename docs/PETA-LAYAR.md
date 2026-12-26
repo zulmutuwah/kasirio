@@ -1,12 +1,44 @@
 # Peta Layar
 
-Semua halaman di prototipe versi 1. Halaman yang tidak ada di sini tidak dibuat sebelum disetujui pemilik. Layar yang masih perlu digambar ada di [KEPUTUSAN.md](KEPUTUSAN.md#belum-ada-di-prototipe).
+Semua halaman di prototipe versi 1, ditambah layar awal dari versi 2. Halaman yang tidak ada di sini tidak dibuat sebelum disetujui pemilik. Layar yang masih perlu digambar ada di [KEPUTUSAN.md](KEPUTUSAN.md#belum-ada-di-prototipe).
 
 - **Kode** adalah nama halaman di dalam berkas prototipe.
 - **Izin** adalah izin yang dibutuhkan staf. Tanda "-" berarti terbuka untuk semua.
 - **Tahap** mengikuti [RENCANA.md](RENCANA.md).
 
 # Aplikasi Kasir
+
+## Layar awal
+
+Disetujui 26 Desember 2026. Setiap berkas `LAH` (HP) punya pasangan `LAP` (layar lebar). Seluruh alurnya ada di `LAHPembuka` dan `LAPPembuka`.
+
+| Layar | Berkas | Isi | Tahap |
+|---|---|---|---|
+| Pembuka | `LAHPembuka` | Buat akun, masuk, Nanti saja, atau kembalikan dari cadangan | 1 |
+| Buat akun | `LAHDaftar`, `LAHDaftarSalah`, `LAHDaftarAda`, `LAHDaftarLuring` | Email dan kata sandi, termasuk salah isi, email sudah dipakai, dan tanpa internet | 5 |
+| Masuk | `LAHMasuk`, `LAHMasukSalah` | Email dan kata sandi | 5 |
+| Lupa kata sandi | `LAHLupa`, `LAHTerkirim` | Kirim tautan ke email | 5 |
+| Pilih toko | `LAHPilihToko` | Toko yang ada di akun, atau buat toko baru | 5 |
+| Mengambil data toko | `LAHAmbil`, `LAHAmbilPutus` | Kemajuan, dan keadaan internet terputus | 5 |
+| Toko baru | `LAHTokoBaru` | Nama toko. Jenis usaha, nomor HP, dan alamat boleh kosong | 1 |
+| Buat PIN pemilik | `LAHPin`, `LAHPinUlang`, `LAHPertamaPin` | Saat toko baru, atau saat pertama kali dibutuhkan | 1 |
+| Kode pemulihan | `LAHKode`, `LAHPastikan` | Salin, bagikan, dan pastikan tersimpan | 1 |
+| Lupa PIN | `LAHLupaPin`, `LAHLupaPinTanpa`, `LAHKodeSalah` | Pakai kode pemulihan | 1 |
+| Lupa PIN lewat akun | `LAHLewatAkun` | Pakai kata sandi akun | 5 |
+| Buat PIN baru | `LAHPinBaru`, `LAHKodeBaru` | PIN dan kode pengganti | 1 |
+| Ganti kasir | `LAHKunci`, `LAHIsiPin`, `LAHPinSalah`, `LAHPinTunggu` | Pilih orang dan isi PIN | 1 |
+| Kasir masih kosong | `LAHKosong`, `LAHBarangKosong` | Langkah pertama, Ketik harga saja, dan tambah barang | 2 |
+| Pengingat cadangan | `LAHIngat` | Muncul setelah penjualan pertama | 2 |
+| Kembalikan dari cadangan | `LAHPulih`, `LAHPulihSalah`, `LAHPulihIsi` | Pilih file dan periksa isinya | 2 |
+| Hubungkan ke akun | `LAHData`, `LAHTerhubung`, `LAHKonfirmasi` | Hubungkan toko, dan konfirmasi email | 5 |
+
+Rincian di gambar yang belum ditanyakan khusus ke pemilik:
+
+- Kata sandi minimal 8 huruf atau angka.
+- PIN yang mudah ditebak hanya diberi peringatan.
+- Staf tanpa PIN langsung masuk. Kalau staf lupa PIN, pemilik membuatkan yang baru.
+- Perangkat baru mengambil nota 30 hari terakhir.
+- Panduan "Langkah pertama" berisi 4 langkah dan bisa dibuka lagi dari menu.
 
 ## Transaksi (Kasir)
 
