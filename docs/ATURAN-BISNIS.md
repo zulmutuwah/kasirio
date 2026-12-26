@@ -41,7 +41,7 @@ Mengganti pelanggan menghitung ulang semua harga di keranjang, kecuali yang mema
 
 **Jual menurut nominal** (bisa dinyalakan): kasir mengetik Rp 10.000, lalu jumlahnya dihitung. Hanya untuk barang biasa dan tambahan yang dijual sendiri, tanpa diskon baris.
 
-**Ketik harga saja:** kasir menjual tanpa memilih barang dari daftar. Harga wajib diisi, nama boleh kosong dan menjadi "Barang lain". Stok tidak dihitung. Hitungan untungnya: **[?]**.
+**Ketik harga saja:** kasir menjual tanpa memilih barang dari daftar. Harga wajib diisi, nama boleh kosong dan menjadi "Barang lain". Stok tidak dihitung. Penjualannya masuk omzet, tetapi untungnya tidak dihitung karena modalnya tidak diketahui. Laporan untung menyebutkan jumlah penjualan seperti ini.
 
 ### Diskon baris
 
@@ -174,7 +174,7 @@ PIN terdiri dari 4 sampai 6 angka. Diminta saat staf:
 - memperbaiki jam absen
 - menghapus semua data di perangkat
 
-PIN pemilik ditawarkan setelah toko baru dibuat, dan boleh dilewati. Kalau dilewati, aplikasi meminta PIN dibuat saat pertama kali dibutuhkan, lalu tindakan tadi dilanjutkan.
+PIN pemilik ditawarkan setelah toko baru dibuat, dan boleh dilewati. Kalau dilewati, aplikasi meminta PIN dibuat saat pertama kali dibutuhkan, lalu tindakan tadi dilanjutkan. PIN pemilik wajib dibuat sebelum menambah staf pertama, supaya staf tidak bisa membuatnya lebih dulu.
 
 Salah PIN atau kode pemulihan 5 kali membuat orang itu menunggu 1 menit. Staf lain tetap bisa masuk dan jualan.
 

@@ -27,6 +27,8 @@
 | 26 Des 2026 | Toko tanpa akun bisa pindah perangkat lewat "Kembalikan dari cadangan". |
 | 26 Des 2026 | Kasir bisa menjual tanpa memilih barang dari daftar lewat "Ketik harga saja". Stok tidak dihitung. |
 | 26 Des 2026 | Di perangkat baru, jualan bisa dimulai setelah pengaturan, staf, dan barang selesai diambil. |
+| 26 Des 2026 | PIN pemilik wajib dibuat sebelum menambah staf pertama. |
+| 26 Des 2026 | Penjualan lewat "Ketik harga saja" masuk omzet, tetapi untungnya tidak dihitung. |
 | 26 Des 2026 | Salinan prototipe versi 2, termasuk layar awal, disimpan di samping versi 1 ([prototipe](../prototipe/README.md)). |
 
 Urutan acuan kalau berbeda: aturan utama di [PRODUK.md](PRODUK.md#aturan-utama), lalu [ATURAN-BISNIS.md](ATURAN-BISNIS.md), lalu prototipe. Bagian yang masih usulan di [ARSITEKTUR.md](ARSITEKTUR.md) dan isi [RENCANA.md](RENCANA.md) menunggu persetujuan pemilik.
@@ -62,18 +64,6 @@ Bagian ini melanggar aturan utama, jadi tidak dibangun:
 - menolak penjualan karena catatan stok kurang
 - pesanan berisi tambahan yang tidak bisa dipisah
 - cicilan dan retur yang ditolak karena nota lebih tua dari 5 tahun
-
-## Perlu dijawab sebelum tahap 1 selesai
-
-| Pertanyaan | Saran |
-|---|---|
-| Kalau PIN pemilik belum dibuat, siapa yang boleh membuatnya? Di gambar, siapa pun yang memegang perangkat bisa membuatnya saat PIN pertama kali diminta | PIN pemilik wajib dibuat sebelum menambah staf pertama |
-
-## Perlu dijawab sebelum tahap 2
-
-| Pertanyaan | Saran |
-|---|---|
-| Untung dari "Ketik harga saja" dihitung bagaimana? Modalnya tidak diketahui | Masuk omzet, tetapi untungnya tidak dihitung dan laporan menyebutkan jumlahnya |
 
 ## Perlu dijawab sebelum tahap 3
 
