@@ -1,6 +1,6 @@
 # Peta Layar
 
-Semua halaman di prototipe versi 1, ditambah layar awal dari versi 2, layar gangguan dari versi 3, layar tambah barang dari versi 4, dan layar memecah satuan dari versi 6 dan 7. Pilihan satuan di Back Office ada di versi 8. Halaman yang tidak ada di sini tidak dibuat sebelum disetujui pemilik. Layar yang masih perlu digambar ada di [KEPUTUSAN.md](KEPUTUSAN.md#belum-ada-di-prototipe).
+Semua halaman di prototipe versi 1, ditambah layar awal dari versi 2, layar gangguan dari versi 3, layar tambah barang dari versi 4, dan layar memecah satuan dari versi 6 dan 7. Pilihan satuan di Back Office ada di versi 8, dan [kebutuhan khusus toko](#kebutuhan-khusus-toko) di versi 9. Halaman yang tidak ada di sini tidak dibuat sebelum disetujui pemilik. Layar yang masih perlu digambar ada di [KEPUTUSAN.md](KEPUTUSAN.md#belum-ada-di-prototipe).
 
 - **Kode** adalah nama halaman di dalam berkas prototipe.
 - **Izin** adalah izin yang dibutuhkan staf. Tanda "-" berarti terbuka untuk semua.
@@ -91,6 +91,32 @@ Rincian di gambar yang belum ditanyakan khusus ke pemilik:
 
 - Poin untuk menukar hadiah dibulatkan ke atas kalau tidak habis dibagi: 45 poin per Kotak menjadi 5 poin per Strip.
 
+## Kebutuhan khusus toko
+
+Disetujui 26 Desember 2026, prototipe versi 9. Setiap berkas berhuruf ketiga `H` (HP) punya pasangan `P` (komputer). Tahapnya masih usulan. Menunya hanya tampil kalau fiturnya dinyalakan di Fitur Toko, kecuali Daftar Belanja.
+
+| Layar | Kode | Berkas | Izin | Tahap |
+|---|---|---|---|---|
+| Fitur Toko | `fitur` | `TKHFitur` | Ubah pengaturan toko | 3 |
+| Jual timbangan | `kasir` | `TKHKasir` | Jualan | 2 |
+| Harga beli banyak | `kasir` | `TGHKasir` | Jualan | 3 |
+| Pilih satuan di Manajemen Stok | `stok` | `TKHStok` | Ubah stok | 3 |
+| Daftar Belanja, kirim pesanan ke supplier | `belanja` | `TKHBelanja`, `TKHPesan` | Pembelian | 3 |
+| Kedaluwarsa, dan tanggalnya saat barang datang | `kedaluwarsa` | `TAHLewat`, `TAHDatang` | Lihat stok | 3 |
+| Nomor Seri dan garansi | `seri` | `TLHSeri`, `TLHJual`, `TLHGaransi` | Lihat stok | 3 |
+| Bahan baku dan takarannya | `barang`, `barangform` | `TLHBahan`, `TLHResep` | Tambah dan ubah barang | 3 |
+| Barang Titipan | `titipan` | `TKHTitip` | Pembelian | 4 |
+| Pesanan Pelanggan | `jemput` | `TLHPesan`, `TLHJemput`, `TLHAmbil` | Jualan | 4 |
+| Batas kasbon | `kasir`, `pdetail` | `TGHBatas`, `TGHPelanggan` | Jualan | 4 |
+| Surat Jalan | `kirim`, `kirimbaru`, `kirimdet` | `TGHKirim`, `TGHJalan` | Jualan | 4 |
+| Faktur | `faktur` | `TGHFaktur` | Jualan | 4 |
+| Potongan Bank, dan Laba Rugi yang menguranginya | `lmdr`, `llaba` | `TLHLaba` | Lihat laporan; Lihat harga beli dan laba | 4 |
+| Izin lebih rinci | `akses` | `TLHIzin` | Pemilik | 5 |
+| Pilih staf yang melayani | `kasir`, `komisi` | `TLHLayan` | Jualan | 6 |
+| Promosi hari dan jam | `promoform` | `TLHPromo` | Promosi dan poin | 6 |
+| Data obat, Resep, Etiket Obat, Obat Racikan | `barangform`, `resep`, `etiket`, `racik` | `TAHBarang`, `TAHKasir`, `TAHResep`, `TAHDaftar`, `TAHEtiket`, `TAHRacik` | Jualan; data obat: Tambah dan ubah barang | 6, setelah [diperiksa apoteker](KEPUTUSAN.md#perlu-diperiksa-apoteker) |
+| Rekap psikotropika dan narkotika | `lobat` | `TLHObat` | Lihat laporan | 6, setelah diperiksa apoteker |
+
 ## Transaksi (Kasir)
 
 | Layar | Kode | Isi | Izin | Tahap |
@@ -98,7 +124,7 @@ Rincian di gambar yang belum ditanyakan khusus ke pemilik:
 | Transaksi Kasir | `kasir` | Daftar barang, cari, scan, pesanan, bayar, dan layar selesai. Pesanan Tertahan dan menu titik tiga ada di kanan atas | Jualan | 2 |
 | Pisah Nota | `pisah` | Pilih barang yang dibayar sekarang, sisanya ditahan | Jualan | 2 |
 | Batalkan Transaksi | `batal` | Kosongkan pesanan atau batalkan nota | Batalkan nota | 2 |
-| Retur Barang | `retur` | Pilih barang dan jumlah yang dikembalikan, atau tukar | Batalkan nota | 2 |
+| Retur Barang | `retur` | Pilih barang dan jumlah yang dikembalikan, atau tukar | Retur barang | 2 |
 
 ## Manajemen
 
@@ -114,9 +140,9 @@ Rincian di gambar yang belum ditanyakan khusus ke pemilik:
 | Tampilan Daftar Barang | `dbset` | Pilih keterangan yang tampil di daftar barang | Ubah pengaturan toko | 3 |
 | Kategori Barang | `kategori` | Tambah, ubah nama, dan hapus kategori | Lihat stok | 2 |
 | Manajemen Stok | `stok` | Tambah dan kurangi stok dengan alasan | Lihat stok | 2 |
-| Stok Opname | `opname` | Riwayat hitung stok | Ubah stok | 3 |
-| Hitung Stok | `opbaru` | Isi hitungan fisik, lihat selisih | Ubah stok | 3 |
-| Hasil Hitung Stok | `opdet` | Selisih dan nilainya per barang | Ubah stok | 3 |
+| Stok Opname | `opname` | Riwayat hitung stok | Stok opname | 3 |
+| Hitung Stok | `opbaru` | Isi hitungan fisik, lihat selisih | Stok opname | 3 |
+| Hasil Hitung Stok | `opdet` | Selisih dan nilainya per barang | Stok opname | 3 |
 | Cek Data Barang | `cekdata` | Barang dengan harga janggal | Tambah dan ubah barang | 3 |
 | Tipe Harga | `tipeharga` | Eceran, grosir, dan tipe lain | Tambah dan ubah barang | 3 |
 | Harga per Barang | `tipedet` | Harga khusus tiap barang untuk satu tipe | Tambah dan ubah barang | 3 |
@@ -127,12 +153,12 @@ Rincian di gambar yang belum ditanyakan khusus ke pemilik:
 | Rincian Supplier | `sdetail` | Pembelian dan hutang satu supplier | Pembelian | 3 |
 | Kasbon Pelanggan | `kasbon` | Kasbon, jatuh tempo, ingatkan, dan bayar | Terima kasbon | 4 |
 | Rincian Kasbon | `kdetail` | Buku kasbon satu pelanggan | Terima kasbon | 4 |
-| Hutang ke Supplier | `hutang` | Hutang per supplier, jatuh tempo, dan bayar | Pembelian | 4 |
-| Diskon, Pajak, Biaya | `potongan` | Pilihan cepat diskon, pajak, dan biaya | Ubah pengaturan toko | 2 |
-| Promosi | `promosi` | Daftar promosi | Ubah pengaturan toko | 6 |
-| Isi Promosi | `promoform` | Jenis, sasaran, syarat, dan waktu | Ubah pengaturan toko | 6 |
-| Poin Pelanggan | `poin` | Aturan, hadiah, dan riwayat poin | Ubah pengaturan toko | 6 |
-| Komisi Staf | `komisi` | Cara hitung dan jumlah komisi staf | Ubah pengaturan toko | 6 |
+| Hutang ke Supplier | `hutang` | Hutang per supplier, jatuh tempo, dan bayar | Bayar hutang | 4 |
+| Diskon, Pajak, Biaya | `potongan` | Pilihan cepat diskon, pajak, dan biaya | Promosi dan poin | 2 |
+| Promosi | `promosi` | Daftar promosi | Promosi dan poin | 6 |
+| Isi Promosi | `promoform` | Jenis, sasaran, syarat, dan waktu | Promosi dan poin | 6 |
+| Poin Pelanggan | `poin` | Aturan, hadiah, dan riwayat poin | Promosi dan poin | 6 |
+| Komisi Staf | `komisi` | Cara hitung dan jumlah komisi staf | Promosi dan poin | 6 |
 
 ## Pembelian Supplier
 
@@ -283,3 +309,17 @@ Papan **Ubah barang** (`BOPForm`, `BOHForm`) berubah di prototipe versi 5: sekar
 | `PBHSSama` | Ubah stok: samakan dengan hitungan tiap satuan |
 | `PBHSBeli`, `PBHSDaftar` | Catat pembelian: satuan, jumlah, dan harga beli, lalu daftar barang yang dibeli |
 | `PBHSCatat` | Riwayat stok mencatat satuan yang dipakai |
+
+**Kebutuhan khusus toko** disetujui 26 Desember 2026, prototipe versi 9. Setiap berkas `TOH` (HP) punya pasangan `TOP` (komputer). Tahapnya masih usulan.
+
+| Berkas | Isi | Tahap |
+|---|---|---|
+| `TOHLewat`, `TOHDatang` | Kedaluwarsa, dan tanggalnya saat mencatat pembelian | 5 |
+| `TOHPerlu` | Stok, Perlu dibeli | 5 |
+| `TOHVarian`, `TOHPaket` | Tambah barang dengan varian, dan paket atau resep | 5 |
+| `TOHBatas` | Batas kasbon pelanggan | 5 |
+| `TOHJalan` | Transaksi, Surat jalan | 5 |
+| `TOHTitip` | Keuangan, Titipan | 5 |
+| `TOHLaba` | Laba rugi dengan potongan bank | 5 |
+| `TOHIzin` | Izin staf lebih rinci | 5 |
+| `TOHResep`, `TOHObat` | Buku resep dan rekap obat khusus | 6, setelah diperiksa apoteker |

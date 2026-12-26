@@ -18,13 +18,13 @@ Tanda **[?]** berarti menunggu jawaban pemilik. Jangan membuat bagian itu sebelu
 | Jasa | Tidak dihitung | |
 | Multi satuan | Dihitung dalam satuan terkecil | Pcs, lusin, dus. Setiap satuan punya isi, harga, dan kode ([aturannya](#multi-satuan)) |
 | Varian | Dihitung per varian | Setiap varian punya harga beli, harga jual, stok, dan kode. Di kasir tampil sebagai satu barang |
-| Bernomor seri (IMEI) | Satu nomor = satu stok | Setiap nomor punya catatan dan tanggal. Nomor yang terjual tidak bisa dijual lagi |
-| Paket | Tidak punya stok sendiri | Saat terjual, stok isinya berkurang |
-| Berbahan baku | Tidak punya stok sendiri | Saat terjual, stok bahannya berkurang sesuai resep |
+| Paket atau resep | Tidak punya stok sendiri | Saat terjual, stok isi atau bahannya berkurang sesuai takaran |
 | Tambahan (add on) | Dihitung | Menempel ke barang utama, atau dijual sendiri |
 
 - Barang biasa bisa ditandai **stok tidak dihitung**. Barang itu selalu bisa dijual.
-- Stok paket dan barang berbahan baku yang tampil = jumlah yang masih bisa dibuat dari isi yang paling sedikit.
+- **Bahan baku** adalah sakelar di isian barang. Barangnya tidak tampil di kasir dan hanya dipakai di paket atau resep. Takarannya boleh pecahan sampai tiga angka, misalnya 0,018 Kg.
+- **Catat nomor seri** juga sakelar di isian barang ([aturannya](#nomor-seri-dan-garansi)).
+- Stok paket atau resep yang tampil = jumlah yang masih bisa dibuat dari isi yang paling sedikit.
 - Nama dan kode tidak boleh sama dengan barang lain. Kode hanya berisi huruf, angka, dan strip, paling panjang 20. Kode bisa dibuat sendiri oleh aplikasi.
 - Isi paket dan bahan baku tidak bisa dihapus sebelum dikeluarkan dari barang yang memakainya.
 - Barang yang dihapus hilang dari daftar, tetapi nota dan laporan lamanya tetap ada.
@@ -45,6 +45,14 @@ Tanda **[?]** berarti menunggu jawaban pemilik. Jangan membuat bagian itu sebelu
 
 Peringatan harga di atas hanya untuk menyimpan barang. Saat jualan, [batas harga modal](#batas-harga-modal) tetap berlaku.
 
+### Nomor seri dan garansi
+
+- Nomor bisa diisi saat barang datang atau menyusul, beberapa sekaligus, paling banyak sejumlah stoknya. Satu nomor hanya untuk satu barang.
+- Saat bayar, kasir memilih nomornya, atau **Isi nanti**. Nomor yang kosong tidak menghalangi jualan.
+- Nomor tercetak di struk. Nomor yang terjual tidak bisa dipilih lagi.
+- Nomor kembali ke toko kalau notanya dibatalkan atau barang itu diretur semuanya. Untuk retur sebagian, kasir memilih nomor yang kembali.
+- **Garansi** diisi dalam bulan dan dihitung dari tanggal nota. Kalau tanggalnya tidak ada di bulan terakhir, dipakai hari terakhir bulan itu: 31 Agustus ditambah 6 bulan menjadi 28 Februari. Garansi diperiksa dengan mencari nomornya.
+
 ### Memecah satuan
 
 Dipakai saat stok barang dihitung per Kotak, lalu mau dijual per Strip. Bisa untuk Barang biasa dan Multi satuan, dan hasilnya selalu Multi satuan. Barangnya tetap sama, tidak dibuat barang baru.
@@ -64,6 +72,7 @@ Pemilik mengisi nama satuan kecil, isinya (bilangan bulat, minimal 2), dan harga
 
 - **Satuan lama** menjadi satuan besar dengan harga dan kode yang sama. Isi satuan besar lain dikali isi: Dus isi 10 Kotak menjadi isi 100 Strip.
 - **Semua jumlah dikali isi:** stok semua toko termasuk yang minus, batas minimum, kiriman antar toko, hitungan stok opname yang belum disimpan, isi paket, resep, dan syarat promosi.
+- **Sisa kiriman per tanggal kedaluwarsa** juga dikali isi.
 - **Lapisan modal** dipecah tanpa mengubah nilainya. Sisa pembagian disebar: 12 Kotak × Rp 41.005 menjadi 60 Strip × Rp 4.100 dan 60 Strip × Rp 4.101. Dengan metode harga terakhir, nilainya bisa bergeser sedikit karena pembulatan.
 - **Harga beli banyak, harga tipe pelanggan, diskon rupiah, dan poin per barang** dibagi isi, lalu ditampilkan untuk diperiksa. Harga beli banyak sesudahnya hanya berlaku untuk pembelian per satuan kecil, karena satuan besar memakai harganya sendiri.
 
@@ -195,6 +204,9 @@ Selain nomor yang tidak pernah kembar ([MODEL-DATA.md](MODEL-DATA.md#aturan-umum
 
 - Wajib memilih pelanggan. Uang muka harus kurang dari total. Jatuh tempo boleh kosong.
 - Tidak bisa memakai cara bayar ber-MDR, dan tidak memberi poin.
+- **Batas kasbon** per pelanggan boleh kosong. Kalau sisa kasbon ditambah kasbon baru melewati batas, aplikasi meminta PIN pemilik dan mencatatnya. Cara bayar lain tetap bisa dipakai.
+- Toko bisa menyalakan PIN untuk kasbon baru selama kasbon lama pelanggan itu lewat jatuh tempo. Bawaannya mati.
+- **Tempo** bawaan per pelanggan: tanpa batas, 7, 14, atau 30 hari.
 - Uang yang masuk menutup biaya lain dulu, lalu barangnya.
 - Pembayaran dari semua nota sekaligus melunasi yang paling dulu jatuh tempo. Satu nota juga bisa dipilih langsung.
 - Pelanggan di nota tidak bisa diganti setelah ada pembayaran.
@@ -208,6 +220,24 @@ Selain nomor yang tidak pernah kembar ([MODEL-DATA.md](MODEL-DATA.md#aturan-umum
 - **Pisah nota:** pilih barang dan jumlah yang dibayar, sisanya tetap menjadi pesanan. Satuan besar diubah ke satuan terkecil. Diskon baris, diskon nota, layanan, dan biaya dikosongkan, dan pajak kembali ke bawaan.
 - **Gabung pesanan:** barang yang sama dijumlahkan. Diskon, layanan, pajak, biaya, harga sementara, dan catatan barang itu kembali ke bawaan. Aplikasi meminta persetujuan dulu.
 - Staf bisa diberi izin terpisah untuk membuat, mengubah, menghapus, dan membayar pesanan.
+
+## Pesanan pelanggan
+
+Untuk barang yang dipesan sekarang dan diambil nanti. Berbeda dari pesanan tertahan, pesanan ini punya tanggal ambil dan boleh memakai uang muka. Bisa dinyalakan di Fitur Toko.
+
+- Isinya: nama pemesan, tanggal diambil, dan uang muka yang boleh kosong. Uang muka tidak boleh melebihi total.
+- **Stok baru berkurang saat diambil.** Selama menunggu, barang menampilkan jumlah yang sudah dipesan dan yang bebas dijual. Menjual barang yang sudah dipesan hanya diberi peringatan.
+- **Uang muka** masuk uang tunai, laci, atau bank, tetapi belum masuk omzet dan untung.
+- **Saat diambil**, nota dibuat dan uang muka menjadi salah satu cara bayarnya. Uang muka tidak dihitung masuk laci dua kali, dan tidak kena MDR lagi.
+- Kalau total saat diambil lebih kecil daripada uang muka, kelebihannya dikembalikan dan dicatat.
+- **Kalau batal**, uang muka dikembalikan, atau dicatat sebagai pemasukan lain. Barangnya bebas dijual lagi.
+
+## Surat jalan dan faktur
+
+- Surat jalan dibuat dari nota yang sudah selesai, jadi tidak mengubah stok atau uang.
+- Satu nota boleh dikirim beberapa kali. Jumlah semua kiriman tidak boleh melebihi isi nota, tanpa menghitung kiriman yang batal.
+- Status: Disiapkan → Di jalan → Diterima, atau Batal. Nama penerima dan catatannya disimpan.
+- Faktur adalah bentuk cetak lain dari nota: ada alamat pelanggan, jatuh tempo, sisa tagihan, dan jumlah dengan huruf.
 
 ## Struk
 
@@ -227,8 +257,9 @@ Selain nomor yang tidak pernah kembar ([MODEL-DATA.md](MODEL-DATA.md#aturan-umum
 PIN terdiri dari 4 sampai 6 angka. Diminta saat staf:
 
 - membatalkan nota atau meretur barang
-- memberi potongan lebih dari 10%, termasuk kalau harga diturunkan langsung
+- memberi potongan melebihi batas staf itu, termasuk kalau harga diturunkan langsung. Batasnya diatur per staf, bawaannya 10%
 - menjual di bawah modal
+- memberi kasbon melewati batas pelanggan
 - membatalkan catatan keuangan
 - memperbaiki jam absen
 - menghapus semua data di perangkat
@@ -278,6 +309,26 @@ Kode hanya ditampilkan sekali, hanya bisa dipakai sekali, dan diganti kode baru 
 - **Stok opname:** isi hitungan fisik, lihat selisih dan nilainya, lalu simpan. Hanya barang yang berbeda yang disesuaikan. Penjualan yang terjadi selama menghitung tidak boleh hilang dari hasilnya.
 - **Stok hampir habis:** stok di bawah batas minimum barang.
 - **Impor Excel:** tampilkan hasilnya dulu. Kode yang sudah ada diperbarui, tetapi stoknya tidak berubah.
+
+### Kedaluwarsa
+
+- Dinyalakan per barang. Tanggal dan nomor batch dicatat setiap barang datang. Tanggal boleh kosong dan diisi nanti, dan cukup bulan dan tahun: 03/2027 berarti 31 Maret 2027.
+- **Barang keluar** menghabiskan stok yang belum bertanggal dulu, lalu kiriman yang paling dekat tanggalnya. Kiriman yang sudah lewat dihitung paling akhir.
+- Ini hanya menentukan kiriman mana yang berkurang. **Modal tetap mengikuti metode modal toko.**
+- Barang yang diretur kembali ke kiriman asalnya.
+- Barang yang hampir atau sudah lewat hanya diberi peringatan di kasir. Penjualan tetap boleh diteruskan.
+- Dari halaman Kedaluwarsa, barang bisa dikeluarkan dari stok, diretur ke supplier, atau dibuatkan promosi.
+
+### Daftar belanja
+
+- Berisi barang yang stoknya menyentuh batas minimum atau hampir habis menurut penjualannya, dikelompokkan per supplier. Jumlah sarannya bisa diganti. Barang titipan tidak ikut.
+- Pesanan ke supplier belum mengubah stok atau hutang. Saat barangnya datang, isinya masuk ke pembelian untuk diperiksa dulu.
+
+### Barang titipan
+
+- Barang milik orang lain yang dijual di toko. Harga belinya adalah bagian penitip.
+- **Yang harus dibayar** = bagian penitip dari barang yang laku, dikurangi retur dan yang sudah dibayar. Barang yang tidak laku dikembalikan tanpa hutang.
+- Pembayaran ke penitip tidak dicatat sebagai biaya toko, karena sudah dihitung sebagai harga beli. Pembayaran dari laci mengurangi isi laci.
 
 ### Umur stok
 
@@ -370,7 +421,9 @@ Makin besar nilainya, makin lama barang mengendap.
 ### Promosi
 
 - **Syarat:** belanja minimal, ditambah paling banyak dua syarat barang atau kategori dengan jumlah minimum. Dua syarat dihubungkan dengan **dan** atau **atau**.
-- **Waktu:** tanggal mulai dan selesai, hari tertentu, dan jam tertentu.
+- **Pelanggan:** semua, atau satu tipe pelanggan.
+- **Waktu:** tanggal mulai dan selesai, hari tertentu, dan jam tertentu. Jam mulai ikut berlaku, jam selesai tidak: 15.00 sampai 18.00 berakhir tepat pukul 18.00. Jam boleh melewati tengah malam.
+- Belanja minimal, syarat barang, pelanggan, dan waktu harus terpenuhi semua.
 - **Hadiah:** barang dengan jumlah dan harga khusus (boleh Rp 0), atau diskon persen atau rupiah. Diskon mengenai barang syaratnya. Kalau syaratnya hanya belanja minimal, diskonnya menjadi diskon nota.
 - Belanja minimal dihitung dari subtotal setelah diskon baris, termasuk tambahan.
 - Barang bernomor seri dan varian tidak ikut promosi barang.
@@ -390,7 +443,7 @@ Makin besar nilainya, makin lama barang mengendap.
 
 ### Komisi
 
-- Satu nota diberikan ke satu staf yang dipilih kasir.
+- Satu nota diberikan ke satu staf yang melayani, dipilih kasir di layar bayar. Kalau tidak dipilih, komisinya untuk pembuat nota.
 - Persen dari subtotal, sebelum atau sesudah diskon nota, atau rupiah tetap per nota.
 - Mengurangi untung bersih. Mengubah isi nota sebelum dibayar mengosongkan pilihan komisi.
 
@@ -430,19 +483,19 @@ Hanya pemilik yang menyelesaikannya. Staf bisa membuka daftar ini dengan PIN pem
 
 ## Hak akses
 
-Izin utama membuka halaman. Izin rinci mengatur tindakan di dalamnya.
+Ada 21 izin utama. Izin utama membuka halaman. Izin rinci mengatur tindakan di dalamnya.
 
 | Kelompok | Izin utama | Izin rinci |
 |---|---|---|
 | Kasir | Jualan | Ganti pajak, tukar poin, komisi, tambah biaya, tambah barang di luar daftar, wajib pilih pelanggan, tipe harga terkunci ke tipe pelanggan |
-| | Beri diskon, Ubah harga saat jualan, Batalkan nota, Terima kasbon | Jual di bawah modal, ubah pembayaran kasbon |
+| | Beri diskon, Ubah harga saat jualan, Batalkan nota, Retur barang, Terima kasbon | Batas diskon tanpa PIN, jual di bawah modal, ubah pembayaran kasbon |
 | Pesanan | (ikut Jualan) | Buat, ubah, hapus, dan bayar pesanan |
-| Barang | Lihat stok, Ubah stok, Tambah dan ubah barang, Hapus barang | |
-| Pembelian | Pembelian | Ubah, hapus, dan teruskan draf; retur pembelian |
+| Barang | Lihat stok, Ubah stok, Stok opname, Tambah dan ubah barang, Hapus barang | |
+| Pembelian | Pembelian, Bayar hutang | Ubah, hapus, dan teruskan draf; retur pembelian |
 | Pelanggan | (ikut Jualan) | Lihat, tambah, dan ubah poin |
 | Laporan | Lihat laporan, Lihat harga beli dan laba, Unduh laporan | Lihat omzet, lihat jumlah nota, batas waktu laporan (hari ini, bulan ini, tahun ini, semua), hanya nota sendiri, bagikan laporan |
 | Keuangan | Keuangan, Batalkan catatan keuangan | |
-| Pengaturan | Ubah pengaturan toko, Atur printer dan struk | |
+| Pengaturan | Promosi dan poin (termasuk diskon dan komisi), Ubah pengaturan toko, Atur printer dan struk | |
 
 - **Hanya pemilik:** staf dan hak akses, metode modal, memecah satuan, dan plugin.
 - Tanpa izin **Lihat harga beli dan laba**, modal dan untung tidak tampil di mana pun, kecuali di Pembelian.

@@ -55,6 +55,16 @@
 | 26 Des 2026 | Nama paket aplikasi Android adalah `com.kasirio.kasir`. Tidak bisa diganti setelah terbit di Play Store. |
 | 26 Des 2026 | Halaman staf sederhana (nama, peran, PIN) dibuat di tahap 1, supaya ganti kasir bisa dipakai. Hak akses rinci tetap di tahap 5. |
 | 26 Des 2026 | Salinan prototipe versi 2, termasuk layar awal, disimpan di samping versi 1 ([prototipe](../prototipe/README.md)). |
+| 26 Des 2026 | Gambar kebutuhan toko kelontong, grosir, dan apotek disetujui, beserta nomor seri, pesanan pelanggan, bahan baku, dan izin yang lebih rinci. Disimpan di prototipe versi 9 ([PETA-LAYAR.md](PETA-LAYAR.md#kebutuhan-khusus-toko)). |
+| 26 Des 2026 | Tanggal kedaluwarsa dicatat per kiriman, dan kiriman yang paling dekat tanggalnya dihitung keluar lebih dulu ([aturannya](ATURAN-BISNIS.md#kedaluwarsa)). |
+| 26 Des 2026 | Nomor seri dan bahan baku adalah sakelar di isian barang, bukan pilihan Jenis barang. |
+| 26 Des 2026 | Nomor seri ditanyakan saat bayar dan boleh diisi nanti. |
+| 26 Des 2026 | Barang pesanan pelanggan mengurangi stok saat diambil, bukan saat dipesan. Uang mukanya belum dihitung sebagai untung sampai barangnya diambil ([aturannya](ATURAN-BISNIS.md#pesanan-pelanggan)). |
+| 26 Des 2026 | Promosi bisa dibatasi jumlah beli, tipe pelanggan, hari, dan jam. Semuanya harus terpenuhi. |
+| 26 Des 2026 | Komisi masuk ke staf yang melayani. Kalau tidak dipilih, masuk ke pembuat nota. |
+| 26 Des 2026 | Izin utama menjadi 21. Batas diskon tanpa PIN bisa diatur untuk setiap staf, bawaannya 10%. |
+| 26 Des 2026 | Barang titipan dibayar hanya untuk yang laku, dan pembayarannya bukan biaya toko. |
+| 26 Des 2026 | Kasbon yang melewati batas pelanggan meminta PIN pemilik. |
 
 Urutan acuan kalau berbeda: aturan utama di [PRODUK.md](PRODUK.md#aturan-utama), lalu [ATURAN-BISNIS.md](ATURAN-BISNIS.md), lalu prototipe. Bagian yang masih usulan di [ARSITEKTUR.md](ARSITEKTUR.md) dan isi [RENCANA.md](RENCANA.md) menunggu persetujuan pemilik.
 
@@ -75,7 +85,10 @@ Hitungan di prototipe perlu disesuaikan dengan tabel ini.
 | Jual di bawah modal | Pengaman bawaan mati | Pengaman bawaan menyala untuk staf |
 | Poin dari belanja | Satu poin per kelipatan | Jumlah poin bisa diatur, ditambah poin per barang |
 | Komisi | Dari omzet, untung, atau rupiah | Dari subtotal sebelum atau sesudah diskon, atau rupiah |
-| Jenis barang | Barang biasa, multi satuan, varian, paket, jasa | Ditambah nomor seri, bahan baku, dan tambahan berstok |
+| Jenis barang | Barang biasa, multi satuan, varian, paket, jasa | Ditambah tambahan berstok |
+| Syarat promosi | Satu sasaran, semua syarat harus terpenuhi | Boleh dua syarat barang yang dihubungkan dengan **dan** atau **atau**. Syarat lainnya tetap harus terpenuhi semua |
+| Gabung pesanan | Barang yang pengaturannya berbeda tetap terpisah | Barang yang sama dijumlahkan, dan pengaturannya kembali ke bawaan |
+| MDR | Hanya persen | Persen ditambah rupiah tetap |
 
 ## Tidak diikuti dari aplikasi acuan
 
@@ -90,11 +103,15 @@ Bagian ini melanggar aturan utama, jadi tidak dibangun:
 - pesanan berisi tambahan yang tidak bisa dipisah
 - cicilan dan retur yang ditolak karena nota lebih tua dari 5 tahun
 
-## Perlu dijawab sebelum tahap 3
+## Perlu dijawab sebelum tahap 4
 
 | Pertanyaan | Saran |
 |---|---|
-| Tanggal kedaluwarsa dicatat per barang datang? Di prototipe baru menjadi alasan stok berkurang dan retur | Ya, kalau toko obat menjadi pemakai pertama |
+| Barang titipan dan uang muka pesanan ikut menghitung Nilai stok dan Modal toko? | Stok titipan tidak ikut, karena bukan milik toko. Uang muka yang barangnya belum diambil dan uang penitip yang belum dibayar mengurangi Modal toko |
+
+## Perlu diperiksa apoteker
+
+Alur resep, etiket, racikan, dan rekap psikotropika serta narkotika sudah digambar, tetapi **belum diperiksa apoteker**. Bagian ini tidak dibuat sebelum diperiksa. Rekapnya hanya membantu mengisi laporan dan bukan format resmi pemerintah.
 
 ## Perlu dijawab sebelum tahap 5
 
@@ -119,17 +136,11 @@ Bagian ini melanggar aturan utama, jadi tidak dibangun:
 
 Layar ini perlu digambar sebelum dibuat:
 
-- memilih satuan di Ubah stok aplikasi Kasir. Gambarnya masih memakai satuan terkecil
-- membuat varian, paket, dan jasa dari Back Office. Gambarnya baru Barang biasa dan Multi satuan
-- pilihan nomor seri dan bahan baku di isian Jenis barang
-- barang bernomor seri: isi nomor, pilih nomor di kasir, retur
-- barang berbahan baku: resep dan perkiraan modal
+- membuat jasa dari Back Office
+- memilih nomor seri yang kembali saat retur sebagian
 - metode modal dan lapisan stok per barang
-- mode stok pesanan: stok fisik atau stok dipesan
-- MDR per cara bayar, dan laporan MDR
-- gabung pesanan
-- syarat promosi ganda, hari, dan jam
+- pilihan mode stok pesanan: stok fisik atau stok dipesan
+- dua syarat barang dalam satu promosi, dan syarat promosi di Back Office
 - poin per barang dan ukuran penukaran poin
-- pilihan staf penerima komisi di layar bayar
 - mulai ulang nomor urut struk
-- izin rinci di Hak Akses
+- izin rinci di dalam izin utama, misalnya ganti pajak atau batas waktu laporan
