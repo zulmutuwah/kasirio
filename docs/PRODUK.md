@@ -71,6 +71,7 @@ Dasbor, Transaksi, Barang, Stok, Pelanggan, Keuangan, Laporan, Cabang, Toko onli
 
 ## Tidak dibangun
 
+- Kasir versi browser, untuk saat ini. Browser hanya untuk Back Office.
 - Mode wajib internet, wajib shift, atau wajib absen sebelum jualan.
 - Langganan, koin, atau fitur yang dikunci berbayar.
 - Iklan, misi berhadiah, dan survei di dalam aplikasi.

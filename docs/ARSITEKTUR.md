@@ -92,4 +92,4 @@ Tabel ini perkiraan awal dan harus diuji di perangkat sungguhan. Tombol yang tid
 | `kasirio.com` | Halaman pengenalan dan tautan unduh |
 | `app.kasirio.com/admin` | Back Office |
 
-Prototipe juga menampilkan `app.kasirio.com/pos` untuk Kasir di browser. Alamat itu hanya dipakai kalau Kasir versi browser jadi dibuat ([KEPUTUSAN.md](KEPUTUSAN.md)). Alamat toko online untuk pembeli belum ditentukan.
+Browser hanya melayani Back Office. Prototipe masih menampilkan `app.kasirio.com/pos` untuk Kasir di browser, tetapi alamat itu tidak dipakai. Alamat toko online untuk pembeli belum ditentukan.

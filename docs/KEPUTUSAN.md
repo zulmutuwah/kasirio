@@ -8,6 +8,7 @@
 | 26 Des 2026 | Prototipe menjadi acuan utama. Semua dokumen lama diganti. |
 | 26 Des 2026 | Proyek baru memakai folder dan repo baru dengan riwayat bersih. |
 | 26 Des 2026 | Aplikasi Kasir dibangun dengan Flutter. Back Office dan server tetap terpisah, jadi hitungan ditulis dan diuji dua kali. |
+| 26 Des 2026 | Browser hanya melayani Back Office. Untuk saat ini tidak ada Kasir versi browser. |
 | 26 Des 2026 | Membuat akun ditawarkan di awal, tetapi boleh dilewati dengan "Nanti saja". |
 | 26 Des 2026 | Pemilik masuk dengan email dan kata sandi. |
 
@@ -17,7 +18,7 @@ Isi [PRODUK.md](PRODUK.md) dan [ATURAN-BISNIS.md](ATURAN-BISNIS.md) mengikuti pr
 
 | Pertanyaan | Saran |
 |---|---|
-| Kasir dibuat untuk perangkat apa dulu? Flutter bisa untuk Android, Windows, iPhone, dan browser, tetapi tiap tambahan perlu diuji sendiri | Android dulu, lalu Windows |
+| Kasir dibuat untuk perangkat apa dulu? Flutter bisa untuk Android, Windows, dan iPhone, tetapi tiap tambahan perlu diuji sendiri | Android dulu, lalu Windows |
 | Bagaimana kalau pemilik lupa PIN dan belum punya akun? Di prototipe, PIN dibuat ulang dengan masuk ke akun | Beri kode pemulihan saat PIN dibuat, untuk disimpan pemilik |
 
 ## Perlu dijawab sebelum tahap 3
