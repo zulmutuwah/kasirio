@@ -4,20 +4,22 @@ Salinan dari kanvas "Desain ulang Kasirio". Ini acuan tampilan dan alur. Hitunga
 
 | Versi | Diambil | Tempat | Isi |
 |---|---|---|---|
-| **4, berlaku** | 26 Des 2026, setelah layar tambah barang disetujui | [`versi-4/`](versi-4), lalu `versi-3/` dan `versi-2/` | 12 papan baru, 6 berkas utama yang berubah, dan `canvas.json` terbaru |
+| **5, berlaku** | 26 Des 2026, setelah multi satuan di Back Office disetujui | [`versi-5/`](versi-5), lalu `versi-4/`, `versi-3/`, dan `versi-2/` | 2 berkas utama Back Office dan 2 papan yang berubah, dan `canvas.json` terbaru |
+| 4 | 26 Des 2026, setelah layar tambah barang disetujui | [`versi-4/`](versi-4) | 12 papan baru, 6 berkas utama yang berubah, dan `canvas.json` |
 | 3 | 26 Des 2026, setelah layar gangguan disetujui | [`versi-3/`](versi-3) | Tambahan 42 papan dan `canvas.json` |
 | 2 | 26 Des 2026, setelah layar awal disetujui | [`versi-2/`](versi-2) | Seluruh kanvas saat itu: 456 papan dan `canvas.json` |
 | 1 | 26 Des 2026 | folder ini | Empat berkas utama dan `canvas.json` |
 
-Versi 3 dan 4 hanya menyimpan berkas yang baru atau berubah. Untuk mencari sebuah berkas, lihat `versi-4` dulu, lalu `versi-3`, lalu `versi-2`. Yang pertama ditemukan adalah yang berlaku, termasuk untuk `canvas.json`.
+Versi 3 sampai 5 hanya menyimpan berkas yang baru atau berubah. Untuk mencari sebuah berkas, mulai dari `versi-5`, lalu `versi-4`, `versi-3`, dan `versi-2`. Yang pertama ditemukan adalah yang berlaku, termasuk untuk `canvas.json`.
 
+- **Baru di versi 5:** multi satuan di form barang Back Office, papan `BOPForm` dan `BOHForm`. Daftar barang dan stok menampilkan rincian per satuan. Aplikasi Kasir tidak berubah.
 - **Baru di versi 4:** layar tambah barang dan multi satuan, 6 untuk HP dan 6 untuk komputer. Isian dengan banyak pilihan memakai dropdown di aplikasi Kasir, layar awal, dan Back Office.
 - **Baru di versi 3:** layar gangguan, 21 untuk HP dan 21 untuk layar lebar.
 - **Baru di versi 2:** layar awal, 37 untuk HP dan 37 untuk layar lebar.
 
 ## Berkas utama
 
-Delapan berkas memuat seluruh alur. Enam yang pertama ada di `versi-4`, dan dua yang terakhir di `versi-3`:
+Delapan berkas memuat seluruh alur. Back Office ada di `versi-5`, aplikasi Kasir dan layar awal di `versi-4`, dan layar gangguan di `versi-3`:
 
 | Berkas | Isi |
 |---|---|
