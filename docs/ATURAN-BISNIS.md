@@ -119,7 +119,7 @@ Toko memilih satu metode. Metode bisa berbeda antar toko, tetapi hanya pemilik y
 - Stok yang belum punya lapisan memakai harga beli di data barang.
 - Barang tambahan dan barang tanpa hitungan stok selalu memakai harga beli di data barang.
 - Mengganti metode hanya berlaku untuk nota berikutnya.
-- Metode awal toko baru: **[?]**.
+- Metode awal toko baru: **rata-rata**.
 
 Dengan metode selain harga terakhir, harga beli hanya berubah lewat pembelian atau Manajemen Stok, bukan lewat ubah barang.
 
@@ -197,7 +197,7 @@ Kode pemulihan hanya ditampilkan sekali, hanya bisa dipakai sekali, dan diganti 
 
 - Alasan perubahan: stok awal, terjual, pembelian, retur, retur ke supplier, barang datang, rusak, kedaluwarsa, hilang, dipakai sendiri, koreksi, stok opname, dikirim, diterima.
 - **Barang datang** lewat Manajemen Stok wajib mengisi harga beli, karena membuat lapisan baru.
-- **Stok kurang saat jualan:** kasir melihat sisa stok dan peringatan. Boleh atau tidaknya diteruskan: **[?]**. Barang yang diperiksa termasuk isi paket, bahan baku, dan tambahan.
+- **Stok kurang saat jualan:** kasir melihat sisa stok dan peringatan. Penjualan tetap boleh diteruskan, dan stoknya menjadi minus. Modal untuk jumlah yang minus memakai harga beli di data barang. Barang yang diperiksa termasuk isi paket, bahan baku, dan tambahan.
 - **Stok opname:** isi hitungan fisik, lihat selisih dan nilainya, lalu simpan. Hanya barang yang berbeda yang disesuaikan. Penjualan yang terjadi selama menghitung tidak boleh hilang dari hasilnya.
 - **Stok hampir habis:** stok di bawah batas minimum barang.
 - **Impor Excel:** tampilkan hasilnya dulu. Kode yang sudah ada diperbarui, tetapi stoknya tidak berubah.

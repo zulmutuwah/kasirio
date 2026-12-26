@@ -14,6 +14,8 @@
 | 26 Des 2026 | Aplikasi Kasir dibuat untuk Android dulu, lalu Windows. iPhone belum dijadwalkan. |
 | 26 Des 2026 | Aplikasi memberi kode pemulihan saat PIN pemilik dibuat, supaya toko tanpa akun tetap bisa membuat ulang PIN. |
 | 26 Des 2026 | Logika, menu, dan alur mengikuti aplikasi acuan yang ditetapkan pemilik. Prototipe tetap menjadi acuan tampilan dan bahasa. |
+| 26 Des 2026 | Stok kurang saat jualan hanya diberi peringatan. Penjualan tetap boleh diteruskan. |
+| 26 Des 2026 | Metode modal awal untuk toko baru adalah rata-rata. Pemilik toko bisa menggantinya. |
 
 Urutan acuan kalau berbeda: aturan utama di [PRODUK.md](PRODUK.md#aturan-utama), lalu [ATURAN-BISNIS.md](ATURAN-BISNIS.md), lalu prototipe. Bagian yang masih usulan di [ARSITEKTUR.md](ARSITEKTUR.md) dan isi [RENCANA.md](RENCANA.md) menunggu persetujuan pemilik.
 
@@ -45,15 +47,9 @@ Bagian ini melanggar aturan utama, jadi tidak dibangun:
 - shift dan absensi yang tidak bisa dipakai tanpa internet
 - fitur berbayar, koin, iklan, misi, survei, dan pembiayaan
 - layanan dan pembulatan dikembalikan utuh pada retur sebagian
+- menolak penjualan karena catatan stok kurang
 - pesanan berisi tambahan yang tidak bisa dipisah
 - cicilan dan retur yang ditolak karena nota lebih tua dari 5 tahun
-
-## Perlu dijawab sebelum tahap 2
-
-| Pertanyaan | Saran |
-|---|---|
-| Stok kurang saat jualan: ditolak, atau boleh diteruskan dengan peringatan? Aplikasi acuan menolak. Prototipe membolehkan, dan stoknya menjadi minus | Boleh dengan peringatan, karena catatan stok sering terlambat dari barang di rak |
-| Metode modal awal untuk toko baru? | Rata-rata, supaya untung dan nilai stok tidak meloncat saat harga beli naik |
 
 ## Perlu dijawab sebelum tahap 3
 
