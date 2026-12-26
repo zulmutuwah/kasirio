@@ -32,12 +32,15 @@ Disetujui 26 Desember 2026. Setiap berkas `LAH` (HP) punya pasangan `LAP` (layar
 | Kembalikan dari cadangan | `LAHPulih`, `LAHPulihSalah`, `LAHPulihIsi` | Pilih file dan periksa isinya | 2 |
 | Hubungkan ke akun | `LAHData`, `LAHTerhubung`, `LAHKonfirmasi` | Hubungkan toko, dan konfirmasi email | 5 |
 
+Sebelum ada akun di tahap 5, layar Lupa PIN hanya menampilkan cara dengan kode pemulihan.
+
 Rincian di gambar yang belum ditanyakan khusus ke pemilik:
 
 - Kata sandi minimal 8 huruf atau angka.
 - PIN yang mudah ditebak hanya diberi peringatan.
 - Staf tanpa PIN langsung masuk. Kalau staf lupa PIN, pemilik membuatkan yang baru.
 - Perangkat baru mengambil nota 30 hari terakhir.
+- Sisa kesempatan baru disebut setelah 3 kali salah.
 - Panduan "Langkah pertama" berisi 4 langkah dan bisa dibuka lagi dari menu.
 
 ## Layar gangguan

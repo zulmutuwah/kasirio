@@ -19,6 +19,7 @@ part 'data_kasirio.g.dart';
     TabelPerangkat,
     TabelPerangkatIni,
     TabelStaf,
+    TabelPercobaanPin,
     TabelAktivitas,
     TabelPengaturan,
   ],

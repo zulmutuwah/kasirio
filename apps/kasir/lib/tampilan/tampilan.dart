@@ -3,9 +3,11 @@ library;
 
 export 'dialog.dart';
 export 'isian.dart';
+export 'isian_dropdown.dart';
 export 'kartu.dart';
 export 'pesan.dart';
 export 'pilihan.dart';
+export 'satu_tugas.dart';
 export 'tema.dart';
 export 'tombol.dart';
 export 'tombol_pin.dart';

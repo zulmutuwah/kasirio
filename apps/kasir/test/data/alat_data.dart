@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kasir/data/data_kasirio.dart';
+import 'package:kasir/data/hash_pin.dart';
 import 'package:kasir/data/simpanan/simpanan_toko.dart';
 import 'package:kasir/data/simpanan/umum.dart';
 import 'package:kasir/data/tabel/staf.dart';
@@ -14,8 +15,8 @@ class TokoUji {
   final Tempat tempat;
   final Pelaku pemilik;
 
-  static Future<TokoUji> buat() async {
-    final data = dataUji();
+  static Future<TokoUji> buat([DateTime Function()? jam]) async {
+    final data = dataUji(null, jam);
     final tempat = await SimpananToko(data).buat(nama: 'Toko Kenanga');
     final pemilik = await data.select(data.tabelStaf).getSingle();
     return TokoUji._(data, tempat, Pelaku(pemilik.id));
@@ -36,11 +37,23 @@ class TokoUji {
   }
 }
 
-DataKasirio dataUji([QueryExecutor? tempat]) {
+/// Bukan hash sungguhan, supaya test cepat dan isinya mudah diperiksa.
+class HashUji implements HashPin {
+  const HashUji();
+
+  @override
+  Future<String> buat(String rahasia) async => 'uji:$rahasia';
+
+  @override
+  Future<bool> cocok(String rahasia, String hash) async =>
+      hash == 'uji:$rahasia';
+}
+
+DataKasirio dataUji([QueryExecutor? tempat, DateTime Function()? jamUji]) {
   var jam = DateTime.utc(2026, 12, 26, 8);
   final data = DataKasirio(
     tempat ?? NativeDatabase.memory(),
-    jam: () => jam = jam.add(const Duration(seconds: 1)),
+    jam: jamUji ?? () => jam = jam.add(const Duration(seconds: 1)),
   );
   addTearDown(data.close);
   return data;

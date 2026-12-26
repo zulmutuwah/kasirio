@@ -62,7 +62,12 @@ class SimpananToko {
   )..where((t) => t.id.equals(tokoId))).watchSingleOrNull();
 
   /// Membuat usaha, toko, perangkat ini, dan pemiliknya sekaligus.
-  Future<Tempat> buat({required String nama, JenisUsaha? jenis}) {
+  Future<Tempat> buat({
+    required String nama,
+    JenisUsaha? jenis,
+    String? telepon,
+    String? alamat,
+  }) {
     final namaToko = wajibDiisi(nama, 'Isi nama toko dulu.');
     return _data.transaction(() async {
       if (await tempat() != null) {
@@ -94,6 +99,8 @@ class SimpananToko {
               id: baru.tokoId,
               usahaId: baru.usahaId,
               nama: namaToko,
+              telepon: Value(bolehKosong(telepon)),
+              alamat: Value(bolehKosong(alamat)),
               dibuatPada: waktu,
               diubahPada: waktu,
             ),

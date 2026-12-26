@@ -40,6 +40,26 @@ class TabelStaf extends Table with KolomUmum {
   )();
 }
 
+/// Berapa kali salah mengisi PIN atau kode pemulihan. Disimpan, supaya menutup
+/// aplikasi tidak menghapus hitungannya.
+///
+/// Hanya untuk perangkat ini: tidak dikirim ke server dan tidak ikut cadangan.
+@DataClassName('PercobaanPin')
+class TabelPercobaanPin extends Table {
+  @override
+  String get tableName => 'percobaan_pin';
+
+  late final stafId = text().references(TabelStaf, #id)();
+  late final salah = integer()();
+  late final tungguSampai = integer().map(const PengubahWaktu()).nullable()();
+
+  @override
+  Set<Column> get primaryKey => {stafId};
+
+  @override
+  bool get isStrict => true;
+}
+
 /// Catatan siapa melakukan apa. Hanya ditambah, dijaga di `aturan.drift`.
 @DataClassName('Aktivitas')
 @TableIndex(name: 'aktivitas_waktu', columns: {#usahaId, #dibuatPada})

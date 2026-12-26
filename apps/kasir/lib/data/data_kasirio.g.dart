@@ -2985,6 +2985,286 @@ class TabelAktivitasCompanion extends UpdateCompanion<Aktivitas> {
   }
 }
 
+class $TabelPercobaanPinTable extends TabelPercobaanPin
+    with TableInfo<$TabelPercobaanPinTable, PercobaanPin> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TabelPercobaanPinTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _stafIdMeta = const VerificationMeta('stafId');
+  @override
+  late final GeneratedColumn<String> stafId = GeneratedColumn<String>(
+    'staf_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES staf (id)',
+    ),
+  );
+  static const VerificationMeta _salahMeta = const VerificationMeta('salah');
+  @override
+  late final GeneratedColumn<int> salah = GeneratedColumn<int>(
+    'salah',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime?, int> tungguSampai =
+      GeneratedColumn<int>(
+        'tunggu_sampai',
+        aliasedName,
+        true,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+      ).withConverter<DateTime?>(
+        $TabelPercobaanPinTable.$convertertungguSampain,
+      );
+  @override
+  List<GeneratedColumn> get $columns => [stafId, salah, tungguSampai];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'percobaan_pin';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PercobaanPin> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('staf_id')) {
+      context.handle(
+        _stafIdMeta,
+        stafId.isAcceptableOrUnknown(data['staf_id']!, _stafIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stafIdMeta);
+    }
+    if (data.containsKey('salah')) {
+      context.handle(
+        _salahMeta,
+        salah.isAcceptableOrUnknown(data['salah']!, _salahMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_salahMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {stafId};
+  @override
+  PercobaanPin map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PercobaanPin(
+      stafId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}staf_id'],
+      )!,
+      salah: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}salah'],
+      )!,
+      tungguSampai: $TabelPercobaanPinTable.$convertertungguSampain.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}tunggu_sampai'],
+        ),
+      ),
+    );
+  }
+
+  @override
+  $TabelPercobaanPinTable createAlias(String alias) {
+    return $TabelPercobaanPinTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, int> $convertertungguSampai =
+      const PengubahWaktu();
+  static TypeConverter<DateTime?, int?> $convertertungguSampain =
+      NullAwareTypeConverter.wrap($convertertungguSampai);
+  @override
+  bool get isStrict => true;
+}
+
+class PercobaanPin extends DataClass implements Insertable<PercobaanPin> {
+  final String stafId;
+  final int salah;
+  final DateTime? tungguSampai;
+  const PercobaanPin({
+    required this.stafId,
+    required this.salah,
+    this.tungguSampai,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['staf_id'] = Variable<String>(stafId);
+    map['salah'] = Variable<int>(salah);
+    if (!nullToAbsent || tungguSampai != null) {
+      map['tunggu_sampai'] = Variable<int>(
+        $TabelPercobaanPinTable.$convertertungguSampain.toSql(tungguSampai),
+      );
+    }
+    return map;
+  }
+
+  TabelPercobaanPinCompanion toCompanion(bool nullToAbsent) {
+    return TabelPercobaanPinCompanion(
+      stafId: Value(stafId),
+      salah: Value(salah),
+      tungguSampai: tungguSampai == null && nullToAbsent
+          ? const Value.absent()
+          : Value(tungguSampai),
+    );
+  }
+
+  factory PercobaanPin.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PercobaanPin(
+      stafId: serializer.fromJson<String>(json['stafId']),
+      salah: serializer.fromJson<int>(json['salah']),
+      tungguSampai: serializer.fromJson<DateTime?>(json['tungguSampai']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'stafId': serializer.toJson<String>(stafId),
+      'salah': serializer.toJson<int>(salah),
+      'tungguSampai': serializer.toJson<DateTime?>(tungguSampai),
+    };
+  }
+
+  PercobaanPin copyWith({
+    String? stafId,
+    int? salah,
+    Value<DateTime?> tungguSampai = const Value.absent(),
+  }) => PercobaanPin(
+    stafId: stafId ?? this.stafId,
+    salah: salah ?? this.salah,
+    tungguSampai: tungguSampai.present ? tungguSampai.value : this.tungguSampai,
+  );
+  PercobaanPin copyWithCompanion(TabelPercobaanPinCompanion data) {
+    return PercobaanPin(
+      stafId: data.stafId.present ? data.stafId.value : this.stafId,
+      salah: data.salah.present ? data.salah.value : this.salah,
+      tungguSampai: data.tungguSampai.present
+          ? data.tungguSampai.value
+          : this.tungguSampai,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PercobaanPin(')
+          ..write('stafId: $stafId, ')
+          ..write('salah: $salah, ')
+          ..write('tungguSampai: $tungguSampai')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(stafId, salah, tungguSampai);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PercobaanPin &&
+          other.stafId == this.stafId &&
+          other.salah == this.salah &&
+          other.tungguSampai == this.tungguSampai);
+}
+
+class TabelPercobaanPinCompanion extends UpdateCompanion<PercobaanPin> {
+  final Value<String> stafId;
+  final Value<int> salah;
+  final Value<DateTime?> tungguSampai;
+  final Value<int> rowid;
+  const TabelPercobaanPinCompanion({
+    this.stafId = const Value.absent(),
+    this.salah = const Value.absent(),
+    this.tungguSampai = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TabelPercobaanPinCompanion.insert({
+    required String stafId,
+    required int salah,
+    this.tungguSampai = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : stafId = Value(stafId),
+       salah = Value(salah);
+  static Insertable<PercobaanPin> custom({
+    Expression<String>? stafId,
+    Expression<int>? salah,
+    Expression<int>? tungguSampai,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (stafId != null) 'staf_id': stafId,
+      if (salah != null) 'salah': salah,
+      if (tungguSampai != null) 'tunggu_sampai': tungguSampai,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TabelPercobaanPinCompanion copyWith({
+    Value<String>? stafId,
+    Value<int>? salah,
+    Value<DateTime?>? tungguSampai,
+    Value<int>? rowid,
+  }) {
+    return TabelPercobaanPinCompanion(
+      stafId: stafId ?? this.stafId,
+      salah: salah ?? this.salah,
+      tungguSampai: tungguSampai ?? this.tungguSampai,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (stafId.present) {
+      map['staf_id'] = Variable<String>(stafId.value);
+    }
+    if (salah.present) {
+      map['salah'] = Variable<int>(salah.value);
+    }
+    if (tungguSampai.present) {
+      map['tunggu_sampai'] = Variable<int>(
+        $TabelPercobaanPinTable.$convertertungguSampain.toSql(
+          tungguSampai.value,
+        ),
+      );
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TabelPercobaanPinCompanion(')
+          ..write('stafId: $stafId, ')
+          ..write('salah: $salah, ')
+          ..write('tungguSampai: $tungguSampai, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $TabelPerangkatIniTable extends TabelPerangkatIni
     with TableInfo<$TabelPerangkatIniTable, PerangkatIni> {
   @override
@@ -3789,6 +4069,8 @@ abstract class _$DataKasirio extends GeneratedDatabase {
     'CREATE TRIGGER aktivitas_tidak_dihapus BEFORE DELETE ON aktivitas BEGIN SELECT RAISE (ABORT, \'aktivitas tidak boleh dihapus\'); END',
     'aktivitas_tidak_dihapus',
   );
+  late final $TabelPercobaanPinTable tabelPercobaanPin =
+      $TabelPercobaanPinTable(this);
   late final Index stafUsaha = Index(
     'staf_usaha',
     'CREATE INDEX staf_usaha ON staf (usaha_id)',
@@ -3818,6 +4100,7 @@ abstract class _$DataKasirio extends GeneratedDatabase {
     tabelAktivitas,
     aktivitasTidakDiubah,
     aktivitasTidakDihapus,
+    tabelPercobaanPin,
     stafUsaha,
     aktivitasWaktu,
     tabelPerangkatIni,
