@@ -26,6 +26,7 @@ Acuan tampilan adalah [prototipe](../prototipe/README.md). Dokumen ini mencatat 
 - Teks paling kecil 12 px.
 - Tombol dan area sentuh minimal 44 px.
 - Angka uang memakai angka yang sama lebar, supaya kolomnya rata.
+- Tinggi tombol 48 px dan tombol angka PIN 56 px. Sudut membulat 8 px untuk tombol dan isian, 10 px untuk kartu.
 - Lebar 360 px harus bisa dipakai tanpa geser ke samping.
 
 ## Pola layar
@@ -34,6 +35,13 @@ Acuan tampilan adalah [prototipe](../prototipe/README.md). Dokumen ini mencatat 
 - **Angka peringatan** pindah ke judul kelompok saat kelompoknya ditutup.
 - **Tombol kembali** membawa pengguna ke halaman asalnya.
 - **HP:** satu kolom dengan tombol utama di bawah. **Layar lebar:** daftar barang dan pesanan berdampingan.
+- **Lebar isi:** sampai 760 px memakai susunan HP. Layar satu tugas seperti masuk dan PIN paling lebar 420 px.
+- **Judul di HP** satu baris, dengan status tersambung di bawahnya.
+- **Ikon di atas pencarian** pada layar Kasir hanya ikon. Setiap ikon tetap punya nama untuk pembaca layar.
+- **Pilihan tampilan barang** (kotak bergambar atau daftar) ada di Pengaturan, bukan di layar Kasir.
+- **Dialog di HP** muncul dari bawah layar. Di layar lebar muncul di tengah.
+- **Pesan salah** muncul di dekat isiannya dan memberi tahu cara memperbaikinya. Isian lain tidak dikosongkan.
+- **Layar yang boleh dilewati** selalu punya tombol "Nanti saja" yang jelas terlihat.
 - **Total dan kembalian** adalah angka terbesar di layar bayar dan layar selesai.
 - Tindakan yang bisa dibatalkan menyediakan **Urungkan**.
 - Tindakan yang tidak bisa dibatalkan menjelaskan akibatnya lebih dulu.

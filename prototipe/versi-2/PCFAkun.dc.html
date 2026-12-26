@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>7. Uang masuk dan keluar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #93C5FD;outline-offset:1px}
+.pg>*{flex-shrink:0}
+.nb{scrollbar-width:none!important}
+.hs{scrollbar-width:thin;scrollbar-color:#CBD5E1 transparent}
+.t tbody tr:last-child td{border-bottom:0!important}
+@container (max-width:1000px){.left{flex-basis:52%!important}}
+@container (max-width:760px){
+.pay2{grid-template-columns:minmax(0,1fr)!important}.wide,.wc,.wc2,.afr{display:none!important}.nar{display:flex!important}
+.pos{flex-direction:column}.left{flex:1 1 auto!important;border-right:0!important}
+.cartp{display:none!important}.cartp.open{display:flex!important;position:absolute;inset:0;z-index:10}
+.st{grid-template-columns:repeat(2,minmax(0,1fr))!important}.two{grid-template-columns:minmax(0,1fr)!important}
+.pg{padding:16px 14px 24px!important}.ov{padding:0!important}.md{max-width:none!important;height:100%;border-radius:0!important}
+.afl{padding:22px 20px!important}.big{font-size:54px!important}
+.ab{flex-wrap:nowrap!important;flex:1 1 100%!important;overflow-x:auto;padding-bottom:6px}.ab>button{flex:none;white-space:nowrap}.ab>button:last-child{order:-1}.pb,.pb>div{gap:8px!important}.s1{grid-column:1/-1}.sv{font-size:19px!important;white-space:nowrap}.stk{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}.stk>button{flex:none;white-space:nowrap}}
+[role=switch],.tap,.tap2{position:relative}[role=switch]::after,.tap::after,.tap2::after{content:"";position:absolute;inset:-7px 0}.tap::after{inset:-14px 0 -6px}.tap2::after{inset:-5px 0}
+@container (max-width:760px){.rb{flex:1 1 100%}.rb>button{padding:0 12px!important}.hs{scrollbar-width:none}.t th,.t td{padding-left:7px!important;padding-right:7px!important}.t th:first-child,.t td:first-child{padding-left:12px!important}}
+@container (max-width:760px){.pay2{display:flex!important;flex-direction:column;flex:1 0 auto}.payr,.kp{flex:1 0 auto}.sht{align-items:flex-end!important}.sht>.md{height:auto;border-radius:14px 14px 0 0!important}}
+.stk{position:sticky;bottom:-32px;z-index:2;background:#F8FAFC;padding:12px 0;border-top:1px solid #DCE3EC}
+@container (max-height:480px){.ban,.cfx{display:none!important}.hd{min-height:48px!important;padding:2px 10px!important}.left{padding:8px 10px!important;gap:6px!important}.chd{min-height:46px!important;padding:3px 12px!important}.cft{padding:6px 12px!important}.ov{padding:6px!important}}
+</style>
+</helmet>
+<dc-import name="PCKasir" mulai="{{ mulai }}" hint-size="1366px,768px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1366, "height": 768}}'>
+class Component extends DCLogic {
+renderVals() { return { mulai: this.mulai }; }
+mulai(s) {
+s.page = 'keuakun'; 
+}
+}
+</script>
+</body>
+</html>
