@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>PIN salah</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet></helmet>
+<dc-import name="LAHPembuka" mulai="{{ mulai }}" hint-size="360px,780px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 360, "height": 780}}'>
+class Component extends DCLogic {
+renderVals() { return { mulai: this.mulai }; }
+mulai(s) {
+this.isi(s); s.hal='kunci'; s.pil=0; s.salah=3; s.pe='PIN salah. Sisa 2 kali coba.';
+}
+}
+</script>
+</body>
+</html>

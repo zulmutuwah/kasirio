@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Pembayaran selesai di HP</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #93C5FD;outline-offset:1px}
+@media(max-width:760px){.app{height:auto!important}.rail{flex:1 1 100%!important;flex-direction:row!important;justify-content:space-between}}
+</style>
+</helmet>
+<div style="width:360px;height:780px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;background:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#0F172A">
+<div role="status" style="flex:none;min-height:34px;box-sizing:border-box;padding:6px 16px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:{{ stBg }};color:{{ stFg }}"><span style="flex:none;width:8px;height:8px;border-radius:50%;background:{{ stDot }}"></span><span style="flex:1">{{ statusText }}</span><span>{{ statusShort }}</span></div>
+<sc-if value="{{ jual }}" hint-placeholder-val="{{ true }}"><main style="flex:1;min-height:0;display:flex;flex-direction:column">
+<div style="flex:none;padding:12px 16px 10px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid #E2E8F0"><div style="display:flex;gap:8px"><input type="search" aria-label="Cari barang" value="{{ q }}" onChange="{{ onSearch }}" placeholder="Cari nama atau scan barcode" style="flex:1;min-width:0;height:50px;box-sizing:border-box;padding:0 14px;border:1.5px solid #94A3B8;border-radius:12px;font:inherit;font-size:16px;background:#fff;color:#0F172A"><button type="button" aria-label="Scan pakai kamera" style="flex:none;width:50px;height:50px;border:0;border-radius:12px;background:#0F172A;color:#fff;display:grid;place-items:center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 9v6M12 9v6M16 9v6"></path></svg></button></div><div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="5"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.go }}" style="flex:none;height:44px;padding:0 14px;border-radius:12px;font:inherit;font-size:14px;font-weight:700;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }}">{{ c.name }}</button></sc-for>
+</div></div>
+<div style="flex:1;min-height:0;overflow-y:auto"><sc-for list="{{ list }}" as="p" hint-placeholder-count="7"><div style="display:flex;align-items:stretch;min-height:66px;background:{{ p.bg }};border-bottom:1px solid #E2E8F0">
+<button type="button" onClick="{{ p.add }}" style="flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:8px 16px;border:0;background:transparent;font:inherit;color:inherit;text-align:left"><span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600;line-height:1.3">{{ p.name }}</span><span style="display:block;font-size:13px;color:{{ p.stockColor }};font-weight:{{ p.stockWeight }}">{{ p.stockText }}</span></span><span style="font-size:16px;font-weight:700">{{ p.priceText }}</span></button>
+<sc-if value="{{ p.has }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="{{ p.subLabel }}" onClick="{{ p.sub }}" style="flex:none;width:44px;border:0;background:transparent;color:#475569;display:grid;place-items:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path></svg></button><span style="flex:none;align-self:center;min-width:32px;height:32px;box-sizing:border-box;padding:0 6px;margin-right:12px;border-radius:10px;background:#2563EB;color:#fff;font-size:15px;font-weight:800;display:grid;place-items:center">{{ p.qty }}</span></sc-if>
+</div></sc-for>
+<sc-if value="{{ noResult }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:32px 16px;font-size:16px;color:#475569">Barang tidak ditemukan. Coba kata lain, atau tambahkan sebagai barang baru.</p></sc-if></div>
+<div style="flex:none;display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid #E2E8F0;box-shadow:0 -6px 18px rgba(15,23,42,.08)">
+<sc-if value="{{ hasCart }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ goNota }}" style="flex:1;min-width:0;min-height:56px;padding:0;border:0;background:transparent;font:inherit;color:inherit;text-align:left"><span style="display:block;font-size:13px;font-weight:600;color:#1D4ED8;text-decoration:underline">Lihat nota, {{ count }} barang</span><strong style="display:block;font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-0.02em">{{ total }}</strong></button><button type="button" onClick="{{ goBayar }}" style="border:0;border-radius:14px;background:#2563EB;color:#fff;font:inherit;font-weight:800;min-height:56px;font-size:18px;padding:0 20px;min-width:124px">Bayar</button></sc-if>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;flex:1;font-size:15px;color:#475569">Ketuk barang untuk mulai</p><button type="button" style="border:1.5px solid #CBD5E1;border-radius:14px;background:#fff;color:#0F172A;font:inherit;font-weight:700;min-height:52px;font-size:16px;padding:0 16px">Pesanan ditahan (2)</button></sc-if>
+</div><nav aria-label="Menu utama" style="flex:none;display:flex;background:#fff;border-top:1px solid #E2E8F0;padding:2px 2px 4px"><button type="button" style="min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;padding:0;font:inherit;font-size:11.5px;font-weight:800;color:#1D4ED8;background:transparent;border-radius:12px;flex:1 1 0;min-width:0"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg><span>Kasir</span></button><button type="button" style="min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;padding:0;font:inherit;font-size:11.5px;font-weight:600;color:#475569;background:transparent;border-radius:12px;flex:1 1 0;min-width:0"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"></path><path d="M3 8l9 5 9-5M12 13v8"></path></svg><span>Barang</span></button><button type="button" style="min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;padding:0;font:inherit;font-size:11.5px;font-weight:600;color:#475569;background:transparent;border-radius:12px;flex:1 1 0;min-width:0"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"></circle><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-1-5-4-6"></path></svg><span>Pelanggan</span></button><button type="button" style="min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;padding:0;font:inherit;font-size:11.5px;font-weight:600;color:#475569;background:transparent;border-radius:12px;flex:1 1 0;min-width:0"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V11M10 21V4M16 21v-7M22 21H2"></path></svg><span>Laporan</span></button><button type="button" style="min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;padding:0;font:inherit;font-size:11.5px;font-weight:600;color:#475569;background:transparent;border-radius:12px;flex:1 1 0;min-width:0"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"></circle><circle cx="8" cy="17" r="2"></circle></svg><span>Pengaturan</span></button></nav></main></sc-if>
+<sc-if value="{{ nota }}" hint-placeholder-val="{{ false }}"><main style="flex:1;min-height:0;display:flex;flex-direction:column"><header style="flex:none;display:flex;align-items:center;gap:4px;padding:4px 16px 4px 4px;background:#fff;border-bottom:1px solid #E2E8F0"><button type="button" aria-label="Kembali" onClick="{{ goJual }}" style="width:48px;height:48px;border:0;background:transparent;color:#0F172A;display:grid;place-items:center;padding:0"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button><h1 style="margin:0;flex:1;font-size:18px;font-weight:800">Nota</h1></header>
+<div style="flex:1;min-height:0;overflow-y:auto;padding:4px 16px"><sc-for list="{{ lines }}" as="l" hint-placeholder-count="3"><div style="padding:12px 0;border-bottom:1.500px dashed #CBD5E1;display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:12px;font-size:16px"><span style="flex:1;font-weight:600">{{ l.name }}</span><span style="font-weight:700">{{ l.sum }}</span></div><div style="display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#475569"><span>{{ l.qty }} × {{ l.unit }}</span><div style="display:flex;align-items:center;gap:4px"><button type="button" aria-label="{{ l.subLabel }}" onClick="{{ l.sub }}" style="width:44px;height:44px;border:1px solid #CBD5E1;border-radius:12px;background:#fff;color:#0F172A;display:grid;place-items:center;padding:0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path></svg></button><span style="min-width:32px;text-align:center;font-size:17px;font-weight:800">{{ l.qty }}</span><button type="button" aria-label="{{ l.addLabel }}" onClick="{{ l.add }}" style="width:44px;height:44px;border:1px solid #CBD5E1;border-radius:12px;background:#fff;color:#0F172A;display:grid;place-items:center;padding:0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg></button></div></div></div></sc-for><div style="display:flex;flex-wrap:wrap;gap:8px;padding:14px 0"><button type="button" style="border:1.5px solid #CBD5E1;border-radius:14px;background:#fff;color:#0F172A;font:inherit;font-weight:700;min-height:52px;font-size:16px;padding:0 16px;font-size:14px;min-height:44px">Pelanggan</button><button type="button" style="border:1.5px solid #CBD5E1;border-radius:14px;background:#fff;color:#0F172A;font:inherit;font-weight:700;min-height:52px;font-size:16px;padding:0 16px;font-size:14px;min-height:44px">Diskon</button><button type="button" style="border:1.5px solid #CBD5E1;border-radius:14px;background:#fff;color:#0F172A;font:inherit;font-weight:700;min-height:52px;font-size:16px;padding:0 16px;font-size:14px;min-height:44px">Tahan</button></div></div>
+<div style="flex:none;padding:14px 16px 18px;border-top:1px solid #E2E8F0;display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:baseline;justify-content:space-between"><span style="font-size:16px;font-weight:600">Total</span><strong style="font-size:32px;font-weight:800;letter-spacing:-0.02em">{{ total }}</strong></div><button type="button" onClick="{{ goBayar }}" style="border:0;border-radius:14px;background:#2563EB;color:#fff;font:inherit;font-weight:800;min-height:56px;font-size:18px;padding:0 20px">Bayar</button></div></main></sc-if>
+<sc-if value="{{ bayar }}" hint-placeholder-val="{{ false }}"><main style="flex:1;min-height:0;display:flex;flex-direction:column"><header style="flex:none;display:flex;align-items:center;gap:4px;padding:4px 16px 4px 4px;background:#fff;border-bottom:1px solid #E2E8F0"><button type="button" aria-label="Kembali" onClick="{{ goJual }}" style="width:48px;height:48px;border:0;background:transparent;color:#0F172A;display:grid;place-items:center;padding:0"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button><h1 style="margin:0;flex:1;font-size:18px;font-weight:800">Bayar</h1></header>
+<div style="flex:1;min-height:0;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:14px"><div><span style="display:block;font-size:15px;font-weight:600;color:#475569">Total {{ count }} barang</span><strong style="display:block;font-size:44px;line-height:1.1;font-weight:800;letter-spacing:-0.03em">{{ total }}</strong></div><div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:6px"><sc-for list="{{ methods }}" as="m" hint-placeholder-count="4"><button type="button" aria-pressed="{{ m.on }}" onClick="{{ m.go }}" style="height:48px;padding:0;border-radius:12px;font:inherit;font-size:14px;font-weight:700;border:1px solid {{ m.bd }};background:{{ m.bg }};color:{{ m.fg }}">{{ m.name }}</button></sc-for></div>
+<sc-if value="{{ tunai }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:4px 0 0;font-size:16px;font-weight:700">Uang yang diterima</h2>
+<button type="button" onClick="{{ pas }}" style="width:100%;min-height:64px;box-sizing:border-box;padding:8px 16px;border:1.5px solid #CBD5E1;border-radius:14px;background:#fff;color:#0F172A;font:inherit;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:#2563EB;border-color:#2563EB;color:#fff"><span style="font-size:20px;font-weight:800">Uang pas</span><span style="font-size:15px;font-weight:600">{{ total }}</span></button>
+<sc-for list="{{ notes }}" as="n" hint-placeholder-count="3"><button type="button" onClick="{{ n.go }}" style="width:100%;min-height:64px;box-sizing:border-box;padding:8px 16px;border:1.5px solid #CBD5E1;border-radius:14px;background:#fff;color:#0F172A;font:inherit;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left"><span style="font-size:20px;font-weight:800">{{ n.text }}</span><span style="font-size:15px;font-weight:600;color:#475569">{{ n.change }}</span></button></sc-for>
+<div style="display:flex;gap:8px;align-items:flex-end;padding-top:4px"><label style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600"><span>Jumlah lain: <span style="color:{{ otherColor }}">{{ otherChange }}</span></span><input inputmode="numeric" value="{{ other }}" onChange="{{ onOther }}" placeholder="175000" style="width:100%;height:52px;box-sizing:border-box;padding:0 14px;border:1.5px solid #94A3B8;border-radius:12px;font:inherit;font-size:18px;font-weight:700;color:#0F172A"></label><button type="button" onClick="{{ otherGo }}" style="border:1.5px solid #CBD5E1;border-radius:14px;background:#fff;color:#0F172A;font:inherit;font-weight:700;min-height:52px;font-size:16px;padding:0 16px">Terima</button></div>
+</div></sc-if>
+<sc-if value="{{ nontunai }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:14px;padding-top:8px"><p style="margin:0;font-size:16px;line-height:1.5">Minta pembeli membayar <b>{{ total }}</b> lewat {{ method }}. Selesaikan setelah uangnya terlihat masuk di HP toko.</p><button type="button" onClick="{{ masuk }}" style="border:0;border-radius:14px;background:#2563EB;color:#fff;font:inherit;font-weight:800;min-height:56px;font-size:18px;padding:0 20px">Uang sudah masuk</button></div></sc-if>
+<sc-if value="{{ kasbon }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:10px"><h2 style="margin:4px 0 0;font-size:16px;font-weight:700">Dicatat ke siapa?</h2><sc-for list="{{ people }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.go }}" style="width:100%;min-height:64px;box-sizing:border-box;padding:8px 16px;border:1.5px solid #CBD5E1;border-radius:14px;background:#fff;color:#0F172A;font:inherit;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left"><span><span style="display:block;font-size:17px;font-weight:700">{{ o.name }}</span><span style="display:block;font-size:13px;color:#475569">{{ o.now }}</span></span><span style="font-size:15px;font-weight:700;white-space:nowrap">{{ o.after }}</span></button></sc-for><button type="button" style="border:1.5px solid #CBD5E1;border-radius:14px;background:#fff;color:#0F172A;font:inherit;font-weight:700;min-height:52px;font-size:16px;padding:0 16px">Pelanggan baru</button></div></sc-if></div></main></sc-if>
+<sc-if value="{{ selesai }}" hint-placeholder-val="{{ false }}"><main style="flex:1;min-height:0;display:flex;flex-direction:column"><div style="flex:1;min-height:0;overflow-y:auto;padding:20px 16px;display:flex;flex-direction:column;gap:20px"><h1 style="margin:0;font-size:20px;font-weight:800">Pembayaran selesai</h1><div style="display:flex;flex-direction:column;gap:4px;background:#ECFDF5;border-radius:18px;padding:22px 20px"><span style="font-size:17px;font-weight:700;color:#065F46">{{ done.label }}</span><strong style="font-size:46px;line-height:1.1;font-weight:800;letter-spacing:-0.02em">{{ done.big }}</strong><span style="font-size:14px;color:#065F46">{{ done.sub }}</span></div>
+<div style="display:flex;align-items:center;gap:16px"><svg role="img" aria-label="Contoh QR struk" width="128" height="128" viewBox="-1 -1 27 27" style="flex:none;background:#fff;border:1px solid #E2E8F0;border-radius:12px"><path d="{{ qr }}" fill="#0F172A"></path></svg><p style="margin:0;font-size:15px;line-height:1.5"><b>Struk untuk pembeli</b><br>Scan dengan kamera HP. Nota sudah tersimpan di perangkat ini.</p></div>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px"><button type="button" style="border:1.5px solid #CBD5E1;border-radius:14px;background:#fff;color:#0F172A;font:inherit;font-weight:700;min-height:52px;font-size:16px;padding:0 16px">Cetak</button><button type="button" style="border:1.5px solid #CBD5E1;border-radius:14px;background:#fff;color:#0F172A;font:inherit;font-weight:700;min-height:52px;font-size:16px;padding:0 16px">WhatsApp</button></div></div><div style="flex:none;padding:12px 16px 18px;display:flex;flex-direction:column"><button type="button" onClick="{{ baru }}" style="border:0;border-radius:14px;background:#2563EB;color:#fff;font:inherit;font-weight:800;min-height:56px;font-size:18px;padding:0 20px">Transaksi baru</button></div></main></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"koneksi": {"editor": "enum", "options": ["Tanpa internet", "Tersambung"], "default": "Tanpa internet"}, "$preview": {"width": 360, "height": 780}}'>
+class Component extends DCLogic {
+state = { cart: { 1: 1, 2: 2, 5: 10 }, cat: 'Semua', q: '', view: 'selesai', method: 'Tunai', other: '', done: { label: 'Kembalian', big: 'Rp39.000', sub: 'Total Rp161.000, diterima Rp200.000' }, sold: 1 };
+products() {
+return [
+[1,'Beras 5 kg',74000,22,'Sembako'],[2,'Minyak goreng 2 L',36000,14,'Sembako'],[3,'Gula pasir 1 kg',17500,3,'Sembako'],
+[4,'Telur ayam 1 kg',29000,40,'Sembako'],[5,'Kopi sachet',1500,180,'Minuman'],[6,'Air mineral 600 ml',4000,2,'Minuman'],
+[7,'Mi instan goreng',3500,96,'Sembako'],[8,'Teh celup isi 25',6000,18,'Minuman'],[9,'Sabun cuci 800 ml',15000,9,'Rumah'],
+[10,'Sampo sachet',1000,120,'Rumah'],[11,'Biskuit kaleng',28000,7,'Jajanan'],[12,'Keripik singkong',8000,25,'Jajanan']
+].map(([id, name, price, stock, cat]) => ({ id, name, price, stock, cat }));
+}
+rp(n) { return 'Rp' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+qty(id, d) {
+this.setState((s) => {
+const cart = { ...s.cart };
+cart[id] = (cart[id] || 0) + d;
+if (cart[id] <= 0) delete cart[id];
+return { cart };
+});
+}
+finish(label, big, sub) { this.setState((s) => ({ view: 'selesai', done: { label, big, sub }, sold: s.sold + 1 })); }
+qr() {
+let d = '';
+const eye = (x, y, i, j) => { const a = i - x, b = j - y; if (a < 0 || b < 0 || a > 6 || b > 6) return null; const m = Math.max(Math.abs(a - 3), Math.abs(b - 3)); return m === 3 || m < 2; };
+let r = 7;
+for (let j = 0; j < 25; j++) for (let i = 0; i < 25; i++) {
+r = (r * 73 + 41) % 1009;
+let on = r % 2 === 0;
+for (const [x, y] of [[0, 0], [18, 0], [0, 18]]) {
+const e = eye(x, y, i, j);
+if (e !== null) on = e; else if (i >= x - 1 && i <= x + 7 && j >= y - 1 && j <= y + 7) on = false;
+}
+if (on) d += 'M' + i + ' ' + j + 'h1v1h-1z';
+}
+return d;
+}
+renderVals() {
+const s = this.state, rp = this.rp, all = this.products();
+const go = (view) => () => this.setState({ view });
+const lines = all.filter((p) => s.cart[p.id]).map((p) => ({ ...p, qty: s.cart[p.id], unit: rp(p.price), sum: rp(p.price * s.cart[p.id]), add: () => this.qty(p.id, 1), sub: () => this.qty(p.id, -1), addLabel: 'Tambah ' + p.name, subLabel: 'Kurangi ' + p.name }));
+const total = lines.reduce((a, l) => a + l.price * l.qty, 0);
+const count = lines.reduce((a, l) => a + l.qty, 0);
+const q = s.q.trim().toLowerCase();
+const list = all.filter((p) => (s.cat === 'Semua' || p.cat === s.cat) && p.name.toLowerCase().includes(q)).map((p) => {
+const n = s.cart[p.id] || 0, low = p.stock <= 5;
+return { ...p, qty: n, has: n > 0, priceText: rp(p.price), stockText: low ? 'Sisa ' + p.stock : 'Stok ' + p.stock, stockColor: low ? '#B45309' : '#475569', stockWeight: low ? 700 : 500, bg: n > 0 ? '#EFF6FF' : '#FFFFFF', add: () => this.qty(p.id, 1), sub: () => this.qty(p.id, -1), subLabel: 'Kurangi ' + p.name };
+});
+const pick = (on) => ({ bg: on ? '#0F172A' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0F172A', bd: on ? '#0F172A' : '#CBD5E1' });
+const cats = ['Semua', 'Sembako', 'Minuman', 'Jajanan', 'Rumah'].map((name) => ({ name, on: s.cat === name, ...pick(s.cat === name), go: () => this.setState({ cat: name }) }));
+const methods = ['Tunai', 'QRIS', 'Transfer', 'Kasbon'].map((name) => ({ name, on: s.method === name, ...pick(s.method === name), go: () => this.setState({ method: name }) }));
+const cash = (got) => this.finish('Kembalian', rp(got - total), 'Total ' + rp(total) + ', diterima ' + rp(got));
+const notes = [...new Set([5000, 10000, 50000, 100000].map((k) => Math.ceil(total / k) * k))].filter((v) => v > total).sort((a, b) => a - b).slice(0, 3).map((v) => ({ text: rp(v), change: 'Kembali ' + rp(v - total), go: () => cash(v) }));
+const other = Number(s.other.replace(/\D/g, '')) || 0, enough = other >= total;
+const people = [['Bu Sari', 45000], ['Pak Joko', 0], ['Warung Bu Ani', 120000]].map(([name, debt]) => ({ name, now: debt ? 'Kasbon sekarang ' + rp(debt) : 'Belum ada kasbon', after: 'Jadi ' + rp(debt + total), go: () => this.finish('Kasbon ' + name, rp(debt + total), 'Bertambah ' + rp(total) + ' dari nota ini') }));
+const offline = (this.props.koneksi ?? 'Tanpa internet') === 'Tanpa internet';
+const n = 3 + s.sold;
+return {
+list, lines, cats, methods, notes, people, total: rp(total), count,
+hasCart: count > 0, empty: count === 0, noResult: list.length === 0, q: s.q,
+onSearch: (e) => this.setState({ q: e.target.value }), other: s.other, onOther: (e) => this.setState({ other: e.target.value }),
+otherChange: other === 0 ? 'Ketik jumlah uangnya' : enough ? 'Kembali ' + rp(other - total) : 'Kurang ' + rp(total - other),
+otherColor: other > 0 && !enough ? '#B91C1C' : '#475569', otherGo: () => { if (enough && other) cash(other); },
+jual: s.view === 'jual', nota: s.view === 'nota', bayar: s.view === 'bayar', selesai: s.view === 'selesai',
+goJual: go('jual'), goNota: go('nota'), goBayar: () => { if (count) this.setState({ view: 'bayar', other: '' }); },
+tunai: s.method === 'Tunai', nontunai: s.method === 'QRIS' || s.method === 'Transfer', kasbon: s.method === 'Kasbon', method: s.method,
+pas: () => this.finish('Uang pas', rp(total), 'Tidak ada kembalian'),
+masuk: () => this.finish(s.method + ' diterima', rp(total), 'Sudah dicek kasir'),
+done: s.done ?? { label: '', big: '', sub: '' }, qr: this.qr(),
+baru: () => this.setState({ cart: {}, view: 'jual', q: '', cat: 'Semua', method: 'Tunai', done: null }),
+statusText: offline ? 'Tanpa internet, tetap jalan' : 'Tersambung, semua terkirim',
+statusShort: offline ? n + ' nota aman di sini' : '',
+stBg: offline ? '#FEF3C7' : '#ECFDF5', stFg: offline ? '#78350F' : '#065F46', stDot: offline ? '#B45309' : '#10B981'
+};
+}
+}
+</script>
+</body>
+</html>

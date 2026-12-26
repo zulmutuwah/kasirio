@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Sesudah bayar di tablet dan komputer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #93C5FD;outline-offset:1px}
+@media(max-width:760px){.app{height:auto!important}.rail{flex:1 1 100%!important;flex-direction:row!important;justify-content:space-between}}
+</style>
+</helmet>
+<div style="min-height:820px;box-sizing:border-box;padding:24px 16px;background:#5B6577;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#0F172A">
+<main style="width:100%;max-width:900px;background:#fff;border-radius:10px;overflow:hidden;display:flex;flex-wrap:wrap">
+<div style="flex:1 1 320px;min-width:0;box-sizing:border-box;padding:32px;display:flex;flex-direction:column;gap:20px"><div style="display:flex;align-items:center;gap:8px;color:#047857;font-size:17px;font-weight:700"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg><h1 style="margin:0;font-size:17px;font-weight:700">Pembayaran berhasil</h1></div><div><span style="display:block;font-size:18px;font-weight:600">Kembalian</span><strong style="display:block;font-size:76px;line-height:1.1;font-weight:800;letter-spacing:-0.03em">Rp39.000</strong></div><div style="display:flex;flex-direction:column;gap:6px;padding:14px 0;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0"><div style="display:flex;justify-content:space-between;gap:12px;font-size:16px"><span style="color:#475569">Total</span><b style="font-weight:600">Rp161.000</b></div><div style="display:flex;justify-content:space-between;gap:12px;font-size:16px"><span style="color:#475569">Tunai diterima</span><b style="font-weight:600">Rp200.000</b></div></div>
+<div style="display:flex;align-items:center;gap:18px"><svg role="img" aria-label="Contoh QR struk" width="132" height="132" viewBox="0 0 25 25" style="flex:none"><path d="{{ qr }}" fill="#0F172A"></path></svg><div style="font-size:15px;line-height:1.45"><b style="display:block;font-size:16px">Struk untuk pembeli</b>Scan dengan kamera HP. Bisa tanpa internet.</div></div>
+<button type="button" style="border:0;border-radius:8px;background:#2563EB;color:#fff;font:inherit;font-weight:700;min-height:56px;font-size:18px;padding:0 20px;width:100%;min-height:60px;margin-top:auto">Transaksi baru</button></div>
+<section aria-label="Struk" style="flex:1 1 320px;min-width:0;box-sizing:border-box;padding:32px;background:#E2E8F0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:20px"><div style="width:100%;max-width:290px;box-sizing:border-box;background:#fff;padding:22px 20px;font-size:13px;line-height:1.5;display:flex;flex-direction:column"><div style="text-align:center;padding-bottom:10px"><b style="font-size:16px">Toko Berkah Jaya</b><br>Terima kasih atas kunjungan Anda!</div><div style="border-top:1px dashed #64748B;padding:10px 0"><div style="display:flex;justify-content:space-between;font-weight:500"><span>Nota</span><span>TRX-20261225-A1-0042</span></div><div style="display:flex;justify-content:space-between;font-weight:500"><span>Tanggal</span><span>25 Des 2026, 13.40</span></div><div style="display:flex;justify-content:space-between;font-weight:500"><span>Kasir</span><span>Rina</span></div></div><div style="border-top:1px dashed #64748B;padding:10px 0"><div style="padding:5px 0"><b>Beras 5 kg</b><div style="display:flex;justify-content:space-between"><span>1 x Rp74.000</span><span>Rp74.000</span></div></div><div style="padding:5px 0"><b>Minyak goreng 2 L</b><div style="display:flex;justify-content:space-between"><span>2 x Rp36.000</span><span>Rp72.000</span></div></div><div style="padding:5px 0"><b>Kopi sachet</b><div style="display:flex;justify-content:space-between"><span>10 x Rp1.500</span><span>Rp15.000</span></div></div></div><div style="border-top:1px dashed #64748B;padding:10px 0"><div style="display:flex;justify-content:space-between;font-weight:800"><span>Total</span><span>Rp161.000</span></div><div style="display:flex;justify-content:space-between;font-weight:500"><span>Tunai</span><span>Rp200.000</span></div><div style="display:flex;justify-content:space-between;font-weight:500"><span>Kembali</span><span>Rp39.000</span></div></div></div><div style="width:100%;display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px"><button type="button" style="border:1px solid #94A3B8;border-radius:8px;background:#fff;color:#0F172A;font:inherit;font-weight:700;min-height:50px;font-size:16px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H4v-8h16v8h-3M7 14h10v7H7z"></path></svg>Cetak</button><button type="button" style="border:1px solid #94A3B8;border-radius:8px;background:#fff;color:#0F172A;font:inherit;font-weight:700;min-height:50px;font-size:16px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.500-4.500A8 8 0 1 1 9 19z"></path></svg>WhatsApp</button></div></section></main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1366, "height": 820}}'>
+class Component extends DCLogic {
+qr() {
+let d = '';
+const eye = (x, y, i, j) => { const a = i - x, b = j - y; if (a < 0 || b < 0 || a > 6 || b > 6) return null; const m = Math.max(Math.abs(a - 3), Math.abs(b - 3)); return m === 3 || m < 2; };
+let r = 7;
+for (let j = 0; j < 25; j++) for (let i = 0; i < 25; i++) {
+r = (r * 73 + 41) % 1009;
+let on = r % 2 === 0;
+for (const [x, y] of [[0, 0], [18, 0], [0, 18]]) {
+const e = eye(x, y, i, j);
+if (e !== null) on = e; else if (i >= x - 1 && i <= x + 7 && j >= y - 1 && j <= y + 7) on = false;
+}
+if (on) d += 'M' + i + ' ' + j + 'h1v1h-1z';
+}
+return d;
+}
+renderVals() { return { qr: this.qr() }; }
+}
+</script>
+</body>
+</html>

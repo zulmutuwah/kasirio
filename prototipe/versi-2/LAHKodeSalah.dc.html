@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kode pemulihan salah</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet></helmet>
+<dc-import name="LAHPembuka" mulai="{{ mulai }}" hint-size="360px,780px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 360, "height": 780}}'>
+class Component extends DCLogic {
+renderVals() { return { mulai: this.mulai }; }
+mulai(s) {
+this.isi(s); s.hal='pakaikode'; s.asal='kunci'; s.salah=1; s.f={ c: 'K7QM-4TXR-92HO' }; s.er={ c: 'Kodenya tidak cocok. Periksa lagi hurufnya.' };
+}
+}
+</script>
+</body>
+</html>

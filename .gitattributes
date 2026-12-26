@@ -2,3 +2,4 @@
 *.png binary
 *.ico binary
 prototipe/*.dc.html linguist-vendored
+prototipe/versi-2/** -text linguist-vendored

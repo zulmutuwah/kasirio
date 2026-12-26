@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Pengingat simpan cadangan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet></helmet>
+<dc-import name="LAHPembuka" mulai="{{ mulai }}" hint-size="360px,780px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 360, "height": 780}}'>
+class Component extends DCLogic {
+renderVals() { return { mulai: this.mulai }; }
+mulai(s) {
+this.baruToko(s); s.nota=3; s.gd=false; s.prods=[['Beras 5 Kg', 78000, 12, 'Karung'], ['Gula Pasir 1 Kg', 17500, 48, 'Bungkus'], ['Teh Celup isi 25', 7500, 30, 'Kotak'], ['Sabun Batang 110g', 5500, 35, 'Pcs']].map(([n, p, q, u], i) => ({ id: i + 1, n, p, q, u }));
+}
+}
+</script>
+</body>
+</html>
