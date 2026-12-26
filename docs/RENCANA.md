@@ -61,6 +61,7 @@ Menu yang halamannya belum jadi tidak ditampilkan.
 ## Tahap 3: Barang
 
 - [ ] Multi satuan, varian, nomor seri, pilihan, tambahan, paket, bahan baku, jasa
+- [ ] Memecah satuan barang yang sudah tersimpan
 - [ ] Harga beli banyak, tipe harga, tipe pelanggan
 - [ ] Impor dan unduh Excel
 - [ ] Stok opname dan riwayat stok

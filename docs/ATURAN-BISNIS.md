@@ -45,6 +45,39 @@ Tanda **[?]** berarti menunggu jawaban pemilik. Jangan membuat bagian itu sebelu
 
 Peringatan harga di atas hanya untuk menyimpan barang. Saat jualan, [batas harga modal](#batas-harga-modal) tetap berlaku.
 
+### Memecah satuan
+
+Dipakai saat stok barang dihitung per Kotak, lalu mau dijual per Strip. Bisa untuk Barang biasa dan Multi satuan, dan hasilnya selalu Multi satuan. Barangnya tetap sama, tidak dibuat barang baru.
+
+Pemilik mengisi nama satuan kecil, isinya (bilangan bulat, minimal 2), dan harga jualnya. Kode satuan kecil boleh kosong.
+
+| Contoh: 1 Kotak = 10 Strip | Sebelum | Sesudah |
+|---|---|---|
+| Stok | 12 Kotak | 120 Strip |
+| Modal | Rp 40.000 per Kotak | Rp 4.000 per Strip |
+| Batas minimum | 2 Kotak | 20 Strip |
+| Nilai stok | Rp 480.000 | Rp 480.000 |
+| Harga jual Kotak | Rp 52.000 | Rp 52.000 |
+| Harga jual Strip | - | Diisi pemilik |
+
+**Yang berubah**
+
+- **Satuan lama** menjadi satuan besar dengan harga dan kode yang sama. Isi satuan besar lain dikali isi: Dus isi 10 Kotak menjadi isi 100 Strip.
+- **Semua jumlah dikali isi:** stok semua toko termasuk yang minus, batas minimum, kiriman antar toko, hitungan stok opname yang belum disimpan, isi paket, resep, dan syarat promosi.
+- **Lapisan modal** dipecah tanpa mengubah nilainya. Sisa pembagian disebar: 12 Kotak × Rp 41.005 menjadi 60 Strip × Rp 4.100 dan 60 Strip × Rp 4.101. Dengan metode harga terakhir, nilainya bisa bergeser sedikit karena pembulatan.
+- **Harga beli banyak, harga tipe pelanggan, diskon rupiah, dan poin per barang** dibagi isi, lalu ditampilkan untuk diperiksa. Harga beli banyak sesudahnya hanya berlaku untuk pembelian per satuan kecil, karena satuan besar memakai harganya sendiri.
+
+**Yang tidak berubah**
+
+- **Nota lama.** Retur 1 Kotak dari nota lama menambah 10 Strip.
+- **Riwayat stok lama.** Pemecahannya dicatat sebagai "12 Kotak menjadi 120 Strip".
+
+**Syaratnya**
+
+- Hanya pemilik, dan masuk catatan aktivitas.
+- Tidak bisa dibatalkan, jadi hasilnya ditampilkan dulu. Kalau isinya salah, betulkan isi satuannya, lalu cocokkan stok lewat stok opname.
+- Perlu internet kalau toko memakai lebih dari satu perangkat. Jualan tidak terhalang: penjualan 2 Kotak dari perangkat yang belum menerima kabarnya tetap dihitung 20 Strip.
+
 ## Harga satu baris barang
 
 1. **Tipe harga.** Kalau tipe pelanggan yang dipilih sama dengan tipe harga di barang itu, tipe itu yang dipakai. Kalau tidak ada, kasir bisa memilih sendiri. Kalau tidak dipilih, berlaku harga biasa.
@@ -403,7 +436,7 @@ Izin utama membuka halaman. Izin rinci mengatur tindakan di dalamnya.
 | Keuangan | Keuangan, Batalkan catatan keuangan | |
 | Pengaturan | Ubah pengaturan toko, Atur printer dan struk | |
 
-- **Hanya pemilik:** staf dan hak akses, metode modal, dan plugin.
+- **Hanya pemilik:** staf dan hak akses, metode modal, memecah satuan, dan plugin.
 - Tanpa izin **Lihat harga beli dan laba**, modal dan untung tidak tampil di mana pun, kecuali di Pembelian.
 - Halaman terkunci bisa dibuka sekali dengan PIN pemilik. Pembukaannya tercatat, lalu terkunci lagi setelah pindah halaman.
 - Staf yang dinonaktifkan tidak bisa masuk, tetapi catatannya tetap ada.
