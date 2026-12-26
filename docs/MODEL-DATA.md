@@ -29,9 +29,9 @@ Semua data yang dibutuhkan [aturan bisnis](ATURAN-BISNIS.md) dan layar di protot
 | Tabel | Isi penting |
 |---|---|
 | `kategori` | Nama |
-| `barang` | Nama, kode, jenis (biasa, jasa, satuan bertingkat, varian, nomor seri, paket, bahan baku, tambahan), stok dihitung atau tidak, satuan, berat, keterangan, poin didapat, poin tukar, harga beli, harga jual, stok minimum, diskon tetap, rak, tampil di kasir, foto, digabung ke barang mana |
+| `barang` | Nama, kode, jenis (biasa, jasa, multi satuan, varian, nomor seri, paket, bahan baku, tambahan), stok dihitung atau tidak, satuan, berat, keterangan, poin didapat, poin tukar, harga beli, harga jual, stok minimum, diskon tetap, rak, tampil di kasir, foto, digabung ke barang mana |
 | `barang_varian` | Induk, nama varian. Setiap varian adalah satu `barang` dengan harga, stok, dan kode sendiri |
-| `barang_satuan` | Nama satuan besar, isi, harga jual, kode |
+| `barang_satuan` | Nama satuan besar, isi dalam satuan terkecil, harga jual, kode |
 | `barang_pilihan`, `barang_tambahan` | Pilihan tanpa stok; tambahan yang boleh dipilih untuk barang itu, merujuk `barang` jenis tambahan |
 | `barang_isi` | Isi paket atau bahan baku, dan jumlahnya |
 | `barang_seri` | Nomor seri, tanggal, catatan, status (ada, terjual, keluar), nota |

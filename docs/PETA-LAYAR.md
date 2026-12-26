@@ -1,6 +1,6 @@
 # Peta Layar
 
-Semua halaman di prototipe versi 1, ditambah layar awal dari versi 2 dan layar gangguan dari versi 3. Halaman yang tidak ada di sini tidak dibuat sebelum disetujui pemilik. Layar yang masih perlu digambar ada di [KEPUTUSAN.md](KEPUTUSAN.md#belum-ada-di-prototipe).
+Semua halaman di prototipe versi 1, ditambah layar awal dari versi 2, layar gangguan dari versi 3, dan layar tambah barang dari versi 4. Halaman yang tidak ada di sini tidak dibuat sebelum disetujui pemilik. Layar yang masih perlu digambar ada di [KEPUTUSAN.md](KEPUTUSAN.md#belum-ada-di-prototipe).
 
 - **Kode** adalah nama halaman di dalam berkas prototipe.
 - **Izin** adalah izin yang dibutuhkan staf. Tanda "-" berarti terbuka untuk semua.
@@ -62,6 +62,18 @@ Rincian di gambar yang belum ditanyakan khusus ke pemilik:
 - Pengingat versi baru hanya muncul saat pesanan kosong. Unduhannya berjalan sambil jualan.
 - Hanya satu pita pengingat yang tampil pada satu waktu.
 
+## Tambah barang dan multi satuan
+
+Disetujui 26 Desember 2026. Setiap berkas `TBH` (HP) punya pasangan `TBP` (komputer). Halaman isiannya adalah `barangform`.
+
+| Berkas | Isi | Tahap |
+|---|---|---|
+| `TBHIsi` | Isian barang, dimulai dari Jenis barang | 2 |
+| `TBHSatuan`, `TBHTambah` | Daftar satuan dan tambah satuan | 3 |
+| `TBHCek` | Satuan yang nama, isi, atau kodenya sama ditolak | 3 |
+| `TBHHarga` | Harga setiap satuan di Rincian Barang (`barang`) | 3 |
+| `TBHKasir` | Pilih satuan saat jualan | 3 |
+
 ## Transaksi (Kasir)
 
 | Layar | Kode | Isi | Izin | Tahap |
@@ -78,7 +90,7 @@ Rincian di gambar yang belum ditanyakan khusus ke pemilik:
 | Manajemen | `manajemen` | Pintu ke semua data barang, orang, uang, dan penjualan | - | 2 |
 | Barang dan Jasa | `produk` | Cari, saring, dan urutkan barang | Lihat stok | 2 |
 | Rincian Barang | `barang` | Harga, stok, untung, riwayat stok, dan penjualan satu barang | Lihat stok | 2 |
-| Isi Data Barang | `barangform` | Isian singkat dulu, bagian lengkap dibuka kalau perlu | Tambah dan ubah barang | 2 |
+| Isi Data Barang | `barangform` | Jenis barang dulu, lalu isian yang sesuai. Isian yang jarang dipakai ada di "Isian lain" | Tambah dan ubah barang | 2 |
 | Tambah Cepat | `instan` | Isi banyak barang dengan cepat | Tambah dan ubah barang | 3 |
 | Tampilan Daftar Barang | `dbset` | Pilih keterangan yang tampil di daftar barang | Ubah pengaturan toko | 3 |
 | Kategori Barang | `kategori` | Tambah, ubah nama, dan hapus kategori | Lihat stok | 2 |
@@ -230,3 +242,5 @@ Semua layar juga ada dalam versi HP.
 | Transaksi, keuangan, dan pelanggan | Transaksi, penjualan; Transaksi, pembelian; Rincian pembelian; Catat pembelian; Transaksi, retur; Retur ke supplier; Catatan keuangan; Catat pengeluaran; Hutang ke supplier; Bayar hutang; Piutang pelanggan; Kas dan bank; Daftar pelanggan; Rincian pelanggan; Poin dan hadiah | 5 |
 | Laporan, cabang, dan absensi | Semua laporan; Laporan pajak; Laporan modal toko; Laporan jam ramai; Laporan poin; Cabang, ringkasan; Pindah stok; Pindahkan stok; Terima kiriman; Stok tiap toko; Daftar toko; Rekap absensi; Absensi satu hari; Pembayaran dan pajak | 5, kecuali laporan poin, cabang, dan absensi di tahap 6 |
 | Toko online, plugin, dan integrasi | Pesanan online; Jawab pesanan; Barang di toko online; Pengaturan toko online; Plugin; Integrasi; Sambungkan layanan; Kunci API dan webhook; Atur webhook; Riwayat kiriman | 6 |
+
+Papan **Ubah barang** (`BOPForm`, `BOHForm`) berubah di prototipe versi 5: sekarang memuat multi satuan.

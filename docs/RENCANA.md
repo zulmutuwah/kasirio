@@ -60,7 +60,7 @@ Menu yang halamannya belum jadi tidak ditampilkan.
 
 ## Tahap 3: Barang
 
-- [ ] Satuan bertingkat, varian, nomor seri, pilihan, tambahan, paket, bahan baku, jasa
+- [ ] Multi satuan, varian, nomor seri, pilihan, tambahan, paket, bahan baku, jasa
 - [ ] Harga beli banyak, tipe harga, tipe pelanggan
 - [ ] Impor dan unduh Excel
 - [ ] Stok opname dan riwayat stok

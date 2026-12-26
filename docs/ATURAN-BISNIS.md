@@ -16,7 +16,7 @@ Tanda **[?]** berarti menunggu jawaban pemilik. Jangan membuat bagian itu sebelu
 |---|---|---|
 | Barang biasa | Dihitung | |
 | Jasa | Tidak dihitung | |
-| Satuan bertingkat | Dihitung dalam satuan terkecil | Pcs, lusin, dus. Setiap satuan punya isi, harga, dan kode |
+| Multi satuan | Dihitung dalam satuan terkecil | Pcs, lusin, dus. Setiap satuan punya isi, harga, dan kode ([aturannya](#multi-satuan)) |
 | Varian | Dihitung per varian | Setiap varian punya harga beli, harga jual, stok, dan kode. Di kasir tampil sebagai satu barang |
 | Bernomor seri (IMEI) | Satu nomor = satu stok | Setiap nomor punya catatan dan tanggal. Nomor yang terjual tidak bisa dijual lagi |
 | Paket | Tidak punya stok sendiri | Saat terjual, stok isinya berkurang |
@@ -29,6 +29,21 @@ Tanda **[?]** berarti menunggu jawaban pemilik. Jangan membuat bagian itu sebelu
 - Isi paket dan bahan baku tidak bisa dihapus sebelum dikeluarkan dari barang yang memakainya.
 - Barang yang dihapus hilang dari daftar, tetapi nota dan laporan lamanya tetap ada.
 - **Pilihan** (dingin atau panas) tidak punya stok dan tidak mengubah harga.
+
+**Mengganti jenis:** kalau satuan, varian, atau isi paket akan hilang, aplikasi bertanya dulu. Barang yang sudah tersimpan hanya bisa diganti antara Barang biasa dan Multi satuan.
+
+### Multi satuan
+
+- **Isi satuan** boleh ditulis berantai: 1 Dus = 10 Kotak, 1 Kotak = 10 Strip. Yang disimpan adalah isinya dalam satuan terkecil, jadi 1 Dus = 100 Strip.
+- **Nama, isi, dan kode** setiap satuan dalam satu barang tidak boleh sama. Kodenya juga tidak boleh sama dengan kode barang lain.
+- **Harga beli** boleh diisi per satuan mana pun. Modal per satuan terkecil = harga beli ÷ isi, dibulatkan ke rupiah terdekat. Contoh: Rp 40.000 per Kotak isi 10 menjadi Rp 4.000 per Strip.
+- **Harga jual satuan** diberi peringatan, tetapi tetap bisa disimpan, kalau di bawah modal atau kalau harga per satuan terkecilnya lebih mahal daripada eceran.
+- **Stok awal** boleh diisi campuran: 2 Dus + 3 Kotak + 5 Strip = 235 Strip.
+- **Di kasir**, menekan barang membuka pilihan satuan, dan beberapa satuan bisa dimasukkan sekaligus. Memindai kode satuan langsung memasukkan satuan itu. Stok kurang hanya diberi peringatan.
+- **Di Back Office**, aturan isiannya sama. Daftar barang dan stok menampilkan stok per satuan, misalnya 2 Dus, 3 Kotak, 5 Strip. Barang bisa dicari dengan kode satuannya.
+- **Diganti menjadi Barang biasa:** aplikasi bertanya dulu. Satuan besarnya dihapus, dan stoknya tidak berubah.
+
+Peringatan harga di atas hanya untuk menyimpan barang. Saat jualan, [batas harga modal](#batas-harga-modal) tetap berlaku.
 
 ## Harga satu baris barang
 
