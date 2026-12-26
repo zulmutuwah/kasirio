@@ -33,7 +33,7 @@ Layar tiap tahap ada di [PETA-LAYAR.md](PETA-LAYAR.md).
 Dikerjakan dalam lima PR, disetujui 26 Desember 2026:
 
 - [x] Proyek Flutter untuk Kasir, inti Dart, dan contoh hitungan, beserta pemeriksaan otomatis
-- [ ] Warna, huruf, dan komponen dasar
+- [x] Warna, huruf, dan komponen dasar
 - [ ] Data di perangkat: usaha, toko, perangkat, staf, pengaturan, dan aktivitas. Sudah siap untuk banyak toko
 - [ ] Toko baru, PIN pemilik, kode pemulihan, dan lupa PIN
 - [ ] Menu samping, ganti kasir, staf sederhana, dan pengaturan

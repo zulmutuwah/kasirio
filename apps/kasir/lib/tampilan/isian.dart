@@ -1,0 +1,113 @@
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'tema.dart';
+import 'tombol.dart';
+import 'warna.dart';
+
+/// Isian dengan nama di atasnya dan pesan salah di bawahnya.
+class Isian extends StatefulWidget {
+  const Isian({
+    super.key,
+    required this.label,
+    this.pengendali,
+    this.contoh,
+    this.keterangan,
+    this.salah,
+    this.rahasia = false,
+    this.papanKetik,
+    this.penyaring,
+    this.berubah,
+    this.selesai,
+  });
+
+  final String label;
+  final TextEditingController? pengendali;
+  final String? contoh;
+  final String? keterangan;
+
+  /// Apa yang salah dan cara memperbaikinya. Menggantikan [keterangan].
+  final String? salah;
+
+  /// Tulisannya disembunyikan, dengan tombol Lihat.
+  final bool rahasia;
+  final TextInputType? papanKetik;
+  final List<TextInputFormatter>? penyaring;
+  final ValueChanged<String>? berubah;
+  final ValueChanged<String>? selesai;
+
+  @override
+  State<Isian> createState() => _IsianState();
+}
+
+class _IsianState extends State<Isian> {
+  bool _lihat = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final salah = widget.salah;
+    OutlineInputBorder garis(Color warna, double tebal) => OutlineInputBorder(
+      borderRadius: sudutTombol,
+      borderSide: BorderSide(color: warna, width: tebal),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ExcludeSemantics(child: Text(widget.label, style: Huruf.label)),
+        const SizedBox(height: 6),
+        Semantics(
+          label: widget.label,
+          child: TextField(
+            controller: widget.pengendali,
+            style: Huruf.isian,
+            obscureText: widget.rahasia && !_lihat,
+            keyboardType: widget.papanKetik,
+            inputFormatters: widget.penyaring,
+            onChanged: widget.berubah,
+            onSubmitted: widget.selesai,
+            decoration: InputDecoration(
+              hintText: widget.contoh,
+              hintStyle: Huruf.isian.copyWith(color: Warna.teksPudar),
+              filled: true,
+              fillColor: Warna.permukaan,
+              constraints: const BoxConstraints(minHeight: 48),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 13,
+              ),
+              enabledBorder: salah == null
+                  ? garis(Warna.garisIsian, 1)
+                  : garis(Warna.bahaya, 2),
+              focusedBorder: garis(
+                salah == null ? Warna.utama : Warna.bahaya,
+                2,
+              ),
+              suffixIcon: widget.rahasia
+                  ? Tombol(
+                      _lihat ? 'Tutup' : 'Lihat',
+                      jenis: JenisTombol.tautan,
+                      penuh: false,
+                      ditekan: () => setState(() => _lihat = !_lihat),
+                    )
+                  : null,
+            ),
+          ),
+        ),
+        if (salah != null) ...[
+          const SizedBox(height: 6),
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              salah,
+              style: Huruf.label.copyWith(fontSize: 13, color: Warna.bahaya),
+            ),
+          ),
+        ] else if (widget.keterangan != null) ...[
+          const SizedBox(height: 6),
+          Text(widget.keterangan!, style: Huruf.keterangan),
+        ],
+      ],
+    );
+  }
+}
