@@ -7,7 +7,7 @@ Status: ✅ selesai · 🟡 berjalan · ⚪ belum mulai
 | Tahap | Isi | Status |
 |---|---|---|
 | 0. Persiapan | Dokumen, prototipe, repo baru | 🟡 |
-| 1. Kerangka | Proyek, model data, menu, komponen | ⚪ |
+| 1. Kerangka | Proyek, model data, menu, komponen | 🟡 |
 | 2. Jualan | Kasir sampai struk, shift | ⚪ |
 | 3. Barang | Barang lengkap, stok, pembelian | ⚪ |
 | 4. Uang | Kasbon, hutang, keuangan, laporan | ⚪ |
@@ -30,11 +30,15 @@ Layar tiap tahap ada di [PETA-LAYAR.md](PETA-LAYAR.md).
 
 ## Tahap 1: Kerangka
 
-- [ ] Proyek Flutter untuk Kasir, inti Dart, dan contoh hitungan, beserta pemeriksaan otomatis
-- [ ] Model data di perangkat, sudah siap untuk banyak toko dan pengiriman data
+Dikerjakan dalam lima PR, disetujui 26 Desember 2026:
+
+- [x] Proyek Flutter untuk Kasir, inti Dart, dan contoh hitungan, beserta pemeriksaan otomatis
 - [ ] Warna, huruf, dan komponen dasar
-- [ ] Menu samping, profil, ganti kasir dengan PIN, kode pemulihan PIN
-- [ ] Pembuka dan toko baru, tanpa layar akun
+- [ ] Data di perangkat: usaha, toko, perangkat, staf, pengaturan, dan aktivitas. Sudah siap untuk banyak toko
+- [ ] Toko baru, PIN pemilik, kode pemulihan, dan lupa PIN
+- [ ] Menu samping, ganti kasir, staf sederhana, dan pengaturan
+
+Menu yang halamannya belum jadi tidak ditampilkan.
 
 **Selesai jika:** aplikasi bisa dipasang di HP Android, dibuka tanpa internet, dan berganti kasir dengan PIN.
 
@@ -49,7 +53,7 @@ Layar tiap tahap ada di [PETA-LAYAR.md](PETA-LAYAR.md).
 - [ ] Shift dan uang laci
 - [ ] Laporan penjualan dan ringkasan harian sederhana
 - [ ] Kasir yang masih kosong, langkah pertama, dan Ketik harga saja
-- [ ] Simpan cadangan, pengingatnya, dan kembalikan dari cadangan
+- [ ] Layar Pembuka, simpan cadangan, pengingatnya, dan kembalikan dari cadangan
 
 **Selesai jika:** satu hari jualan penuh bisa dijalankan tanpa internet, uang laci cocok, dan struk tercetak di printer sungguhan.
 

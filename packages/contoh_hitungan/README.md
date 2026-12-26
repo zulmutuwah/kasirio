@@ -1,5 +1,16 @@
 # Contoh Hitungan
 
-Belum ada isi. Kumpulan soal dan jawaban dalam berkas JSON, misalnya isi keranjang beserta total nota yang benar.
+Soal dan jawaban untuk menguji inti Dart dan inti TypeScript. Keduanya wajib menghasilkan jawaban yang sama persis.
 
-Inti Dart dan inti TypeScript diuji dengan soal yang sama. Aturan hitungan baru dimulai dengan menambah soalnya di sini. Dimulai di tahap 1.
+| Berkas | Isi |
+|---|---|
+| `total_nota.json` | Total nota: diskon, layanan, pajak, biaya lain, dan pembulatan |
+
+## Cara menulis soal
+
+- Uang ditulis sebagai rupiah bulat.
+- Persen ditulis perseratus persen: 11% = `1100`, 0,7% = `70`.
+- Masukan yang tidak dipakai tidak perlu ditulis.
+- Jawaban dihitung dari aturan di [ATURAN-BISNIS.md](../../docs/ATURAN-BISNIS.md), bukan disalin dari hasil kode.
+
+Aturan hitungan baru dimulai dengan menambah soalnya di sini. Di TypeScript, perkalian rupiah besar dengan persen perlu `BigInt` supaya tidak kehilangan ketelitian.

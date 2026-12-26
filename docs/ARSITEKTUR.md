@@ -50,7 +50,7 @@ Kalau hitungan server berbeda dari Kasir, nota tetap diterima dan selisihnya dit
 - Tanpa akun, semua fitur di perangkat itu tetap jalan. Akun dibutuhkan untuk perangkat kedua, Back Office, dan cadangan di server.
 - Toko yang dibuat tanpa akun bisa dihubungkan ke akun kapan saja tanpa kehilangan data. Kalau akun itu sudah punya toko, toko ini masuk sebagai toko baru dan tidak digabung.
 - Email akun baru dikonfirmasi lewat tautan. Selama belum dikonfirmasi, jualan tetap jalan. Tautan bisa dikirim ulang, dan email bisa diganti, di halaman Data dan Sinkronisasi.
-- Layar akun baru dinyalakan setelah server ada di tahap 5. Sebelum itu, aplikasi langsung ke pengisian nama toko.
+- Layar akun baru dinyalakan setelah server ada di tahap 5. Sebelum itu tidak ada tombol akun. Di tahap 1 aplikasi langsung ke pengisian nama toko, dan layar Pembuka menyusul di tahap 2 bersama "Kembalikan dari cadangan".
 
 ## Cadangan tanpa akun
 

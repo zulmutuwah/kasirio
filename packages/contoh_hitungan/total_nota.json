@@ -1,0 +1,75 @@
+{
+  "hitungan": "total_nota",
+  "soal": [
+    {
+      "nama": "Contoh lengkap di ATURAN-BISNIS.md",
+      "masukan": { "subtotal": 100000, "diskon_persen": 1000, "layanan_persen": 500, "pajak_persen": 1100, "biaya_lain": 2000, "kelipatan": 500 },
+      "hasil": { "diskon": 10000, "layanan": 4500, "pajak": 10395, "biaya_lain": 2000, "pembulatan": 105, "total": 107000 }
+    },
+    {
+      "nama": "Tanpa potongan dan tambahan",
+      "masukan": { "subtotal": 12500 },
+      "hasil": { "diskon": 0, "layanan": 0, "pajak": 0, "biaya_lain": 0, "pembulatan": 0, "total": 12500 }
+    },
+    {
+      "nama": "Subtotal nol",
+      "masukan": { "subtotal": 0, "diskon_persen": 1000, "layanan_persen": 500, "pajak_persen": 1100, "kelipatan": 500 },
+      "hasil": { "diskon": 0, "layanan": 0, "pajak": 0, "biaya_lain": 0, "pembulatan": 0, "total": 0 }
+    },
+    {
+      "nama": "Total sudah pas dengan kelipatan",
+      "masukan": { "subtotal": 15000, "kelipatan": 500 },
+      "hasil": { "diskon": 0, "layanan": 0, "pajak": 0, "biaya_lain": 0, "pembulatan": 0, "total": 15000 }
+    },
+    {
+      "nama": "Kurang satu rupiah dari kelipatan",
+      "masukan": { "subtotal": 14999, "kelipatan": 500 },
+      "hasil": { "diskon": 0, "layanan": 0, "pajak": 0, "biaya_lain": 0, "pembulatan": 1, "total": 15000 }
+    },
+    {
+      "nama": "Lebih satu rupiah dari kelipatan tetap dibulatkan ke atas",
+      "masukan": { "subtotal": 15001, "kelipatan": 500 },
+      "hasil": { "diskon": 0, "layanan": 0, "pajak": 0, "biaya_lain": 0, "pembulatan": 499, "total": 15500 }
+    },
+    {
+      "nama": "Diskon rupiah",
+      "masukan": { "subtotal": 50000, "diskon_rupiah": 7500, "pajak_persen": 1100 },
+      "hasil": { "diskon": 7500, "layanan": 0, "pajak": 4675, "biaya_lain": 0, "pembulatan": 0, "total": 47175 }
+    },
+    {
+      "nama": "Diskon rupiah paling banyak sebesar subtotal, biaya lain tetap ditagih",
+      "masukan": { "subtotal": 20000, "diskon_rupiah": 25000, "layanan_persen": 500, "pajak_persen": 1100, "biaya_lain": 3000 },
+      "hasil": { "diskon": 20000, "layanan": 0, "pajak": 0, "biaya_lain": 3000, "pembulatan": 0, "total": 3000 }
+    },
+    {
+      "nama": "Diskon 100 persen",
+      "masukan": { "subtotal": 18500, "diskon_persen": 10000 },
+      "hasil": { "diskon": 18500, "layanan": 0, "pajak": 0, "biaya_lain": 0, "pembulatan": 0, "total": 0 }
+    },
+    {
+      "nama": "Pecahan tepat setengah dibulatkan ke atas",
+      "masukan": { "subtotal": 50, "pajak_persen": 1100 },
+      "hasil": { "diskon": 0, "layanan": 0, "pajak": 6, "biaya_lain": 0, "pembulatan": 0, "total": 56 }
+    },
+    {
+      "nama": "Pecahan di bawah setengah dibulatkan ke bawah",
+      "masukan": { "subtotal": 49, "pajak_persen": 1100 },
+      "hasil": { "diskon": 0, "layanan": 0, "pajak": 5, "biaya_lain": 0, "pembulatan": 0, "total": 54 }
+    },
+    {
+      "nama": "Setiap bagian dibulatkan sendiri, lalu dipakai bagian berikutnya",
+      "masukan": { "subtotal": 9999, "diskon_persen": 1250, "layanan_persen": 750, "pajak_persen": 1100 },
+      "hasil": { "diskon": 1250, "layanan": 656, "pajak": 1035, "biaya_lain": 0, "pembulatan": 0, "total": 10440 }
+    },
+    {
+      "nama": "Biaya lain tidak dikenai pajak dan layanan",
+      "masukan": { "subtotal": 10000, "layanan_persen": 1000, "pajak_persen": 1000, "biaya_lain": 5000 },
+      "hasil": { "diskon": 0, "layanan": 1000, "pajak": 1100, "biaya_lain": 5000, "pembulatan": 0, "total": 17100 }
+    },
+    {
+      "nama": "Nota besar",
+      "masukan": { "subtotal": 987654321, "diskon_persen": 250, "layanan_persen": 500, "pajak_persen": 1100, "biaya_lain": 150000, "kelipatan": 1000 },
+      "hasil": { "diskon": 24691358, "layanan": 48148148, "pajak": 111222222, "biaya_lain": 150000, "pembulatan": 667, "total": 1122484000 }
+    }
+  ]
+}
