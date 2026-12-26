@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Buat PIN pemilik</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet></helmet>
+<dc-import name="LAHPembuka" mulai="{{ mulai }}" hint-size="360px,780px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 360, "height": 780}}'>
+class Component extends DCLogic {
+renderVals() { return { mulai: this.mulai }; }
+mulai(s) {
+this.baruToko(s); s.hal='pin'; s.pct='staf'; s.tuj='staf'; s.akun='kenanga@contoh.id'; s.cara='google'; s.kir=100; s.pv='26';
+}
+}
+</script>
+</body>
+</html>

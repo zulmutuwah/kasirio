@@ -4,7 +4,8 @@ Salinan dari kanvas "Desain ulang Kasirio". Mulai versi 6, layar memecah satuan 
 
 | Versi | Diambil | Tempat | Isi |
 |---|---|---|---|
-| **10, berlaku** | 26 Des 2026, setelah metode modal, promosi dua barang, dan pelengkap lain disetujui | [`versi-10/`](versi-10), lalu `versi-9/`, `versi-8/`, `versi-7/`, `versi-6/`, `versi-5/`, `versi-4/`, `versi-3/`, dan `versi-2/` | 32 papan baru, 4 berkas utama yang berubah (aplikasi Kasir dan Back Office), dan `canvas-pecah-satuan.json` yang terbaru |
+| **11, berlaku** | 26 Des 2026, setelah pendaftaran dengan Google dan email disetujui | [`versi-11/`](versi-11), lalu `versi-10/`, `versi-9/`, `versi-8/`, `versi-7/`, `versi-6/`, `versi-5/`, `versi-4/`, `versi-3/`, dan `versi-2/` | 38 papan layar awal yang baru atau berubah, 2 berkas utama layar awal yang berubah, dan `canvas-pecah-satuan.json` yang terbaru |
+| 10 | 26 Des 2026, setelah metode modal, promosi dua barang, dan pelengkap lain disetujui | [`versi-10/`](versi-10) | 32 papan baru, 4 berkas utama yang berubah (aplikasi Kasir dan Back Office), dan `canvas-pecah-satuan.json` |
 | 9 | 26 Des 2026, setelah kebutuhan kelontong, grosir, dan apotek disetujui | [`versi-9/`](versi-9) | 90 papan baru, 4 berkas utama yang berubah (aplikasi Kasir dan Back Office), dan `canvas-pecah-satuan.json` |
 | 8 | 26 Des 2026, setelah pilihan satuan di stok dan pembelian Back Office disetujui | [`versi-8/`](versi-8) | 10 papan baru, 2 berkas utama Back Office yang berubah, dan `canvas-pecah-satuan.json` |
 | 7 | 26 Des 2026, setelah memecah satuan di Back Office disetujui | [`versi-7/`](versi-7) | 14 papan baru, 2 berkas utama Back Office yang berubah, 14 papan aplikasi Kasir yang contohnya dibetulkan, dan `canvas-pecah-satuan.json` |
@@ -15,8 +16,14 @@ Salinan dari kanvas "Desain ulang Kasirio". Mulai versi 6, layar memecah satuan 
 | 2 | 26 Des 2026, setelah layar awal disetujui | [`versi-2/`](versi-2) | Seluruh kanvas saat itu: 456 papan dan `canvas.json` |
 | 1 | 26 Des 2026 | folder ini | Empat berkas utama dan `canvas.json` |
 
-Versi 3 sampai 10 hanya menyimpan berkas yang baru atau berubah. Untuk mencari sebuah berkas, mulai dari `versi-10`, lalu `versi-9`, `versi-8`, `versi-7`, `versi-6`, `versi-5`, `versi-4`, `versi-3`, dan `versi-2`. Yang pertama ditemukan adalah yang berlaku, termasuk untuk `canvas.json`. Kanvas kedua punya daftar papan sendiri, yaitu `versi-10/canvas-pecah-satuan.json`.
+Versi 3 sampai 11 hanya menyimpan berkas yang baru atau berubah. Untuk mencari sebuah berkas, mulai dari `versi-11`, lalu `versi-10`, `versi-9`, `versi-8`, `versi-7`, `versi-6`, `versi-5`, `versi-4`, `versi-3`, dan `versi-2`. Yang pertama ditemukan adalah yang berlaku, termasuk untuk `canvas.json`. Kanvas kedua punya daftar papan sendiri, yaitu `versi-11/canvas-pecah-satuan.json`.
 
+- **Baru di versi 11:** pendaftaran dan masuk (`LAH…` untuk HP, `LAP…` untuk layar lebar).
+  - Daftar dengan Google, atau dengan email, nomor HP, dan kata sandi. Tetap bisa dilewati dengan "Nanti saja".
+  - Masuk dengan Google, kata sandi, atau kode 6 angka lewat email. Kode ini juga dipakai untuk mengonfirmasi email.
+  - PIN pemilik tidak muncul saat mendaftar, tetapi dibuat saat menambah karyawan pertama. Toko perlu punya akun dulu.
+  - Kode pemulihan dihapus. Lupa PIN memakai kode lewat email atau kata sandi akun.
+  - **Tidak berlaku lagi** di `versi-2`: papan `Kode`, `KodeBaru`, `KodeSalah`, `Pastikan`, `LupaPinTanpa`, `PertamaPin`, `Lupa`, dan `Terkirim`, untuk `LAH` dan `LAP`.
 - **Baru di versi 10:** 16 papan aplikasi Kasir (`TL…`) dan 16 papan Back Office (`TO…`), untuk HP dan komputer.
   - Metode modal: rata-rata, barang lama dulu (FIFO), barang baru dulu (LIFO), dan harga beli terakhir. Harga beli tiap barang masuk terlihat dan bisa diperbaiki.
   - Promosi dengan dua barang (harus beli keduanya, atau salah satu saja), ukuran tukar poin, dan nomor urut struk yang bisa kembali ke 1.
@@ -39,20 +46,20 @@ Versi 3 sampai 10 hanya menyimpan berkas yang baru atau berubah. Untuk mencari s
 
 ## Berkas utama
 
-Delapan berkas memuat seluruh alur. Aplikasi Kasir dan Back Office ada di `versi-10`, layar awal di `versi-4`, dan layar gangguan di `versi-3`:
+Delapan berkas memuat seluruh alur. Aplikasi Kasir dan Back Office ada di `versi-10`, layar awal di `versi-11`, dan layar gangguan di `versi-3`:
 
 | Berkas | Isi |
 |---|---|
 | `PCKasir.dc.html`, `HPKasir.dc.html` | Aplikasi Kasir, komputer dan HP |
 | `BOPDasbor.dc.html`, `BOHDasbor.dc.html` | Back Office, komputer dan HP |
-| `LAPPembuka.dc.html`, `LAHPembuka.dc.html` | Layar awal, layar lebar dan HP: akun, toko, PIN, kode pemulihan, dan cadangan |
+| `LAPPembuka.dc.html`, `LAHPembuka.dc.html` | Layar awal, layar lebar dan HP: akun, toko, karyawan, PIN, dan cadangan |
 | `LGPPrinter.dc.html`, `LGHPrinter.dc.html` | Layar gangguan, layar lebar dan HP: printer, cetak ulang, data yang ditolak server, penyimpanan, dan versi baru |
 
 Hampir semua berkas lain hanya memanggil salah satu dari delapan itu dengan keadaan awal yang berbeda. `canvas.json` memuat judul, urutan, dan halaman setiap papan. Papan di halaman "Versi pertama" dan "Sesudah checkout" adalah rancangan lama, bukan acuan.
 
 ## Cara memakai
 
-- **Mencoba:** buka kanvas aslinya. Kedua kanvas privat, jadi hanya pemilik yang bisa membukanya. Di kanvas pertama, Back Office sudah versi 8, tetapi aplikasi Kasir masih versi 4; yang terbaru ada di kanvas kedua. Papan `PSHRincian` bernama `Main` di kanvas kedua. Berkas di folder ini tidak bisa dijalankan sendiri, karena membutuhkan `support.js` milik kanvas.
+- **Mencoba:** buka kanvas aslinya. Kedua kanvas privat, jadi hanya pemilik yang bisa membukanya. Di kanvas pertama, Back Office sudah versi 8, tetapi aplikasi Kasir dan layar awal masih versi 4; yang terbaru ada di kanvas kedua. Papan `PSHRincian` bernama `Main` di kanvas kedua. Berkas di folder ini tidak bisa dijalankan sendiri, karena membutuhkan `support.js` milik kanvas.
 - **Memeriksa layar:** cari kode halaman dari [PETA-LAYAR.md](../docs/PETA-LAYAR.md) di dalam berkas utama.
 
 ## Aturan
