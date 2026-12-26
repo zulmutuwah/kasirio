@@ -18,7 +18,8 @@ Semua data yang dibutuhkan [aturan bisnis](ATURAN-BISNIS.md) dan layar di protot
 | `usaha` | Nama, jenis, pemilik |
 | `toko` | Nama, alamat, telepon, kota, motto, logo, penanggung jawab. Satu usaha bisa punya beberapa toko |
 | `perangkat` | Kode (A1, B2), nama, toko, terakhir terhubung |
-| `staf` | Nama, peran, PIN dan kode pemulihan tersimpan sebagai hash, aktif, aturan komisi |
+| `akun` | Email, sudah dikonfirmasi atau belum. Kata sandi hanya ada di server, sebagai hash |
+| `staf` | Nama, peran, PIN dan kode pemulihan tersimpan sebagai hash, kode sudah dipastikan atau belum, aktif, aturan komisi |
 | `staf_izin` | Izin tiap staf |
 | `aktivitas` **T** | Siapa, kapan, tindakan, keterangan, siapa yang menyetujui |
 | `pengaturan` | Per usaha, per toko, dan per perangkat |

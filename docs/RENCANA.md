@@ -34,7 +34,7 @@ Layar tiap tahap ada di [PETA-LAYAR.md](PETA-LAYAR.md).
 - [ ] Model data di perangkat, sudah siap untuk banyak toko dan pengiriman data
 - [ ] Warna, huruf, dan komponen dasar
 - [ ] Menu samping, profil, ganti kasir dengan PIN, kode pemulihan PIN
-- [ ] Toko baru yang masih kosong
+- [ ] Pembuka dan toko baru, tanpa layar akun
 
 **Selesai jika:** aplikasi bisa dipasang di HP Android, dibuka tanpa internet, dan berganti kasir dengan PIN.
 
@@ -48,6 +48,8 @@ Layar tiap tahap ada di [PETA-LAYAR.md](PETA-LAYAR.md).
 - [ ] Struk di layar dan printer
 - [ ] Shift dan uang laci
 - [ ] Laporan penjualan dan ringkasan harian sederhana
+- [ ] Kasir yang masih kosong, langkah pertama, dan Ketik harga saja
+- [ ] Simpan cadangan, pengingatnya, dan kembalikan dari cadangan
 
 **Selesai jika:** satu hari jualan penuh bisa dijalankan tanpa internet, uang laci cocok, dan struk tercetak di printer sungguhan.
 

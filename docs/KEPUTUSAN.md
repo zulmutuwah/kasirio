@@ -16,6 +16,17 @@
 | 26 Des 2026 | Logika, menu, dan alur mengikuti aplikasi acuan yang ditetapkan pemilik. Prototipe tetap menjadi acuan tampilan dan bahasa. |
 | 26 Des 2026 | Stok kurang saat jualan hanya diberi peringatan. Penjualan tetap boleh diteruskan. |
 | 26 Des 2026 | Metode modal awal untuk toko baru adalah rata-rata. Pemilik toko bisa menggantinya. |
+| 26 Des 2026 | Gambar layar awal aplikasi Kasir disetujui: 37 layar untuk HP dan layar lebar ([PETA-LAYAR.md](PETA-LAYAR.md#layar-awal)). |
+| 26 Des 2026 | PIN pemilik ditawarkan setelah toko baru dibuat dan boleh dilewati. Kalau dilewati, PIN dibuat saat pertama kali dibutuhkan. |
+| 26 Des 2026 | Kode pemulihan terdiri dari 12 huruf dan angka. Aplikasi meminta 4 huruf terakhirnya untuk memastikan kode tersimpan, dan langkah ini boleh dilewati. |
+| 26 Des 2026 | Salah PIN atau kode 5 kali: tunggu 1 menit. Staf lain tetap bisa masuk dan jualan. |
+| 26 Des 2026 | Lupa PIN tanpa kode dan tanpa akun: PIN tidak bisa dibuat ulang, tetapi jualan tetap jalan. |
+| 26 Des 2026 | Toko tanpa akun diingatkan menyimpan cadangan setelah penjualan pertama, lalu seminggu sekali sampai cadangan disimpan. |
+| 26 Des 2026 | Toko yang dihubungkan ke akun yang sudah punya toko masuk sebagai toko baru, tidak digabung. |
+| 26 Des 2026 | Email akun baru perlu dikonfirmasi, tanpa menghalangi jualan. |
+| 26 Des 2026 | Toko tanpa akun bisa pindah perangkat lewat "Kembalikan dari cadangan". |
+| 26 Des 2026 | Kasir bisa menjual tanpa memilih barang dari daftar lewat "Ketik harga saja". Stok tidak dihitung. |
+| 26 Des 2026 | Di perangkat baru, jualan bisa dimulai setelah pengaturan, staf, dan barang selesai diambil. |
 
 Urutan acuan kalau berbeda: aturan utama di [PRODUK.md](PRODUK.md#aturan-utama), lalu [ATURAN-BISNIS.md](ATURAN-BISNIS.md), lalu prototipe. Bagian yang masih usulan di [ARSITEKTUR.md](ARSITEKTUR.md) dan isi [RENCANA.md](RENCANA.md) menunggu persetujuan pemilik.
 
@@ -51,6 +62,18 @@ Bagian ini melanggar aturan utama, jadi tidak dibangun:
 - pesanan berisi tambahan yang tidak bisa dipisah
 - cicilan dan retur yang ditolak karena nota lebih tua dari 5 tahun
 
+## Perlu dijawab sebelum tahap 1 selesai
+
+| Pertanyaan | Saran |
+|---|---|
+| Kalau PIN pemilik belum dibuat, siapa yang boleh membuatnya? Di gambar, siapa pun yang memegang perangkat bisa membuatnya saat PIN pertama kali diminta | PIN pemilik wajib dibuat sebelum menambah staf pertama |
+
+## Perlu dijawab sebelum tahap 2
+
+| Pertanyaan | Saran |
+|---|---|
+| Untung dari "Ketik harga saja" dihitung bagaimana? Modalnya tidak diketahui | Masuk omzet, tetapi untungnya tidak dihitung dan laporan menyebutkan jumlahnya |
+
 ## Perlu dijawab sebelum tahap 3
 
 | Pertanyaan | Saran |
@@ -79,9 +102,6 @@ Bagian ini melanggar aturan utama, jadi tidak dibangun:
 
 Layar ini perlu digambar sebelum dibuat:
 
-- kode pemulihan saat PIN dibuat, dan membuat ulang PIN dengan kode itu
-- daftar akun, masuk, lupa kata sandi, dan menghubungkan perangkat
-- toko baru yang masih kosong dan panduan langkah pertama
 - printer gagal, kertas habis, dan cetak ulang
 - data yang ditolak server
 - penyimpanan perangkat hampir penuh

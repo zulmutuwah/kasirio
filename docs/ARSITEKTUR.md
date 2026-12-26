@@ -48,9 +48,21 @@ Kalau hitungan server berbeda dari Kasir, nota tetap diterima dan selisihnya dit
 - Saat pertama dibuka, aplikasi menawarkan daftar akun atau masuk, dengan tombol **Nanti saja**.
 - Akun memakai email dan kata sandi.
 - Tanpa akun, semua fitur di perangkat itu tetap jalan. Akun dibutuhkan untuk perangkat kedua, Back Office, dan cadangan di server.
-- Toko yang dibuat tanpa akun bisa dihubungkan ke akun kapan saja tanpa kehilangan data.
-- Selama belum punya akun, aplikasi mengingatkan untuk menyimpan cadangan, tanpa menghalangi jualan.
+- Toko yang dibuat tanpa akun bisa dihubungkan ke akun kapan saja tanpa kehilangan data. Kalau akun itu sudah punya toko, toko ini masuk sebagai toko baru dan tidak digabung.
+- Email akun baru dikonfirmasi lewat tautan. Selama belum dikonfirmasi, jualan tetap jalan. Tautan bisa dikirim ulang, dan email bisa diganti, di halaman Data dan Sinkronisasi.
 - Layar akun baru dinyalakan setelah server ada di tahap 5. Sebelum itu, aplikasi langsung ke pengisian nama toko.
+
+## Cadangan tanpa akun
+
+- Toko tanpa akun diingatkan menyimpan cadangan setelah penjualan pertama, lalu seminggu sekali sampai cadangan disimpan. Pengingat tidak menghalangi jualan.
+- **Kembalikan dari cadangan** ada di layar Pembuka dan tidak butuh internet. Isi cadangan (nama toko, tanggal, jumlah barang, pelanggan, dan nota) ditampilkan dulu sebelum dipakai.
+- File yang salah atau rusak ditolak tanpa mengubah data di perangkat.
+- PIN dan kode pemulihan lama tetap berlaku.
+- Perangkat baru memakai kode perangkat baru, supaya nomor notanya tidak kembar dengan perangkat lama.
+
+## Perangkat baru dengan akun
+
+Data diambil berurutan: pengaturan dan staf, barang dan stok, pelanggan dan kasbon, lalu nota. Jualan bisa dimulai setelah barang selesai. Kalau internet terputus, yang sudah diambil tetap tersimpan dan sisanya dilanjutkan sendiri.
 
 ## Aturan offline
 

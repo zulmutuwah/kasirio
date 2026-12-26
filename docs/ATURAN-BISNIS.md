@@ -41,6 +41,8 @@ Mengganti pelanggan menghitung ulang semua harga di keranjang, kecuali yang mema
 
 **Jual menurut nominal** (bisa dinyalakan): kasir mengetik Rp 10.000, lalu jumlahnya dihitung. Hanya untuk barang biasa dan tambahan yang dijual sendiri, tanpa diskon baris.
 
+**Ketik harga saja:** kasir menjual tanpa memilih barang dari daftar. Harga wajib diisi, nama boleh kosong dan menjadi "Barang lain". Stok tidak dihitung. Hitungan untungnya: **[?]**.
+
 ### Diskon baris
 
 - Persen atau rupiah **per satuan**, tidak boleh melebihi harga satuannya.
@@ -172,12 +174,26 @@ PIN terdiri dari 4 sampai 6 angka. Diminta saat staf:
 - memperbaiki jam absen
 - menghapus semua data di perangkat
 
-Kalau pemilik lupa PIN, ada dua cara membuat yang baru:
+PIN pemilik ditawarkan setelah toko baru dibuat, dan boleh dilewati. Kalau dilewati, aplikasi meminta PIN dibuat saat pertama kali dibutuhkan, lalu tindakan tadi dilanjutkan.
+
+Salah PIN atau kode pemulihan 5 kali membuat orang itu menunggu 1 menit. Staf lain tetap bisa masuk dan jualan.
+
+### Lupa PIN pemilik
+
+Ada dua cara membuat PIN baru:
 
 - masuk ulang dengan akun pemilik, atau
 - memakai **kode pemulihan** yang diberikan saat PIN dibuat. Cara ini tidak butuh akun atau internet.
 
-Kode pemulihan hanya ditampilkan sekali, hanya bisa dipakai sekali, dan diganti kode baru setiap PIN pemilik dibuat ulang. Di perangkat, PIN dan kode disimpan sebagai hash. Pembuatan ulang PIN masuk catatan aktivitas.
+Tanpa kode dan tanpa akun, PIN tidak bisa dibuat ulang. Jualan tetap jalan.
+
+### Kode pemulihan
+
+- 12 huruf dan angka dalam bentuk XXXX-XXXX-XXXX, tanpa 0, O, 1, I, dan L. Huruf besar atau kecil sama saja.
+- Dipastikan dengan mengetik 4 huruf terakhir. Boleh dilewati.
+- Kalau dilewati, halaman Profil dan PIN menampilkan "belum dipastikan tersimpan" dan tombol **Buat kode baru**, yang meminta PIN.
+
+Kode hanya ditampilkan sekali, hanya bisa dipakai sekali, dan diganti kode baru setiap PIN pemilik dibuat ulang. Di perangkat, PIN dan kode disimpan sebagai hash. Pembuatan ulang PIN masuk catatan aktivitas.
 
 ## Pembatalan dan retur
 
