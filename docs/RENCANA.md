@@ -36,7 +36,8 @@ Dikerjakan dalam lima PR, disetujui 26 Desember 2026:
 - [x] Warna, huruf, dan komponen dasar
 - [x] Data di perangkat: usaha, toko, perangkat, staf, pengaturan, dan aktivitas. Sudah siap untuk banyak toko
 - [x] Toko baru, PIN pemilik, kode pemulihan, dan lupa PIN
-- [ ] Menu samping, ganti kasir, staf sederhana, dan pengaturan
+- [x] Menu samping, ganti kasir, staf sederhana, dan pengaturan
+- [ ] Dicoba di HP Android sungguhan, dalam mode pesawat
 
 Menu yang halamannya belum jadi tidak ditampilkan.
 

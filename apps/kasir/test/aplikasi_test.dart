@@ -33,7 +33,8 @@ void main() {
         await uji.buatPin('2580');
         await uji.ketuk('Sudah saya simpan');
         await uji.ketuk('Lewati');
-        await uji.ketuk('Coba PIN');
+        await uji.ketuk('Profil dan PIN');
+        await uji.ketuk('Ganti PIN');
         await uji.ketuk('Lupa PIN', di: uji.dialog);
         await uji.ketuk('Pakai kode pemulihan');
         expect(find.text('Masukkan kode pemulihan'), findsOneWidget);
@@ -91,11 +92,12 @@ void main() {
 
     await uji.ketuk('Nanti saja');
     expect(find.text('PIN bisa dibuat saat dibutuhkan.'), findsOneWidget);
-    expect(find.text('Toko Kenanga'), findsOneWidget);
+    expect(find.text('Pengaturan'), findsOneWidget);
 
-    // Dibuka lagi: langsung ke toko, tidak menawarkan PIN lagi.
+    // Dibuka lagi: langsung ke halaman utama, tidak menawarkan PIN lagi.
     await uji.bukaLagi();
-    expect(find.text('Toko Kenanga'), findsOneWidget);
+    expect(find.text('Pengaturan'), findsOneWidget);
+    await uji.ketuk('Profil dan PIN');
     await uji.ketuk('Buat PIN');
     expect(find.text('Buat PIN pemilik'), findsOneWidget);
     await uji.tutup();
@@ -141,17 +143,16 @@ void main() {
     );
     await uji.ketuk('Selesai');
     expect(find.text('Toko siap dipakai.'), findsOneWidget);
+    await uji.ketuk('Profil dan PIN');
     expect(find.textContaining('Sudah disimpan.'), findsOneWidget);
     await uji.tutup();
   });
 
   testWidgets('PIN salah 5 kali menunggu, lalu bisa lagi', (tester) async {
     final uji = await AplikasiUji.buka(tester);
-    await uji.isiToko();
-    await uji.buatPin('2580');
-    await uji.ketuk('Sudah saya simpan');
-    await uji.ketuk('Lewati');
-    await uji.ketuk('Coba PIN');
+    await uji.siap();
+    await uji.ketuk('Profil dan PIN');
+    await uji.ketuk('Ganti PIN');
     for (final pesan in [
       'PIN salah. Coba lagi.',
       'PIN salah. Coba lagi.',
@@ -167,7 +168,7 @@ void main() {
     await tester.tap(find.byTooltip('Tutup'));
     await tester.pumpAndSettle();
     uji.maju(const Duration(seconds: 30));
-    await uji.ketuk('Coba PIN');
+    await uji.ketuk('Ganti PIN');
     expect(find.text('Tunggu 30 detik, lalu coba lagi.'), findsOneWidget);
 
     uji.maju(const Duration(seconds: 30));
@@ -178,11 +179,11 @@ void main() {
     }
     await uji.ketikPin('2580');
     await uji.ketuk('Lanjut');
-    expect(find.text('Disetujui pemilik.'), findsOneWidget);
+    expect(find.text('Buat PIN baru'), findsOneWidget);
     await uji.tutup();
   });
 
-  testWidgets('lupa PIN: kode, PIN baru, lalu tindakan dilanjutkan', (
+  testWidgets('lupa PIN: kode, PIN baru, dan tidak ditanya dua kali', (
     tester,
   ) async {
     final uji = await AplikasiUji.buka(tester);
@@ -191,9 +192,10 @@ void main() {
     final kode = uji.kodeDiLayar();
     await uji.ketuk('Sudah saya simpan');
     await uji.ketuk('Lewati');
+    await uji.ketuk('Profil dan PIN');
     expect(find.textContaining('Belum dipastikan tersimpan.'), findsOneWidget);
 
-    await uji.ketuk('Coba PIN');
+    await uji.ketuk('Ganti PIN');
     await uji.ketuk('Lupa PIN', di: uji.dialog);
     await uji.ketuk('Pakai kode pemulihan');
     await tester.enterText(find.byType(TextField), 'k7qm');
@@ -217,8 +219,9 @@ void main() {
     await uji.ketuk('Sudah saya simpan');
     await tester.enterText(find.byType(TextField), kodeBaru.substring(10));
     await uji.ketuk('Selesai');
-    // Tindakan yang menunggu PIN tadi dilanjutkan.
-    expect(find.text('Disetujui pemilik.'), findsOneWidget);
+    // PIN-nya sudah baru, jadi Ganti PIN tidak dilanjutkan lagi.
+    expect(find.text('Profil dan PIN'), findsOneWidget);
+    expect(find.textContaining('Sudah disimpan.'), findsOneWidget);
     await uji.tutup();
   });
 
@@ -229,6 +232,7 @@ void main() {
     final kode = uji.kodeDiLayar();
     await uji.ketuk('Sudah saya simpan');
     await uji.ketuk('Lewati');
+    await uji.ketuk('Profil dan PIN');
     await uji.ketuk('Buat kode pemulihan baru');
     expect(find.text('Untuk membuat kode pemulihan baru.'), findsOneWidget);
     await uji.ketikPin('2580');

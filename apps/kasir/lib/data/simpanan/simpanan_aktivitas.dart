@@ -13,6 +13,10 @@ enum Tindakan implements Berkode {
   stafDinonaktifkan('staf_dinonaktifkan'),
   stafDiaktifkan('staf_diaktifkan'),
   stafDihapus('staf_dihapus'),
+  pinStafDibuat('pin_staf_dibuat'),
+
+  /// Ganti kasir.
+  kasirMasuk('kasir_masuk'),
   pengaturanDiubah('pengaturan_diubah'),
   pinDibuat('pin_dibuat'),
   pinDiganti('pin_diganti'),

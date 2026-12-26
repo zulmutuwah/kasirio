@@ -3,13 +3,15 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/data_kasirio.dart';
+import '../data/simpanan/umum.dart';
 import '../fitur/awal/alur_pin.dart';
 import '../fitur/awal/layar_toko_baru.dart';
+import '../fitur/staf/layar_ganti_kasir.dart';
 import '../tampilan/tampilan.dart';
-import 'halaman_persiapan.dart';
 import 'penyedia.dart';
+import 'rangka.dart';
 
-/// Menentukan layar pertama: toko baru, atau langsung ke halaman utama.
+/// Menentukan layar pertama: toko baru, ganti kasir, atau halaman utama.
 class Gerbang extends ConsumerStatefulWidget {
   const Gerbang({super.key});
 
@@ -44,8 +46,35 @@ class _GerbangState extends ConsumerState<Gerbang> {
                 selesai: (_) => setState(() => _tawarkanPin = false),
               );
             }
-            return HalamanPersiapan(tempat: tempat);
+            return _Petugas(tempat);
           },
+        );
+  }
+}
+
+/// Halaman utama untuk yang sedang bertugas, atau layar ganti kasir.
+class _Petugas extends ConsumerWidget {
+  const _Petugas(this.tempat);
+
+  final Tempat tempat;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Halaman orang sebelumnya ditutup semua, termasuk dialognya.
+    ref.listen(penyediaPetugas, (lama, baru) {
+      if (lama?.value?.id != baru.value?.id) {
+        Navigator.of(context).popUntil((r) => r.isFirst);
+      }
+    });
+    return ref
+        .watch(penyediaPetugas)
+        .when(
+          loading: () => const _Memuat(),
+          error: (salah, _) =>
+              _GagalDibuka(salah, cobaLagi: () => ref.invalidate(penyediaData)),
+          data: (staf) => staf == null
+              ? LayarGantiKasir(tempat: tempat)
+              : Rangka(key: ValueKey(staf.id), tempat: tempat, petugas: staf),
         );
   }
 }

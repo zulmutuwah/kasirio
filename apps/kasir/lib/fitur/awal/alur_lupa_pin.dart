@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../aplikasi/penyedia.dart';
 import '../../aplikasi/tunggu_coba.dart';
+import '../../data/simpanan/pemeriksa_pin.dart';
 import '../../data/simpanan/simpanan_pin.dart';
 import '../../data/simpanan/umum.dart';
 import '../../tampilan/tampilan.dart';
@@ -69,7 +70,7 @@ class _AlurLupaPinState extends ConsumerState<AlurLupaPin> with TungguCoba {
       _memeriksa = true;
       _salah = null;
     });
-    HasilPeriksa? hasil;
+    HasilPeriksa<BuktiPemilik>? hasil;
     try {
       hasil = await ref
           .read(penyediaSimpananPin)

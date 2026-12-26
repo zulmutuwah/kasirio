@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import '../data_kasirio.dart';
+import '../izin.dart';
 import '../tabel/staf.dart';
 import '../tabel/umum.dart';
 import '../tabel/usaha.dart';
@@ -22,6 +23,7 @@ class IsiToko {
     this.kota,
     this.motto,
     this.penanggungJawab,
+    this.jenis,
   });
 
   final String nama;
@@ -30,6 +32,7 @@ class IsiToko {
   final String? kota;
   final String? motto;
   final String? penanggungJawab;
+  final JenisUsaha? jenis;
 }
 
 class SimpananToko {
@@ -60,6 +63,14 @@ class SimpananToko {
   Stream<Toko?> pantau(String tokoId) => (_data.select(
     _data.tabelToko,
   )..where((t) => t.id.equals(tokoId))).watchSingleOrNull();
+
+  Future<Usaha> usaha(Tempat tempat) => (_data.select(
+    _data.tabelUsaha,
+  )..where((t) => t.id.equals(tempat.usahaId))).getSingle();
+
+  Future<Toko> toko(Tempat tempat) => (_data.select(
+    _data.tabelToko,
+  )..where((t) => t.id.equals(tempat.tokoId))).getSingle();
 
   /// Membuat usaha, toko, perangkat ini, dan pemiliknya sekaligus.
   Future<Tempat> buat({
@@ -119,14 +130,6 @@ class SimpananToko {
             ),
           );
       await _data
-          .into(_data.tabelPerangkatIni)
-          .insert(
-            TabelPerangkatIniCompanion.insert(
-              id: const Value(1),
-              perangkatId: baru.perangkatId,
-            ),
-          );
-      await _data
           .into(_data.tabelStaf)
           .insert(
             TabelStafCompanion.insert(
@@ -136,6 +139,16 @@ class SimpananToko {
               peran: Peran.pemilik,
               dibuatPada: waktu,
               diubahPada: waktu,
+            ),
+          );
+      // Pembuat toko langsung bertugas.
+      await _data
+          .into(_data.tabelPerangkatIni)
+          .insert(
+            TabelPerangkatIniCompanion.insert(
+              id: const Value(1),
+              perangkatId: baru.perangkatId,
+              stafId: Value(pemilikId),
             ),
           );
       await _aktivitas.catat(
@@ -152,9 +165,9 @@ class SimpananToko {
   Future<void> ubah(Tempat tempat, Pelaku pelaku, IsiToko isi) {
     final nama = wajibDiisi(isi.nama, 'Isi nama toko dulu.');
     return _data.transaction(() async {
-      final lama = await (_data.select(
-        _data.tabelToko,
-      )..where((t) => t.id.equals(tempat.tokoId))).getSingle();
+      await _pastikanBoleh(tempat, pelaku);
+      final lama = await toko(tempat);
+      final usahaLama = await usaha(tempat);
       final baru = lama.copyWith(
         nama: nama,
         telepon: Value(bolehKosong(isi.telepon)),
@@ -163,11 +176,20 @@ class SimpananToko {
         motto: Value(bolehKosong(isi.motto)),
         penanggungJawab: Value(bolehKosong(isi.penanggungJawab)),
       );
-      if (baru == lama) return;
+      final usahaBaru = usahaLama.copyWith(jenis: Value(isi.jenis));
+      if (baru == lama && usahaBaru == usahaLama) return;
 
-      await _data
-          .update(_data.tabelToko)
-          .replace(baru.copyWith(diubahPada: _data.sekarang()));
+      final waktu = _data.sekarang();
+      if (baru != lama) {
+        await _data
+            .update(_data.tabelToko)
+            .replace(baru.copyWith(diubahPada: waktu));
+      }
+      if (usahaBaru != usahaLama) {
+        await _data
+            .update(_data.tabelUsaha)
+            .replace(usahaBaru.copyWith(diubahPada: waktu));
+      }
       // Isinya tidak ikut dicatat, hanya bagian yang berubah.
       final bagian = [
         if (baru.nama != lama.nama) 'nama',
@@ -175,7 +197,8 @@ class SimpananToko {
         if (baru.alamat != lama.alamat) 'alamat',
         if (baru.kota != lama.kota) 'kota',
         if (baru.motto != lama.motto) 'motto',
-        if (baru.penanggungJawab != lama.penanggungJawab) 'penanggung jawab',
+        if (baru.penanggungJawab != lama.penanggungJawab) 'nama pemilik',
+        if (usahaBaru != usahaLama) 'jenis usaha',
       ];
       await _aktivitas.catat(
         tempat,
@@ -184,5 +207,22 @@ class SimpananToko {
         keterangan: bagian.join(', '),
       );
     });
+  }
+
+  Future<void> _pastikanBoleh(Tempat tempat, Pelaku pelaku) async {
+    final staf =
+        await (_data.select(_data.tabelStaf)..where(
+              (t) =>
+                  t.usahaId.equals(tempat.usahaId) &
+                  t.id.isIn([pelaku.stafId, ?pelaku.disetujuiOleh]) &
+                  t.aktif.equals(true) &
+                  t.dihapusPada.isNull(),
+            ))
+            .get();
+    if (!staf.any((s) => s.peran.bolehUbahToko)) {
+      throw const TidakBisaDisimpan(
+        'Anda belum punya izin mengubah pengaturan toko.',
+      );
+    }
   }
 }

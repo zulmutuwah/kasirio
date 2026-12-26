@@ -18,7 +18,7 @@ Semua data yang dibutuhkan [aturan bisnis](ATURAN-BISNIS.md) dan layar di protot
 | `usaha` | Nama, jenis, pemilik |
 | `toko` | Nama, alamat, telepon, kota, motto, logo, penanggung jawab. Satu usaha bisa punya beberapa toko |
 | `perangkat` | Kode (A1, B2), nama, toko, terakhir terhubung |
-| `perangkat_ini` | Penunjuk ke `perangkat`: yang mana perangkat ini. Hanya satu baris, tidak dikirim ke server, dan tidak ikut cadangan |
+| `perangkat_ini` | Penunjuk ke `perangkat`: yang mana perangkat ini, dan staf yang sedang bertugas. Staf kosong berarti terkunci. Hanya satu baris, tidak dikirim ke server, dan tidak ikut cadangan |
 | `akun` | Email, sudah dikonfirmasi atau belum. Kata sandi hanya ada di server, sebagai hash |
 | `staf` | Nama, peran, PIN dan kode pemulihan tersimpan sebagai hash, kode sudah dipastikan atau belum, aktif, aturan komisi |
 | `percobaan_pin` | Berapa kali salah mengisi PIN atau kode, dan menunggu sampai kapan. Hanya di perangkat, tidak dikirim ke server, dan tidak ikut cadangan |

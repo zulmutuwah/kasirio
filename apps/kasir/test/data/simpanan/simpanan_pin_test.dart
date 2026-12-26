@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kasir/data/data_kasirio.dart';
+import 'package:kasir/data/simpanan/pemeriksa_pin.dart';
 import 'package:kasir/data/simpanan/simpanan_pin.dart';
 
 import '../alat_data.dart';
@@ -16,12 +17,14 @@ void main() {
   });
 
   Future<Staf> pemilik() => simpanan.pemilik(uji.tempat);
-  Future<HasilPeriksa> pin(String v) => simpanan.periksaPin(uji.tempat, v);
-  Future<HasilPeriksa> kode(String v) => simpanan.periksaKode(uji.tempat, v);
+  Future<HasilPeriksa<BuktiPemilik>> pin(String v) =>
+      simpanan.periksaPin(uji.tempat, v);
+  Future<HasilPeriksa<BuktiPemilik>> kode(String v) =>
+      simpanan.periksaKode(uji.tempat, v);
   Future<PinBaru> buat([String v = '2580']) =>
       simpanan.buatPertama(uji.tempat, v);
-  Future<BuktiPemilik> bukti(Future<HasilPeriksa> hasil) async =>
-      (await hasil as Cocok).bukti;
+  Future<BuktiPemilik> bukti(Future<HasilPeriksa<BuktiPemilik>> hasil) async =>
+      (await hasil as Cocok<BuktiPemilik>).bukti;
 
   Matcher tidakCocok(int sisa) =>
       isA<TidakCocok>().having((h) => h.sisaCoba, 'sisaCoba', sisa);
@@ -45,7 +48,7 @@ void main() {
   test('PIN pertama tidak bisa menimpa PIN yang ada', () async {
     await buat();
     await expectLater(buat('9999'), ditolak('PIN pemilik sudah dibuat.'));
-    expect(await pin('2580'), isA<Cocok>());
+    expect(await pin('2580'), isA<Cocok<BuktiPemilik>>());
   });
 
   test('PIN harus 4 sampai 6 angka', () async {
@@ -60,7 +63,7 @@ void main() {
     final ditulis =
         '${k.substring(0, 4)}-${k.substring(4, 8)} '
         '${k.substring(8)}';
-    expect(await kode(ditulis), isA<Cocok>());
+    expect(await kode(ditulis), isA<Cocok<BuktiPemilik>>());
   });
 
   test('lupa PIN: kode hanya bisa dipakai sekali', () async {
@@ -70,7 +73,7 @@ void main() {
     final baru = await simpanan.ganti(uji.tempat, b, '7391');
 
     expect(baru.kode, isNot(lama));
-    expect(await pin('7391'), isA<Cocok>());
+    expect(await pin('7391'), isA<Cocok<BuktiPemilik>>());
     expect(await pin('2580'), isA<TidakCocok>());
     expect(await kode(lama), isA<TidakCocok>());
     expect((await pemilik()).kodePemulihanDipastikan, isFalse);
@@ -84,7 +87,7 @@ void main() {
   test('kode tetap berlaku kalau PIN baru belum jadi dibuat', () async {
     final k = (await buat()).kode;
     await kode(k);
-    expect(await kode(k), isA<Cocok>());
+    expect(await kode(k), isA<Cocok<BuktiPemilik>>());
   });
 
   test('mengganti PIN dengan PIN lama', () async {
@@ -98,8 +101,8 @@ void main() {
     final b = await bukti(pin('2580'));
     final baru = await simpanan.buatKodeBaru(uji.tempat, b);
     expect(await kode(lama), isA<TidakCocok>());
-    expect(await kode(baru.kode), isA<Cocok>());
-    expect(await pin('2580'), isA<Cocok>());
+    expect(await kode(baru.kode), isA<Cocok<BuktiPemilik>>());
+    expect(await pin('2580'), isA<Cocok<BuktiPemilik>>());
     expect(await uji.tindakan(), contains('kode_pemulihan_dibuat'));
   });
 
@@ -119,7 +122,7 @@ void main() {
       );
       jam = jam.add(const Duration(seconds: 40));
       expect(await pin('0000'), tidakCocok(4));
-      expect(await pin('2580'), isA<Cocok>());
+      expect(await pin('2580'), isA<Cocok<BuktiPemilik>>());
     });
 
     test('PIN dan kode dihitung bersama', () async {
@@ -142,7 +145,7 @@ void main() {
       for (var i = 0; i < 4; i++) {
         await pin('0000');
       }
-      expect(await pin('2580'), isA<Cocok>());
+      expect(await pin('2580'), isA<Cocok<BuktiPemilik>>());
       expect(await pin('0000'), tidakCocok(4));
     });
 
@@ -153,7 +156,7 @@ void main() {
       jam = jam.subtract(const Duration(days: 365));
       expect(await pin('2580'), menunggu(60));
       jam = jam.add(const Duration(seconds: 60));
-      expect(await pin('2580'), isA<Cocok>());
+      expect(await pin('2580'), isA<Cocok<BuktiPemilik>>());
     });
   });
 }

@@ -39,6 +39,7 @@ Rincian di gambar yang belum ditanyakan khusus ke pemilik:
 - Kata sandi minimal 8 huruf atau angka.
 - PIN yang mudah ditebak hanya diberi peringatan.
 - Staf tanpa PIN langsung masuk. Kalau staf lupa PIN, pemilik membuatkan yang baru.
+- Menutup aplikasi tidak mengganti orang yang bertugas. Kalau terkunci, tetap terkunci saat dibuka lagi.
 - Perangkat baru mengambil nota 30 hari terakhir.
 - Sisa kesempatan baru disebut setelah 3 kali salah.
 - Panduan "Langkah pertama" berisi 4 langkah dan bisa dibuka lagi dari menu.
@@ -266,6 +267,15 @@ Disetujui 26 Desember 2026, prototipe versi 10. Setiap berkas `TLH` (HP) punya p
 | Hak Akses | `akses` | Izin per staf | Pemilik | 5 |
 | Data dan Sinkronisasi | `data` | Kirim data, cadangan, dan perangkat toko | - | 5 |
 | Lainnya | `tentang` | Versi, keluar, dan hapus data | - | 1 |
+
+Yang berbeda dari gambar selama tahap 1:
+
+- Aplikasi dibuka di Pengaturan, karena layar Kasir baru ada di tahap 2.
+- Kotak cari di Pengaturan menyusul saat isinya sudah banyak.
+- Lainnya berisi versi dan lisensi. Hapus data menyusul bersama cadangan, dan keluar bersama akun.
+- Nomor HP staf belum ditanyakan.
+- Pusat Bantuan hanya menjelaskan yang sudah ada di aplikasi. Hubungi kami menunggu nomor dan alamat bantuan.
+- Halaman tanpa izin disembunyikan. Membukanya sekali dengan PIN pemilik menyusul bersama hak akses di tahap 5.
 
 ## Absensi
 

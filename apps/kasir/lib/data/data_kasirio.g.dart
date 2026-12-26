@@ -3295,8 +3295,20 @@ class $TabelPerangkatIniTable extends TabelPerangkatIni
       'REFERENCES perangkat (id)',
     ),
   );
+  static const VerificationMeta _stafIdMeta = const VerificationMeta('stafId');
   @override
-  List<GeneratedColumn> get $columns => [id, perangkatId];
+  late final GeneratedColumn<String> stafId = GeneratedColumn<String>(
+    'staf_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES staf (id)',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, perangkatId, stafId];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -3323,6 +3335,12 @@ class $TabelPerangkatIniTable extends TabelPerangkatIni
     } else if (isInserting) {
       context.missing(_perangkatIdMeta);
     }
+    if (data.containsKey('staf_id')) {
+      context.handle(
+        _stafIdMeta,
+        stafId.isAcceptableOrUnknown(data['staf_id']!, _stafIdMeta),
+      );
+    }
     return context;
   }
 
@@ -3340,6 +3358,10 @@ class $TabelPerangkatIniTable extends TabelPerangkatIni
         DriftSqlType.string,
         data['${effectivePrefix}perangkat_id'],
       )!,
+      stafId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}staf_id'],
+      ),
     );
   }
 
@@ -3355,12 +3377,22 @@ class $TabelPerangkatIniTable extends TabelPerangkatIni
 class PerangkatIni extends DataClass implements Insertable<PerangkatIni> {
   final int id;
   final String perangkatId;
-  const PerangkatIni({required this.id, required this.perangkatId});
+
+  /// Kosong berarti terkunci dan menunggu orang berikutnya masuk.
+  final String? stafId;
+  const PerangkatIni({
+    required this.id,
+    required this.perangkatId,
+    this.stafId,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
     map['perangkat_id'] = Variable<String>(perangkatId);
+    if (!nullToAbsent || stafId != null) {
+      map['staf_id'] = Variable<String>(stafId);
+    }
     return map;
   }
 
@@ -3368,6 +3400,9 @@ class PerangkatIni extends DataClass implements Insertable<PerangkatIni> {
     return TabelPerangkatIniCompanion(
       id: Value(id),
       perangkatId: Value(perangkatId),
+      stafId: stafId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(stafId),
     );
   }
 
@@ -3379,6 +3414,7 @@ class PerangkatIni extends DataClass implements Insertable<PerangkatIni> {
     return PerangkatIni(
       id: serializer.fromJson<int>(json['id']),
       perangkatId: serializer.fromJson<String>(json['perangkatId']),
+      stafId: serializer.fromJson<String?>(json['stafId']),
     );
   }
   @override
@@ -3387,12 +3423,18 @@ class PerangkatIni extends DataClass implements Insertable<PerangkatIni> {
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
       'perangkatId': serializer.toJson<String>(perangkatId),
+      'stafId': serializer.toJson<String?>(stafId),
     };
   }
 
-  PerangkatIni copyWith({int? id, String? perangkatId}) => PerangkatIni(
+  PerangkatIni copyWith({
+    int? id,
+    String? perangkatId,
+    Value<String?> stafId = const Value.absent(),
+  }) => PerangkatIni(
     id: id ?? this.id,
     perangkatId: perangkatId ?? this.perangkatId,
+    stafId: stafId.present ? stafId.value : this.stafId,
   );
   PerangkatIni copyWithCompanion(TabelPerangkatIniCompanion data) {
     return PerangkatIni(
@@ -3400,6 +3442,7 @@ class PerangkatIni extends DataClass implements Insertable<PerangkatIni> {
       perangkatId: data.perangkatId.present
           ? data.perangkatId.value
           : this.perangkatId,
+      stafId: data.stafId.present ? data.stafId.value : this.stafId,
     );
   }
 
@@ -3407,49 +3450,58 @@ class PerangkatIni extends DataClass implements Insertable<PerangkatIni> {
   String toString() {
     return (StringBuffer('PerangkatIni(')
           ..write('id: $id, ')
-          ..write('perangkatId: $perangkatId')
+          ..write('perangkatId: $perangkatId, ')
+          ..write('stafId: $stafId')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, perangkatId);
+  int get hashCode => Object.hash(id, perangkatId, stafId);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is PerangkatIni &&
           other.id == this.id &&
-          other.perangkatId == this.perangkatId);
+          other.perangkatId == this.perangkatId &&
+          other.stafId == this.stafId);
 }
 
 class TabelPerangkatIniCompanion extends UpdateCompanion<PerangkatIni> {
   final Value<int> id;
   final Value<String> perangkatId;
+  final Value<String?> stafId;
   const TabelPerangkatIniCompanion({
     this.id = const Value.absent(),
     this.perangkatId = const Value.absent(),
+    this.stafId = const Value.absent(),
   });
   TabelPerangkatIniCompanion.insert({
     this.id = const Value.absent(),
     required String perangkatId,
+    this.stafId = const Value.absent(),
   }) : perangkatId = Value(perangkatId);
   static Insertable<PerangkatIni> custom({
     Expression<int>? id,
     Expression<String>? perangkatId,
+    Expression<String>? stafId,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (perangkatId != null) 'perangkat_id': perangkatId,
+      if (stafId != null) 'staf_id': stafId,
     });
   }
 
   TabelPerangkatIniCompanion copyWith({
     Value<int>? id,
     Value<String>? perangkatId,
+    Value<String?>? stafId,
   }) {
     return TabelPerangkatIniCompanion(
       id: id ?? this.id,
       perangkatId: perangkatId ?? this.perangkatId,
+      stafId: stafId ?? this.stafId,
     );
   }
 
@@ -3462,6 +3514,9 @@ class TabelPerangkatIniCompanion extends UpdateCompanion<PerangkatIni> {
     if (perangkatId.present) {
       map['perangkat_id'] = Variable<String>(perangkatId.value);
     }
+    if (stafId.present) {
+      map['staf_id'] = Variable<String>(stafId.value);
+    }
     return map;
   }
 
@@ -3469,7 +3524,8 @@ class TabelPerangkatIniCompanion extends UpdateCompanion<PerangkatIni> {
   String toString() {
     return (StringBuffer('TabelPerangkatIniCompanion(')
           ..write('id: $id, ')
-          ..write('perangkatId: $perangkatId')
+          ..write('perangkatId: $perangkatId, ')
+          ..write('stafId: $stafId')
           ..write(')'))
         .toString();
   }
