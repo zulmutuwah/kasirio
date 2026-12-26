@@ -70,11 +70,14 @@ Pemilik mengisi nama satuan kecil, isinya (bilangan bulat, minimal 2), dan harga
 **Yang tidak berubah**
 
 - **Nota lama.** Retur 1 Kotak dari nota lama menambah 10 Strip.
+- **Retur pembelian lama, pesanan online, dan pembelian yang belum disimpan** tetap per satuan lama. Stoknya berubah sesuai isi.
+- **Kiriman antar toko yang sudah diterima.** Yang masih di jalan ikut dikali isi.
 - **Riwayat stok lama.** Pemecahannya dicatat sebagai "12 Kotak menjadi 120 Strip".
 
 **Syaratnya**
 
-- Hanya pemilik, diminta PIN sebelum disimpan, dan masuk catatan aktivitas.
+- Hanya pemilik, dan masuk catatan aktivitas. Aplikasi Kasir meminta PIN pemilik sebelum menyimpan. Back Office hanya meminta konfirmasi terakhir, dan tombolnya hanya tampil untuk pemilik yang sudah masuk.
+- Isian Ubah barang yang belum disimpan harus disimpan dulu.
 - Tidak bisa dibatalkan, jadi hasilnya ditampilkan dulu. Kalau isinya salah, betulkan isi satuannya, lalu cocokkan stok lewat stok opname.
 - Mengganti pilihan Satuan di Ubah barang hanya mengganti nama dan tidak mengubah stok. Keterangan di sana mengarahkan ke Pecah satuan.
 - Perlu internet kalau toko memakai lebih dari satu perangkat. Jualan tidak terhalang: penjualan 2 Kotak dari perangkat yang belum menerima kabarnya tetap dihitung 20 Strip.

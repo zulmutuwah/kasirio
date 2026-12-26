@@ -37,6 +37,7 @@
 | 26 Des 2026 | Barang yang sudah tersimpan bisa dipecah ke satuan yang lebih kecil. Barangnya tetap sama, nilai stoknya tidak berubah, dan nota lama tidak berubah ([aturannya](ATURAN-BISNIS.md#memecah-satuan)). |
 | 26 Des 2026 | Memecah satuan hanya bisa dilakukan pemilik dan tidak bisa dibatalkan. Kalau toko memakai lebih dari satu perangkat, perlu internet. |
 | 26 Des 2026 | Gambar layar memecah satuan disetujui: 7 layar untuk HP dan 7 untuk komputer, disimpan di prototipe versi 6 ([PETA-LAYAR.md](PETA-LAYAR.md#memecah-satuan)). |
+| 26 Des 2026 | Gambar memecah satuan di Back Office disetujui: 7 layar untuk HP dan 7 untuk komputer, disimpan di prototipe versi 7. Back Office tidak meminta PIN, karena pemilik sudah masuk dengan akunnya. |
 | 26 Des 2026 | Gambar layar awal aplikasi Kasir disetujui: 37 layar untuk HP dan layar lebar ([PETA-LAYAR.md](PETA-LAYAR.md#layar-awal)). |
 | 26 Des 2026 | PIN pemilik ditawarkan setelah toko baru dibuat dan boleh dilewati. Kalau dilewati, PIN dibuat saat pertama kali dibutuhkan. |
 | 26 Des 2026 | Kode pemulihan terdiri dari 12 huruf dan angka. Aplikasi meminta 4 huruf terakhirnya untuk memastikan kode tersimpan, dan langkah ini boleh dilewati. |
@@ -116,7 +117,6 @@ Bagian ini melanggar aturan utama, jadi tidak dibangun:
 
 Layar ini perlu digambar sebelum dibuat:
 
-- memecah satuan dari Back Office
 - memilih satuan di Ubah stok dan Catat pembelian Back Office. Gambarnya masih memakai satuan terkecil
 - membuat varian, paket, dan jasa dari Back Office. Gambarnya baru Barang biasa dan Multi satuan
 - pilihan nomor seri dan bahan baku di isian Jenis barang
