@@ -1,0 +1,50 @@
+import 'package:drift/drift.dart';
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kasir/data/data_kasirio.dart';
+import 'package:kasir/data/simpanan/simpanan_toko.dart';
+import 'package:kasir/data/simpanan/umum.dart';
+import 'package:kasir/data/tabel/staf.dart';
+
+/// Toko karangan di memori. Jamnya maju satu detik setiap dibaca.
+class TokoUji {
+  TokoUji._(this.data, this.tempat, this.pemilik);
+
+  final DataKasirio data;
+  final Tempat tempat;
+  final Pelaku pemilik;
+
+  static Future<TokoUji> buat() async {
+    final data = dataUji();
+    final tempat = await SimpananToko(data).buat(nama: 'Toko Kenanga');
+    final pemilik = await data.select(data.tabelStaf).getSingle();
+    return TokoUji._(data, tempat, Pelaku(pemilik.id));
+  }
+
+  /// Berpura-pura PIN pemilik sudah dibuat.
+  Future<void> isiPinPemilik() =>
+      (data.update(data.tabelStaf)
+            ..where((t) => t.peran.equalsValue(Peran.pemilik)))
+          .write(const TabelStafCompanion(pinHash: Value('hash karangan')));
+
+  /// Kode tindakan yang tercatat, dari yang paling lama.
+  Future<List<String>> tindakan() async {
+    final semua = await (data.select(
+      data.tabelAktivitas,
+    )..orderBy([(t) => OrderingTerm.asc(t.dibuatPada)])).get();
+    return [for (final a in semua) a.tindakan];
+  }
+}
+
+DataKasirio dataUji([QueryExecutor? tempat]) {
+  var jam = DateTime.utc(2026, 12, 26, 8);
+  final data = DataKasirio(
+    tempat ?? NativeDatabase.memory(),
+    jam: () => jam = jam.add(const Duration(seconds: 1)),
+  );
+  addTearDown(data.close);
+  return data;
+}
+
+Matcher ditolak(String pesan) =>
+    throwsA(isA<TidakBisaDisimpan>().having((e) => e.pesan, 'pesan', pesan));

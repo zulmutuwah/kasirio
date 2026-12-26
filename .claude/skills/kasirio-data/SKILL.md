@@ -25,6 +25,14 @@ Sumber: `docs/MODEL-DATA.md` dan bagian Aturan offline di `docs/ARSITEKTUR.md`.
 3. Jangan menjalankan migrasi di database sungguhan tanpa persetujuan pemilik.
 4. Uji butir terkait di bagian "Yang harus selalu benar".
 
+## Tabel di aplikasi Kasir
+
+- Tabel ada di `apps/kasir/lib/data/tabel`, dan baca tulisnya di `lib/data/simpanan`. Layar tidak membuka database langsung.
+- Setiap perubahan dan catatan aktivitasnya disimpan dalam satu transaksi.
+- Pilihan disimpan sebagai kode (`Berkode`). Kode yang sudah dipakai tidak boleh diganti.
+- Setelah tabel berubah, jalankan `dart run build_runner build` dan `dart run drift_dev schema dump lib/data/data_kasirio.dart drift_schemas/`, lalu simpan hasilnya di commit yang sama. GitHub menolak PR yang hasilnya tidak cocok.
+- Setelah aplikasi dibagikan, setiap perubahan tabel menaikkan `schemaVersion` dan membawa migrasi. `drift_schemas` versi lama tidak diubah.
+
 ## Pengiriman data
 
 - Simpan di perangkat dulu, lalu masukkan ke antrean.

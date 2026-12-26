@@ -1,0 +1,1214 @@
+{
+  "_meta": {
+    "description": "This file contains a serialized version of schema entities for drift.",
+    "version": "1.3.0"
+  },
+  "options": {
+    "store_date_time_values_as_text": false
+  },
+  "entities": [
+    {
+      "id": 0,
+      "references": [],
+      "type": "table",
+      "data": {
+        "name": "usaha",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "dibuat_pada",
+            "getter_name": "dibuatPada",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahWaktu()",
+              "dart_type_name": "DateTime"
+            }
+          },
+          {
+            "name": "diubah_pada",
+            "getter_name": "diubahPada",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahWaktu()",
+              "dart_type_name": "DateTime"
+            }
+          },
+          {
+            "name": "dihapus_pada",
+            "getter_name": "dihapusPada",
+            "moor_type": "int",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahWaktu()",
+              "dart_type_name": "DateTime"
+            }
+          },
+          {
+            "name": "nama",
+            "getter_name": "nama",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "jenis",
+            "getter_name": "jenis",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahKode(JenisUsaha.values,cadangan: JenisUsaha.lainnya)",
+              "dart_type_name": "JenisUsaha"
+            }
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "strict": true,
+        "explicit_pk": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": 1,
+      "references": [
+        0
+      ],
+      "type": "table",
+      "data": {
+        "name": "toko",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "dibuat_pada",
+            "getter_name": "dibuatPada",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahWaktu()",
+              "dart_type_name": "DateTime"
+            }
+          },
+          {
+            "name": "diubah_pada",
+            "getter_name": "diubahPada",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahWaktu()",
+              "dart_type_name": "DateTime"
+            }
+          },
+          {
+            "name": "dihapus_pada",
+            "getter_name": "dihapusPada",
+            "moor_type": "int",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahWaktu()",
+              "dart_type_name": "DateTime"
+            }
+          },
+          {
+            "name": "usaha_id",
+            "getter_name": "usahaId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES usaha (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES usaha (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "usaha",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "nama",
+            "getter_name": "nama",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "telepon",
+            "getter_name": "telepon",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "alamat",
+            "getter_name": "alamat",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "kota",
+            "getter_name": "kota",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "motto",
+            "getter_name": "motto",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "penanggung_jawab",
+            "getter_name": "penanggungJawab",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "strict": true,
+        "explicit_pk": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "references": [
+        0,
+        1
+      ],
+      "type": "table",
+      "data": {
+        "name": "perangkat",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "dibuat_pada",
+            "getter_name": "dibuatPada",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahWaktu()",
+              "dart_type_name": "DateTime"
+            }
+          },
+          {
+            "name": "diubah_pada",
+            "getter_name": "diubahPada",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahWaktu()",
+              "dart_type_name": "DateTime"
+            }
+          },
+          {
+            "name": "dihapus_pada",
+            "getter_name": "dihapusPada",
+            "moor_type": "int",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahWaktu()",
+              "dart_type_name": "DateTime"
+            }
+          },
+          {
+            "name": "usaha_id",
+            "getter_name": "usahaId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES usaha (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES usaha (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "usaha",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "toko_id",
+            "getter_name": "tokoId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES toko (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES toko (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "toko",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "kode",
+            "getter_name": "kode",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "nama",
+            "getter_name": "nama",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "terakhir_terhubung",
+            "getter_name": "terakhirTerhubung",
+            "moor_type": "int",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahWaktu()",
+              "dart_type_name": "DateTime"
+            }
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "strict": true,
+        "explicit_pk": [
+          "id"
+        ],
+        "unique_keys": [
+          [
+            "toko_id",
+            "kode"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "references": [
+        0
+      ],
+      "type": "table",
+      "data": {
+        "name": "staf",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "dibuat_pada",
+            "getter_name": "dibuatPada",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahWaktu()",
+              "dart_type_name": "DateTime"
+            }
+          },
+          {
+            "name": "diubah_pada",
+            "getter_name": "diubahPada",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahWaktu()",
+              "dart_type_name": "DateTime"
+            }
+          },
+          {
+            "name": "dihapus_pada",
+            "getter_name": "dihapusPada",
+            "moor_type": "int",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahWaktu()",
+              "dart_type_name": "DateTime"
+            }
+          },
+          {
+            "name": "usaha_id",
+            "getter_name": "usahaId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES usaha (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES usaha (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "usaha",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "nama",
+            "getter_name": "nama",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "peran",
+            "getter_name": "peran",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahKode(Peran.values,cadangan: Peran.kasir)",
+              "dart_type_name": "Peran"
+            }
+          },
+          {
+            "name": "aktif",
+            "getter_name": "aktif",
+            "moor_type": "bool",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "CHECK (\"aktif\" IN (0, 1))",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "CHECK (\"aktif\" IN (0, 1))"
+            },
+            "default_dart": "const CustomExpression('1')",
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "pin_hash",
+            "getter_name": "pinHash",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "kode_pemulihan_hash",
+            "getter_name": "kodePemulihanHash",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "kode_pemulihan_dipastikan",
+            "getter_name": "kodePemulihanDipastikan",
+            "moor_type": "bool",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "CHECK (\"kode_pemulihan_dipastikan\" IN (0, 1))",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "CHECK (\"kode_pemulihan_dipastikan\" IN (0, 1))"
+            },
+            "default_dart": "const CustomExpression('0')",
+            "default_client_dart": null,
+            "dsl_features": []
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "strict": true,
+        "explicit_pk": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "references": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "type": "table",
+      "data": {
+        "name": "aktivitas",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "usaha_id",
+            "getter_name": "usahaId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES usaha (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES usaha (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "usaha",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "toko_id",
+            "getter_name": "tokoId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES toko (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES toko (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "toko",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "perangkat_id",
+            "getter_name": "perangkatId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES perangkat (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES perangkat (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "perangkat",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "staf_id",
+            "getter_name": "stafId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES staf (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES staf (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "staf",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "disetujui_oleh",
+            "getter_name": "disetujuiOleh",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES staf (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES staf (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "staf",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "tindakan",
+            "getter_name": "tindakan",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "keterangan",
+            "getter_name": "keterangan",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "dibuat_pada",
+            "getter_name": "dibuatPada",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahWaktu()",
+              "dart_type_name": "DateTime"
+            }
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "strict": true,
+        "explicit_pk": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "references": [
+        4
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 4,
+        "references_in_body": [
+          4
+        ],
+        "name": "aktivitas_tidak_diubah",
+        "sql": "CREATE TRIGGER aktivitas_tidak_diubah BEFORE UPDATE ON aktivitas\nBEGIN\n  SELECT RAISE(ABORT, 'aktivitas tidak boleh diubah');\nEND;"
+      }
+    },
+    {
+      "id": 6,
+      "references": [
+        4
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 4,
+        "references_in_body": [
+          4
+        ],
+        "name": "aktivitas_tidak_dihapus",
+        "sql": "CREATE TRIGGER aktivitas_tidak_dihapus BEFORE DELETE ON aktivitas\nBEGIN\n  SELECT RAISE(ABORT, 'aktivitas tidak boleh dihapus');\nEND;"
+      }
+    },
+    {
+      "id": 7,
+      "references": [
+        3
+      ],
+      "type": "index",
+      "data": {
+        "on": 3,
+        "name": "staf_usaha",
+        "sql": null,
+        "unique": false,
+        "columns": [
+          {
+            "column": "usaha_id",
+            "order_by": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "references": [
+        4
+      ],
+      "type": "index",
+      "data": {
+        "on": 4,
+        "name": "aktivitas_waktu",
+        "sql": null,
+        "unique": false,
+        "columns": [
+          {
+            "column": "usaha_id",
+            "order_by": null
+          },
+          {
+            "column": "dibuat_pada",
+            "order_by": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "references": [
+        2
+      ],
+      "type": "table",
+      "data": {
+        "name": "perangkat_ini",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "check": {
+                  "dart_expression": {
+                    "elements": [
+                      {
+                        "lexeme": "id",
+                        "tag": "id"
+                      },
+                      ".equals(1)"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "perangkat_id",
+            "getter_name": "perangkatId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES perangkat (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES perangkat (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "perangkat",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "strict": true,
+        "explicit_pk": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "references": [
+        1
+      ],
+      "type": "index",
+      "data": {
+        "on": 1,
+        "name": "toko_usaha",
+        "sql": null,
+        "unique": false,
+        "columns": [
+          {
+            "column": "usaha_id",
+            "order_by": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "references": [
+        0
+      ],
+      "type": "table",
+      "data": {
+        "name": "pengaturan",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "dibuat_pada",
+            "getter_name": "dibuatPada",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahWaktu()",
+              "dart_type_name": "DateTime"
+            }
+          },
+          {
+            "name": "diubah_pada",
+            "getter_name": "diubahPada",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahWaktu()",
+              "dart_type_name": "DateTime"
+            }
+          },
+          {
+            "name": "dihapus_pada",
+            "getter_name": "dihapusPada",
+            "moor_type": "int",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahWaktu()",
+              "dart_type_name": "DateTime"
+            }
+          },
+          {
+            "name": "usaha_id",
+            "getter_name": "usahaId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES usaha (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES usaha (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "usaha",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "lingkup",
+            "getter_name": "lingkup",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahKode(Lingkup.values,cadangan: Lingkup.usaha)",
+              "dart_type_name": "Lingkup"
+            }
+          },
+          {
+            "name": "pemilik_id",
+            "getter_name": "pemilikId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "kunci",
+            "getter_name": "kunci",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "nilai",
+            "getter_name": "nilai",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "strict": true,
+        "explicit_pk": [
+          "id"
+        ],
+        "unique_keys": [
+          [
+            "pemilik_id",
+            "kunci"
+          ]
+        ]
+      }
+    }
+  ],
+  "fixed_sql": [
+    {
+      "name": "usaha",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"usaha\" (\"id\" TEXT NOT NULL, \"dibuat_pada\" INTEGER NOT NULL, \"diubah_pada\" INTEGER NOT NULL, \"dihapus_pada\" INTEGER NULL, \"nama\" TEXT NOT NULL, \"jenis\" TEXT NULL, PRIMARY KEY (\"id\")) STRICT;"
+        }
+      ]
+    },
+    {
+      "name": "toko",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"toko\" (\"id\" TEXT NOT NULL, \"dibuat_pada\" INTEGER NOT NULL, \"diubah_pada\" INTEGER NOT NULL, \"dihapus_pada\" INTEGER NULL, \"usaha_id\" TEXT NOT NULL REFERENCES usaha (id), \"nama\" TEXT NOT NULL, \"telepon\" TEXT NULL, \"alamat\" TEXT NULL, \"kota\" TEXT NULL, \"motto\" TEXT NULL, \"penanggung_jawab\" TEXT NULL, PRIMARY KEY (\"id\")) STRICT;"
+        }
+      ]
+    },
+    {
+      "name": "perangkat",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"perangkat\" (\"id\" TEXT NOT NULL, \"dibuat_pada\" INTEGER NOT NULL, \"diubah_pada\" INTEGER NOT NULL, \"dihapus_pada\" INTEGER NULL, \"usaha_id\" TEXT NOT NULL REFERENCES usaha (id), \"toko_id\" TEXT NOT NULL REFERENCES toko (id), \"kode\" TEXT NOT NULL, \"nama\" TEXT NOT NULL, \"terakhir_terhubung\" INTEGER NULL, PRIMARY KEY (\"id\"), UNIQUE (\"toko_id\", \"kode\")) STRICT;"
+        }
+      ]
+    },
+    {
+      "name": "staf",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"staf\" (\"id\" TEXT NOT NULL, \"dibuat_pada\" INTEGER NOT NULL, \"diubah_pada\" INTEGER NOT NULL, \"dihapus_pada\" INTEGER NULL, \"usaha_id\" TEXT NOT NULL REFERENCES usaha (id), \"nama\" TEXT NOT NULL, \"peran\" TEXT NOT NULL, \"aktif\" INTEGER NOT NULL DEFAULT 1 CHECK (\"aktif\" IN (0, 1)), \"pin_hash\" TEXT NULL, \"kode_pemulihan_hash\" TEXT NULL, \"kode_pemulihan_dipastikan\" INTEGER NOT NULL DEFAULT 0 CHECK (\"kode_pemulihan_dipastikan\" IN (0, 1)), PRIMARY KEY (\"id\")) STRICT;"
+        }
+      ]
+    },
+    {
+      "name": "aktivitas",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"aktivitas\" (\"id\" TEXT NOT NULL, \"usaha_id\" TEXT NOT NULL REFERENCES usaha (id), \"toko_id\" TEXT NOT NULL REFERENCES toko (id), \"perangkat_id\" TEXT NOT NULL REFERENCES perangkat (id), \"staf_id\" TEXT NOT NULL REFERENCES staf (id), \"disetujui_oleh\" TEXT NULL REFERENCES staf (id), \"tindakan\" TEXT NOT NULL, \"keterangan\" TEXT NULL, \"dibuat_pada\" INTEGER NOT NULL, PRIMARY KEY (\"id\")) STRICT;"
+        }
+      ]
+    },
+    {
+      "name": "aktivitas_tidak_diubah",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER aktivitas_tidak_diubah BEFORE UPDATE ON aktivitas BEGIN SELECT RAISE (ABORT, 'aktivitas tidak boleh diubah'); END"
+        }
+      ]
+    },
+    {
+      "name": "aktivitas_tidak_dihapus",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER aktivitas_tidak_dihapus BEFORE DELETE ON aktivitas BEGIN SELECT RAISE (ABORT, 'aktivitas tidak boleh dihapus'); END"
+        }
+      ]
+    },
+    {
+      "name": "staf_usaha",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE INDEX staf_usaha ON staf (usaha_id)"
+        }
+      ]
+    },
+    {
+      "name": "aktivitas_waktu",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE INDEX aktivitas_waktu ON aktivitas (usaha_id, dibuat_pada)"
+        }
+      ]
+    },
+    {
+      "name": "perangkat_ini",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"perangkat_ini\" (\"id\" INTEGER NOT NULL CHECK(\"id\" = 1), \"perangkat_id\" TEXT NOT NULL REFERENCES perangkat (id), PRIMARY KEY (\"id\")) STRICT;"
+        }
+      ]
+    },
+    {
+      "name": "toko_usaha",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE INDEX toko_usaha ON toko (usaha_id)"
+        }
+      ]
+    },
+    {
+      "name": "pengaturan",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"pengaturan\" (\"id\" TEXT NOT NULL, \"dibuat_pada\" INTEGER NOT NULL, \"diubah_pada\" INTEGER NOT NULL, \"dihapus_pada\" INTEGER NULL, \"usaha_id\" TEXT NOT NULL REFERENCES usaha (id), \"lingkup\" TEXT NOT NULL, \"pemilik_id\" TEXT NOT NULL, \"kunci\" TEXT NOT NULL, \"nilai\" TEXT NOT NULL, PRIMARY KEY (\"id\"), UNIQUE (\"pemilik_id\", \"kunci\")) STRICT;"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+import 'staf.dart';
+
+-- Catatan aktivitas hanya ditambah.
+CREATE TRIGGER aktivitas_tidak_diubah BEFORE UPDATE ON aktivitas
+BEGIN
+  SELECT RAISE(ABORT, 'aktivitas tidak boleh diubah');
+END;
+
+CREATE TRIGGER aktivitas_tidak_dihapus BEFORE DELETE ON aktivitas
+BEGIN
+  SELECT RAISE(ABORT, 'aktivitas tidak boleh dihapus');
+END;
