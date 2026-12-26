@@ -32,11 +32,18 @@ Semua data yang dibutuhkan [aturan bisnis](ATURAN-BISNIS.md) dan layar di protot
 | `barang` | Nama, kode, jenis (biasa, jasa, multi satuan, varian, nomor seri, paket, bahan baku, tambahan), stok dihitung atau tidak, satuan, berat, keterangan, poin didapat, poin tukar, harga beli, harga jual, stok minimum, diskon tetap, rak, tampil di kasir, foto, digabung ke barang mana |
 | `barang_varian` | Induk, nama varian. Setiap varian adalah satu `barang` dengan harga, stok, dan kode sendiri |
 | `barang_satuan` | Nama satuan besar, isi dalam satuan terkecil, harga jual, kode |
+| `barang_pecah` **T** | Barang, pemecahan sebelumnya, satuan lama, satuan baru, isi, waktu, pelaku |
 | `barang_pilihan`, `barang_tambahan` | Pilihan tanpa stok; tambahan yang boleh dipilih untuk barang itu, merujuk `barang` jenis tambahan |
 | `barang_isi` | Isi paket atau bahan baku, dan jumlahnya |
 | `barang_seri` | Nomor seri, tanggal, catatan, status (ada, terjual, keluar), nota |
 | `tipe_harga` | Nama tipe |
 | `harga_banyak` | Barang, tipe harga (kosong = harga biasa), jumlah minimum, harga |
+
+**Memecah satuan.** Setiap baris yang menyimpan jumlah atau harga per satuan terkecil juga menyimpan pemecahan terakhir yang berlaku saat dicatat (kosong = belum pernah dipecah). Ini berlaku untuk `stok_riwayat`, `stok_lapisan`, `nota_baris`, `pembelian_baris`, dan baris kiriman atau stok opname. `nota_modal` mengikuti `nota_baris`-nya.
+
+- Jumlah menurut satuan terkecil sekarang = jumlah tercatat × isi semua pemecahan sesudahnya. Tabel bertanda **T** tidak perlu diubah.
+- Catatan dari perangkat yang terlambat dihitung dengan cara yang sama.
+- Barang yang dipecah dua kali, misalnya Kotak ke Strip lalu ke Tablet, dikali dua kali.
 
 ## Stok
 
@@ -47,7 +54,7 @@ Semua data yang dibutuhkan [aturan bisnis](ATURAN-BISNIS.md) dan layar di protot
 | `stok_opname`, `stok_opname_baris` | Tercatat, terhitung, selisih, nilai |
 | `pindah_stok`, `pindah_stok_baris` | Toko asal dan tujuan, status, dikirim, diterima |
 
-**Stok = jumlah `stok_riwayat` per barang per toko.** Angka stok yang ditampilkan adalah salinan yang bisa dihitung ulang. Jumlah sisa `stok_lapisan` juga harus sama dengan stok, kecuali saat stok minus. Kolom toko ada sejak awal, supaya menu Cabang tidak membongkar data lama.
+**Stok = jumlah `stok_riwayat` per barang per toko**, setelah dihitung ke satuan terkecil sekarang. Angka stok yang ditampilkan adalah salinan yang bisa dihitung ulang. Jumlah sisa `stok_lapisan` juga harus sama dengan stok, kecuali saat stok minus. Kolom toko ada sejak awal, supaya menu Cabang tidak membongkar data lama.
 
 ## Penjualan
 
@@ -120,7 +127,7 @@ Kalau barang sudah digabung, nota dari perangkat yang belum menerima kabarnya te
 
 ## Yang harus selalu benar
 
-1. Stok di layar = jumlah riwayat stok.
+1. Stok di layar = jumlah riwayat stok, dalam satuan terkecil sekarang.
 2. Sisa kasbon dan hutang = jumlah catatannya.
 3. Jumlah `nota_bayar` = total nota.
 4. Total semua retur satu nota tidak melebihi total nota itu.
@@ -130,5 +137,6 @@ Kalau barang sudah digabung, nota dari perangkat yang belum menerima kabarnya te
 8. Saldo poin tidak pernah minus dan sama dengan jumlah catatannya.
 9. Isi laci = jumlah `shift_kas` shift itu.
 10. Jumlah stok keluar dan masuk pada pindah stok hanya berbeda sebesar kekurangan yang tercatat.
+11. Memecah satuan tidak mengubah nilai lapisan stok.
 
 Setiap butir wajib punya test.
