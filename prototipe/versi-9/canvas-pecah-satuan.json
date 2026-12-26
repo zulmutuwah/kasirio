@@ -1,0 +1,1380 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-26T10:00:00Z"
+ },
+ "title": "Kasirio: kelontong, grosir, apotek, dan pecah satuan",
+ "launch": {
+  "view": "canvas",
+  "page": "kelontong"
+ },
+ "pages": [
+  {
+   "id": "kelontong",
+   "name": "Toko kelontong"
+  },
+  {
+   "id": "grosir",
+   "name": "Grosir sembako"
+  },
+  {
+   "id": "apotek",
+   "name": "Apotek"
+  },
+  {
+   "id": "bolengkap",
+   "name": "Back Office: stok toko"
+  },
+  {
+   "id": "pelengkap",
+   "name": "Seri, pesanan, promo"
+  },
+  {
+   "id": "hp",
+   "name": "Pecah satuan, HP"
+  },
+  {
+   "id": "pc",
+   "name": "Pecah satuan, komputer"
+  },
+  {
+   "id": "bohp",
+   "name": "Back Office, HP"
+  },
+  {
+   "id": "bopc",
+   "name": "Back Office, komputer"
+  },
+  {
+   "id": "dasar",
+   "name": "Aplikasi lengkap"
+  }
+ ],
+ "boards": {
+  "PSHRincian.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "1. Rincian barang",
+   "page": "hp",
+   "is_interactive": true
+  },
+  "PSHIsi.dc.html": {
+   "x": 440,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "2. Isi satuan kecil",
+   "page": "hp",
+   "is_interactive": true
+  },
+  "PSHCek.dc.html": {
+   "x": 880,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "3. Periksa hasilnya",
+   "page": "hp",
+   "is_interactive": true
+  },
+  "PSHBagi.dc.html": {
+   "x": 1320,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "4. Modal tidak habis dibagi",
+   "page": "hp",
+   "is_interactive": true
+  },
+  "PSHLuring.dc.html": {
+   "x": 1760,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "5. Tanpa internet",
+   "page": "hp",
+   "is_interactive": true
+  },
+  "PSHRiwayat.dc.html": {
+   "x": 2200,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "6. Riwayat stok sesudahnya",
+   "page": "hp",
+   "is_interactive": true
+  },
+  "PSHKasir.dc.html": {
+   "x": 2640,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "7. Kasir, jual per Strip atau Kotak",
+   "page": "hp",
+   "is_interactive": true
+  },
+  "PSPRincian.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "1. Rincian barang",
+   "page": "pc",
+   "is_interactive": true
+  },
+  "PSPIsi.dc.html": {
+   "x": 1446,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "2. Isi satuan kecil",
+   "page": "pc",
+   "is_interactive": true
+  },
+  "PSPCek.dc.html": {
+   "x": 2892,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "3. Periksa hasilnya",
+   "page": "pc",
+   "is_interactive": true
+  },
+  "PSPBagi.dc.html": {
+   "x": 4338,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "4. Modal tidak habis dibagi",
+   "page": "pc",
+   "is_interactive": true
+  },
+  "PSPLuring.dc.html": {
+   "x": 5784,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "5. Tanpa internet",
+   "page": "pc",
+   "is_interactive": true
+  },
+  "PSPRiwayat.dc.html": {
+   "x": 7230,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "6. Riwayat stok sesudahnya",
+   "page": "pc",
+   "is_interactive": true
+  },
+  "PSPKasir.dc.html": {
+   "x": 8676,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "7. Kasir, jual per Strip atau Kotak",
+   "page": "pc",
+   "is_interactive": true
+  },
+  "HPKasir.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "Aplikasi Kasir di HP",
+   "page": "dasar",
+   "is_interactive": true
+  },
+  "PCKasir.dc.html": {
+   "x": 440,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "Aplikasi Kasir di komputer",
+   "page": "dasar",
+   "is_interactive": true
+  },
+  "PBHUbah.dc.html": {
+   "is_interactive": true,
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "1. Ubah barang",
+   "page": "bohp"
+  },
+  "PBHIsi.dc.html": {
+   "is_interactive": true,
+   "x": 440,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "2. Isi satuan kecil",
+   "page": "bohp"
+  },
+  "PBHCek.dc.html": {
+   "is_interactive": true,
+   "x": 880,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "3. Periksa hasilnya",
+   "page": "bohp"
+  },
+  "PBHBagi.dc.html": {
+   "is_interactive": true,
+   "x": 1320,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "4. Modal tidak habis dibagi",
+   "page": "bohp"
+  },
+  "PBHYa.dc.html": {
+   "is_interactive": true,
+   "x": 1760,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "5. Yakin?",
+   "page": "bohp"
+  },
+  "PBHRiwayat.dc.html": {
+   "is_interactive": true,
+   "x": 2200,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "6. Riwayat stok sesudahnya",
+   "page": "bohp"
+  },
+  "PBHKirim.dc.html": {
+   "is_interactive": true,
+   "x": 2640,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "7. Kiriman yang masih di jalan",
+   "page": "bohp"
+  },
+  "PBHSMasuk.dc.html": {
+   "is_interactive": true,
+   "x": 0,
+   "y": 920,
+   "w": 360,
+   "h": 780,
+   "title": "1. Barang masuk, per Dus",
+   "page": "bohp"
+  },
+  "PBHSSama.dc.html": {
+   "is_interactive": true,
+   "x": 440,
+   "y": 920,
+   "w": 360,
+   "h": 780,
+   "title": "2. Samakan, hitung tiap satuan",
+   "page": "bohp"
+  },
+  "PBHSBeli.dc.html": {
+   "is_interactive": true,
+   "x": 880,
+   "y": 920,
+   "w": 360,
+   "h": 780,
+   "title": "3. Beli per Kotak atau Dus",
+   "page": "bohp"
+  },
+  "PBHSDaftar.dc.html": {
+   "is_interactive": true,
+   "x": 1320,
+   "y": 920,
+   "w": 360,
+   "h": 780,
+   "title": "4. Daftar pembelian",
+   "page": "bohp"
+  },
+  "PBHSCatat.dc.html": {
+   "is_interactive": true,
+   "x": 1760,
+   "y": 920,
+   "w": 360,
+   "h": 780,
+   "title": "5. Riwayat stok",
+   "page": "bohp"
+  },
+  "PBPUbah.dc.html": {
+   "is_interactive": true,
+   "x": 0,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "1. Ubah barang",
+   "page": "bopc"
+  },
+  "PBPIsi.dc.html": {
+   "is_interactive": true,
+   "x": 1446,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "2. Isi satuan kecil",
+   "page": "bopc"
+  },
+  "PBPCek.dc.html": {
+   "is_interactive": true,
+   "x": 2892,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "3. Periksa hasilnya",
+   "page": "bopc"
+  },
+  "PBPBagi.dc.html": {
+   "is_interactive": true,
+   "x": 4338,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "4. Modal tidak habis dibagi",
+   "page": "bopc"
+  },
+  "PBPYa.dc.html": {
+   "is_interactive": true,
+   "x": 5784,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "5. Yakin?",
+   "page": "bopc"
+  },
+  "PBPRiwayat.dc.html": {
+   "is_interactive": true,
+   "x": 7230,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "6. Riwayat stok sesudahnya",
+   "page": "bopc"
+  },
+  "PBPKirim.dc.html": {
+   "is_interactive": true,
+   "x": 8676,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "7. Kiriman yang masih di jalan",
+   "page": "bopc"
+  },
+  "PBPSMasuk.dc.html": {
+   "is_interactive": true,
+   "x": 0,
+   "y": 908,
+   "w": 1366,
+   "h": 768,
+   "title": "1. Barang masuk, per Dus",
+   "page": "bopc"
+  },
+  "PBPSSama.dc.html": {
+   "is_interactive": true,
+   "x": 1446,
+   "y": 908,
+   "w": 1366,
+   "h": 768,
+   "title": "2. Samakan, hitung tiap satuan",
+   "page": "bopc"
+  },
+  "PBPSBeli.dc.html": {
+   "is_interactive": true,
+   "x": 2892,
+   "y": 908,
+   "w": 1366,
+   "h": 768,
+   "title": "3. Beli per Kotak atau Dus",
+   "page": "bopc"
+  },
+  "PBPSDaftar.dc.html": {
+   "is_interactive": true,
+   "x": 4338,
+   "y": 908,
+   "w": 1366,
+   "h": 768,
+   "title": "4. Daftar pembelian",
+   "page": "bopc"
+  },
+  "PBPSCatat.dc.html": {
+   "is_interactive": true,
+   "x": 5784,
+   "y": 908,
+   "w": 1366,
+   "h": 768,
+   "title": "5. Riwayat stok",
+   "page": "bopc"
+  },
+  "BOHDasbor.dc.html": {
+   "is_interactive": true,
+   "x": 0,
+   "y": 900,
+   "w": 360,
+   "h": 780,
+   "title": "Back Office di HP",
+   "page": "dasar"
+  },
+  "BOPDasbor.dc.html": {
+   "is_interactive": true,
+   "x": 440,
+   "y": 900,
+   "w": 1366,
+   "h": 768,
+   "title": "Back Office di komputer",
+   "page": "dasar"
+  },
+  "TKHKasir.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "1. Jual timbangan",
+   "page": "kelontong",
+   "is_interactive": true
+  },
+  "TKHBelanja.dc.html": {
+   "x": 440,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "2. Daftar belanja",
+   "page": "kelontong",
+   "is_interactive": true
+  },
+  "TKHPesan.dc.html": {
+   "x": 880,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "3. Kirim pesanan ke supplier",
+   "page": "kelontong",
+   "is_interactive": true
+  },
+  "TKHTitip.dc.html": {
+   "x": 1320,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "4. Barang titipan",
+   "page": "kelontong",
+   "is_interactive": true
+  },
+  "TKHStok.dc.html": {
+   "x": 1760,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "5. Barang datang, pilih satuan",
+   "page": "kelontong",
+   "is_interactive": true
+  },
+  "TKHFitur.dc.html": {
+   "x": 2200,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "6. Pilih jenis toko",
+   "page": "kelontong",
+   "is_interactive": true
+  },
+  "TKPKasir.dc.html": {
+   "x": 0,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "1. Jual timbangan",
+   "page": "kelontong",
+   "is_interactive": true
+  },
+  "TKPBelanja.dc.html": {
+   "x": 1446,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "2. Daftar belanja",
+   "page": "kelontong",
+   "is_interactive": true
+  },
+  "TKPPesan.dc.html": {
+   "x": 2892,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "3. Kirim pesanan ke supplier",
+   "page": "kelontong",
+   "is_interactive": true
+  },
+  "TKPTitip.dc.html": {
+   "x": 4338,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "4. Barang titipan",
+   "page": "kelontong",
+   "is_interactive": true
+  },
+  "TKPStok.dc.html": {
+   "x": 5784,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "5. Barang datang, pilih satuan",
+   "page": "kelontong",
+   "is_interactive": true
+  },
+  "TKPFitur.dc.html": {
+   "x": 7230,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "6. Pilih jenis toko",
+   "page": "kelontong",
+   "is_interactive": true
+  },
+  "TGHKasir.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "1. Harga makin murah kalau banyak",
+   "page": "grosir",
+   "is_interactive": true
+  },
+  "TGHBatas.dc.html": {
+   "x": 440,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "2. Kasbon melewati batas",
+   "page": "grosir",
+   "is_interactive": true
+  },
+  "TGHKirim.dc.html": {
+   "x": 880,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "3. Surat jalan, kirim sebagian",
+   "page": "grosir",
+   "is_interactive": true
+  },
+  "TGHJalan.dc.html": {
+   "x": 1320,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "4. Lacak kiriman",
+   "page": "grosir",
+   "is_interactive": true
+  },
+  "TGHFaktur.dc.html": {
+   "x": 1760,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "5. Faktur",
+   "page": "grosir",
+   "is_interactive": true
+  },
+  "TGHPelanggan.dc.html": {
+   "x": 2200,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "6. Batas kasbon pelanggan",
+   "page": "grosir",
+   "is_interactive": true
+  },
+  "TGPKasir.dc.html": {
+   "x": 0,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "1. Harga makin murah kalau banyak",
+   "page": "grosir",
+   "is_interactive": true
+  },
+  "TGPBatas.dc.html": {
+   "x": 1446,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "2. Kasbon melewati batas",
+   "page": "grosir",
+   "is_interactive": true
+  },
+  "TGPKirim.dc.html": {
+   "x": 2892,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "3. Surat jalan, kirim sebagian",
+   "page": "grosir",
+   "is_interactive": true
+  },
+  "TGPJalan.dc.html": {
+   "x": 4338,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "4. Lacak kiriman",
+   "page": "grosir",
+   "is_interactive": true
+  },
+  "TGPFaktur.dc.html": {
+   "x": 5784,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "5. Faktur",
+   "page": "grosir",
+   "is_interactive": true
+  },
+  "TGPPelanggan.dc.html": {
+   "x": 7230,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "6. Batas kasbon pelanggan",
+   "page": "grosir",
+   "is_interactive": true
+  },
+  "TAHKasir.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "1. Kasir apotek",
+   "page": "apotek",
+   "is_interactive": true
+  },
+  "TAHResep.dc.html": {
+   "x": 440,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "2. Resep diminta saat bayar",
+   "page": "apotek",
+   "is_interactive": true
+  },
+  "TAHLewat.dc.html": {
+   "x": 880,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "3. Barang hampir kedaluwarsa",
+   "page": "apotek",
+   "is_interactive": true
+  },
+  "TAHEtiket.dc.html": {
+   "x": 1320,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "4. Etiket obat",
+   "page": "apotek",
+   "is_interactive": true
+  },
+  "TAHRacik.dc.html": {
+   "x": 1760,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "5. Obat racikan",
+   "page": "apotek",
+   "is_interactive": true
+  },
+  "TAHDatang.dc.html": {
+   "x": 2200,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "6. Barang datang, isi tanggalnya",
+   "page": "apotek",
+   "is_interactive": true
+  },
+  "TAHBarang.dc.html": {
+   "x": 2640,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "7. Tambah obat",
+   "page": "apotek",
+   "is_interactive": true
+  },
+  "TAHDaftar.dc.html": {
+   "x": 3080,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "8. Daftar resep",
+   "page": "apotek",
+   "is_interactive": true
+  },
+  "TAPKasir.dc.html": {
+   "x": 0,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "1. Kasir apotek",
+   "page": "apotek",
+   "is_interactive": true
+  },
+  "TAPResep.dc.html": {
+   "x": 1446,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "2. Resep diminta saat bayar",
+   "page": "apotek",
+   "is_interactive": true
+  },
+  "TAPLewat.dc.html": {
+   "x": 2892,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "3. Barang hampir kedaluwarsa",
+   "page": "apotek",
+   "is_interactive": true
+  },
+  "TAPEtiket.dc.html": {
+   "x": 4338,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "4. Etiket obat",
+   "page": "apotek",
+   "is_interactive": true
+  },
+  "TAPRacik.dc.html": {
+   "x": 5784,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "5. Obat racikan",
+   "page": "apotek",
+   "is_interactive": true
+  },
+  "TAPDatang.dc.html": {
+   "x": 7230,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "6. Barang datang, isi tanggalnya",
+   "page": "apotek",
+   "is_interactive": true
+  },
+  "TAPBarang.dc.html": {
+   "x": 8676,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "7. Tambah obat",
+   "page": "apotek",
+   "is_interactive": true
+  },
+  "TAPDaftar.dc.html": {
+   "x": 10122,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "8. Daftar resep",
+   "page": "apotek",
+   "is_interactive": true
+  },
+  "TLHSeri.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "1. Nomor seri barang",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLHJual.dc.html": {
+   "x": 440,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "2. Nomor seri ditanya saat bayar",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLHGaransi.dc.html": {
+   "x": 880,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "3. Cek garansi",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLHLayan.dc.html": {
+   "x": 1320,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "4. Pilih staf yang melayani",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLHPromo.dc.html": {
+   "x": 1760,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "5. Promo hari dan jam",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLHIzin.dc.html": {
+   "x": 2200,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "6. Izin staf lebih rinci",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLHPesan.dc.html": {
+   "x": 2640,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "7. Simpan sebagai pesanan",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLHJemput.dc.html": {
+   "x": 3080,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "8. Daftar pesanan pelanggan",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLHAmbil.dc.html": {
+   "x": 3520,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "9. Bayar sisa saat diambil",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLHBahan.dc.html": {
+   "x": 3960,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "10. Bahan baku",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLHResep.dc.html": {
+   "x": 4400,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "11. Takaran bahan",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLHLaba.dc.html": {
+   "x": 4840,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "12. Laba Rugi dengan potongan bank",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLHObat.dc.html": {
+   "x": 5280,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "13. Rekap psikotropika",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLPSeri.dc.html": {
+   "x": 0,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "1. Nomor seri barang",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLPJual.dc.html": {
+   "x": 1446,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "2. Nomor seri ditanya saat bayar",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLPGaransi.dc.html": {
+   "x": 2892,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "3. Cek garansi",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLPLayan.dc.html": {
+   "x": 4338,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "4. Pilih staf yang melayani",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLPPromo.dc.html": {
+   "x": 5784,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "5. Promo hari dan jam",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLPIzin.dc.html": {
+   "x": 7230,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "6. Izin staf lebih rinci",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLPPesan.dc.html": {
+   "x": 8676,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "7. Simpan sebagai pesanan",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLPJemput.dc.html": {
+   "x": 10122,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "8. Daftar pesanan pelanggan",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLPAmbil.dc.html": {
+   "x": 11568,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "9. Bayar sisa saat diambil",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLPBahan.dc.html": {
+   "x": 13014,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "10. Bahan baku",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLPResep.dc.html": {
+   "x": 14460,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "11. Takaran bahan",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLPLaba.dc.html": {
+   "x": 15906,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "12. Laba Rugi dengan potongan bank",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TLPObat.dc.html": {
+   "x": 17352,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "13. Rekap psikotropika",
+   "page": "pelengkap",
+   "is_interactive": true
+  },
+  "TOHLewat.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "1. Kedaluwarsa",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOHPerlu.dc.html": {
+   "x": 440,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "2. Perlu dibeli",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOHDatang.dc.html": {
+   "x": 880,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "3. Catat pembelian dengan tanggal",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOHBatas.dc.html": {
+   "x": 1320,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "4. Batas kasbon pelanggan",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOPLewat.dc.html": {
+   "x": 0,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "1. Kedaluwarsa",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOPPerlu.dc.html": {
+   "x": 1446,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "2. Perlu dibeli",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOPDatang.dc.html": {
+   "x": 2892,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "3. Catat pembelian dengan tanggal",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOPBatas.dc.html": {
+   "x": 4338,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "4. Batas kasbon pelanggan",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOHJalan.dc.html": {
+   "x": 1760,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "5. Surat jalan",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOHResep.dc.html": {
+   "x": 2200,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "6. Buku resep",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOHTitip.dc.html": {
+   "x": 2640,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "7. Barang titipan",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOHVarian.dc.html": {
+   "x": 3080,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "8. Tambah barang dengan varian",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOHPaket.dc.html": {
+   "x": 3520,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "9. Tambah paket atau resep",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOHObat.dc.html": {
+   "x": 3960,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "10. Rekap obat khusus",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOHLaba.dc.html": {
+   "x": 4400,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "11. Laba rugi dengan potongan bank",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOHIzin.dc.html": {
+   "x": 4840,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "12. Izin staf lebih rinci",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOPJalan.dc.html": {
+   "x": 5784,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "5. Surat jalan",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOPResep.dc.html": {
+   "x": 7230,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "6. Buku resep",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOPTitip.dc.html": {
+   "x": 8676,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "7. Barang titipan",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOPVarian.dc.html": {
+   "x": 10122,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "8. Tambah barang dengan varian",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOPPaket.dc.html": {
+   "x": 11568,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "9. Tambah paket atau resep",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOPObat.dc.html": {
+   "x": 13014,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "10. Rekap obat khusus",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOPLaba.dc.html": {
+   "x": 14460,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "11. Laba rugi dengan potongan bank",
+   "page": "bolengkap",
+   "is_interactive": true
+  },
+  "TOPIzin.dc.html": {
+   "x": 15906,
+   "y": 940,
+   "w": 1366,
+   "h": 768,
+   "title": "12. Izin staf lebih rinci",
+   "page": "bolengkap",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "PSHRincian.dc.html",
+  "PSHIsi.dc.html",
+  "PSHCek.dc.html",
+  "PSHBagi.dc.html",
+  "PSHLuring.dc.html",
+  "PSHRiwayat.dc.html",
+  "PSHKasir.dc.html",
+  "PSPRincian.dc.html",
+  "PSPIsi.dc.html",
+  "PSPCek.dc.html",
+  "PSPBagi.dc.html",
+  "PSPLuring.dc.html",
+  "PSPRiwayat.dc.html",
+  "PSPKasir.dc.html",
+  "HPKasir.dc.html",
+  "PCKasir.dc.html",
+  "PBHUbah.dc.html",
+  "PBHIsi.dc.html",
+  "PBHCek.dc.html",
+  "PBHBagi.dc.html",
+  "PBHYa.dc.html",
+  "PBHRiwayat.dc.html",
+  "PBHKirim.dc.html",
+  "PBHSMasuk.dc.html",
+  "PBHSSama.dc.html",
+  "PBHSBeli.dc.html",
+  "PBHSDaftar.dc.html",
+  "PBHSCatat.dc.html",
+  "PBPUbah.dc.html",
+  "PBPIsi.dc.html",
+  "PBPCek.dc.html",
+  "PBPBagi.dc.html",
+  "PBPYa.dc.html",
+  "PBPRiwayat.dc.html",
+  "PBPKirim.dc.html",
+  "PBPSMasuk.dc.html",
+  "PBPSSama.dc.html",
+  "PBPSBeli.dc.html",
+  "PBPSDaftar.dc.html",
+  "PBPSCatat.dc.html",
+  "BOHDasbor.dc.html",
+  "BOPDasbor.dc.html",
+  "TKHKasir.dc.html",
+  "TKHBelanja.dc.html",
+  "TKHPesan.dc.html",
+  "TKHTitip.dc.html",
+  "TKHStok.dc.html",
+  "TKHFitur.dc.html",
+  "TKPKasir.dc.html",
+  "TKPBelanja.dc.html",
+  "TKPPesan.dc.html",
+  "TKPTitip.dc.html",
+  "TKPStok.dc.html",
+  "TKPFitur.dc.html",
+  "TGHKasir.dc.html",
+  "TGHBatas.dc.html",
+  "TGHKirim.dc.html",
+  "TGHJalan.dc.html",
+  "TGHFaktur.dc.html",
+  "TGHPelanggan.dc.html",
+  "TGPKasir.dc.html",
+  "TGPBatas.dc.html",
+  "TGPKirim.dc.html",
+  "TGPJalan.dc.html",
+  "TGPFaktur.dc.html",
+  "TGPPelanggan.dc.html",
+  "TAHKasir.dc.html",
+  "TAHResep.dc.html",
+  "TAHLewat.dc.html",
+  "TAHEtiket.dc.html",
+  "TAHRacik.dc.html",
+  "TAHDatang.dc.html",
+  "TAHBarang.dc.html",
+  "TAHDaftar.dc.html",
+  "TAPKasir.dc.html",
+  "TAPResep.dc.html",
+  "TAPLewat.dc.html",
+  "TAPEtiket.dc.html",
+  "TAPRacik.dc.html",
+  "TAPDatang.dc.html",
+  "TAPBarang.dc.html",
+  "TAPDaftar.dc.html",
+  "TLHSeri.dc.html",
+  "TLHJual.dc.html",
+  "TLHGaransi.dc.html",
+  "TLHLayan.dc.html",
+  "TLHPromo.dc.html",
+  "TLHIzin.dc.html",
+  "TLHPesan.dc.html",
+  "TLHJemput.dc.html",
+  "TLHAmbil.dc.html",
+  "TLHBahan.dc.html",
+  "TLHResep.dc.html",
+  "TLHLaba.dc.html",
+  "TLHObat.dc.html",
+  "TLPSeri.dc.html",
+  "TLPJual.dc.html",
+  "TLPGaransi.dc.html",
+  "TLPLayan.dc.html",
+  "TLPPromo.dc.html",
+  "TLPIzin.dc.html",
+  "TLPPesan.dc.html",
+  "TLPJemput.dc.html",
+  "TLPAmbil.dc.html",
+  "TLPBahan.dc.html",
+  "TLPResep.dc.html",
+  "TLPLaba.dc.html",
+  "TLPObat.dc.html",
+  "TOHLewat.dc.html",
+  "TOHPerlu.dc.html",
+  "TOHDatang.dc.html",
+  "TOHBatas.dc.html",
+  "TOPLewat.dc.html",
+  "TOPPerlu.dc.html",
+  "TOPDatang.dc.html",
+  "TOPBatas.dc.html",
+  "TOHJalan.dc.html",
+  "TOHResep.dc.html",
+  "TOHTitip.dc.html",
+  "TOHVarian.dc.html",
+  "TOHPaket.dc.html",
+  "TOHObat.dc.html",
+  "TOHLaba.dc.html",
+  "TOHIzin.dc.html",
+  "TOPJalan.dc.html",
+  "TOPResep.dc.html",
+  "TOPTitip.dc.html",
+  "TOPVarian.dc.html",
+  "TOPPaket.dc.html",
+  "TOPObat.dc.html",
+  "TOPLaba.dc.html",
+  "TOPIzin.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}
