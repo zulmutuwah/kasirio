@@ -4,8 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kasir/aplikasi/gerbang.dart';
 import 'package:kasir/aplikasi/penyedia.dart';
 import 'package:kasir/data/data_kasirio.dart';
-import 'package:kasir/data/simpanan/simpanan_pin.dart';
 import 'package:kasir/main.dart';
+import 'package:kasir/tampilan/tampilan.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'data/alat_data.dart';
@@ -53,9 +53,7 @@ class AplikasiUji {
             if (_gagal.isNotEmpty) throw _gagal.removeAt(0);
             return data;
           }),
-          penyediaSimpananPin.overrideWith(
-            (ref) => SimpananPin(data, hash: const HashUji()),
-          ),
+          penyediaHash.overrideWithValue(const HashUji()),
         ],
         child: _bingkai(const AplikasiKasir(Gerbang())),
       ),
@@ -104,6 +102,53 @@ class AplikasiUji {
     await ketuk('Lanjut');
     await ketikPin(pin);
     await ketuk('Simpan PIN');
+  }
+
+  /// Dari toko baru sampai ke Pengaturan, dengan PIN 2580 kalau [pin].
+  Future<void> siap({bool pin = true}) async {
+    await isiToko();
+    if (pin) {
+      await buatPin('2580');
+      await ketuk('Sudah saya simpan');
+      await ketuk('Lewati');
+    } else {
+      await ketuk('Nanti saja');
+    }
+    await kabarHilang();
+  }
+
+  /// Menunggu kabar singkat di bawah layar hilang.
+  Future<void> kabarHilang() async {
+    await tester.pump(const Duration(seconds: 6));
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> bukaMenu() async {
+    await tester.tap(find.byType(DrawerButton));
+    await tester.pumpAndSettle();
+  }
+
+  /// Menambah staf dari halaman Staf.
+  Future<void> tambahStaf(String nama, {String? tugas, String pin = ''}) async {
+    await ketuk('Tambah staf');
+    await isi('Nama', nama);
+    if (tugas != null) await ketuk(tugas, di: dialog);
+    await isi('PIN (boleh kosong)', pin);
+    await ketuk('Simpan', di: dialog);
+  }
+
+  Future<void> isi(String label, String teks) => tester.enterText(
+    find.descendant(
+      of: find.ancestor(of: find.text(label), matching: find.byType(Isian)),
+      matching: find.byType(TextField),
+    ),
+    teks,
+  );
+
+  /// Mengunci dari Pengaturan.
+  Future<void> gantiKasir() async {
+    await ketuk('Profil dan PIN');
+    await ketuk('Ganti kasir');
   }
 
   String kodeDiLayar() => tester

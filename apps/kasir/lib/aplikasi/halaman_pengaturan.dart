@@ -1,0 +1,94 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../data/data_kasirio.dart';
+import '../data/izin.dart';
+import '../data/simpanan/umum.dart';
+import '../fitur/pengaturan/layar_lainnya.dart';
+import '../fitur/pengaturan/layar_profil.dart';
+import '../fitur/pengaturan/layar_toko.dart';
+import '../fitur/staf/layar_staf.dart';
+import '../tampilan/tampilan.dart';
+import 'penyedia.dart';
+
+/// Daftar pengaturan. Yang tidak diizinkan untuk [petugas] tidak ditampilkan.
+class HalamanPengaturan extends ConsumerWidget {
+  const HalamanPengaturan({
+    super.key,
+    required this.tempat,
+    required this.petugas,
+    required this.menu,
+  });
+
+  final Tempat tempat;
+  final Staf petugas;
+  final Widget menu;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final toko = ref.watch(penyediaToko).value?.nama;
+    final aktif = ref
+        .watch(penyediaDaftarStaf)
+        .value
+        ?.where((s) => s.aktif)
+        .length;
+    final pelaku = Pelaku(petugas.id);
+
+    Widget baris(
+      String judul,
+      IconData ikon,
+      String? keterangan,
+      Widget halaman,
+    ) => Baris(
+      judul,
+      keterangan: keterangan,
+      awal: Icon(ikon, color: Warna.teksKedua),
+      ditekan: () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => halaman)),
+    );
+
+    return Halaman(
+      judul: 'Pengaturan',
+      menu: menu,
+      isi: [
+        Kartu(
+          judul: 'Toko',
+          isi: [
+            if (petugas.peran.bolehUbahToko)
+              baris(
+                'Toko',
+                Icons.storefront_outlined,
+                toko,
+                LayarToko(tempat: tempat, pelaku: pelaku),
+              ),
+            baris(
+              'Profil dan PIN',
+              Icons.person_outline,
+              'Ganti kasir${petugas.peran.bolehAturStaf ? ', PIN pemilik' : ''}',
+              LayarProfil(tempat: tempat),
+            ),
+            if (petugas.peran.bolehAturStaf)
+              baris(
+                'Staf',
+                Icons.group_outlined,
+                aktif == null ? null : '$aktif orang',
+                LayarStaf(tempat: tempat, pelaku: pelaku),
+              ),
+          ],
+        ),
+        Kartu(
+          judul: 'Aplikasi',
+          isi: [
+            baris(
+              'Lainnya',
+              Icons.info_outline,
+              'Versi aplikasi',
+              const LayarLainnya(),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}

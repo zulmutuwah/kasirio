@@ -47,6 +47,7 @@ class Baris extends StatelessWidget {
     this.keterangan,
     this.awal,
     this.akhir,
+    this.terpilih = false,
     this.ditekan,
   });
 
@@ -54,6 +55,9 @@ class Baris extends StatelessWidget {
   final String? keterangan;
   final Widget? awal;
   final Widget? akhir;
+
+  /// Pilihan yang sedang aktif di daftar.
+  final bool terpilih;
   final VoidCallback? ditekan;
 
   @override
@@ -87,7 +91,11 @@ class Baris extends StatelessWidget {
     return MergeSemantics(
       child: Semantics(
         button: true,
-        child: InkWell(onTap: ditekan, child: isi),
+        selected: terpilih ? true : null,
+        child: InkWell(
+          onTap: ditekan,
+          child: terpilih ? ColoredBox(color: Warna.sekunder, child: isi) : isi,
+        ),
       ),
     );
   }

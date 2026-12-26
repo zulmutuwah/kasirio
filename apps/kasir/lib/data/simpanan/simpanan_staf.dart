@@ -1,17 +1,23 @@
 import 'package:drift/drift.dart';
 
 import '../data_kasirio.dart';
+import '../hash_pin.dart';
 import '../tabel/staf.dart';
 import '../tabel/umum.dart';
+import 'pemeriksa_pin.dart';
 import 'simpanan_aktivitas.dart';
 import 'umum.dart';
 
 /// Hanya pemilik, atau staf yang disetujui pemilik, yang bisa mengubah staf.
 class SimpananStaf {
-  SimpananStaf(this._data) : _aktivitas = SimpananAktivitas(_data);
+  SimpananStaf(this._data, {this._hash = const HashArgon2()})
+    : _aktivitas = SimpananAktivitas(_data),
+      _pemeriksa = PemeriksaPin(_data, _hash);
 
   final DataKasirio _data;
+  final HashPin _hash;
   final SimpananAktivitas _aktivitas;
+  final PemeriksaPin _pemeriksa;
 
   /// Staf yang belum dihapus: pemilik lebih dulu, lalu menurut nama.
   Stream<List<Staf>> pantau(String usahaId) =>
@@ -24,13 +30,16 @@ class SimpananStaf {
             ]))
           .watch();
 
+  /// Tanpa [pin], staf masuk tanpa ditanya PIN.
   Future<String> tambah(
     Tempat tempat,
     Pelaku pelaku, {
     required String nama,
     required Peran peran,
-  }) {
+    String? pin,
+  }) async {
     final namaStaf = wajibDiisi(nama, 'Isi nama staf dulu.');
+    final pinHash = await _hashPin(pin);
     return _data.transaction(() async {
       final pemilik = await _pastikanPemilik(tempat, pelaku);
       if (peran == Peran.pemilik) throw _pemilikHanyaSatu;
@@ -39,6 +48,7 @@ class SimpananStaf {
           'Buat PIN pemilik dulu sebelum menambah staf.',
         );
       }
+      await _pastikanNamaBelumDipakai(tempat, namaStaf);
       final waktu = _data.sekarang();
       final id = idBaru();
       await _data
@@ -49,6 +59,7 @@ class SimpananStaf {
               usahaId: tempat.usahaId,
               nama: namaStaf,
               peran: peran,
+              pinHash: Value(pinHash),
               dibuatPada: waktu,
               diubahPada: waktu,
             ),
@@ -63,21 +74,36 @@ class SimpananStaf {
     });
   }
 
+  /// Tanpa [pin], PIN lamanya tetap. PIN pemilik diganti lewat `SimpananPin`.
   Future<void> ubah(
     Tempat tempat,
     Pelaku pelaku,
     String stafId, {
     required String nama,
     required Peran peran,
-  }) {
+    String? pin,
+  }) async {
     final namaStaf = wajibDiisi(nama, 'Isi nama staf dulu.');
+    final pinHash = await _hashPin(pin);
     return _data.transaction(() async {
       await _pastikanPemilik(tempat, pelaku);
       final lama = await _staf(tempat, stafId);
       if ((lama.peran == Peran.pemilik) != (peran == Peran.pemilik)) {
         throw _pemilikHanyaSatu;
       }
+      if (pinHash != null) {
+        if (lama.peran == Peran.pemilik) throw _pinPemilikTerpisah;
+        await _tulis(stafId, TabelStafCompanion(pinHash: Value(pinHash)));
+        await _pemeriksa.hapusHitungan(stafId);
+        await _aktivitas.catat(
+          tempat,
+          pelaku,
+          Tindakan.pinStafDibuat,
+          keterangan: lama.nama,
+        );
+      }
       if (lama.nama == namaStaf && lama.peran == peran) return;
+      await _pastikanNamaBelumDipakai(tempat, namaStaf, kecuali: stafId);
 
       await _tulis(
         stafId,
@@ -139,9 +165,36 @@ class SimpananStaf {
   static const _pemilikHanyaSatu = TidakBisaDisimpan(
     'Peran Pemilik tidak bisa diberikan atau diganti.',
   );
+  static const _pinPemilikTerpisah = TidakBisaDisimpan(
+    'PIN pemilik diganti di halaman Profil dan PIN.',
+  );
   static const _pemilikTetapAda = TidakBisaDisimpan(
     'Pemilik tidak bisa dinonaktifkan atau dihapus.',
   );
+
+  Future<String?> _hashPin(String? pin) async {
+    if (pin == null) return null;
+    pastikanPinSah(pin);
+    return _hash.buat(pin);
+  }
+
+  /// Staf yang tidak aktif ikut diperiksa, karena bisa diaktifkan lagi.
+  Future<void> _pastikanNamaBelumDipakai(
+    Tempat tempat,
+    String nama, {
+    String? kecuali,
+  }) async {
+    final semua =
+        await (_data.select(_data.tabelStaf)..where(
+              (t) => t.usahaId.equals(tempat.usahaId) & t.dihapusPada.isNull(),
+            ))
+            .get();
+    if (semua.any(
+      (s) => s.id != kecuali && s.nama.toLowerCase() == nama.toLowerCase(),
+    )) {
+      throw const TidakBisaDisimpan('Nama ini sudah dipakai.');
+    }
+  }
 
   /// Mengembalikan pemilik yang melakukan atau menyetujui.
   Future<Staf> _pastikanPemilik(Tempat tempat, Pelaku pelaku) async {

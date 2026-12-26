@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import 'staf.dart';
 import 'umum.dart';
 
 enum JenisUsaha implements Berkode {
@@ -64,7 +65,8 @@ class TabelPerangkat extends Table with KolomUmum {
   ];
 }
 
-/// Penunjuk ke [TabelPerangkat]: yang mana perangkat ini. Hanya satu baris.
+/// Penunjuk ke [TabelPerangkat]: yang mana perangkat ini, dan siapa yang sedang
+/// bertugas. Hanya satu baris.
 ///
 /// Tidak dikirim ke server dan tidak ikut cadangan, supaya dua perangkat tidak
 /// memakai kode yang sama.
@@ -75,6 +77,9 @@ class TabelPerangkatIni extends Table {
 
   late final Column<int> id = integer().check(id.equals(1))();
   late final perangkatId = text().references(TabelPerangkat, #id)();
+
+  /// Kosong berarti terkunci dan menunggu orang berikutnya masuk.
+  late final stafId = text().nullable().references(TabelStaf, #id)();
 
   @override
   Set<Column> get primaryKey => {id};

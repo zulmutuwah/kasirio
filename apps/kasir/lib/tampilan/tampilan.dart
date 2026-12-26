@@ -2,6 +2,7 @@
 library;
 
 export 'dialog.dart';
+export 'halaman.dart';
 export 'isian.dart';
 export 'isian_dropdown.dart';
 export 'kartu.dart';
