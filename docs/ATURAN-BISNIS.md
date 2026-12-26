@@ -40,6 +40,8 @@ Tanda **[?]** berarti menunggu jawaban pemilik. Jangan membuat bagian itu sebelu
 - **Harga jual satuan** diberi peringatan, tetapi tetap bisa disimpan, kalau di bawah modal atau kalau harga per satuan terkecilnya lebih mahal daripada eceran.
 - **Stok awal** boleh diisi campuran: 2 Dus + 3 Kotak + 5 Strip = 235 Strip.
 - **Di kasir**, menekan barang membuka pilihan satuan, dan beberapa satuan bisa dimasukkan sekaligus. Memindai kode satuan langsung memasukkan satuan itu. Stok kurang hanya diberi peringatan.
+- **Di Back Office**, aturan isiannya sama. Daftar barang dan stok menampilkan stok per satuan, misalnya 2 Dus, 3 Kotak, 5 Strip. Barang bisa dicari dengan kode satuannya.
+- **Diganti menjadi Barang biasa:** aplikasi bertanya dulu. Satuan besarnya dihapus, dan stoknya tidak berubah.
 
 Peringatan harga di atas hanya untuk menyimpan barang. Saat jualan, [batas harga modal](#batas-harga-modal) tetap berlaku.
 

@@ -242,3 +242,5 @@ Semua layar juga ada dalam versi HP.
 | Transaksi, keuangan, dan pelanggan | Transaksi, penjualan; Transaksi, pembelian; Rincian pembelian; Catat pembelian; Transaksi, retur; Retur ke supplier; Catatan keuangan; Catat pengeluaran; Hutang ke supplier; Bayar hutang; Piutang pelanggan; Kas dan bank; Daftar pelanggan; Rincian pelanggan; Poin dan hadiah | 5 |
 | Laporan, cabang, dan absensi | Semua laporan; Laporan pajak; Laporan modal toko; Laporan jam ramai; Laporan poin; Cabang, ringkasan; Pindah stok; Pindahkan stok; Terima kiriman; Stok tiap toko; Daftar toko; Rekap absensi; Absensi satu hari; Pembayaran dan pajak | 5, kecuali laporan poin, cabang, dan absensi di tahap 6 |
 | Toko online, plugin, dan integrasi | Pesanan online; Jawab pesanan; Barang di toko online; Pengaturan toko online; Plugin; Integrasi; Sambungkan layanan; Kunci API dan webhook; Atur webhook; Riwayat kiriman | 6 |
+
+Papan **Ubah barang** (`BOPForm`, `BOHForm`) berubah di prototipe versi 5: sekarang memuat multi satuan.

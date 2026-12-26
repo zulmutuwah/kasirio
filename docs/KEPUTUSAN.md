@@ -33,6 +33,7 @@
 | 26 Des 2026 | Harga satuan yang di bawah modal, atau lebih mahal daripada eceran, hanya diberi peringatan dan tetap bisa disimpan. |
 | 26 Des 2026 | Stok awal boleh diisi campuran, misalnya 2 Dus + 3 Kotak + 5 Strip. |
 | 26 Des 2026 | Di kasir, beberapa satuan dari satu barang bisa dimasukkan sekaligus. Memindai kode satuan langsung memasukkan satuan itu. |
+| 26 Des 2026 | Form barang di Back Office memakai aturan multi satuan yang sama dengan aplikasi Kasir. Gambarnya disimpan di prototipe versi 5. |
 | 26 Des 2026 | Gambar layar awal aplikasi Kasir disetujui: 37 layar untuk HP dan layar lebar ([PETA-LAYAR.md](PETA-LAYAR.md#layar-awal)). |
 | 26 Des 2026 | PIN pemilik ditawarkan setelah toko baru dibuat dan boleh dilewati. Kalau dilewati, PIN dibuat saat pertama kali dibutuhkan. |
 | 26 Des 2026 | Kode pemulihan terdiri dari 12 huruf dan angka. Aplikasi meminta 4 huruf terakhirnya untuk memastikan kode tersimpan, dan langkah ini boleh dilewati. |
@@ -113,7 +114,8 @@ Bagian ini melanggar aturan utama, jadi tidak dibangun:
 
 Layar ini perlu digambar sebelum dibuat:
 
-- multi satuan di Back Office
+- memilih satuan di Ubah stok dan Catat pembelian Back Office. Gambarnya masih memakai satuan terkecil
+- membuat varian, paket, dan jasa dari Back Office. Gambarnya baru Barang biasa dan Multi satuan
 - pilihan nomor seri dan bahan baku di isian Jenis barang
 - barang bernomor seri: isi nomor, pilih nomor di kasir, retur
 - barang berbahan baku: resep dan perkiraan modal
