@@ -60,7 +60,8 @@ Menu yang halamannya belum jadi tidak ditampilkan.
 
 ## Tahap 3: Barang
 
-- [ ] Multi satuan, varian, nomor seri, pilihan, tambahan, paket, bahan baku, jasa
+- [ ] Multi satuan, varian, nomor seri dan garansi, pilihan, tambahan, paket atau resep, bahan baku, jasa
+- [ ] Fitur Toko, kedaluwarsa per kiriman, dan daftar belanja
 - [ ] Memecah satuan barang yang sudah tersimpan
 - [ ] Harga beli banyak, tipe harga, tipe pelanggan
 - [ ] Impor dan unduh Excel
@@ -71,7 +72,9 @@ Menu yang halamannya belum jadi tidak ditampilkan.
 
 ## Tahap 4: Uang
 
-- [ ] Kasbon dan hutang dengan jatuh tempo
+- [ ] Kasbon dan hutang dengan jatuh tempo, dan batas kasbon pelanggan
+- [ ] Pesanan pelanggan dengan uang muka
+- [ ] Barang titipan, surat jalan, dan faktur
 - [ ] Keuangan, kas, dan bank
 - [ ] Semua laporan inti dan unduhannya
 
@@ -98,6 +101,7 @@ Menu yang halamannya belum jadi tidak ditampilkan.
 - [ ] Toko online dan QR meja
 - [ ] Cabang dan pindah stok
 - [ ] Plugin dan integrasi
+- [ ] Resep, etiket, racikan, dan rekap obat, setelah diperiksa apoteker
 - [ ] PPOB, kalau sudah diputuskan
 
 Urutan di dalam tahap ini ditentukan dari masukan toko yang memakai.

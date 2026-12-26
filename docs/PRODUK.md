@@ -35,7 +35,7 @@ Akun ditawarkan saat aplikasi pertama dibuka, tetapi boleh dilewati. Akun dibutu
 |---|---|
 | **Pemilik** | Semua, dan tidak bisa dikurangi. Hanya Pemilik yang mengatur staf dan hak akses |
 | **Pengelola** | Semua izin di daftar, kecuali halaman khusus Pemilik |
-| **Admin stok** | Lihat stok, ubah stok, tambah dan ubah barang, pembelian |
+| **Admin stok** | Lihat stok, ubah stok, stok opname, tambah dan ubah barang, pembelian, bayar hutang |
 | **Kasir** | Jualan, lihat stok, terima kasbon |
 
 Izin bisa diubah per staf. Daftarnya ada di [ATURAN-BISNIS.md](ATURAN-BISNIS.md#hak-akses).
@@ -67,17 +67,19 @@ Menu yang tidak diizinkan untuk seorang staf tidak ditampilkan. PPOB masih berup
 
 | Bagian | Isi |
 |---|---|
-| Barang | Barang dan jasa, kategori, tipe harga, cek data |
-| Stok | Manajemen stok, stok opname |
+| Barang | Barang dan jasa, kategori, tipe harga, cek data, nomor seri, obat racikan |
+| Stok | Manajemen stok, stok opname, daftar belanja, kedaluwarsa, barang titipan |
 | Orang | Pelanggan, tipe pelanggan, supplier |
 | Uang | Kasbon, hutang, diskon, pajak, biaya |
-| Penjualan | Promosi, poin, komisi |
+| Penjualan | Pesanan pelanggan, surat jalan, resep dan etiket, promosi, poin, komisi |
+
+**Fitur Toko** di Pengaturan menentukan menu mana yang tampil. Pilihan jenis toko (kelontong, grosir sembako, apotek dan toko obat, rumah makan, lainnya) menyalakan fitur yang cocok, dan setiap fitur bisa diatur sendiri. Mematikan fitur tidak menghapus datanya.
 
 ### Isi Pengaturan
 
 | Bagian | Isi |
 |---|---|
-| Toko | Identitas, jenis usaha, lokasi, metode modal, mode stok pesanan, kode barang otomatis |
+| Toko | Identitas, jenis usaha, Fitur Toko, lokasi, metode modal, kurangi stok yang sudah dipesan, mode stok pesanan, kode barang otomatis |
 | Transaksi | Jual menurut nominal, transaksi terlewat, tab Tersedia, scan terus, nomor meja, daftar atau kotak, keterangan barang, pencarian kode, pilihan tipe harga, perkiraan untung, nomor urut struk |
 | Pembayaran | Cara bayar dan MDR, pajak bawaan, biaya layanan, pembulatan |
 | Printer dan struk | Printer, isi struk, struk dapur |
@@ -86,9 +88,9 @@ Menu yang tidak diizinkan untuk seorang staf tidak ditampilkan. PPOB masih berup
 
 ### Alur jualan
 
-1. **Barang:** cari, scan, atau pilih kategori. Barang yang punya pilihan membuka dialog satuan, varian, nomor seri, tipe harga, atau tambahan.
+1. **Barang:** cari, scan, atau pilih kategori. Barang yang punya pilihan membuka dialog satuan, varian, tipe harga, atau tambahan.
 2. **Keranjang:** ubah jumlah, harga, diskon, dan catatan. Lihat promosi, diskon, pajak, layanan, dan biaya. Dari sini nota bisa ditahan sebagai pesanan.
-3. **Bayar:** pilih pelanggan, cara bayar, kasbon, poin, dan komisi. Isi uang diterima.
+3. **Bayar:** pilih pelanggan, cara bayar, kasbon, poin, dan komisi. Isi uang diterima. Nomor seri ditanyakan di sini kalau barangnya memakainya.
 4. **Selesai:** kembalian, cetak, kirim struk, dan nota baru.
 
 ## Menu Back Office
