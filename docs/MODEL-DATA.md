@@ -49,7 +49,7 @@ Semua data yang dibutuhkan [aturan bisnis](ATURAN-BISNIS.md) dan layar di protot
 
 | Tabel | Isi penting |
 |---|---|
-| `stok_riwayat` **T** | Barang, **toko**, jumlah (+/−), alasan, rujukan, pelaku |
+| `stok_riwayat` **T** | Barang, **toko**, jumlah (+/−), satuan yang dipakai dan isinya, alasan, rujukan, pelaku |
 | `stok_lapisan` | Barang, toko, tanggal masuk, jumlah awal, sisa, harga beli, rujukan |
 | `stok_opname`, `stok_opname_baris` | Tercatat, terhitung, selisih, nilai |
 | `pindah_stok`, `pindah_stok_baris` | Toko asal dan tujuan, status, dikirim, diterima |

@@ -1,6 +1,6 @@
 # Peta Layar
 
-Semua halaman di prototipe versi 1, ditambah layar awal dari versi 2, layar gangguan dari versi 3, layar tambah barang dari versi 4, dan layar memecah satuan dari versi 6 dan 7. Halaman yang tidak ada di sini tidak dibuat sebelum disetujui pemilik. Layar yang masih perlu digambar ada di [KEPUTUSAN.md](KEPUTUSAN.md#belum-ada-di-prototipe).
+Semua halaman di prototipe versi 1, ditambah layar awal dari versi 2, layar gangguan dari versi 3, layar tambah barang dari versi 4, dan layar memecah satuan dari versi 6 dan 7. Pilihan satuan di Back Office ada di versi 8. Halaman yang tidak ada di sini tidak dibuat sebelum disetujui pemilik. Layar yang masih perlu digambar ada di [KEPUTUSAN.md](KEPUTUSAN.md#belum-ada-di-prototipe).
 
 - **Kode** adalah nama halaman di dalam berkas prototipe.
 - **Izin** adalah izin yang dibutuhkan staf. Tanda "-" berarti terbuka untuk semua.
@@ -274,3 +274,12 @@ Papan **Ubah barang** (`BOPForm`, `BOHForm`) berubah di prototipe versi 5: sekar
 | `PBHYa` | Konfirmasi terakhir, tanpa PIN |
 | `PBHRiwayat` | Riwayat stok setelah dipecah |
 | `PBHKirim` | Kiriman antar toko setelah dipecah |
+
+**Pilihan satuan** di Ubah stok dan Catat pembelian disetujui 26 Desember 2026, tahap 5. Setiap berkas `PBHS` (HP) punya pasangan `PBPS` (komputer).
+
+| Berkas | Isi |
+|---|---|
+| `PBHSMasuk` | Ubah stok: barang masuk atau keluar per satuan |
+| `PBHSSama` | Ubah stok: samakan dengan hitungan tiap satuan |
+| `PBHSBeli`, `PBHSDaftar` | Catat pembelian: satuan, jumlah, dan harga beli, lalu daftar barang yang dibeli |
+| `PBHSCatat` | Riwayat stok mencatat satuan yang dipakai |
