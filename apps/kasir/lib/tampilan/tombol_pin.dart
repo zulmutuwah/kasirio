@@ -1,11 +1,9 @@
 import 'package:flutter/services.dart';
+import 'package:inti_dart/inti_dart.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'tema.dart';
 import 'warna.dart';
-
-const pinTerpendek = 4;
-const pinTerpanjang = 6;
 
 /// Titik isian dan tombol angka untuk PIN. PIN-nya disimpan oleh pemanggil.
 class TombolPin extends StatelessWidget {
@@ -14,6 +12,7 @@ class TombolPin extends StatelessWidget {
     required this.pin,
     required this.berubah,
     this.salah,
+    this.peringatan,
     this.aktif = true,
     this.selesai,
   });
@@ -21,6 +20,9 @@ class TombolPin extends StatelessWidget {
   final String pin;
   final ValueChanged<String> berubah;
   final String? salah;
+
+  /// Tidak menghalangi, misalnya PIN yang mudah ditebak. Kalah oleh [salah].
+  final String? peringatan;
 
   /// Mati selama menunggu karena terlalu banyak salah.
   final bool aktif;
@@ -93,9 +95,13 @@ class TombolPin extends StatelessWidget {
                 child: Semantics(
                   liveRegion: true,
                   child: Text(
-                    salah ?? '',
+                    salah ?? peringatan ?? '',
                     textAlign: TextAlign.center,
-                    style: Huruf.label.copyWith(color: Warna.bahaya),
+                    style: Huruf.label.copyWith(
+                      color: salah == null
+                          ? Warna.peringatanTeks
+                          : Warna.bahaya,
+                    ),
                   ),
                 ),
               ),

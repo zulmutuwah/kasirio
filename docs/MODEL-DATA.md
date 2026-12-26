@@ -21,11 +21,12 @@ Semua data yang dibutuhkan [aturan bisnis](ATURAN-BISNIS.md) dan layar di protot
 | `perangkat_ini` | Penunjuk ke `perangkat`: yang mana perangkat ini. Hanya satu baris, tidak dikirim ke server, dan tidak ikut cadangan |
 | `akun` | Email, sudah dikonfirmasi atau belum. Kata sandi hanya ada di server, sebagai hash |
 | `staf` | Nama, peran, PIN dan kode pemulihan tersimpan sebagai hash, kode sudah dipastikan atau belum, aktif, aturan komisi |
+| `percobaan_pin` | Berapa kali salah mengisi PIN atau kode, dan menunggu sampai kapan. Hanya di perangkat, tidak dikirim ke server, dan tidak ikut cadangan |
 | `staf_izin` | Izin tiap staf |
 | `aktivitas` **T** | Siapa, kapan, tindakan, keterangan, siapa yang menyetujui |
 | `pengaturan` | Per usaha, per toko, dan per perangkat |
 
-Sudah dibuat di tahap 1: `usaha`, `toko`, `perangkat`, `perangkat_ini`, `staf`, `aktivitas`, dan `pengaturan`.
+Sudah dibuat di tahap 1: `usaha`, `toko`, `perangkat`, `perangkat_ini`, `staf`, `percobaan_pin`, `aktivitas`, dan `pengaturan`.
 
 - Pemilik adalah staf dengan peran Pemilik. Satu usaha punya satu pemilik, dan peran itu tidak bisa diberikan atau dilepas.
 - Peran lain: Pengelola, Admin stok, dan Kasir.

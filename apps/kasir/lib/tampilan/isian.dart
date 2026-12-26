@@ -15,6 +15,8 @@ class Isian extends StatefulWidget {
     this.keterangan,
     this.salah,
     this.rahasia = false,
+    this.kode = false,
+    this.besarkanKata = false,
     this.papanKetik,
     this.penyaring,
     this.berubah,
@@ -31,6 +33,12 @@ class Isian extends StatefulWidget {
 
   /// Tulisannya disembunyikan, dengan tombol Lihat.
   final bool rahasia;
+
+  /// Isian kode, misalnya kode pemulihan: hurufnya besar dan di tengah.
+  final bool kode;
+
+  /// Papan ketik memulai setiap kata dengan huruf besar, untuk nama.
+  final bool besarkanKata;
   final TextInputType? papanKetik;
   final List<TextInputFormatter>? penyaring;
   final ValueChanged<String>? berubah;
@@ -49,6 +57,7 @@ class _IsianState extends State<Isian> {
     OutlineInputBorder garis(Color warna, double tebal) => OutlineInputBorder(
       borderRadius: sudutTombol,
       borderSide: BorderSide(color: warna, width: tebal),
+      gapPadding: 0,
     );
 
     return Column(
@@ -60,7 +69,15 @@ class _IsianState extends State<Isian> {
           label: widget.label,
           child: TextField(
             controller: widget.pengendali,
-            style: Huruf.isian,
+            style: widget.kode ? Huruf.isianKode : Huruf.isian,
+            textAlign: widget.kode ? TextAlign.center : TextAlign.start,
+            textCapitalization: widget.kode
+                ? TextCapitalization.characters
+                : widget.besarkanKata
+                ? TextCapitalization.words
+                : TextCapitalization.none,
+            autocorrect: !widget.kode,
+            enableSuggestions: !widget.kode,
             obscureText: widget.rahasia && !_lihat,
             keyboardType: widget.papanKetik,
             inputFormatters: widget.penyaring,
@@ -68,7 +85,9 @@ class _IsianState extends State<Isian> {
             onSubmitted: widget.selesai,
             decoration: InputDecoration(
               hintText: widget.contoh,
-              hintStyle: Huruf.isian.copyWith(color: Warna.teksPudar),
+              hintStyle: (widget.kode ? Huruf.isianKode : Huruf.isian).copyWith(
+                color: Warna.teksPudar,
+              ),
               filled: true,
               fillColor: Warna.permukaan,
               constraints: const BoxConstraints(minHeight: 48),

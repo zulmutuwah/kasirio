@@ -70,7 +70,7 @@ void main() {
 
     setUp(() async {
       final folder = await Directory.systemTemp.createTemp('kasirio_uji_');
-      addTearDown(() => folder.delete(recursive: true));
+      addTearDown(() => _hapus(folder));
       file = File('${folder.path}/kasirio.db');
     });
 
@@ -114,4 +114,17 @@ void main() {
       isi.close();
     });
   });
+}
+
+/// Windows kadang masih memegang file sesaat setelah database ditutup.
+Future<void> _hapus(Directory folder) async {
+  for (var coba = 1; ; coba++) {
+    try {
+      await folder.delete(recursive: true);
+      return;
+    } on FileSystemException {
+      if (coba == 20) rethrow;
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+  }
 }

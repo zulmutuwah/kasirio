@@ -13,7 +13,13 @@ enum Tindakan implements Berkode {
   stafDinonaktifkan('staf_dinonaktifkan'),
   stafDiaktifkan('staf_diaktifkan'),
   stafDihapus('staf_dihapus'),
-  pengaturanDiubah('pengaturan_diubah');
+  pengaturanDiubah('pengaturan_diubah'),
+  pinDibuat('pin_dibuat'),
+  pinDiganti('pin_diganti'),
+
+  /// Lupa PIN, lalu dibuat ulang dengan kode pemulihan.
+  pinDibuatUlang('pin_dibuat_ulang'),
+  kodePemulihanDibuat('kode_pemulihan_dibuat');
 
   const Tindakan(this.kode);
 

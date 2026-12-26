@@ -135,6 +135,13 @@ Layar hanya menampilkan "Mode Online", "Mode Offline", dan jumlah data yang belu
 - Kasirio menyisihkan ruang khusus, supaya nota tetap bisa disimpan saat perangkat penuh. Sasarannya sekitar 5.000 nota. Ukurannya perlu diukur dengan data sungguhan.
 - Pengingat muncul saat ruang mulai sedikit. Saat genting, foto barang baru belum disimpan, tetapi jualan tetap jalan.
 
+## PIN dan kode pemulihan
+
+- Disimpan sebagai hash Argon2id (19 MiB, 2 putaran) dengan garam acak. Ukurannya ikut tertulis di hash, jadi bisa dinaikkan tanpa membuat PIN lama tidak berlaku.
+- Setiap percobaan dihitung salah dulu, baru diperiksa. Menutup aplikasi tidak memberi kesempatan tambahan.
+- PIN dan kode pemulihan satu orang memakai hitungan yang sama.
+- PIN menahan orang di toko, bukan orang yang membongkar isi perangkat. PIN 4 angka tetap bisa ditebak kalau file datanya sudah diambil.
+
 ## Versi aplikasi
 
 - Pengingat versi baru tidak menghalangi jualan.

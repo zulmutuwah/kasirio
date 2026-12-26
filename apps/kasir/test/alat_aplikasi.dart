@@ -1,0 +1,120 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kasir/aplikasi/gerbang.dart';
+import 'package:kasir/aplikasi/penyedia.dart';
+import 'package:kasir/data/data_kasirio.dart';
+import 'package:kasir/data/simpanan/simpanan_pin.dart';
+import 'package:kasir/main.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'data/alat_data.dart';
+
+/// Menjalankan aplikasi dari layar pertama dengan data di memori.
+class AplikasiUji {
+  AplikasiUji._(this.tester, this._gagal, this._bingkai);
+
+  final WidgetTester tester;
+  final List<Object> _gagal;
+  final Widget Function(Widget aplikasi) _bingkai;
+  DateTime _jam = DateTime.utc(2026, 12, 26, 8);
+  late final DataKasirio data = dataUji(null, () => _jam);
+  String? disalin;
+  var _ke = 0;
+
+  /// [gagal] adalah kesalahan yang muncul lebih dulu saat data dibuka.
+  static Future<AplikasiUji> buka(
+    WidgetTester tester, {
+    List<Object> gagal = const [],
+    Widget Function(Widget aplikasi)? bingkai,
+  }) async {
+    final uji = AplikasiUji._(tester, [...gagal], bingkai ?? (a) => a);
+    final kurir = tester.binding.defaultBinaryMessenger;
+    kurir.setMockMethodCallHandler(SystemChannels.platform, (p) async {
+      if (p.method == 'Clipboard.setData') {
+        uji.disalin = (p.arguments as Map)['text'] as String;
+      }
+      return null;
+    });
+    addTearDown(
+      () => kurir.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+    await uji.bukaLagi();
+    return uji;
+  }
+
+  /// Seperti menutup lalu membuka aplikasi lagi.
+  Future<void> bukaLagi() async {
+    await tester.pumpWidget(
+      ProviderScope(
+        key: ValueKey(_ke++),
+        overrides: [
+          penyediaData.overrideWith((ref) async {
+            if (_gagal.isNotEmpty) throw _gagal.removeAt(0);
+            return data;
+          }),
+          penyediaSimpananPin.overrideWith(
+            (ref) => SimpananPin(data, hash: const HashUji()),
+          ),
+        ],
+        child: _bingkai(const AplikasiKasir(Gerbang())),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  /// Memajukan jam perangkat.
+  void maju(Duration lama) => _jam = _jam.add(lama);
+
+  Finder get dialog {
+    final bawah = find.byType(BottomSheet);
+    return bawah.evaluate().isEmpty ? find.byType(Dialog) : bawah;
+  }
+
+  Future<void> ketuk(String teks, {Finder? di}) async {
+    var sasaran = find.text(teks);
+    if (di != null) sasaran = find.descendant(of: di, matching: sasaran);
+    await tester.ensureVisible(sasaran);
+    await tester.pumpAndSettle();
+    await tester.tap(sasaran);
+    // Menunggu datanya tersimpan, lalu layarnya berganti.
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  }
+
+  Future<void> kembali() async {
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> isiToko([String nama = 'Toko Kenanga']) async {
+    await tester.enterText(find.byType(TextField).first, nama);
+    await ketuk('Lanjut');
+  }
+
+  Future<void> ketikPin(String pin) async {
+    for (final angka in pin.split('')) {
+      await ketuk(angka);
+    }
+  }
+
+  Future<void> buatPin(String pin) async {
+    await ketikPin(pin);
+    await ketuk('Lanjut');
+    await ketikPin(pin);
+    await ketuk('Simpan PIN');
+  }
+
+  String kodeDiLayar() => tester
+      .widget<Text>(
+        find.textContaining(RegExp(r'^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$')),
+      )
+      .data!;
+
+  /// Wajib di akhir test, supaya tidak ada yang masih menunggu.
+  Future<void> tutup() async {
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
+  }
+}
