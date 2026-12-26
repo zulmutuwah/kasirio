@@ -27,6 +27,7 @@
 | 26 Des 2026 | Toko tanpa akun bisa pindah perangkat lewat "Kembalikan dari cadangan". |
 | 26 Des 2026 | Kasir bisa menjual tanpa memilih barang dari daftar lewat "Ketik harga saja". Stok tidak dihitung. |
 | 26 Des 2026 | Di perangkat baru, jualan bisa dimulai setelah pengaturan, staf, dan barang selesai diambil. |
+| 26 Des 2026 | Salinan prototipe versi 2, termasuk layar awal, disimpan di samping versi 1 ([prototipe](../prototipe/README.md)). |
 
 Urutan acuan kalau berbeda: aturan utama di [PRODUK.md](PRODUK.md#aturan-utama), lalu [ATURAN-BISNIS.md](ATURAN-BISNIS.md), lalu prototipe. Bagian yang masih usulan di [ARSITEKTUR.md](ARSITEKTUR.md) dan isi [RENCANA.md](RENCANA.md) menunggu persetujuan pemilik.
 
