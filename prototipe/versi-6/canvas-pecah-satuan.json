@@ -1,0 +1,192 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-26T10:00:00Z"
+ },
+ "title": "Kasirio: pecah satuan barang",
+ "launch": {
+  "view": "canvas",
+  "page": "hp"
+ },
+ "pages": [
+  {
+   "id": "hp",
+   "name": "Pecah satuan, HP"
+  },
+  {
+   "id": "pc",
+   "name": "Pecah satuan, komputer"
+  },
+  {
+   "id": "dasar",
+   "name": "Aplikasi Kasir"
+  }
+ ],
+ "boards": {
+  "PSHRincian.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "1. Rincian barang",
+   "page": "hp",
+   "is_interactive": true
+  },
+  "PSHIsi.dc.html": {
+   "x": 440,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "2. Isi satuan kecil",
+   "page": "hp",
+   "is_interactive": true
+  },
+  "PSHCek.dc.html": {
+   "x": 880,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "3. Periksa hasilnya",
+   "page": "hp",
+   "is_interactive": true
+  },
+  "PSHBagi.dc.html": {
+   "x": 1320,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "4. Modal tidak habis dibagi",
+   "page": "hp",
+   "is_interactive": true
+  },
+  "PSHLuring.dc.html": {
+   "x": 1760,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "5. Tanpa internet",
+   "page": "hp",
+   "is_interactive": true
+  },
+  "PSHRiwayat.dc.html": {
+   "x": 2200,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "6. Riwayat stok sesudahnya",
+   "page": "hp",
+   "is_interactive": true
+  },
+  "PSHKasir.dc.html": {
+   "x": 2640,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "7. Kasir, jual per Strip atau Kotak",
+   "page": "hp",
+   "is_interactive": true
+  },
+  "PSPRincian.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "1. Rincian barang",
+   "page": "pc",
+   "is_interactive": true
+  },
+  "PSPIsi.dc.html": {
+   "x": 1446,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "2. Isi satuan kecil",
+   "page": "pc",
+   "is_interactive": true
+  },
+  "PSPCek.dc.html": {
+   "x": 2892,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "3. Periksa hasilnya",
+   "page": "pc",
+   "is_interactive": true
+  },
+  "PSPBagi.dc.html": {
+   "x": 4338,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "4. Modal tidak habis dibagi",
+   "page": "pc",
+   "is_interactive": true
+  },
+  "PSPLuring.dc.html": {
+   "x": 5784,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "5. Tanpa internet",
+   "page": "pc",
+   "is_interactive": true
+  },
+  "PSPRiwayat.dc.html": {
+   "x": 7230,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "6. Riwayat stok sesudahnya",
+   "page": "pc",
+   "is_interactive": true
+  },
+  "PSPKasir.dc.html": {
+   "x": 8676,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "7. Kasir, jual per Strip atau Kotak",
+   "page": "pc",
+   "is_interactive": true
+  },
+  "HPKasir.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 780,
+   "title": "Aplikasi Kasir di HP",
+   "page": "dasar",
+   "is_interactive": true
+  },
+  "PCKasir.dc.html": {
+   "x": 440,
+   "y": 0,
+   "w": 1366,
+   "h": 768,
+   "title": "Aplikasi Kasir di komputer",
+   "page": "dasar",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "PSHRincian.dc.html",
+  "PSHIsi.dc.html",
+  "PSHCek.dc.html",
+  "PSHBagi.dc.html",
+  "PSHLuring.dc.html",
+  "PSHRiwayat.dc.html",
+  "PSHKasir.dc.html",
+  "PSPRincian.dc.html",
+  "PSPIsi.dc.html",
+  "PSPCek.dc.html",
+  "PSPBagi.dc.html",
+  "PSPLuring.dc.html",
+  "PSPRiwayat.dc.html",
+  "PSPKasir.dc.html",
+  "HPKasir.dc.html",
+  "PCKasir.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}
