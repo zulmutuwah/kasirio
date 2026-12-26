@@ -75,6 +75,17 @@ Data diambil berurutan: pengaturan dan staf, barang dan stok, pelanggan dan kasb
 
 Layar hanya menampilkan "Mode Online", "Mode Offline", dan jumlah data yang belum terkirim.
 
+## Penyimpanan perangkat
+
+- Kasirio menyisihkan ruang khusus, supaya nota tetap bisa disimpan saat perangkat penuh. Sasarannya sekitar 5.000 nota. Ukurannya perlu diukur dengan data sungguhan.
+- Pengingat muncul saat ruang mulai sedikit. Saat genting, foto barang baru belum disimpan, tetapi jualan tetap jalan.
+
+## Versi aplikasi
+
+- Pengingat versi baru tidak menghalangi jualan.
+- Data dicadangkan otomatis sebelum versi baru dipasang. Kalau pembaruan dipasang dari luar aplikasi, misalnya lewat Play Store, cadangan dibuat saat versi baru pertama dibuka, sebelum datanya diubah.
+- Versi yang terlalu lama tetap bisa jualan. Pengiriman data ditahan sampai aplikasi diperbarui, dan datanya tetap tersimpan di perangkat.
+
 ## Aturan server
 
 - Setiap permintaan hanya bisa membaca data usahanya sendiri. Ini dijaga di database, tidak hanya di kode.

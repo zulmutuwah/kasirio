@@ -16,6 +16,14 @@
 | 26 Des 2026 | Logika, menu, dan alur mengikuti aplikasi acuan yang ditetapkan pemilik. Prototipe tetap menjadi acuan tampilan dan bahasa. |
 | 26 Des 2026 | Stok kurang saat jualan hanya diberi peringatan. Penjualan tetap boleh diteruskan. |
 | 26 Des 2026 | Metode modal awal untuk toko baru adalah rata-rata. Pemilik toko bisa menggantinya. |
+| 26 Des 2026 | Gambar layar gangguan aplikasi Kasir disetujui: 21 layar untuk HP dan layar lebar, disimpan di prototipe versi 3 ([PETA-LAYAR.md](PETA-LAYAR.md#layar-gangguan)). |
+| 26 Des 2026 | Struk yang gagal tercetak masuk daftar "Struk Belum Tercetak". Struk tidak dicetak sendiri saat printer tersambung lagi. |
+| 26 Des 2026 | Struk kedua diberi tulisan "CETAK ULANG" kalau struk pertama sudah terkirim ke printer. |
+| 26 Des 2026 | Data yang ditolak server hanya diselesaikan pemilik. Nota selalu diterima. |
+| 26 Des 2026 | Dua barang berkode sama boleh digabung, dan tidak bisa dipisah lagi. |
+| 26 Des 2026 | Kasirio menyisihkan ruang khusus supaya nota tetap bisa disimpan saat perangkat penuh. |
+| 26 Des 2026 | Versi yang terlalu lama tetap bisa jualan. Pengiriman datanya ditahan sampai aplikasi diperbarui. |
+| 26 Des 2026 | Data dicadangkan otomatis sebelum versi baru dipasang. |
 | 26 Des 2026 | Gambar layar awal aplikasi Kasir disetujui: 37 layar untuk HP dan layar lebar ([PETA-LAYAR.md](PETA-LAYAR.md#layar-awal)). |
 | 26 Des 2026 | PIN pemilik ditawarkan setelah toko baru dibuat dan boleh dilewati. Kalau dilewati, PIN dibuat saat pertama kali dibutuhkan. |
 | 26 Des 2026 | Kode pemulihan terdiri dari 12 huruf dan angka. Aplikasi meminta 4 huruf terakhirnya untuk memastikan kode tersimpan, dan langkah ini boleh dilewati. |
@@ -93,10 +101,6 @@ Bagian ini melanggar aturan utama, jadi tidak dibangun:
 
 Layar ini perlu digambar sebelum dibuat:
 
-- printer gagal, kertas habis, dan cetak ulang
-- data yang ditolak server
-- penyimpanan perangkat hampir penuh
-- versi baru tersedia
 - barang bernomor seri: isi nomor, pilih nomor di kasir, retur
 - barang berbahan baku: resep dan perkiraan modal
 - metode modal dan lapisan stok per barang
