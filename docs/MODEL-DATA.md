@@ -18,7 +18,7 @@ Semua data yang dibutuhkan layar di prototipe. Dirancang lengkap sejak tahap 1, 
 | `usaha` | Nama, jenis, pemilik |
 | `toko` | Nama, alamat, telepon, kota, motto, logo, penanggung jawab. Satu usaha bisa punya beberapa toko |
 | `perangkat` | Kode (A1, B2), nama, toko, terakhir terhubung |
-| `staf` | Nama, peran, PIN tersimpan sebagai hash, aktif, aturan komisi |
+| `staf` | Nama, peran, PIN dan kode pemulihan tersimpan sebagai hash, aktif, aturan komisi |
 | `staf_izin` | Izin tiap staf |
 | `aktivitas` **T** | Siapa, kapan, tindakan, keterangan, siapa yang menyetujui |
 | `pengaturan` | Per usaha, per toko, dan per perangkat |

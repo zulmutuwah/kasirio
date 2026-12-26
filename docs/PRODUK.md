@@ -14,10 +14,12 @@ Kasirio adalah aplikasi kasir dan pengelolaan toko untuk UMKM Indonesia. Kasir b
 
 | Aplikasi | Dipakai oleh | Internet |
 |---|---|---|
-| **Kasir** | Pemilik, pengelola, kasir, admin stok. Di HP, tablet, dan komputer | Tidak wajib |
+| **Kasir** | Pemilik, pengelola, kasir, admin stok. Aplikasi yang dipasang di HP, tablet, dan komputer | Tidak wajib |
 | **Back Office** | Pemilik dan pengelola. Di browser komputer, bisa juga di HP | Wajib |
 
 Kasir tidak boleh bergantung pada Back Office. Kalau Back Office atau server mati, kasir tetap bisa jualan.
+
+Akun ditawarkan saat aplikasi pertama dibuka, tetapi boleh dilewati. Akun dibutuhkan untuk perangkat kedua, Back Office, dan cadangan di server.
 
 ## Pengguna
 
@@ -69,6 +71,7 @@ Dasbor, Transaksi, Barang, Stok, Pelanggan, Keuangan, Laporan, Cabang, Toko onli
 
 ## Tidak dibangun
 
+- Kasir versi browser, untuk saat ini. Browser hanya untuk Back Office.
 - Mode wajib internet, wajib shift, atau wajib absen sebelum jualan.
 - Langganan, koin, atau fitur yang dikunci berbayar.
 - Iklan, misi berhadiah, dan survei di dalam aplikasi.
