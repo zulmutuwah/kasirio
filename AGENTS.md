@@ -39,7 +39,8 @@ Jangan pernah menyimpan:
 
 ## Aturan kode
 
-- Hitungan uang dan stok ditulis di `packages/inti` sebagai fungsi murni, dan wajib punya test.
+- Kasir memakai Flutter. Back Office dan server diusulkan memakai TypeScript.
+- Hitungan uang dan stok ditulis sebagai fungsi murni di `packages/inti_dart` dan `packages/inti_ts`. Keduanya wajib lulus soal yang sama di `packages/contoh_hitungan`.
 - Uang selalu rupiah bulat.
 - Nota selesai, riwayat stok, dan catatan uang hanya ditambah, tidak diubah.
 - Tidak ada jalur yang menghalangi kasir berjualan.

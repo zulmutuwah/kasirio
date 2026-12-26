@@ -1,34 +1,56 @@
 # Arsitektur
 
-Usulan rancangan teknis untuk aplikasi baru. **Belum disetujui pemilik.** Pilihan teknologi ditetapkan di awal tahap 1.
+Flutter untuk Kasir dan aturan akun sudah diputuskan pemilik (26 Desember 2026). Bagian lain masih usulan.
 
 ## Gambaran
 
 ```
-apps/kasir  ──────┐                        ┌── PostgreSQL
-(data di perangkat)│── internet ── apps/server
-apps/back-office ─┘                        └── berkas dan cadangan
-        │
-        └── packages/inti dipakai oleh ketiganya
+apps/kasir (Flutter) ─────┐                       ┌── PostgreSQL
+(data di perangkat)       ├── internet ── apps/server
+apps/back-office (web) ───┘                       └── berkas dan cadangan
+
+packages/inti_dart  dipakai apps/kasir
+packages/inti_ts    dipakai apps/server dan apps/back-office
+packages/contoh_hitungan  menguji keduanya
 ```
 
 | Bagian | Tugas |
 |---|---|
-| `packages/inti` | Hitungan harga, nota, retur, stok, kasbon, shift, poin, dan hak akses. Tanpa layar, database, atau jaringan |
 | `apps/kasir` | Layar kasir. Menyimpan data di perangkat lebih dulu, lalu mengirimnya |
 | `apps/back-office` | Layar pengelolaan di browser. Membaca langsung dari server |
 | `apps/server` | Akun, penyimpanan pusat, pengiriman data, laporan gabungan, integrasi |
+| `packages/inti_dart`, `packages/inti_ts` | Hitungan harga, nota, retur, stok, kasbon, shift, poin, dan hak akses. Tanpa layar, database, atau jaringan |
+| `packages/contoh_hitungan` | Soal dan jawaban hitungan untuk menguji kedua inti |
 
-## Usulan teknologi
+## Teknologi
 
-| Kebutuhan | Usulan | Alasan |
+| Kebutuhan | Pilihan | Status |
 |---|---|---|
-| Bahasa | TypeScript di semua bagian | Satu inti hitungan untuk semua aplikasi |
-| Layar | React dan Vite | Bisa jalan di browser dan dibungkus menjadi aplikasi Android |
-| Data di perangkat | IndexedDB | Tersedia di browser dan bisa menampung banyak nota |
-| Android | Capacitor | Dibutuhkan untuk printer Bluetooth dan putar layar |
-| Server | Node.js | Bisa memakai `packages/inti` langsung |
-| Database | PostgreSQL | Cocok untuk catatan uang dan stok |
+| Aplikasi Kasir | Flutter (Dart) | Diputuskan |
+| Back Office | TypeScript, React, Vite | Usulan |
+| Server | TypeScript, Node.js | Usulan |
+| Data di perangkat | SQLite | Usulan |
+| Database server | PostgreSQL | Usulan |
+
+## Hitungan ditulis dua kali
+
+Kasir memakai Dart, sedangkan server dan Back Office memakai TypeScript. Supaya angkanya tetap sama:
+
+1. Semua contoh hitungan ditulis sekali di `packages/contoh_hitungan`.
+2. Kedua inti wajib menghasilkan jawaban yang sama persis sampai rupiah terakhir.
+3. Perubahan aturan hitungan mengubah contoh dan kedua inti dalam PR yang sama, sejak inti TypeScript ada.
+4. Jumlah barang dihitung sebagai bilangan bulat per seribu, supaya pecahan di kedua bahasa tidak berbeda.
+
+Kalau hitungan server berbeda dari Kasir, nota tetap diterima dan selisihnya ditandai untuk diperiksa. Uang sudah diterima di toko, jadi notanya tidak boleh ditolak.
+
+## Akun
+
+- Saat pertama dibuka, aplikasi menawarkan daftar akun atau masuk, dengan tombol **Nanti saja**.
+- Akun memakai email dan kata sandi.
+- Tanpa akun, semua fitur di perangkat itu tetap jalan. Akun dibutuhkan untuk perangkat kedua, Back Office, dan cadangan di server.
+- Toko yang dibuat tanpa akun bisa dihubungkan ke akun kapan saja tanpa kehilangan data.
+- Selama belum punya akun, aplikasi mengingatkan untuk menyimpan cadangan, tanpa menghalangi jualan.
+- Layar akun baru dinyalakan setelah server ada di tahap 5. Sebelum itu, aplikasi langsung ke pengisian nama toko.
 
 ## Aturan offline
 
@@ -53,21 +75,21 @@ Layar hanya menampilkan "Mode Online", "Mode Offline", dan jumlah data yang belu
 
 Printer, kamera, scanner, lokasi, dan tombol bagikan diakses lewat satu lapisan. Layar tidak memanggil perangkat langsung.
 
-| Fitur | Android | Browser komputer | iPhone |
+| Fitur | Android | Komputer Windows | iPhone |
 |---|---|---|---|
-| Printer Bluetooth | Ya | Tergantung browser | Terbatas |
-| Printer jaringan | Ya | Lewat cetak browser | Lewat cetak browser |
-| Putar layar | Ya | Tidak perlu | Umumnya tidak bisa |
-| Scan kamera | Ya | Ya | Ya |
+| Printer Bluetooth | Ya | Perlu diuji | Terbatas |
+| Printer USB | Perlu diuji | Ya | Tidak |
+| Printer jaringan | Ya | Ya | Ya |
+| Putar layar | Ya | Tidak perlu | Terbatas |
+| Scan kamera | Ya | Memakai alat scan | Ya |
 
-Tabel ini perkiraan awal dan harus diuji di perangkat sungguhan. Tombol yang tidak didukung perangkat tidak ditampilkan.
+Tabel ini perkiraan awal dan harus diuji di perangkat sungguhan. Tombol yang tidak didukung perangkat tidak ditampilkan. Aplikasi iPhone hanya bisa dibuat dengan komputer Mac atau layanan build.
 
 ## Alamat
 
 | Alamat | Isi |
 |---|---|
-| `kasirio.com` | Halaman pengenalan |
-| `app.kasirio.com/pos` | Aplikasi Kasir |
+| `kasirio.com` | Halaman pengenalan dan tautan unduh |
 | `app.kasirio.com/admin` | Back Office |
 
-Alamat ini mengikuti contoh di prototipe. Alamat toko online untuk pembeli belum ditentukan.
+Prototipe juga menampilkan `app.kasirio.com/pos` untuk Kasir di browser. Alamat itu hanya dipakai kalau Kasir versi browser jadi dibuat ([KEPUTUSAN.md](KEPUTUSAN.md)). Alamat toko online untuk pembeli belum ditentukan.

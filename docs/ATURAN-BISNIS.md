@@ -1,6 +1,6 @@
 # Aturan Bisnis
 
-Hitungan dan aturan yang dipakai prototipe. Ini acuan untuk menulis `packages/inti` dan test-nya. Hal yang belum diputuskan ada di [KEPUTUSAN.md](KEPUTUSAN.md).
+Hitungan dan aturan yang dipakai prototipe. Ini acuan untuk menulis `packages/inti_dart`, `packages/inti_ts`, dan contoh pengujinya. Hal yang belum diputuskan ada di [KEPUTUSAN.md](KEPUTUSAN.md).
 
 ## Angka
 
@@ -65,7 +65,7 @@ PIN terdiri dari 4 sampai 6 angka. Diminta saat:
 - menghapus semua data di perangkat
 - menjual di bawah harga beli, **kalau pengamannya dinyalakan** (bawaan mati)
 
-Lupa PIN: masuk ulang dengan akun pemilik, lalu buat yang baru.
+Lupa PIN: masuk ulang dengan akun pemilik, lalu buat yang baru. Cara untuk toko yang belum punya akun belum diputuskan.
 
 ## Pembatalan dan retur
 
