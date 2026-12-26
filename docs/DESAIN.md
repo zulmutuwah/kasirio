@@ -41,6 +41,9 @@ Acuan tampilan adalah [prototipe](../prototipe/README.md). Dokumen ini mencatat 
 - **Pilihan tampilan barang** (kotak bergambar atau daftar) ada di Pengaturan, bukan di layar Kasir.
 - **Dialog di HP** muncul dari bawah layar. Di layar lebar muncul di tengah.
 - **Pesan salah** muncul di dekat isiannya dan memberi tahu cara memperbaikinya. Isian lain tidak dikosongkan.
+- **Isian dengan banyak pilihan** memakai dropdown: kalau pilihannya lebih dari 4, atau daftarnya bisa bertambah seperti kategori, pelanggan, barang, dan pemasok. Lebih dari 8 pilihan diberi kolom cari. Pilihan yang sedikit tetap berupa tombol. Aturan ini tidak berlaku untuk tombol saring di atas daftar.
+- **Isian yang menentukan isian lain**, misalnya Jenis barang, diletakkan paling atas. Isian yang tidak berlaku disembunyikan. Kalau pilihannya diganti dan ada isian yang akan hilang, tanyakan dulu.
+- **Isian yang jarang dipakai** disimpan di balik tombol "Isian lain".
 - **Layar yang boleh dilewati** selalu punya tombol "Nanti saja" yang jelas terlihat.
 - **Pita pengingat** muncul di atas layar Kasir, satu saja pada satu waktu, dengan satu tindakan dan tombol tutup. Pita tidak menutupi daftar barang atau tombol Bayar.
 - **Gangguan setelah bayar**, misalnya struk gagal tercetak, muncul di bawah tombol "Transaksi baru". Kasir tidak perlu menyelesaikannya dulu.
