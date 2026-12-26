@@ -42,6 +42,9 @@ Acuan tampilan adalah [prototipe](../prototipe/README.md). Dokumen ini mencatat 
 - **Dialog di HP** muncul dari bawah layar. Di layar lebar muncul di tengah.
 - **Pesan salah** muncul di dekat isiannya dan memberi tahu cara memperbaikinya. Isian lain tidak dikosongkan.
 - **Layar yang boleh dilewati** selalu punya tombol "Nanti saja" yang jelas terlihat.
+- **Pita pengingat** muncul di atas layar Kasir, satu saja pada satu waktu, dengan satu tindakan dan tombol tutup. Pita tidak menutupi daftar barang atau tombol Bayar.
+- **Gangguan setelah bayar**, misalnya struk gagal tercetak, muncul di bawah tombol "Transaksi baru". Kasir tidak perlu menyelesaikannya dulu.
+- **Pesan gangguan** menyebut apa yang tetap aman, misalnya "notanya sudah tersimpan", lalu langkah berikutnya.
 - **Total dan kembalian** adalah angka terbesar di layar bayar dan layar selesai.
 - Tindakan yang bisa dibatalkan menyediakan **Urungkan**.
 - Tindakan yang tidak bisa dibatalkan menjelaskan akibatnya lebih dulu.

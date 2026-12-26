@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Versi baru siap dipasang</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet></helmet>
+<dc-import name="LGHPrinter" mulai="{{ mulai }}" hint-size="360px,780px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 360, "height": 780}}'>
+class Component extends DCLogic {
+renderVals() { return { mulai: this.mulai }; }
+mulai(s) {
+s.upd='siap'; s.pct=100; s.hal='versi'; s.cart=[{ id: 2, n: 'Minyak Kayu Putih 60ml', p: 26500, q: 1 }, { id: 6, n: 'Air Mineral 600ml', p: 4000, q: 2 }];
+}
+}
+</script>
+</body>
+</html>
