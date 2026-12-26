@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Struk sudah dicetak</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet></helmet>
+<dc-import name="LGHPrinter" mulai="{{ mulai }}" hint-size="360px,780px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 360, "height": 780}}'>
+class Component extends DCLogic {
+renderVals() { return { mulai: this.mulai }; }
+mulai(s) {
+s.job={ no: 127, pid: 1, st: 'ok' }; s.dl={ k: 'jadi', f: {}, er: {} };
+}
+}
+</script>
+</body>
+</html>
