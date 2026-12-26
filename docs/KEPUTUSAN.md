@@ -24,6 +24,15 @@
 | 26 Des 2026 | Kasirio menyisihkan ruang khusus supaya nota tetap bisa disimpan saat perangkat penuh. |
 | 26 Des 2026 | Versi yang terlalu lama tetap bisa jualan. Pengiriman datanya ditahan sampai aplikasi diperbarui. |
 | 26 Des 2026 | Data dicadangkan otomatis sebelum versi baru dipasang. |
+| 26 Des 2026 | Gambar layar tambah barang dan multi satuan disetujui: 6 layar untuk HP dan 6 untuk komputer, disimpan di prototipe versi 4 ([PETA-LAYAR.md](PETA-LAYAR.md#tambah-barang-dan-multi-satuan)). |
+| 26 Des 2026 | Jenis barang menjadi isian pertama saat menambah barang dan menentukan isian berikutnya. Barang lama hanya bisa diganti antara Barang biasa dan Multi satuan. |
+| 26 Des 2026 | Isian dengan lebih dari 4 pilihan, atau yang daftarnya bisa bertambah, memakai dropdown. Lebih dari 8 pilihan diberi kolom cari. |
+| 26 Des 2026 | Isi satuan boleh ditulis berantai (1 Dus = 10 Kotak). Yang disimpan adalah isinya dalam satuan terkecil. |
+| 26 Des 2026 | Nama, isi, dan kode setiap satuan dalam satu barang tidak boleh sama. |
+| 26 Des 2026 | Harga beli boleh diisi per satuan mana pun. Modal per satuan terkecil dihitung dari situ dan dibulatkan ke rupiah. |
+| 26 Des 2026 | Harga satuan yang di bawah modal, atau lebih mahal daripada eceran, hanya diberi peringatan dan tetap bisa disimpan. |
+| 26 Des 2026 | Stok awal boleh diisi campuran, misalnya 2 Dus + 3 Kotak + 5 Strip. |
+| 26 Des 2026 | Di kasir, beberapa satuan dari satu barang bisa dimasukkan sekaligus. Memindai kode satuan langsung memasukkan satuan itu. |
 | 26 Des 2026 | Gambar layar awal aplikasi Kasir disetujui: 37 layar untuk HP dan layar lebar ([PETA-LAYAR.md](PETA-LAYAR.md#layar-awal)). |
 | 26 Des 2026 | PIN pemilik ditawarkan setelah toko baru dibuat dan boleh dilewati. Kalau dilewati, PIN dibuat saat pertama kali dibutuhkan. |
 | 26 Des 2026 | Kode pemulihan terdiri dari 12 huruf dan angka. Aplikasi meminta 4 huruf terakhirnya untuk memastikan kode tersimpan, dan langkah ini boleh dilewati. |
@@ -60,7 +69,7 @@ Hitungan di prototipe perlu disesuaikan dengan tabel ini.
 | Jual di bawah modal | Pengaman bawaan mati | Pengaman bawaan menyala untuk staf |
 | Poin dari belanja | Satu poin per kelipatan | Jumlah poin bisa diatur, ditambah poin per barang |
 | Komisi | Dari omzet, untung, atau rupiah | Dari subtotal sebelum atau sesudah diskon, atau rupiah |
-| Jenis barang | Barang, jasa, paket | Ditambah nomor seri, bahan baku, dan tambahan berstok |
+| Jenis barang | Barang biasa, multi satuan, varian, paket, jasa | Ditambah nomor seri, bahan baku, dan tambahan berstok |
 
 ## Tidak diikuti dari aplikasi acuan
 
@@ -80,6 +89,7 @@ Bagian ini melanggar aturan utama, jadi tidak dibangun:
 | Pertanyaan | Saran |
 |---|---|
 | Tanggal kedaluwarsa dicatat per barang datang? Di prototipe baru menjadi alasan stok berkurang dan retur | Ya, kalau toko obat menjadi pemakai pertama |
+| Bagaimana memecah barang yang sudah tersimpan ke satuan yang lebih kecil? Misalnya stoknya dihitung per kotak, lalu mau dijual per strip | Belum ada |
 
 ## Perlu dijawab sebelum tahap 5
 
@@ -103,6 +113,8 @@ Bagian ini melanggar aturan utama, jadi tidak dibangun:
 
 Layar ini perlu digambar sebelum dibuat:
 
+- multi satuan di Back Office
+- pilihan nomor seri dan bahan baku di isian Jenis barang
 - barang bernomor seri: isi nomor, pilih nomor di kasir, retur
 - barang berbahan baku: resep dan perkiraan modal
 - metode modal dan lapisan stok per barang
