@@ -32,6 +32,58 @@ packages/contoh_hitungan  menguji keduanya
 | Data di perangkat | SQLite | Usulan |
 | Database server | PostgreSQL | Usulan |
 
+## Susunan file aplikasi Kasir
+
+File dikelompokkan per fitur. Hitungan, data, dan perangkat dipisah dari layar.
+
+```
+apps/kasir/
+├── pubspec.yaml         daftar paket
+├── android/             izin, ikon, dan nama aplikasi (windows/ menyusul)
+├── assets/              logo dan huruf
+├── lib/
+│   ├── main.dart        pintu masuk
+│   ├── aplikasi/        menu, perpindahan layar, dan pemeriksaan izin
+│   ├── tampilan/        warna, huruf, dan komponen
+│   ├── data/
+│   │   ├── tabel/       satu file per kelompok tabel
+│   │   ├── migrasi/     perubahan tabel antar versi
+│   │   └── simpanan/    baca dan tulis data
+│   ├── perangkat/       printer, kamera, scanner, lokasi, dan bagikan
+│   ├── kirim_data/      antrean ke server, satu file per jenis data
+│   └── fitur/           satu folder per fitur
+└── test/                mengikuti susunan lib/
+```
+
+| Folder di `fitur/` | Isi | Mulai tahap |
+|---|---|---|
+| `awal` | Toko baru, PIN, dan kode pemulihan | 1 |
+| `staf`, `pengaturan` | Staf, ganti kasir, dan pengaturan | 1 |
+| `kasir` | Barang, keranjang, bayar, dan selesai | 2 |
+| `barang`, `stok`, `pelanggan`, `shift`, `laporan` | Sesuai namanya | 2 |
+| `pembelian` | Pembelian supplier dan supplier | 3 |
+| `kasbon`, `keuangan` | Kasbon, hutang, kas, dan bank | 4 |
+
+Fitur tahap 6 mendapat foldernya sendiri saat dibuat. `perangkat/` dimulai di tahap 2, dan `kirim_data/` di tahap 5.
+
+Contoh isi satu fitur:
+
+```
+fitur/kasir/
+├── layar_kasir.dart     yang dilihat kasir
+├── kendali_kasir.dart   yang terjadi saat tombol ditekan
+└── bagian/              kotak barang, baris keranjang, dan dialog
+```
+
+Aturannya:
+
+1. Layar tidak menghitung uang atau stok, dan tidak membuka database langsung. Hitungan ada di `packages/inti_dart`.
+2. Nota, riwayat stok, dan uang laci disimpan sekaligus: semuanya berhasil atau semuanya batal.
+3. Satu fitur tidak mengambil isi folder fitur lain. Yang dipakai bersama dipindah ke `tampilan/`, `data/`, atau `packages/inti_dart`.
+4. Satu fitur hanya punya satu tempat. Kode lama dihapus saat penggantinya dipakai.
+5. File yang lebih dari sekitar 400 baris dipertimbangkan untuk dipecah.
+6. Folder dibuat saat dibutuhkan, bukan disiapkan kosong.
+
 ## Hitungan ditulis dua kali
 
 Kasir memakai Dart, sedangkan server dan Back Office memakai TypeScript. Supaya angkanya tetap sama:
