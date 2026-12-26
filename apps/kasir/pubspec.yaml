@@ -9,6 +9,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_svg: ^2.6.0
+  inti_dart:
+    path: ../../packages/inti_dart
   material_ui: ^1.1.0
 
 dev_dependencies:
@@ -18,3 +21,10 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/logo/
+    - assets/huruf/OFL.txt
+  fonts:
+    - family: Plus Jakarta Sans
+      fonts:
+        - asset: assets/huruf/PlusJakartaSans.ttf

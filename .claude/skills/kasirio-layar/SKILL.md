@@ -8,6 +8,8 @@ description: Pakai saat membuat atau mengubah layar, dialog, tombol, atau teks d
 1. Cari kode layarnya di `docs/PETA-LAYAR.md`, lalu buka layar itu di prototipe. Kalau tidak ada, minta persetujuan sebelum membuatnya.
 2. Tampilan dan bahasa mengikuti prototipe dan `docs/DESAIN.md`. Angka dan aturannya mengikuti `docs/ATURAN-BISNIS.md`.
 3. Jangan menyalin kode prototipe.
+4. Di aplikasi Kasir, pakai komponen di `apps/kasir/lib/tampilan`. Warna dan gaya huruf diambil dari `Warna` dan `Huruf`, bukan ditulis langsung di layar.
+5. Uang ditulis dengan `tulisRupiah` dari `inti_dart`.
 
 ## Wajib di setiap layar
 
@@ -25,4 +27,4 @@ description: Pakai saat membuat atau mengubah layar, dialog, tombol, atau teks d
 
 ## Sebelum PR
 
-Sertakan tangkapan layar di lebar 360 px dan layar lebar, dengan data karangan.
+Sertakan tangkapan layar di lebar 360 px dan layar lebar, dengan data karangan. Contoh cara membuatnya ada di `apps/kasir/tool/tangkapan_test.dart`.
