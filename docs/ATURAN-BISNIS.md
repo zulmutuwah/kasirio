@@ -70,12 +70,16 @@ Pemilik mengisi nama satuan kecil, isinya (bilangan bulat, minimal 2), dan harga
 **Yang tidak berubah**
 
 - **Nota lama.** Retur 1 Kotak dari nota lama menambah 10 Strip.
+- **Retur pembelian lama, pesanan online, dan pembelian yang belum disimpan** tetap per satuan lama. Stoknya berubah sesuai isi.
+- **Kiriman antar toko yang sudah diterima.** Yang masih di jalan ikut dikali isi.
 - **Riwayat stok lama.** Pemecahannya dicatat sebagai "12 Kotak menjadi 120 Strip".
 
 **Syaratnya**
 
-- Hanya pemilik, dan masuk catatan aktivitas.
+- Hanya pemilik, dan masuk catatan aktivitas. Aplikasi Kasir meminta PIN pemilik sebelum menyimpan. Back Office hanya meminta konfirmasi terakhir, dan tombolnya hanya tampil untuk pemilik yang sudah masuk.
+- Isian Ubah barang yang belum disimpan harus disimpan dulu.
 - Tidak bisa dibatalkan, jadi hasilnya ditampilkan dulu. Kalau isinya salah, betulkan isi satuannya, lalu cocokkan stok lewat stok opname.
+- Mengganti pilihan Satuan di Ubah barang hanya mengganti nama dan tidak mengubah stok. Keterangan di sana mengarahkan ke Pecah satuan.
 - Perlu internet kalau toko memakai lebih dari satu perangkat. Jualan tidak terhalang: penjualan 2 Kotak dari perangkat yang belum menerima kabarnya tetap dihitung 20 Strip.
 
 ## Harga satu baris barang
@@ -268,6 +272,8 @@ Kode hanya ditampilkan sekali, hanya bisa dipakai sekali, dan diganti kode baru 
 
 - Alasan perubahan: stok awal, terjual, pembelian, retur, retur ke supplier, barang datang, rusak, kedaluwarsa, hilang, dipakai sendiri, koreksi, stok opname, dikirim, diterima.
 - **Barang datang** lewat Manajemen Stok wajib mengisi harga beli, karena membuat lapisan baru.
+- **Barang multi satuan** bisa masuk atau keluar dalam satuan mana pun, lalu dikali isi: 2 Dus isi 100 menjadi 200 Strip. Riwayat stok mencatat satuan yang dipakai, misalnya "+2 Dus".
+- **Samakan stok** menghitung tiap satuan terpisah, lalu dijumlahkan. Satuan yang dikosongkan dianggap nol.
 - **Stok kurang saat jualan:** kasir melihat sisa stok dan peringatan. Penjualan tetap boleh diteruskan, dan stoknya menjadi minus. Modal untuk jumlah yang minus memakai harga beli di data barang. Barang yang diperiksa termasuk isi paket, bahan baku, dan tambahan.
 - **Stok opname:** isi hitungan fisik, lihat selisih dan nilainya, lalu simpan. Hanya barang yang berbeda yang disesuaikan. Penjualan yang terjadi selama menghitung tidak boleh hilang dari hasilnya.
 - **Stok hampir habis:** stok di bawah batas minimum barang.
@@ -294,7 +300,9 @@ Makin besar nilainya, makin lama barang mengendap.
 | 4 | Biaya lain | Rupiah tetap |
 
 - **Harga beli baru per barang** = harga − diskon baris − bagian diskon nota. Pajak dan biaya lain **tidak** masuk harga beli.
-- Bisa per satuan terkecil atau satuan besar. Varian dan nomor seri diisi satu per satu.
+- Bisa per satuan terkecil atau satuan besar. Harga beli per satuan terkecil = harga beli satuan itu ÷ isi, dibulatkan ke rupiah terdekat. Varian dan nomor seri diisi satu per satu.
+- Mencari dengan kode satuan langsung memilih satuan itu.
+- Kalau harga jual menjadi di bawah modal yang baru, aplikasi memberi peringatan.
 - Setelah disimpan, stok dan lapisan bertambah. Kalau harga beli berubah, aplikasi menawarkan penyesuaian harga jual dan mengingatkan barang yang belum disesuaikan.
 - Pembayaran tunai, transfer, hutang, atau sebagian. Hutang wajib memilih supplier, dan uang mukanya harus kurang dari total.
 - Bayar tunai bisa diambil dari laci. Kalau laci tidak cukup, pilih sumber uang lain atau catat kas masuk dulu.
