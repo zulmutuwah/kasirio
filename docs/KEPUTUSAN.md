@@ -69,6 +69,13 @@
 | 26 Des 2026 | Harga beli tiap barang masuk bisa diperbaiki pemilik untuk stok yang belum terjual. Nota lama tidak berubah. |
 | 26 Des 2026 | Dalam metode rata-rata, modal semua stok dicampur dulu, baru stoknya dikurangi ([contohnya](ATURAN-BISNIS.md#metode-rata-rata)). Aturan sebelumnya membuat total modal salah. |
 | 26 Des 2026 | Nomor urut struk kembali ke 1 setiap hari, kecuali toko memilih yang lain. Dua perangkat bisa punya nomor urut yang sama, tetapi nomor nota tidak pernah sama. |
+| 27 Des 2026 | Harga dan modal untuk jumlah pecahan dibulatkan ke rupiah terdekat, sekali per baris. Jual menurut nominal membulatkan jumlahnya, dan yang ditagih tetap sebesar yang diketik. |
+| 27 Des 2026 | Barang yang datang menutup stok minus dulu. Modal nota lama tidak berubah ([aturannya](ATURAN-BISNIS.md#stok-minus)). |
+| 27 Des 2026 | Retur sebagian mengembalikan modal yang terakhir keluar lebih dulu, ke lapisan asalnya. MDR berkurang sesuai bagian yang diretur. |
+| 27 Des 2026 | Metode harga terakhir mengurangi lapisan stok paling lama. |
+| 27 Des 2026 | Batas diskon staf dihitung per baris dan untuk seluruh nota, tanpa diskon bawaan dan promosi ([aturannya](ATURAN-BISNIS.md#batas-diskon-staf)). Batas harga modal ikut memeriksa diskon nota. |
+| 27 Des 2026 | Pisah nota hanya mengosongkan diskon, layanan, dan biaya di nota yang dipisah. Sisa pesanannya tidak berubah. |
+| 27 Des 2026 | Di nota yang berisi Ketik harga saja, diskon nota, layanan, dan pembulatan masuk untung hanya sebesar bagian barang yang modalnya diketahui. |
 
 Urutan acuan kalau berbeda: aturan utama di [PRODUK.md](PRODUK.md#aturan-utama), lalu [ATURAN-BISNIS.md](ATURAN-BISNIS.md), lalu prototipe. Bagian yang masih usulan di [ARSITEKTUR.md](ARSITEKTUR.md) dan isi [RENCANA.md](RENCANA.md) menunggu persetujuan pemilik.
 

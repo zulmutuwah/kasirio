@@ -1,0 +1,11 @@
+{
+  "hitungan": "untung",
+  "soal": [
+    { "nama": "Contoh lengkap di ATURAN-BISNIS.md", "total": { "subtotal": 100000, "diskon_persen": 1000, "layanan_persen": 500, "pajak_persen": 1100, "biaya_lain": 2000, "kelipatan": 500 }, "baris": [{ "jumlah": 1000, "subtotal": 100000, "modal": 60000 }], "mdr": 749, "hasil": { "untung_baris": [40000], "untung_nota": 34605, "untung_bersih": 33856 } },
+    { "nama": "Dijual rugi, dengan komisi", "total": { "subtotal": 9000 }, "baris": [{ "jumlah": 1000, "subtotal": 9000, "modal": 10000 }], "komisi": 500, "hasil": { "untung_baris": [-1000], "untung_nota": -1000, "untung_bersih": -1500 } },
+    { "nama": "Modal tambahan ikut dihitung", "total": { "subtotal": 25000 }, "baris": [{ "jumlah": 1000, "subtotal": 25000, "modal": 15000, "modal_tambahan": 2000 }], "hasil": { "untung_baris": [8000], "untung_nota": 8000, "untung_bersih": 8000 } },
+    { "nama": "Ketik harga saja, seluruh nota", "total": { "subtotal": 50000, "diskon_rupiah": 5000 }, "baris": [{ "jumlah": 1000, "subtotal": 50000 }], "mdr": 315, "hasil": { "untung_baris": [null], "untung_nota": 0, "untung_bersih": -315 } },
+    { "nama": "Ketik harga saja bersama barang biasa", "total": { "subtotal": 30000, "diskon_rupiah": 1000, "layanan_persen": 500, "kelipatan": 500 }, "baris": [{ "jumlah": 1000, "subtotal": 10000, "modal": 7000 }, { "jumlah": 1000, "subtotal": 20000 }], "hasil": { "untung_baris": [3000, null], "untung_nota": 3167, "untung_bersih": 3167 } },
+    { "nama": "Semua barang gratis, pembulatan dari biaya lain tetap untung", "total": { "subtotal": 0, "biaya_lain": 2300, "kelipatan": 500 }, "baris": [{ "jumlah": 2000, "subtotal": 0, "modal": 10000 }], "hasil": { "untung_baris": [-10000], "untung_nota": -9800, "untung_bersih": -9800 } }
+  ]
+}

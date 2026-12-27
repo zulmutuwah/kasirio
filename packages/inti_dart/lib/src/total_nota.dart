@@ -1,33 +1,43 @@
+import 'bulat.dart';
 import 'persen.dart';
 
-/// Diskon untuk seluruh nota. Satu nota hanya punya satu.
-sealed class DiskonNota {
-  const DiskonNota();
+/// Potongan harga, untuk satu baris (per satuan) atau untuk seluruh nota.
+sealed class Diskon {
+  const Diskon();
 
-  int _nilai(int subtotal);
+  /// Potongan dari [harga] dalam rupiah, paling banyak sebesar [harga].
+  int dari(int harga) {
+    final nilai = _nilai(harga);
+    tidakMinus(nilai, 'diskon');
+    return nilai > harga ? harga : nilai;
+  }
+
+  int _nilai(int harga);
 }
 
-class DiskonPersen extends DiskonNota {
+class DiskonPersen extends Diskon {
   const DiskonPersen(this.persen);
 
   final Persen persen;
 
   @override
-  int _nilai(int subtotal) => persen.dari(subtotal);
+  int _nilai(int harga) => persen.dari(harga);
 }
 
-class DiskonRupiah extends DiskonNota {
+class DiskonRupiah extends Diskon {
   const DiskonRupiah(this.rupiah);
 
   final int rupiah;
 
   @override
-  int _nilai(int subtotal) => rupiah;
+  int _nilai(int harga) => rupiah;
 }
 
 /// Semua bagian total nota, dalam rupiah bulat.
 class TotalNota {
-  const TotalNota._({
+  /// Untuk membaca nota yang sudah tersimpan. Nota baru memakai
+  /// [hitungTotalNota].
+  const TotalNota({
     required this.subtotal,
     required this.diskon,
     required this.layanan,
@@ -52,20 +62,17 @@ class TotalNota {
 /// [kelipatan] nol berarti tanpa pembulatan.
 TotalNota hitungTotalNota({
   required int subtotal,
-  DiskonNota? diskon,
+  Diskon? diskon,
   Persen layanan = Persen.nol,
   Persen pajak = Persen.nol,
   int biayaLain = 0,
   int kelipatan = 0,
 }) {
-  _tidakMinus(subtotal, 'subtotal');
-  _tidakMinus(biayaLain, 'biayaLain');
-  _tidakMinus(kelipatan, 'kelipatan');
+  tidakMinus(subtotal, 'subtotal');
+  tidakMinus(biayaLain, 'biayaLain');
+  tidakMinus(kelipatan, 'kelipatan');
 
-  var nilaiDiskon = diskon?._nilai(subtotal) ?? 0;
-  _tidakMinus(nilaiDiskon, 'diskon');
-  if (nilaiDiskon > subtotal) nilaiDiskon = subtotal;
-
+  final nilaiDiskon = diskon?.dari(subtotal) ?? 0;
   final setelahDiskon = subtotal - nilaiDiskon;
   final nilaiLayanan = layanan.dari(setelahDiskon);
   final nilaiPajak = pajak.dari(setelahDiskon + nilaiLayanan);
@@ -75,7 +82,7 @@ TotalNota hitungTotalNota({
   // Selalu ke atas. Sisa bagi nol berarti total sudah pas.
   final sisa = kelipatan == 0 ? 0 : sebelumPembulatan % kelipatan;
 
-  return TotalNota._(
+  return TotalNota(
     subtotal: subtotal,
     diskon: nilaiDiskon,
     layanan: nilaiLayanan,
@@ -83,8 +90,4 @@ TotalNota hitungTotalNota({
     biayaLain: biayaLain,
     pembulatan: sisa == 0 ? 0 : kelipatan - sisa,
   );
-}
-
-void _tidakMinus(int nilai, String nama) {
-  if (nilai < 0) throw ArgumentError.value(nilai, nama, 'tidak boleh minus');
 }

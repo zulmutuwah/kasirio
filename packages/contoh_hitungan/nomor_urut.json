@@ -1,0 +1,16 @@
+{
+  "hitungan": "nomor_urut",
+  "soal": [
+    { "nama": "Nota pertama", "ulang": "harian", "sekarang": "2026-12-27T08:00:00", "hasil": 1 },
+    { "nama": "Harian, hari yang sama", "ulang": "harian", "terakhir": 41, "waktu_terakhir": "2026-12-27T00:00:00", "sekarang": "2026-12-27T23:59:59", "hasil": 42 },
+    { "nama": "Harian, lewat tengah malam", "ulang": "harian", "terakhir": 41, "waktu_terakhir": "2026-12-27T23:59:59", "sekarang": "2026-12-28T00:00:00", "hasil": 1 },
+    { "nama": "Mingguan, Senin sampai Minggu", "ulang": "mingguan", "terakhir": 9, "waktu_terakhir": "2026-12-21T07:00:00", "sekarang": "2026-12-27T22:00:00", "hasil": 10 },
+    { "nama": "Mingguan, mulai lagi hari Senin", "ulang": "mingguan", "terakhir": 9, "waktu_terakhir": "2026-12-27T22:00:00", "sekarang": "2026-12-28T07:00:00", "hasil": 1 },
+    { "nama": "Mingguan, minggu yang melewati tahun baru", "ulang": "mingguan", "terakhir": 9, "waktu_terakhir": "2026-12-31T22:00:00", "sekarang": "2027-01-01T07:00:00", "hasil": 10 },
+    { "nama": "Bulanan, bulan yang sama", "ulang": "bulanan", "terakhir": 9, "waktu_terakhir": "2026-12-01T07:00:00", "sekarang": "2026-12-31T07:00:00", "hasil": 10 },
+    { "nama": "Bulanan, bulan yang sama di tahun lain", "ulang": "bulanan", "terakhir": 9, "waktu_terakhir": "2025-12-31T07:00:00", "sekarang": "2026-12-31T07:00:00", "hasil": 1 },
+    { "nama": "Tahunan, tahun yang sama", "ulang": "tahunan", "terakhir": 9, "waktu_terakhir": "2026-01-01T07:00:00", "sekarang": "2026-12-31T07:00:00", "hasil": 10 },
+    { "nama": "Tahunan, tahun baru", "ulang": "tahunan", "terakhir": 9, "waktu_terakhir": "2026-12-31T23:59:59", "sekarang": "2027-01-01T00:00:00", "hasil": 1 },
+    { "nama": "Tidak pernah", "ulang": "tidak_pernah", "terakhir": 9999, "waktu_terakhir": "2020-01-01T07:00:00", "sekarang": "2026-12-27T07:00:00", "hasil": 10000 }
+  ]
+}

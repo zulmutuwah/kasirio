@@ -9,6 +9,7 @@ Tanda **[?]** berarti menunggu jawaban pemilik. Jangan membuat bagian itu sebelu
 - Uang selalu rupiah bulat. Tidak ada pecahan rupiah yang disimpan.
 - Jumlah barang boleh pecahan sampai tiga angka di belakang koma, misalnya 22,5 kg.
 - Hasil persen dibulatkan ke rupiah terdekat, sekali untuk setiap bagian total nota. Pecahan tepat setengah dibulatkan ke atas.
+- Harga × jumlah pecahan, dan modalnya, juga dibulatkan ke rupiah terdekat, sekali per baris. Contoh: 0,333 kg × Rp 15.500 = 5.161,5 menjadi Rp 5.162. Kalau satu baris memakai beberapa lapisan stok, modalnya dibulatkan per lapisan.
 
 ## Jenis barang
 
@@ -100,7 +101,7 @@ Pemilik mengisi nama satuan kecil, isinya (bilangan bulat, minimal 2), dan harga
 
 Mengganti pelanggan menghitung ulang semua harga di keranjang, kecuali yang memakai harga sementara. Aplikasi meminta persetujuan dulu.
 
-**Jual menurut nominal** (bisa dinyalakan): kasir mengetik Rp 10.000, lalu jumlahnya dihitung. Hanya untuk barang biasa dan tambahan yang dijual sendiri, tanpa diskon baris.
+**Jual menurut nominal** (bisa dinyalakan): kasir mengetik Rp 10.000, lalu jumlahnya dihitung. Hanya untuk barang biasa dan tambahan yang dijual sendiri, tanpa diskon baris. Jumlahnya dibulatkan ke tiga angka di belakang koma, paling sedikit 0,001, dan yang ditagih tetap tepat sebesar yang diketik. Contoh: Rp 10.000 dari harga Rp 15.000 per kg menjadi 0,667 kg, dan ditagih Rp 10.000.
 
 **Ketik harga saja:** kasir menjual tanpa memilih barang dari daftar. Harga wajib diisi, nama boleh kosong dan menjadi "Barang lain". Stok tidak dihitung. Penjualannya masuk omzet, tetapi untungnya tidak dihitung karena modalnya tidak diketahui. Laporan untung menyebutkan jumlah penjualan seperti ini.
 
@@ -120,6 +121,19 @@ Jumlah tambahan = jumlah per barang × jumlah barang utama. Diskon baris tidak m
 ### Batas harga modal
 
 Kalau pengamannya menyala (bawaan menyala untuk staf, tidak berlaku untuk pemilik), staf tidak bisa menjual di bawah modal tanpa PIN pemilik. Modal dibaca menurut metode modal toko.
+
+Yang diperiksa adalah setiap baris setelah diskon baris, lalu seluruh barang setelah diskon nota. Menjual tepat sebesar modal tetap boleh. Barang yang modalnya tidak diketahui tidak diperiksa.
+
+### Batas diskon staf
+
+Potongan yang melebihi batas staf meminta PIN pemilik. Yang diperiksa adalah potongan kasir di setiap baris, lalu jumlah semua potongan kasir di nota itu, termasuk diskon nota yang dipilih kasir.
+
+```
+potongan kasir = harga normal − diskon bawaan − harga setelah diskon
+batasnya       = persen batas × (harga normal − diskon bawaan)
+```
+
+Harga yang diturunkan langsung juga dihitung sebagai potongan. Diskon bawaan barang dan promosi tidak dihitung. Harga yang dinaikkan di satu baris tidak menutup potongan di baris lain.
 
 ## Total nota
 
@@ -145,6 +159,8 @@ untung bersih = untung nota − biaya MDR − komisi
 ```
 
 Pajak dan biaya lain bukan untung. Laporan memakai untung bersih.
+
+Kalau nota berisi [Ketik harga saja](#harga-satu-baris-barang), untung baris itu tidak dihitung. Diskon nota, layanan, dan pembulatan dibagi menurut subtotal, dan yang masuk untung hanya bagian milik barang yang modalnya diketahui. MDR tetap mengurangi untung seluruhnya.
 
 ### Contoh
 
@@ -179,6 +195,7 @@ Toko memilih satu metode. Metode bisa berbeda antar toko, tetapi hanya pemilik y
 - Setiap stok masuk membuat satu **lapisan**: tanggal, jumlah, dan harga beli. Barang keluar mengurangi lapisan menurut metodenya. Metode rata-rata mengurangi jumlah di lapisan paling lama, tetapi modalnya selalu [rata-rata semua lapisan](#metode-rata-rata).
 - Satu baris nota bisa memakai beberapa lapisan. Modal tiap lapisan disimpan di nota.
 - Lapisan dicatat untuk semua metode, supaya umur stok bisa dibaca dan metode bisa diganti.
+- Metode harga terakhir mengurangi lapisan paling lama. Ini hanya memengaruhi umur stok, karena modalnya selalu harga beli di data barang.
 - Stok yang belum punya lapisan memakai harga beli di data barang.
 - Barang tambahan dan barang tanpa hitungan stok selalu memakai harga beli di data barang.
 - Mengganti metode hanya berlaku untuk nota berikutnya.
@@ -200,12 +217,19 @@ Setiap lapisan menyimpan dua angka: **harga beli asli**, dan **modal** yang dipa
 
 Modal yang terjual ditambah nilai sisa stok harus selalu sama dengan nilai belinya. Contoh ini masuk soal di `packages/contoh_hitungan`.
 
+Supaya tetap sama walaupun nilainya tidak habis dibagi, setiap lapisan menyimpan **nilai sisa** dalam rupiah, dan nota menyimpan nilai modal tiap lapisan yang dipakai. Barang terakhir dari satu lapisan memakai sisa nilainya. Contoh: 3 barang bernilai Rp 100 terjual satu per satu dengan modal 33, 34, dan 33.
+
+### Stok minus
+
+- Barang yang datang atau kembali menutup stok minus dulu, baru sisanya masuk lapisan. Stok −3 lalu datang 10 menjadi lapisan berisi 7.
+- Modal nota lama tidak berubah, walaupun harga beli barang yang menutupnya berbeda.
+
 ## Pembayaran
 
 - Cara bayar bawaan: Tunai, QRIS, Transfer, Kartu, dan cara lain yang ditambahkan toko. Minimal satu harus menyala.
 - **Tunai** boleh lebih dan menghasilkan kembalian. **Selain tunai** tidak boleh melebihi total.
 - **Bagi dua cara bayar:** jumlah pertama harus kurang dari total, keduanya tidak boleh nol, dan jumlahnya minimal sebesar total. Kembalian hanya dari bagian tunai.
-- **MDR** adalah potongan dari penyedia pembayaran: persen dari jumlah yang dibayar lewat cara itu, ditambah rupiah tetap. MDR ditanggung toko, jadi tidak menambah total. Pembayaran ber-MDR harus tepat sebesar tagihan.
+- **MDR** adalah potongan dari penyedia pembayaran: persen dari jumlah yang dibayar lewat cara itu, ditambah rupiah tetap. Persennya dihitung dari jumlah yang benar-benar diterima, dan dibulatkan per cara bayar. MDR ditanggung toko, jadi tidak menambah total. Pembayaran ber-MDR harus tepat sebesar tagihan.
 - Selesai setelah pelanggan, meja, keterangan, dan kasir pelayan diisi kalau perlu. Pelanggan bisa diwajibkan lewat hak akses.
 
 Saat nota selesai, dalam satu kesatuan: nota tersimpan, stok berkurang, kasbon dan poin berubah, dan uang tunai masuk hitungan shift.
@@ -231,7 +255,7 @@ Selain nomor yang tidak pernah kembar ([MODEL-DATA.md](MODEL-DATA.md#aturan-umum
 - **Mode stok** dipilih toko:
   - **Stok fisik:** pesanan belum mengurangi stok yang tampil. Stok diperiksa lagi saat dibayar.
   - **Stok dipesan:** isi pesanan langsung mengurangi stok yang tampil. Stok sebenarnya baru berkurang saat dibayar.
-- **Pisah nota:** pilih barang dan jumlah yang dibayar, sisanya tetap menjadi pesanan. Satuan besar diubah ke satuan terkecil. Diskon baris, diskon nota, layanan, dan biaya dikosongkan, dan pajak kembali ke bawaan.
+- **Pisah nota:** pilih barang dan jumlah yang dibayar, sisanya tetap menjadi pesanan. Satuan besar diubah ke satuan terkecil. Diskon baris, diskon nota, layanan, dan biaya dikosongkan, dan pajak kembali ke bawaan. Ini hanya berlaku untuk nota yang dipisah. Sisa pesanannya tidak berubah.
 - **Gabung pesanan:** barang yang sama dijumlahkan. Diskon, layanan, pajak, biaya, harga sementara, dan catatan barang itu kembali ke bawaan. Aplikasi meminta persetujuan dulu.
 - Staf bisa diberi izin terpisah untuk membuat, mengubah, menghapus, dan membayar pesanan.
 
@@ -306,7 +330,9 @@ Kode hanya ditampilkan sekali, hanya bisa dipakai sekali, dan diganti kode baru 
 - Alasan: pelanggan batal, barang rusak, salah input, atau alasan lain.
 - Kasir memilih barang, satuan, varian, atau nomor seri yang kembali. Tambahan ikut kembali bersama barang utamanya.
 - Nilai retur satu barang adalah bagiannya dari total nota, termasuk diskon, pajak, layanan, dan pembulatan. Biaya lain hanya kembali kalau notanya dibatalkan. Retur yang menghabiskan barang memakai sisa nilai, supaya jumlah semua retur sama persis dengan total nota tanpa biaya lain.
-- Stok kembali dengan modal yang tercatat di nota asal.
+- Untuk retur bertahap, setiap bagian dihitung dari semua barang yang sudah kembali, dibulatkan, lalu dikurangi yang sudah dikembalikan sebelumnya. Jadi pembulatannya tidak menumpuk.
+- Stok kembali dengan modal yang tercatat di nota asal, ke lapisan asalnya, dengan tanggal masuk yang sama. Kalau satu baris memakai beberapa lapisan, yang terakhir keluar kembali lebih dulu. Bagian yang dulu terjual saat stok minus masuk sebagai lapisan baru.
+- MDR berkurang sesuai bagian total yang dikembalikan, termasuk rupiah tetapnya. Kalau nota dibatalkan, MDR menjadi nol.
 - Untung, pajak, MDR, dan komisi dihitung ulang. Kasbon berkurang dulu, baru sisanya dikembalikan sebagai uang.
 - Uang tunai yang dikembalikan mengurangi isi laci. Kalau laci tidak cukup, aplikasi memberi tahu.
 - Promosi yang syaratnya tidak lagi terpenuhi tidak dihitung ulang.
