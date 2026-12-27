@@ -87,3 +87,9 @@ class TabelPerangkatIni extends Table {
   @override
   bool get isStrict => true;
 }
+
+/// Pemilik data yang berlaku untuk satu toko.
+mixin KolomToko on Table {
+  late final usahaId = text().references(TabelUsaha, #id)();
+  late final tokoId = text().references(TabelToko, #id)();
+}

@@ -1,6 +1,17 @@
+import 'barang.dart';
+import 'cadangan.dart';
+import 'nota.dart';
+import 'pelanggan.dart';
+import 'printer.dart';
+import 'shift.dart';
 import 'staf.dart';
+import 'stok.dart';
 
--- Catatan aktivitas hanya ditambah.
+-- 1. Catatan yang hanya ditambah.
+--
+-- INSERT OR REPLACE ikut tertahan karena PRAGMA recursive_triggers menyala di
+-- data_kasirio.dart.
+
 CREATE TRIGGER aktivitas_tidak_diubah BEFORE UPDATE ON aktivitas
 BEGIN
   SELECT RAISE(ABORT, 'aktivitas tidak boleh diubah');
@@ -9,4 +20,195 @@ END;
 CREATE TRIGGER aktivitas_tidak_dihapus BEFORE DELETE ON aktivitas
 BEGIN
   SELECT RAISE(ABORT, 'aktivitas tidak boleh dihapus');
+END;
+
+CREATE TRIGGER stok_riwayat_tidak_diubah BEFORE UPDATE ON stok_riwayat
+BEGIN
+  SELECT RAISE(ABORT, 'stok_riwayat tidak boleh diubah');
+END;
+
+CREATE TRIGGER stok_riwayat_tidak_dihapus BEFORE DELETE ON stok_riwayat
+BEGIN
+  SELECT RAISE(ABORT, 'stok_riwayat tidak boleh dihapus');
+END;
+
+CREATE TRIGGER nota_tidak_diubah BEFORE UPDATE ON nota
+BEGIN
+  SELECT RAISE(ABORT, 'nota tidak boleh diubah');
+END;
+
+CREATE TRIGGER nota_tidak_dihapus BEFORE DELETE ON nota
+BEGIN
+  SELECT RAISE(ABORT, 'nota tidak boleh dihapus');
+END;
+
+CREATE TRIGGER nota_baris_tidak_diubah BEFORE UPDATE ON nota_baris
+BEGIN
+  SELECT RAISE(ABORT, 'nota_baris tidak boleh diubah');
+END;
+
+CREATE TRIGGER nota_baris_tidak_dihapus BEFORE DELETE ON nota_baris
+BEGIN
+  SELECT RAISE(ABORT, 'nota_baris tidak boleh dihapus');
+END;
+
+CREATE TRIGGER nota_modal_tidak_diubah BEFORE UPDATE ON nota_modal
+BEGIN
+  SELECT RAISE(ABORT, 'nota_modal tidak boleh diubah');
+END;
+
+CREATE TRIGGER nota_modal_tidak_dihapus BEFORE DELETE ON nota_modal
+BEGIN
+  SELECT RAISE(ABORT, 'nota_modal tidak boleh dihapus');
+END;
+
+CREATE TRIGGER nota_bayar_tidak_diubah BEFORE UPDATE ON nota_bayar
+BEGIN
+  SELECT RAISE(ABORT, 'nota_bayar tidak boleh diubah');
+END;
+
+CREATE TRIGGER nota_bayar_tidak_dihapus BEFORE DELETE ON nota_bayar
+BEGIN
+  SELECT RAISE(ABORT, 'nota_bayar tidak boleh dihapus');
+END;
+
+CREATE TRIGGER nota_biaya_tidak_diubah BEFORE UPDATE ON nota_biaya
+BEGIN
+  SELECT RAISE(ABORT, 'nota_biaya tidak boleh diubah');
+END;
+
+CREATE TRIGGER nota_biaya_tidak_dihapus BEFORE DELETE ON nota_biaya
+BEGIN
+  SELECT RAISE(ABORT, 'nota_biaya tidak boleh dihapus');
+END;
+
+CREATE TRIGGER kasbon_catatan_tidak_diubah BEFORE UPDATE ON kasbon_catatan
+BEGIN
+  SELECT RAISE(ABORT, 'kasbon_catatan tidak boleh diubah');
+END;
+
+CREATE TRIGGER kasbon_catatan_tidak_dihapus BEFORE DELETE ON kasbon_catatan
+BEGIN
+  SELECT RAISE(ABORT, 'kasbon_catatan tidak boleh dihapus');
+END;
+
+CREATE TRIGGER shift_kas_tidak_diubah BEFORE UPDATE ON shift_kas
+BEGIN
+  SELECT RAISE(ABORT, 'shift_kas tidak boleh diubah');
+END;
+
+CREATE TRIGGER shift_kas_tidak_dihapus BEFORE DELETE ON shift_kas
+BEGIN
+  SELECT RAISE(ABORT, 'shift_kas tidak boleh dihapus');
+END;
+
+CREATE TRIGGER cetak_struk_tidak_diubah BEFORE UPDATE ON cetak_struk
+BEGIN
+  SELECT RAISE(ABORT, 'cetak_struk tidak boleh diubah');
+END;
+
+CREATE TRIGGER cetak_struk_tidak_dihapus BEFORE DELETE ON cetak_struk
+BEGIN
+  SELECT RAISE(ABORT, 'cetak_struk tidak boleh dihapus');
+END;
+
+CREATE TRIGGER cadangan_catatan_tidak_diubah BEFORE UPDATE ON cadangan_catatan
+BEGIN
+  SELECT RAISE(ABORT, 'cadangan_catatan tidak boleh diubah');
+END;
+
+CREATE TRIGGER cadangan_catatan_tidak_dihapus BEFORE DELETE ON cadangan_catatan
+BEGIN
+  SELECT RAISE(ABORT, 'cadangan_catatan tidak boleh dihapus');
+END;
+
+-- 2. Stok = jumlah riwayat stok.
+
+CREATE TRIGGER stok_ikut_riwayat AFTER INSERT ON stok_riwayat
+BEGIN
+  INSERT INTO stok (usaha_id, toko_id, barang_id, jumlah, diubah_pada)
+  VALUES (NEW.usaha_id, NEW.toko_id, NEW.barang_id, NEW.jumlah, NEW.dibuat_pada)
+  ON CONFLICT (barang_id, toko_id) DO UPDATE SET
+    jumlah = stok.jumlah + excluded.jumlah,
+    diubah_pada = max(stok.diubah_pada, excluded.diubah_pada);
+END;
+
+-- 3. Nota selesai cocok dengan rinciannya. Rinciannya disimpan lebih dulu,
+--    lalu notanya, jadi semuanya bisa diperiksa sekaligus di sini.
+
+CREATE TRIGGER nota_cocok AFTER INSERT ON nota
+BEGIN
+  SELECT RAISE(ABORT, 'subtotal nota tidak sama dengan jumlah barisnya')
+  WHERE NEW.subtotal <> (
+    SELECT coalesce(sum(subtotal), 0) FROM nota_baris WHERE nota_id = NEW.id
+  );
+  SELECT RAISE(ABORT, 'biaya nota tidak sama dengan jumlah rinciannya')
+  WHERE NEW.biaya_lain <> (
+    SELECT coalesce(sum(jumlah), 0) FROM nota_biaya WHERE nota_id = NEW.id
+  );
+  SELECT RAISE(ABORT, 'jumlah bayar tidak sama dengan total nota')
+  WHERE NEW.total <> (
+    SELECT coalesce(sum(jumlah), 0) FROM nota_bayar WHERE nota_id = NEW.id
+  );
+  SELECT RAISE(ABORT, 'mdr nota tidak sama dengan jumlah rinciannya')
+  WHERE NEW.jenis NOT IN ('batal', 'retur') AND NEW.mdr <> (
+    SELECT coalesce(sum(mdr), 0) FROM nota_bayar WHERE nota_id = NEW.id
+  );
+  SELECT RAISE(ABORT, 'modal nota tidak sama dengan jumlah barangnya')
+  WHERE EXISTS (
+    SELECT 1 FROM nota_baris b
+    WHERE b.nota_id = NEW.id AND b.stok_dihitung = 1
+      AND b.jumlah * b.isi <> (
+        SELECT coalesce(sum(m.jumlah), 0) FROM nota_modal m
+        WHERE m.nota_baris_id = b.id
+      )
+  );
+END;
+
+-- Nilai batal dan retur minus, jadi sisanya tidak boleh sampai minus.
+CREATE TRIGGER nota_retur_tidak_lebih BEFORE INSERT ON nota
+WHEN NEW.jenis IN ('batal', 'retur')
+BEGIN
+  SELECT RAISE(ABORT, 'retur melebihi total nota')
+  WHERE NEW.total + (
+    SELECT coalesce(sum(total), 0) FROM nota
+    WHERE nota_asal_id = NEW.nota_asal_id AND jenis IN ('batal', 'retur')
+  ) + (SELECT total FROM nota WHERE id = NEW.nota_asal_id) < 0;
+END;
+
+CREATE TRIGGER nota_baris_sebelum_nota BEFORE INSERT ON nota_baris
+WHEN EXISTS (SELECT 1 FROM nota WHERE id = NEW.nota_id)
+BEGIN
+  SELECT RAISE(ABORT, 'nota sudah selesai');
+END;
+
+CREATE TRIGGER nota_bayar_sebelum_nota BEFORE INSERT ON nota_bayar
+WHEN EXISTS (SELECT 1 FROM nota WHERE id = NEW.nota_id)
+BEGIN
+  SELECT RAISE(ABORT, 'nota sudah selesai');
+END;
+
+CREATE TRIGGER nota_biaya_sebelum_nota BEFORE INSERT ON nota_biaya
+WHEN EXISTS (SELECT 1 FROM nota WHERE id = NEW.nota_id)
+BEGIN
+  SELECT RAISE(ABORT, 'nota sudah selesai');
+END;
+
+CREATE TRIGGER nota_modal_sebelum_nota BEFORE INSERT ON nota_modal
+WHEN EXISTS (
+  SELECT 1 FROM nota_baris b INNER JOIN nota n ON n.id = b.nota_id
+  WHERE b.id = NEW.nota_baris_id
+)
+BEGIN
+  SELECT RAISE(ABORT, 'nota sudah selesai');
+END;
+
+-- 4. Isi laci = jumlah gerakan uang shift itu.
+
+CREATE TRIGGER shift_kas_saldo BEFORE INSERT ON shift_kas
+BEGIN
+  SELECT RAISE(ABORT, 'saldo laci tidak sama dengan jumlah catatannya')
+  WHERE NEW.saldo <> NEW.jumlah + (
+    SELECT coalesce(sum(jumlah), 0) FROM shift_kas WHERE shift_id = NEW.shift_id
+  );
 END;

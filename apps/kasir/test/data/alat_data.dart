@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -61,3 +63,16 @@ DataKasirio dataUji([QueryExecutor? tempat, DateTime Function()? jamUji]) {
 
 Matcher ditolak(String pesan) =>
     throwsA(isA<TidakBisaDisimpan>().having((e) => e.pesan, 'pesan', pesan));
+
+/// Windows kadang masih memegang file sesaat setelah database ditutup.
+Future<void> hapusFolder(Directory folder) async {
+  for (var coba = 1; ; coba++) {
+    try {
+      await folder.delete(recursive: true);
+      return;
+    } on FileSystemException {
+      if (coba == 20) rethrow;
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+  }
+}

@@ -4,8 +4,18 @@ import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 
 import '../perangkat/penyimpanan.dart';
+import 'migrasi/migrasi.dart';
+import 'tabel/barang.dart';
+import 'tabel/cadangan.dart';
+import 'tabel/nota.dart';
+import 'tabel/pelanggan.dart';
+import 'tabel/pembayaran.dart';
 import 'tabel/pengaturan.dart';
+import 'tabel/pesanan.dart';
+import 'tabel/printer.dart';
+import 'tabel/shift.dart';
 import 'tabel/staf.dart';
+import 'tabel/stok.dart';
 import 'tabel/umum.dart';
 import 'tabel/usaha.dart';
 
@@ -22,6 +32,35 @@ part 'data_kasirio.g.dart';
     TabelPercobaanPin,
     TabelAktivitas,
     TabelPengaturan,
+    TabelKategori,
+    TabelBarang,
+    TabelStokRiwayat,
+    TabelStok,
+    TabelStokLapisan,
+    TabelPelanggan,
+    TabelKasbonCatatan,
+    TabelCaraBayar,
+    TabelDiskon,
+    TabelPajak,
+    TabelBiaya,
+    TabelPesananTertahan,
+    TabelPesananBaris,
+    TabelPesananBiaya,
+    TabelKeranjang,
+    TabelKeranjangBaris,
+    TabelKeranjangBiaya,
+    TabelLaci,
+    TabelShift,
+    TabelShiftKas,
+    TabelNota,
+    TabelNotaBaris,
+    TabelNotaModal,
+    TabelNotaBayar,
+    TabelNotaBiaya,
+    TabelPrinter,
+    TabelPrinterKategori,
+    TabelCetakStruk,
+    TabelCadanganCatatan,
   ],
   include: {'tabel/aturan.drift'},
 )
@@ -34,15 +73,20 @@ class DataKasirio extends _$DataKasirio {
   DateTime sekarang() => _jam().toUtc();
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (m, dari, ke) async {
       if (dari > ke) throw DataLebihBaru(dari, ke);
-      throw StateError('Belum ada perubahan tabel dari versi $dari ke $ke.');
+      await perbaruiTabel(this, m, dari, ke);
     },
-    beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
+    beforeOpen: (_) async {
+      await customStatement('PRAGMA foreign_keys = ON');
+      // Tanpa ini, INSERT OR REPLACE bisa menghapus catatan yang seharusnya
+      // hanya ditambah.
+      await customStatement('PRAGMA recursive_triggers = ON');
+    },
   );
 }
 

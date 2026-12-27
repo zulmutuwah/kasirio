@@ -1,14 +1,15 @@
 # Model Data
 
-Semua data yang dibutuhkan [aturan bisnis](ATURAN-BISNIS.md) dan layar di prototipe. Dirancang lengkap sejak tahap 1, tetapi tabelnya dibuat saat tahapnya membutuhkan. Nama tabel di sini adalah usulan dan ditetapkan saat tabelnya dibuat.
+Semua data yang dibutuhkan [aturan bisnis](ATURAN-BISNIS.md) dan layar di prototipe. Dirancang lengkap sejak tahap 1, tetapi tabelnya dibuat saat tahapnya membutuhkan. Nama tabel yang belum dibuat adalah usulan. Tabel tahap 1 dan 2 sudah dibuat, dan kolom lengkapnya ada di `apps/kasir/lib/data/tabel`.
 
 ## Aturan umum
 
 - **ID** dibuat di perangkat (UUID v7), supaya bisa dibuat tanpa internet.
 - **Nomor untuk manusia** terpisah dari ID. Nota: `TRX-YYYYMMDD-<kode perangkat>-<urut>`, misalnya `TRX-20261225-A1-0004`.
 - Setiap tabel punya `usaha_id`, `dibuat_pada`, `diubah_pada`, dan `dihapus_pada`. Data dihapus dengan ditandai, tidak dibuang.
+- Persen disimpan perseratus persen, misalnya 11% = 1100 dan 0,7% = 70.
 - Uang disimpan sebagai bilangan bulat rupiah. Jumlah barang disimpan sebagai bilangan bulat per seribu, misalnya 22,5 kg = 22500.
-- Tabel bertanda **T** hanya boleh ditambah, tidak pernah diubah atau dihapus.
+- Tabel bertanda **T** hanya boleh ditambah, tidak pernah diubah atau dihapus. Database di perangkat menolaknya, jadi tabel ini tidak punya `diubah_pada` dan `dihapus_pada`.
 - Nama, harga, dan modal barang disalin ke baris nota, supaya nota lama tidak ikut berubah.
 
 ## Usaha dan orang
@@ -34,6 +35,8 @@ Sudah dibuat di tahap 1: `usaha`, `toko`, `perangkat`, `perangkat_ini`, `staf`, 
 
 ## Barang
 
+Sudah dibuat di tahap 2: `kategori` dan `barang`. Kolom `barang` untuk jenis, nomor seri, garansi, kedaluwarsa, penitip, poin, foto, dan penggabungan menyusul bersama fiturnya.
+
 | Tabel | Isi penting |
 |---|---|
 | `kategori` | Nama |
@@ -55,33 +58,48 @@ Sudah dibuat di tahap 1: `usaha`, `toko`, `perangkat`, `perangkat_ini`, `staf`, 
 
 ## Stok
 
+Sudah dibuat di tahap 2: `stok_riwayat`, `stok`, dan `stok_lapisan`.
+
 | Tabel | Isi penting |
 |---|---|
-| `stok_riwayat` **T** | Barang, **toko**, jumlah (+/−), satuan yang dipakai dan isinya, alasan, rujukan, pelaku |
-| `stok_lapisan` | Barang, toko, tanggal masuk, jumlah awal, sisa, harga beli asli, modal, rujukan |
+| `stok_riwayat` **T** | Barang, **toko**, jumlah (+/−), satuan yang dipakai dan isinya, alasan, baris nota, pelaku |
+| `stok` | Salinan jumlah `stok_riwayat` per barang per toko. Diisi sendiri oleh database, tidak pernah ditulis aplikasi |
+| `stok_lapisan` | Barang, toko, tanggal masuk, jumlah yang datang, sisa, harga beli asli, **modal seluruh sisa**, catatan stok masuk yang membuatnya |
 | `stok_kiriman` | Barang, toko, tanggal kedaluwarsa, nomor batch, jumlah, sisa, rujukan. Terpisah dari `stok_lapisan`, karena urutan keluarnya berbeda |
 | `pesanan_supplier`, `pesanan_supplier_baris` | Supplier, barang, satuan, jumlah, status, pembelian yang dihasilkan |
 | `titipan_bayar` **T** | Penitip, jumlah, sumber uang |
 | `stok_opname`, `stok_opname_baris` | Tercatat, terhitung, selisih, nilai |
 | `pindah_stok`, `pindah_stok_baris` | Toko asal dan tujuan, status, dikirim, diterima |
 
-**Stok = jumlah `stok_riwayat` per barang per toko**, setelah dihitung ke satuan terkecil sekarang. Angka stok yang ditampilkan adalah salinan yang bisa dihitung ulang. Jumlah sisa `stok_lapisan` juga harus sama dengan stok, kecuali saat stok minus. Kolom toko ada sejak awal, supaya menu Cabang tidak membongkar data lama.
+**Stok = jumlah `stok_riwayat` per barang per toko**, setelah dihitung ke satuan terkecil sekarang. Angka stok yang ditampilkan adalah salinan yang bisa dihitung ulang, yaitu tabel `stok`. Jumlah sisa `stok_lapisan` juga harus sama dengan stok, kecuali saat stok minus. Kolom toko ada sejak awal, supaya menu Cabang tidak membongkar data lama.
+
+**Modal disimpan sebagai jumlah rupiah untuk seluruh sisa**, bukan per barang. Rata-rata sering tidak bulat, jadi modal per barang yang dibulatkan membuat modal terjual ditambah sisanya berbeda dari nilai belinya. Modal per barang untuk ditampilkan = modal sisa ÷ sisa.
 
 ## Penjualan
 
 | Tabel | Isi penting |
 |---|---|
-| `nota` **T** | Nomor, nomor urut struk, jenis (jual, batal, retur, tukar poin, terlewat), nota asal, alasan, toko, perangkat, kasir, shift, pelanggan, staf pelayan, semua bagian total beserta persennya, tipe pelanggan, untung, MDR, komisi |
-| `nota_baris` **T** | Barang, nama, satuan dan isi, jumlah, harga, potongan, modal, tipe harga, harga sementara atau tidak, pilihan, tambahan, nomor seri, promosi, catatan |
-| `nota_modal` **T** | Baris nota, lapisan, jumlah, harga beli. Dipakai untuk untung dan retur |
-| `nota_bayar` **T** | Cara bayar, jumlah, dan MDR. Satu nota bisa punya dua baris |
+| `nota` **T** | Nomor, nomor urut struk, jenis (jual, batal, retur, terlewat; tukar poin menyusul), nota asal, alasan, waktu jualan, toko, perangkat, kasir, yang menyetujui, shift, pelanggan, pesanan, meja, keterangan, semua bagian total beserta persennya, untung, MDR. Menyusul: tipe pelanggan, staf pelayan, komisi |
+| `nota_baris` **T** | Baris asal (untuk retur), barang, nama, kode, satuan dan isi, stok dihitung atau tidak, jumlah, harga, harga sebelum diganti kasir, diskon, subtotal, modal (kosong = tidak diketahui), catatan. Menyusul: tipe harga, pilihan, tambahan, nomor seri, promosi |
+| `nota_modal` **T** | Baris nota, urutan keluarnya, lapisan (kosong = harga beli di data barang), jumlah, harga beli asli, nilai modal. Dipakai untuk untung dan retur |
+| `nota_bayar` **T** | Cara bayar, jumlah tanpa kembalian, uang yang diterima, dan MDR. Satu nota bisa punya dua baris. Bagian yang dikasbonkan juga satu baris, berjenis kasbon |
 | `nota_biaya` **T** | Nama biaya dan jumlah |
 | `nota_kiriman` **T** | Baris nota, `stok_kiriman`, jumlah. Dipakai saat retur |
 | `pesanan_pelanggan` | Nomor, pemesan, telepon, tanggal diambil, isi keranjang, catatan, status (menunggu, diambil, batal), nota. Uang mukanya ada di `uang_catatan` |
 | `surat_jalan`, `surat_jalan_baris`, `surat_jalan_riwayat` **T** | Nota, penerima, alamat, pengirim, kendaraan, status; barang dan jumlahnya |
-| `pesanan_tertahan` | Jenis (umum, makan di tempat, online, QR meja), nama, meja, catatan, isi keranjang, pembuat, diarsipkan |
-| `cara_bayar` | Nama, aktif, masuk ke akun uang mana, MDR persen, MDR rupiah |
-| `diskon`, `pajak`, `biaya` | Pilihan cepat di kasir |
+| `pesanan_tertahan` | Jenis (umum, makan di tempat, online, QR meja), nama, meja, catatan, pelanggan, diskon, layanan, pajak, pembuat, selesai, diarsipkan |
+| `pesanan_baris`, `pesanan_biaya` | Isi pesanan: barang, nama, satuan dan isi, jumlah, harga, harga sebelum diganti, nominal yang diketik, diskon, catatan; nama biaya dan jumlah |
+| `keranjang`, `keranjang_baris`, `keranjang_biaya` | Keranjang yang sedang diisi, paling banyak satu per perangkat. Isinya sama dengan pesanan tertahan, ditambah pesanan yang sedang dibuka (kosong = jualan baru). Hanya di perangkat, tidak dikirim ke server, dan tidak ikut cadangan. Isinya dibuang langsung, tanpa ditandai |
+| `cara_bayar` | Per toko: jenis (tunai, QRIS, transfer, kartu, lainnya), nama, aktif, urutan, MDR persen, MDR rupiah. Akun uang tujuannya menyusul di tahap 4 |
+| `diskon`, `pajak`, `biaya` | Per toko, pilihan cepat di kasir. Satu pajak bisa menjadi bawaan, dan biaya bisa masuk sendiri ke setiap nota |
+
+Sudah dibuat di tahap 2: `nota` beserta baris, modal, bayar, dan biayanya, `pesanan_tertahan` dan `keranjang` beserta baris dan biayanya, `cara_bayar`, `diskon`, `pajak`, dan `biaya`.
+
+**Menyimpan nota.** Baris, modal, bayar, dan biaya disimpan dulu, lalu notanya, semuanya dalam satu transaksi. Saat nota masuk, database mencocokkan rinciannya dan menolak kalau berbeda. Setelah itu rinciannya tidak bisa ditambah. Riwayat stok, kasbon, dan uang laci ditulis di transaksi yang sama.
+
+**Batal dan retur.** Semua jumlah barang dan rupiahnya disimpan minus, termasuk setiap bagian total dan modalnya. Jadi omzet, pajak, dan untung cukup dijumlahkan. MDR yang berkurang dicatat di notanya saja, karena uangnya bisa kembali lewat cara bayar lain. Untuk tukar barang, nota jual yang baru menunjuk nota returnya sebagai nota asal.
+
+**Cara bayar bawaan** (Tunai, QRIS, Transfer, Kartu) dibuat bersama toko baru, dan ditambahkan ke toko lama saat datanya diperbarui dari versi 1.
 
 ## Pembelian
 
@@ -94,10 +112,12 @@ Sudah dibuat di tahap 1: `usaha`, `toko`, `perangkat`, `perangkat_ini`, `staf`, 
 
 ## Pelanggan dan uang
 
+Sudah dibuat di tahap 2: `pelanggan` (nama, telepon, alamat) dan `kasbon_catatan`. Tipe, batas, tempo, dan cara bayar kasbon menyusul.
+
 | Tabel | Isi penting |
 |---|---|
 | `pelanggan`, `tipe_pelanggan` | Nama, telepon, alamat, tipe, batas kasbon, tempo kasbon. Tipe menentukan tipe harga |
-| `kasbon_catatan` **T** | Pelanggan, jumlah (+/−), rujukan, cara bayar, jatuh tempo |
+| `kasbon_catatan` **T** | Pelanggan, jumlah (+/−), nota yang dikasbonkan, nota retur yang menguranginya, cara bayar, jatuh tempo, keterangan |
 | `hutang_catatan` **T** | Supplier, pembelian, jumlah (+/−), sumber uang |
 | `akun_uang` | Tunai, bank, dan lainnya, dengan saldo awal |
 | `uang_catatan` **T** | Akun, jumlah (+/−), kelompok, tanggal, keterangan, foto, rujukan |
@@ -107,10 +127,12 @@ Pembatalan catatan ditulis sebagai catatan pembalik. Sisa kasbon, hutang, dan sa
 
 ## Kasir dan staf
 
+Sudah dibuat di tahap 2: `laci`, `shift`, dan `shift_kas`.
+
 | Tabel | Isi penting |
 |---|---|
-| `laci`, `shift` | Laci, staf, uang awal, seharusnya, terhitung, ditinggal, catatan |
-| `shift_kas` **T** | Semua gerakan uang laci: waktu, jenis, jumlah, saldo setelahnya, rujukan |
+| `laci`, `shift` | Laci, staf, uang awal, seharusnya, terhitung, ditinggal, catatan. Satu laci dan satu staf hanya punya satu shift berjalan |
+| `shift_kas` **T** | Semua gerakan uang laci, termasuk uang awal: waktu, jenis, jumlah (+/−), saldo setelahnya, keterangan, nota |
 | `jam_kerja`, `jadwal` | Nama jam kerja, jam mulai dan selesai, jadwal per hari |
 | `absensi`, `absensi_perbaikan` **T** | Jam masuk dan pulang, foto, jarak, keterangan, izin; jam lama dan baru |
 
@@ -127,13 +149,17 @@ Pembatalan catatan ditulis sebagai catatan pembalik. Sisa kasbon, hutang, dan sa
 | `pesanan_online`, `pesanan_online_baris`, `pesanan_online_riwayat` **T** | Pembeli, cara kirim, ongkos, kurir, resi, harga terkunci, status, nota |
 | `meja_qr` | Meja, jumlah orang, aktif |
 
-## Printer, plugin, dan integrasi
+## Printer, cadangan, plugin, dan integrasi
+
+Sudah dibuat di tahap 2: `printer`, `printer_kategori`, `cetak_struk`, dan `cadangan_catatan`.
 
 | Tabel | Isi penting |
 |---|---|
-| `cetak_struk` **T** | Nota, printer, perangkat, waktu, berhasil atau gagal, sebab. Dipakai untuk daftar Struk Belum Tercetak dan tulisan CETAK ULANG |
+| `cetak_struk` **T** | Nota, printer, perangkat, waktu, lembar, hasil (terkirim, gagal, dilewati), sebab. Dipakai untuk daftar Struk Belum Tercetak dan tulisan CETAK ULANG. "Kosongkan daftar" dicatat sebagai dilewati |
+| `cadangan_catatan` **T** | Cadangan yang berhasil dibuat: waktu, jenis (disimpan pemilik, otomatis), nama file, ukuran. Dipakai untuk pengingat cadangan |
 | `data_ditolak` | Data yang ditolak server, alasannya, dan cara penyelesaiannya |
-| `printer` | Sambungan (Bluetooth, USB, jaringan), lebar kertas, lembar, cetak otomatis, kategori |
+| `printer` | Per perangkat: sambungan (Bluetooth, USB, jaringan), alamat, lebar kertas, huruf per baris, baris kosong, lembar, printer utama, cetak otomatis, struk pembeli, struk dapur |
+| `printer_kategori` | Kategori yang dicetak di struk dapur. Kosong berarti semua |
 | `plugin` | Plugin yang menyala |
 | `integrasi`, `kunci_api`, `webhook`, `kiriman` | Layanan tersambung, kunci tersimpan sebagai hash, alamat kabar, riwayat kiriman |
 
@@ -155,3 +181,5 @@ Kalau barang sudah digabung, nota dari perangkat yang belum menerima kabarnya te
 11. Memecah satuan tidak mengubah nilai lapisan stok.
 
 Setiap butir wajib punya test.
+
+Database di perangkat menjaga sendiri sebagian butir itu lewat `apps/kasir/lib/data/tabel/aturan.drift`: stok sama dengan riwayatnya, jumlah bayar sama dengan total nota, retur tidak melebihi nota, jumlah modal sama dengan jumlah barang, dan isi laci sama dengan catatannya. Sisa kasbon tidak punya salinan, jadi selalu dihitung dari catatannya. Sisa lapisan yang sama dengan stok dijaga oleh kode yang menyimpannya.
