@@ -5,6 +5,11 @@ import '../tabel/shift.dart';
 import '../tabel/umum.dart';
 import 'umum.dart';
 
+/// Shiftnya ditutup di antara halaman dibuka dan simpanan ditulis.
+class ShiftSudahDitutup extends TidakBisaDisimpan {
+  const ShiftSudahDitutup() : super('Shift ini sudah ditutup.');
+}
+
 /// Satu-satunya jalan menulis `shift_kas`. Dipakai nota, retur, dan halaman
 /// Shift.
 class UangLaci {
@@ -50,7 +55,8 @@ class UangLaci {
   /// berarti keluar.
   ///
   /// Panggil di transaksi yang sama dengan penyebabnya. Kosong kalau tidak ada
-  /// [shift] atau tidak ada uang yang bergerak.
+  /// [shift] atau tidak ada uang yang bergerak. Ditolak kalau shiftnya sudah
+  /// ditutup, karena hitungannya sudah selesai.
   Future<ShiftKas?> catat(
     Tempat tempat,
     Pelaku pelaku, {
@@ -64,6 +70,10 @@ class UangLaci {
     if (shift == null || (jumlah == 0 && jenis != JenisKas.uangAwal)) {
       return null;
     }
+    final kini = await (_data.select(
+      _data.tabelShift,
+    )..where((t) => t.id.equals(shift.id))).getSingle();
+    if (kini.ditutupPada != null) throw const ShiftSudahDitutup();
     return _data
         .into(_data.tabelShiftKas)
         .insertReturning(

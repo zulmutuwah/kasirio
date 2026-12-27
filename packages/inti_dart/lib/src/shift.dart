@@ -40,6 +40,17 @@ List<int> saldoLaci(List<GerakanLaci> gerakan) {
 /// Uang yang seharusnya ada di laci.
 int isiLaci(List<GerakanLaci> gerakan) => saldoLaci(gerakan).lastOrNull ?? 0;
 
+/// Jumlah uang tiap jenis gerakan, selalu positif. Jenis yang tidak ada
+/// gerakannya tidak ikut.
+Map<JenisGerakan, int> jumlahPerJenis(List<GerakanLaci> gerakan) {
+  final hasil = <JenisGerakan, int>{};
+  for (final g in gerakan) {
+    tidakMinus(g.jumlah, 'jumlah');
+    hasil[g.jenis] = (hasil[g.jenis] ?? 0) + g.jumlah;
+  }
+  return hasil;
+}
+
 /// Menutup shift. `selisih` minus berarti uangnya kurang. `diambil` adalah
 /// uang yang tidak ditinggal untuk shift berikutnya.
 ({int seharusnya, int selisih, int diambil}) hitungTutupShift({

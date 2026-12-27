@@ -28,6 +28,12 @@ void main() {
           'selisih': hasil.selisih,
           'diambil': hasil.diambil,
         }, soal['hasil']);
+        if (soal['per_jenis'] case final Soal perJenis?) {
+          expect(jumlahPerJenis(gerakan), {
+            for (final MapEntry(:key, :value) in perJenis.entries)
+              JenisGerakan.values.byName(namaDart(key)): value,
+          });
+        }
       });
     }
   });

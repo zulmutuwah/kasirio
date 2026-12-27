@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../aplikasi/penyedia_kasir.dart';
 import '../../aplikasi/sambungan.dart';
+import '../../aplikasi/sambungan_shift.dart';
 import '../../data/data_kasirio.dart';
 import '../../data/izin.dart';
 import '../../data/simpanan/simpanan_barang.dart';
@@ -147,12 +148,23 @@ class _LayarKasirState extends ConsumerState<LayarKasir> {
     final hp = layarHp(context);
     final diKeranjang = hp && _lihatKeranjang;
     final kamera = ref.watch(penyediaScanKamera);
-    final daftar = DaftarBarangKasir(
-      petugas: widget.petugas,
-      dipilih: _pilih,
-      kode: _dariKode,
-      tambah: _bisaTambah ? _tambahBarang : null,
-      ketikHarga: _ketikHarga,
+    final daftar = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ?ref
+            .watch(penyediaSambunganShift)
+            .pita
+            ?.call(widget.tempat, widget.petugas),
+        Expanded(
+          child: DaftarBarangKasir(
+            petugas: widget.petugas,
+            dipilih: _pilih,
+            kode: _dariKode,
+            tambah: _bisaTambah ? _tambahBarang : null,
+            ketikHarga: _ketikHarga,
+          ),
+        ),
+      ],
     );
     final panel = PanelKeranjang(
       tempat: widget.tempat,

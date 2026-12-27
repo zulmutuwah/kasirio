@@ -146,7 +146,7 @@ void main() {
     await toko.stok(barang, 5000);
     final nota = await toko.nota(baris: [BarisUji(barangId: barang)], biaya: 1);
     await kasbon(await pelanggan(), 1000, notaId: nota);
-    await kas(await shift(await laci('Laci utama')), JenisKas.uangAwal, 1, 1);
+    await kas(await shift(await laci('Laci 1')), JenisKas.uangAwal, 1, 1);
     await cetak(nota, HasilCetak.terkirim);
     await data
         .into(data.tabelCadanganCatatan)
@@ -563,7 +563,7 @@ void main() {
 
   group('shift', () {
     test('saldo laci sama dengan jumlah catatannya', () async {
-      final s = await shift(await laci('Laci utama'));
+      final s = await shift(await laci('Laci 1'));
       await kas(s, JenisKas.uangAwal, 200000, 200000);
       await kas(s, JenisKas.penjualan, 50000, 250000);
       await kas(s, JenisKas.kasKeluar, -30000, 220000);
@@ -574,7 +574,7 @@ void main() {
     });
 
     test('satu laci dan satu staf hanya punya satu yang berjalan', () async {
-      final utama = await laci('Laci utama');
+      final utama = await laci('Laci 1');
       final kedua = await laci('Laci 2');
       final pertama = await shift(utama);
       await expectLater(shift(utama), ditolakTabel('UNIQUE'));

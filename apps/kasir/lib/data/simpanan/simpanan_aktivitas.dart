@@ -48,7 +48,15 @@ enum Tindakan implements Berkode {
   kategoriDihapus('kategori_dihapus'),
 
   /// Harga beli stok yang belum terjual dibetulkan.
-  hargaBeliDiperbaiki('harga_beli_diperbaiki');
+  hargaBeliDiperbaiki('harga_beli_diperbaiki'),
+  shiftDibuka('shift_dibuka'),
+  shiftDitutup('shift_ditutup'),
+
+  /// Uang di laci berbeda dari hitungan saat shift ditutup.
+  shiftSelisih('shift_selisih'),
+  laciDitambah('laci_ditambah'),
+  laciDiubah('laci_diubah'),
+  laciDihapus('laci_dihapus');
 
   const Tindakan(this.kode);
 

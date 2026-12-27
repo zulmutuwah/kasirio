@@ -303,6 +303,15 @@ Yang berbeda dari gambar di pembayaran, tahap 2 (tangkapan layar di [gambar/baya
 - Cetak dan bagikan struk tampil setelah fiturnya disambungkan. Poin, komisi, dan nomor seri menyusul bersama fiturnya.
 - Nomor urut struk diatur di Transaksi (`trxset`), bukan di halaman struk. Saklar kasbon ada di Pembayaran (`bayarset`).
 
+Yang berbeda dari gambar di shift, tahap 2 (tangkapan layar di [gambar/shift](gambar/shift)):
+
+- Riwayat Shift sederhana ada di halaman Shift Kasir. Laporan Shift (`lshift`) menyusul bersama laporan lain.
+- Pengingat tampil sebagai pita di atas daftar barang. Kalau ditutup, tampil lagi setelah aplikasi dibuka ulang.
+- Rincian Shift memuat setiap gerakan uang dengan isi laci setelahnya.
+- Hitungan lembar hanya membantu menjumlahkan dan tidak disimpan.
+- Rekap bisa dibagikan sebagai teks. Cetak rekap tampil setelah printer disambungkan.
+- Pilihan laci hanya tampil kalau tokonya punya lebih dari satu.
+
 ## Absensi
 
 | Layar | Kode | Isi | Izin | Tahap |
