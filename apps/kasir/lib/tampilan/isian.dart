@@ -14,6 +14,8 @@ class Isian extends StatefulWidget {
     this.contoh,
     this.keterangan,
     this.salah,
+    this.awalan,
+    this.akhiran,
     this.rahasia = false,
     this.kode = false,
     this.besarkanKata = false,
@@ -30,6 +32,10 @@ class Isian extends StatefulWidget {
 
   /// Apa yang salah dan cara memperbaikinya. Menggantikan [keterangan].
   final String? salah;
+
+  /// Tulisan tetap di depan dan di belakang isian, misalnya "Rp" dan "Pcs".
+  final String? awalan;
+  final String? akhiran;
 
   /// Tulisannya disembunyikan, dengan tombol Lihat.
   final bool rahasia;
@@ -84,6 +90,12 @@ class _IsianState extends State<Isian> {
             onChanged: widget.berubah,
             onSubmitted: widget.selesai,
             decoration: InputDecoration(
+              // Awalan dan akhiran tampil juga selama isiannya kosong.
+              floatingLabelBehavior: FloatingLabelBehavior.always,
+              prefixText: widget.awalan == null ? null : '${widget.awalan} ',
+              prefixStyle: Huruf.isian.copyWith(color: Warna.teksKedua),
+              suffixText: widget.akhiran,
+              suffixStyle: Huruf.isian.copyWith(color: Warna.teksKedua),
               hintText: widget.contoh,
               hintStyle: (widget.kode ? Huruf.isianKode : Huruf.isian).copyWith(
                 color: Warna.teksPudar,

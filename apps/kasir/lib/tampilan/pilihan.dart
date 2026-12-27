@@ -10,26 +10,35 @@ class Pilihan<T> extends StatelessWidget {
     required this.daftar,
     required this.terpilih,
     required this.dipilih,
+    this.sebaris = false,
   });
 
   final Map<T, String> daftar;
   final T? terpilih;
   final ValueChanged<T> dipilih;
 
+  /// Satu baris yang bisa digeser di HP, untuk saringan yang daftarnya bisa
+  /// panjang.
+  final bool sebaris;
+
   @override
   Widget build(BuildContext context) {
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
-        for (final MapEntry(key: nilai, value: teks) in daftar.entries)
-          _Butir(
-            teks: teks,
-            aktif: nilai == terpilih,
-            ditekan: () => dipilih(nilai),
-          ),
-      ],
-    );
+    final butir = [
+      for (final MapEntry(key: nilai, value: teks) in daftar.entries)
+        _Butir(
+          teks: teks,
+          aktif: nilai == terpilih,
+          ditekan: () => dipilih(nilai),
+        ),
+    ];
+    if (sebaris && layarHp(context)) {
+      return SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        clipBehavior: Clip.none,
+        child: Row(spacing: 8, children: butir),
+      );
+    }
+    return Wrap(spacing: 8, runSpacing: 8, children: butir);
   }
 }
 

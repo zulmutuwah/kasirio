@@ -49,6 +49,18 @@ void main() {
               );
               expect(hasil.nilaiPenutup, k['nilai_penutup'] ?? 0);
               stok = hasil.stok;
+            case {
+              'perbaiki': final String id,
+              'harga_lama': final int lama,
+              'harga_baru': final int baru,
+            }:
+              stok = perbaikiHargaBeli(
+                stok,
+                id: id,
+                metode: metode,
+                hargaLama: lama,
+                hargaBaru: baru,
+              );
             default:
               fail('kejadian tidak dikenal: $k');
           }
@@ -66,6 +78,9 @@ void main() {
           ),
           hasil['nilai_stok'],
         );
+        if (hasil case {'modal_satuan': final int modal}) {
+          expect(modalSatuan(stok, metode: metode, hargaBeli: 0), modal);
+        }
       });
     }
   });
@@ -166,6 +181,25 @@ void main() {
         expect(nilaiStok(stok, metode: metode, hargaBeli: 0), nilai);
       }
     }
+  });
+
+  test('modal satuan memakai harga beli barang kalau stoknya habis', () {
+    for (final metode in MetodeModal.values) {
+      expect(
+        modalSatuan(const StokBarang(), metode: metode, hargaBeli: 700),
+        700,
+      );
+    }
+    final stok = barangMasuk(
+      const StokBarang(),
+      id: 'A',
+      jumlah: Jumlah.utuh(1),
+      hargaBeli: 500,
+    ).stok;
+    expect(
+      modalSatuan(stok, metode: MetodeModal.hargaTerakhir, hargaBeli: 700),
+      700,
+    );
   });
 
   test('masukan yang salah ditolak', () {

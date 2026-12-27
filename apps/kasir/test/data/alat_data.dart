@@ -11,7 +11,7 @@ import 'package:kasir/data/tabel/staf.dart';
 
 /// Toko karangan di memori. Jamnya maju satu detik setiap dibaca.
 class TokoUji {
-  TokoUji._(this.data, this.tempat, this.pemilik);
+  TokoUji.dari(this.data, this.tempat, this.pemilik);
 
   final DataKasirio data;
   final Tempat tempat;
@@ -21,7 +21,7 @@ class TokoUji {
     final data = dataUji(null, jam);
     final tempat = await SimpananToko(data).buat(nama: 'Toko Kenanga');
     final pemilik = await data.select(data.tabelStaf).getSingle();
-    return TokoUji._(data, tempat, Pelaku(pemilik.id));
+    return TokoUji.dari(data, tempat, Pelaku(pemilik.id));
   }
 
   /// Berpura-pura PIN pemilik sudah dibuat.

@@ -6,6 +6,7 @@ import '../data/simpanan/umum.dart';
 import '../fitur/pengaturan/layar_akun.dart';
 import '../fitur/pengaturan/layar_bantuan.dart';
 import '../fitur/pengaturan/layar_profil.dart';
+import 'halaman_manajemen.dart';
 import 'halaman_pengaturan.dart';
 import 'menu_samping.dart';
 import 'penyedia.dart';
@@ -48,6 +49,11 @@ class _RangkaState extends ConsumerState<Rangka> {
         if (!sudah) _ke(_awal);
       },
       child: switch (_halaman) {
+        HalamanMenu.manajemen => HalamanManajemen(
+          tempat: widget.tempat,
+          petugas: widget.petugas,
+          menu: menu,
+        ),
         HalamanMenu.pengaturan => HalamanPengaturan(
           tempat: widget.tempat,
           petugas: widget.petugas,

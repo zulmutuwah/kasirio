@@ -23,7 +23,19 @@ enum Tindakan implements Berkode {
 
   /// Lupa PIN, lalu dibuat ulang dengan kode pemulihan.
   pinDibuatUlang('pin_dibuat_ulang'),
-  kodePemulihanDibuat('kode_pemulihan_dibuat');
+  kodePemulihanDibuat('kode_pemulihan_dibuat'),
+  barangDitambah('barang_ditambah'),
+  barangDiubah('barang_diubah'),
+  barangDihapus('barang_dihapus'),
+
+  /// Hapus barang diurungkan.
+  barangDipulihkan('barang_dipulihkan'),
+  kategoriDitambah('kategori_ditambah'),
+  kategoriDiubah('kategori_diubah'),
+  kategoriDihapus('kategori_dihapus'),
+
+  /// Harga beli stok yang belum terjual dibetulkan.
+  hargaBeliDiperbaiki('harga_beli_diperbaiki');
 
   const Tindakan(this.kode);
 
