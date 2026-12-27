@@ -6,8 +6,7 @@ import '../../data/data_kasirio.dart';
 import '../../data/simpanan/simpanan_shift.dart';
 import '../../data/simpanan/umum.dart';
 import '../../tampilan/tampilan.dart';
-import 'layar_rincian_shift.dart';
-import 'umum.dart';
+import 'baris_shift.dart';
 
 const _sekaliMuat = 50;
 
@@ -64,33 +63,8 @@ class _LayarRiwayatShiftState extends ConsumerState<LayarRiwayatShift> {
           setState(() => _paling += _sekaliMuat);
         }
       },
-      baris: (context, i) {
-        final r = semua![i];
-        final selisih = r.shift.selisih!;
-        return Baris(
-          '${r.kasir}, ${r.laci}',
-          keterangan: tulisRentang(r.shift.dibukaPada, r.shift.ditutupPada!),
-          akhir: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxWidth: MediaQuery.sizeOf(context).width * 0.32,
-            ),
-            child: Text(
-              tulisSelisih(selisih),
-              textAlign: TextAlign.end,
-              style: Huruf.label.copyWith(color: warnaSelisih(selisih)),
-            ),
-          ),
-          ditekan: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => LayarRincianShift(
-                tempat: widget.tempat,
-                petugas: widget.petugas,
-                shiftId: r.shift.id,
-              ),
-            ),
-          ),
-        );
-      },
+      baris: (context, i) =>
+          BarisShift(semua![i], tempat: widget.tempat, petugas: widget.petugas),
     );
   }
 }

@@ -730,6 +730,112 @@ void main() {
       await uji.tutup();
     });
 
+    testWidgets('laporan $nama', (tester) async {
+      aturLayar(tester, ukuran);
+      final uji = await LayarUji.buka(tester, bingkai: bingkai);
+      final toko = uji.toko;
+      Future<void> potret(String layar) =>
+          simpan(tester, 'laporan/$layar-$nama');
+      final beras = await uji.barang(
+        'Beras Pandan Wangi 5 kg',
+        hargaBeli: 62000,
+        hargaJual: 72000,
+        stok: 200000,
+      );
+      final kopi = await uji.barang(
+        'Kopi Sachet',
+        hargaBeli: 1500,
+        hargaJual: 2000,
+        stok: 900000,
+      );
+      final siti = await uji.kerjakan(toko.pelanggan('Bu Siti'));
+      final shift = SimpananShift(uji.data);
+      final laci = (await uji.kerjakan(shift.pantauLaci(toko.tempat).first))
+          .first
+          .laci;
+      // Tujuh hari, tiga nota sehari.
+      for (final (hari, banyak) in [4, 7, 3, 0, 9, 6, 8].indexed) {
+        if (hari > 0) uji.aplikasi.maju(const Duration(hours: 18));
+        final buka = await uji.kerjakan(
+          shift.buka(toko.tempat, toko.pemilik, laciId: laci.id, uangAwal: 0),
+        );
+        for (final (jam, jumlah) in [banyak, banyak * 2, banyak + 3].indexed) {
+          uji.aplikasi.maju(const Duration(hours: 2));
+          if (banyak == 0) continue;
+          await uji.kerjakan(
+            toko.jualNota(
+              toko.isiKeranjang([
+                toko.baris(
+                  kopi,
+                  nama: 'Kopi Sachet',
+                  jumlah: jumlah * 1000,
+                  harga: 2000,
+                ),
+                if (jam > 0)
+                  toko.baris(
+                    beras,
+                    nama: 'Beras Pandan Wangi 5 kg',
+                    jumlah: 1000,
+                    harga: 72000,
+                  ),
+                if (jam == 2) toko.baris(null, nama: 'Es batu', harga: 3000),
+              ], pelangganId: jam == 1 ? siti : null),
+              bayar: jam == 1 ? [(JenisBayar.tunai, 20000)] : null,
+              kasbon: jam == 1,
+            ),
+          );
+        }
+        if (hari < 6) {
+          await uji.kerjakan(
+            shift.tutup(
+              toko.tempat,
+              toko.pemilik,
+              buka.id,
+              terhitung: [110000, 150000, 121000, 0, 139000, 126000][hari],
+            ),
+          );
+        }
+      }
+
+      Future<void> geser() async {
+        await tester.drag(
+          find.byType(SingleChildScrollView).first,
+          const Offset(0, -620),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      await uji.menu('Laporan');
+      await potret('1-laporan');
+      await uji.ketuk('Ringkasan Harian');
+      await potret('2-harian');
+      await geser();
+      await potret('3-harian-bawah');
+      await uji.kembali();
+      await uji.ketuk('Laporan Penjualan');
+      await potret('4-penjualan');
+      await tester.ensureVisible(find.byType(GrafikBatang));
+      await tester.pumpAndSettle();
+      await potret('5-grafik');
+      await uji.ketuk('Saring');
+      await potret('6-saring');
+      await tester.tap(find.byTooltip('Tutup'));
+      await tester.pumpAndSettle();
+      await uji.ketuk('Pilih tanggal');
+      await potret('7-tanggal');
+      await tester.tap(find.byTooltip('Tutup'));
+      await tester.pumpAndSettle();
+      await uji.kembali();
+      await uji.ketuk('Laporan Transaksi');
+      await uji.ketuk('Bulan ini');
+      await potret('8-transaksi');
+      await uji.kembali();
+      await uji.ketuk('Laporan Shift');
+      await potret('9-shift');
+      await uji.kembali();
+      await uji.tutup();
+    });
+
     testWidgets('kasir $nama', (tester) async {
       aturLayar(tester, ukuran);
       final uji = await AplikasiUji.buka(tester, bingkai: bingkai);

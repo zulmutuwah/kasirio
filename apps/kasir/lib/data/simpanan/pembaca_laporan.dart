@@ -232,7 +232,7 @@ class PembacaLaporan {
         .customSelect(
           'WITH masa(i, mulai, sampai) AS (VALUES '
           '${[for (final (i, m) in potongan.indexed) '($i, ${_ms(m.mulai)}, ${_ms(m.sampai)})'].join(', ')}) '
-          'SELECT m.i, sum($_penjualanSaja) AS transaksi, '
+          'SELECT m.i, count(*) AS nota, sum($_penjualanSaja) AS transaksi, '
           'sum(n.total) AS omzet, sum(n.untung - n.mdr) AS untung '
           'FROM masa m CROSS JOIN nota n ON n.waktu >= m.mulai '
           'AND n.waktu < m.sampai WHERE $s GROUP BY m.i',
@@ -244,6 +244,7 @@ class PembacaLaporan {
       for (final (i, m) in potongan.indexed)
         (
           masa: m,
+          nota: isi[i]?.read('nota') ?? 0,
           transaksi: isi[i]?.read('transaksi') ?? 0,
           omzet: isi[i]?.read('omzet') ?? 0,
           untung: hak.modal ? isi[i]?.read<int>('untung') ?? 0 : null,

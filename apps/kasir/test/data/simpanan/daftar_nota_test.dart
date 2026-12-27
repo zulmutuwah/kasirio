@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kasir/data/data_kasirio.dart';
 import 'package:kasir/data/setelan_shift.dart';
 import 'package:kasir/data/simpanan/daftar_nota.dart';
+import 'package:kasir/data/simpanan/isi_laporan.dart';
 import 'package:kasir/data/simpanan/pembaca_nota.dart';
 import 'package:kasir/data/simpanan/simpanan_pengaturan.dart';
 import 'package:kasir/data/tabel/pembayaran.dart';
@@ -10,6 +11,7 @@ import 'package:kasir/data/tabel/staf.dart';
 
 import '../alat_barang.dart';
 import '../alat_data.dart';
+import '../alat_jualan.dart';
 import '../alat_nota.dart';
 import '../alat_retur.dart';
 
@@ -121,6 +123,31 @@ void main() {
       [milik.nota.id],
     );
     expect(await daftar(stafId: pengelola.stafId), hasLength(2));
+  });
+
+  test('menyaring menurut staf dan cara bayar', () async {
+    final kasir = await toko.staf(Peran.kasir);
+    final siti = await toko.pelanggan('Bu Siti');
+    await toko.jualNota(
+      toko.isiKeranjang([toko.baris(null)], pelangganId: siti),
+      bayar: [(JenisBayar.tunai, 400)],
+      kasbon: true,
+    );
+    await toko.jualNota(
+      toko.isiKeranjang([toko.baris(null)]),
+      pelaku: kasir,
+      bayar: [(JenisBayar.qris, 1000)],
+    );
+    final qris = (await toko.caraBayar(JenisBayar.qris)).id;
+    final tunai = (await toko.caraBayar(JenisBayar.tunai)).id;
+    Future<List<int>> nomor({String? olehStaf, String? cara}) async => [
+      for (final n in await daftar(olehStaf: olehStaf, cara: cara)) n.nomorUrut,
+    ];
+    expect(await nomor(olehStaf: kasir.stafId), [2]);
+    expect(await nomor(cara: qris), [2]);
+    expect(await nomor(cara: tunai), [1]);
+    expect(await nomor(cara: caraKasbon), [1]);
+    expect(await nomor(olehStaf: kasir.stafId, cara: tunai), isEmpty);
   });
 
   test(

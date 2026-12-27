@@ -65,7 +65,14 @@ typedef BarangTerjual = ({
   bool tanpaModal,
 });
 
-typedef AngkaMasa = ({Masa masa, int transaksi, int omzet, int? untung});
+/// [nota] menghitung semua jenis nota, termasuk batal dan retur.
+typedef AngkaMasa = ({
+  Masa masa,
+  int nota,
+  int transaksi,
+  int omzet,
+  int? untung,
+});
 
 class LaporanPenjualan {
   const LaporanPenjualan({
