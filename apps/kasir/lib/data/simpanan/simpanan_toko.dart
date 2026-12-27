@@ -6,6 +6,7 @@ import '../tabel/staf.dart';
 import '../tabel/umum.dart';
 import '../tabel/usaha.dart';
 import 'simpanan_aktivitas.dart';
+import 'simpanan_cara_bayar.dart';
 import 'umum.dart';
 
 /// Nama pemilik sebelum diganti di Profil.
@@ -72,7 +73,8 @@ class SimpananToko {
     _data.tabelToko,
   )..where((t) => t.id.equals(tempat.tokoId))).getSingle();
 
-  /// Membuat usaha, toko, perangkat ini, dan pemiliknya sekaligus.
+  /// Membuat usaha, toko, perangkat ini, pemilik, dan cara bayar bawaannya
+  /// sekaligus.
   Future<Tempat> buat({
     required String nama,
     JenisUsaha? jenis,
@@ -151,6 +153,7 @@ class SimpananToko {
               stafId: Value(pemilikId),
             ),
           );
+      await SimpananCaraBayar(_data).isiBawaan(baru);
       await _aktivitas.catat(
         baru,
         Pelaku(pemilikId),

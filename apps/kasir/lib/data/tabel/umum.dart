@@ -53,3 +53,16 @@ mixin KolomUmum on Table {
   @override
   bool get isStrict => true;
 }
+
+/// Kolom tabel yang hanya boleh ditambah. Larangan mengubah dan menghapusnya
+/// ada di `aturan.drift`.
+mixin KolomCatatan on Table {
+  late final id = text()();
+  late final dibuatPada = integer().map(const PengubahWaktu())();
+
+  @override
+  Set<Column> get primaryKey => {id};
+
+  @override
+  bool get isStrict => true;
+}
