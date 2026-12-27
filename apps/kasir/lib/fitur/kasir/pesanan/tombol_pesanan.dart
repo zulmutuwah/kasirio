@@ -50,6 +50,7 @@ class TombolPesanan extends ConsumerWidget {
         textColor: Warna.peringatanTeks,
         textStyle: Huruf.label.copyWith(fontSize: 12, height: 1.2),
         largeSize: 18,
+        offset: const Offset(10, -8),
         label: ExcludeSemantics(
           child: Text(
             banyak > 99 ? '99+' : '$banyak',

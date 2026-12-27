@@ -291,8 +291,16 @@ Yang berbeda dari gambar di Transaksi Kasir dan halamannya, tahap 2 (tangkapan l
 - Barang yang ditimbang atau diukur menanyakan jumlahnya dulu, dengan pilihan ¼ sampai 2. Jumlah pecahan bisa diketik untuk semua barang.
 - "Jual menurut nominal" tampil sebagai pilihan **Uang pembeli**.
 - Mengosongkan keranjang boleh untuk semua yang berjualan, dengan Urungkan. Izin Batalkan nota hanya untuk nota yang sudah jadi.
-- Tahan tampil setelah halamannya disambungkan.
+- Di HP, Tambah barang dan Ketik harga saja ada di menu titik tiga, supaya Pesanan Tertahan muat di kanan atas.
 - Transaksi (`trxset`) belum berisi scan terus-menerus dan nota terlewat. Kamera selalu tetap menyala sampai Selesai ditekan. Layanan dan pembulatan diatur di Pembayaran.
+
+Yang berbeda dari gambar di pesanan tertahan, tahap 2 (tangkapan layar di [gambar/pesanan](gambar/pesanan)):
+
+- Pesanan Tertahan adalah halaman sendiri dengan kotak cari. Pilihannya Semua, Umum, Makan di tempat, dan Arsip. Toko online dan QR meja menyusul bersama fiturnya.
+- Menekan pesanan menampilkan isinya dulu, beserta stok yang kurang dan harga yang berubah.
+- Pisah nota bisa dibuka dari keranjang yang belum ditahan, dan langsung lanjut ke pembayaran.
+- Gabung menampilkan hasil dan totalnya sebelum disetujui.
+- Semua yang berizin Jualan bisa memakai pesanan. Izin rincinya menyusul di tahap 5.
 
 Yang berbeda dari gambar di pembayaran, tahap 2 (tangkapan layar di [gambar/bayar](gambar/bayar)):
 

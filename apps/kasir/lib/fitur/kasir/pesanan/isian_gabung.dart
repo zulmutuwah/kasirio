@@ -131,6 +131,7 @@ class _IsianGabungState extends ConsumerState<IsianGabung> {
                     '${ringkasIsi(p.isi)}\n'
                     '${tulisRupiah(p.isi.total(kelipatan: kelipatan).total)}',
                 terpilih: _dipilih.containsKey(p.id),
+                panah: false,
                 awal: Icon(
                   _dipilih.containsKey(p.id)
                       ? Icons.check_box

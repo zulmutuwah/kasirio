@@ -273,6 +273,7 @@ Angka terakhir nomor nota (`0001`) dihitung per perangkat per hari menurut jam p
 - Keranjang yang berasal dari pesanan tertahan tetap terhubung ke pesanan itu.
 - Keranjang tidak tampil di Pesanan Tertahan atau Arsip, dan tidak mengurangi stok.
 - Setelah dibayar atau disimpan sebagai pesanan, keranjang langsung kosong.
+- Mengosongkan keranjang atau menghapus barang terakhirnya hanya melepas pesanan yang sedang dibuka. Pesanannya tetap tertahan seperti terakhir disimpan.
 - Pajak, layanan, dan biaya bawaan diambil saat keranjang masih kosong. Mengubah bawaannya tidak mengubah keranjang yang sudah berisi.
 - Harga di keranjang tidak ikut berubah kalau harga barangnya diganti. Keranjang memberi tahu harga barunya.
 - Barang yang sama menambah jumlah baris terakhirnya, kecuali baris yang dijual menurut nominal.
@@ -280,12 +281,23 @@ Angka terakhir nomor nota (`0001`) dihitung per perangkat per hari menurut jam p
 
 ## Pesanan tertahan
 
-- Jenis: Umum, Makan di tempat (bernomor meja), Toko online, dan QR meja. Pesanan yang dihapus masuk **Arsip**.
+- Jenis: Umum, Makan di tempat (bernomor meja), Toko online, dan QR meja. Pesanan yang dihapus masuk **Arsip** dan bisa dipulihkan.
+- Nama pesanan boleh kosong. Yang tampil adalah namanya, lalu nama pelanggan, lalu nomor mejanya.
+- **Membuka pesanan** memindahkan isinya ke keranjang, dan pesanannya tetap tercatat sampai dibayar. Kalau keranjang sedang berisi, isinya ditahan dulu dan kasir diberi tahu.
+- Harga pesanan tidak ikut berubah kalau harga barangnya diganti. Harga baru dan stok yang kurang hanya diberitahukan, tidak menghalangi pembayaran.
+- Pesanan ditutup dalam satu kesatuan dengan notanya, jadi tidak bisa dibayar dua kali.
+- Pesanan yang sedang dibuka di keranjang tidak bisa dihapus atau digabung.
 - **Mode stok** dipilih toko:
   - **Stok fisik:** pesanan belum mengurangi stok yang tampil. Stok diperiksa lagi saat dibayar.
   - **Stok dipesan:** isi pesanan langsung mengurangi stok yang tampil. Stok sebenarnya baru berkurang saat dibayar.
 - **Pisah nota:** pilih barang dan jumlah yang dibayar, sisanya tetap menjadi pesanan. Satuan besar diubah ke satuan terkecil. Diskon baris, diskon nota, layanan, dan biaya dikosongkan, dan pajak kembali ke bawaan. Ini hanya berlaku untuk nota yang dipisah. Sisa pesanannya tidak berubah.
+  - Bagian yang dibayar menjadi pesanan sendiri sampai notanya selesai. Kalau pembayarannya batal, tidak ada barang yang hilang.
+  - Kalau semua barang dipilih, tidak ada yang dipisah. Bayar langsung dari keranjang.
 - **Gabung pesanan:** barang yang sama dijumlahkan. Diskon, layanan, pajak, biaya, harga sementara, dan catatan barang itu kembali ke bawaan. Aplikasi meminta persetujuan dulu.
+  - Isinya masuk ke pesanan pertama, dan nama semua pesanan disatukan. Pelanggan dan meja memakai yang pertama ada.
+  - Baris "Ketik harga saja" tidak dijumlahkan, karena barangnya belum tentu sama.
+  - Pesanan lainnya ditutup dan tidak masuk Arsip, supaya barangnya tidak terjual dua kali. Gabungan tidak bisa diurungkan.
+  - Kalau salah satu pesanan berubah setelah disetujui, gabungannya batal dan kasir diminta memeriksa lagi.
 - Staf bisa diberi izin terpisah untuk membuat, mengubah, menghapus, dan membayar pesanan.
 
 ## Pesanan pelanggan
