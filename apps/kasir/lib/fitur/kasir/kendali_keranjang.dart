@@ -17,6 +17,7 @@ import '../../data/simpanan/umum.dart';
 import '../../data/tabel/pesanan.dart';
 import '../../data/tabel/staf.dart';
 import '../../data/hitungan_keranjang.dart';
+import '../../data/hitungan_pesanan.dart';
 
 final penyediaKeranjang =
     AsyncNotifierProvider<KendaliKeranjang, KeadaanKeranjang>(
@@ -158,25 +159,7 @@ class KendaliKeranjang extends AsyncNotifier<KeadaanKeranjang> {
   KeadaanKeranjang get _sekarang => state.requireValue;
   IsiKeranjang get _isi => _sekarang.isi;
 
-  /// Keranjang kosong dengan pajak, layanan, dan biaya bawaan toko.
-  IsiKeranjang _baru() => IsiKeranjang(
-    Keranjang(
-      perangkatId: _tempat.perangkatId,
-      jenis: JenisPesanan.umum,
-      layananPersen: _bawaan.layanan,
-      namaPajak: _bawaan.pajak?.nama,
-      pajakPersen: _bawaan.pajak?.persen ?? 0,
-    ),
-    biaya: [
-      for (final (i, b) in _bawaan.biaya.indexed)
-        KeranjangBiaya(
-          perangkatId: _tempat.perangkatId,
-          urutan: i,
-          nama: b.nama,
-          jumlah: b.rupiah,
-        ),
-    ],
-  );
+  IsiKeranjang _baru() => keranjangBaru(_tempat.perangkatId, _bawaan);
 
   /// Keranjang yang sudah berisi tidak ikut berubah.
   void _gantiBawaan(BawaanNota baru) {
@@ -286,9 +269,9 @@ class KendaliKeranjang extends AsyncNotifier<KeadaanKeranjang> {
   /// Mengembalikan isi sebelumnya, untuk [kembalikan].
   IsiKeranjang hapus(int urutan) {
     final lama = _isi;
-    if (lama.baris.length == 1 && lama.keranjang.pesananId == null) {
-      return kosongkan();
-    }
+    // Pesanan yang sedang dibuka ikut dilepas, supaya barang pembeli
+    // berikutnya tidak masuk ke pesanan itu.
+    if (lama.baris.length == 1) return kosongkan();
     _aturBaris([...lama.baris]..removeAt(urutan));
     return lama;
   }
@@ -484,15 +467,28 @@ class KendaliKeranjang extends AsyncNotifier<KeadaanKeranjang> {
   ///
   /// [simpan] wajib memanggil `SimpananKeranjang.kosongkan` di dalam
   /// transaksinya. Kalau gagal, isi keranjangnya tetap.
-  Future<T> tutupDengan<T>(Future<T> Function(IsiKeranjang isi) simpan) async {
+  Future<T> tutupDengan<T>(Future<T> Function(IsiKeranjang isi) simpan) =>
+      _ganti(simpan, (_) => _baru());
+
+  /// Mengganti isi keranjang dengan hasil [simpan], misalnya pesanan yang
+  /// dibuka. [simpan] wajib menulis isi barunya ke `SimpananKeranjang` di
+  /// dalam transaksinya. Kalau gagal, isi keranjangnya tetap.
+  Future<IsiKeranjang> gantiDengan(
+    Future<IsiKeranjang> Function(IsiKeranjang isi) simpan,
+  ) => _ganti(simpan, (baru) => baru);
+
+  Future<T> _ganti<T>(
+    Future<T> Function(IsiKeranjang isi) simpan,
+    IsiKeranjang Function(T hasil) isiBaru,
+  ) async {
     if (_menutup) throw StateError('Keranjang sedang ditutup.');
     _menutup = true;
     try {
       await _penulisan;
       final hasil = await simpan(_isi);
-      final kosong = _baru();
-      _tersimpan = kosong;
-      if (ref.mounted) state = AsyncData(KeadaanKeranjang(kosong));
+      final baru = isiBaru(hasil);
+      _tersimpan = baru;
+      if (ref.mounted) state = AsyncData(KeadaanKeranjang(baru));
       return hasil;
     } finally {
       _menutup = false;
