@@ -63,10 +63,10 @@ Batasnya:
 - Kasbon hanya dicatat. Pembayaran dan batasnya di tahap 4.
 
 - [x] Barang dasar: nama, kode, harga, satuan, stok
-- [ ] Kasir: cari, scan, keranjang, diskon, pajak, biaya layanan, biaya, pembulatan (kurang: layar pengaturan layanan dan pembulatan, di tugas 5)
+- [x] Kasir: cari, scan, keranjang, diskon, pajak, biaya layanan, biaya, pembulatan
 - [x] Lapisan stok dan metode modal
-- [ ] Bayar: tunai, QRIS, transfer, kartu, MDR, kasbon, pisah bayar, pisah nota
-- [ ] Pesanan tertahan dengan mode Stok fisik, gabung pesanan, batal nota, retur, dan tukar barang
+- [x] Bayar: tunai, QRIS, transfer, kartu, MDR, kasbon, dan bagi dua cara bayar
+- [ ] Pesanan tertahan dengan mode Stok fisik, pisah nota, gabung pesanan, batal nota, retur, dan tukar barang
 - [ ] Struk di layar dan printer, struk yang gagal, dan cetak ulang
 - [ ] Ruang khusus nota dan pengingat penyimpanan
 - [ ] Shift dan uang laci
