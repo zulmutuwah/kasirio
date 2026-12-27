@@ -324,6 +324,7 @@ void main() {
     final uji = await LayarUji.buka(tester);
     await uji.barang('Gula', hargaBeli: 777, stok: 5000);
     await uji.sebagai('Sari', tugas: 'Pengelola');
+    await uji.menu('Pengaturan');
     await uji.ketuk('Metode Modal');
     await uji.ketuk('Barang lama dulu');
     expect(find.text('Pakai Barang lama dulu'), findsNothing);

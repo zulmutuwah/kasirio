@@ -48,6 +48,7 @@ class LayarIsiBarang extends ConsumerStatefulWidget {
     required this.tempat,
     required this.petugas,
     this.rincian,
+    this.kode,
   });
 
   final Tempat tempat;
@@ -56,6 +57,9 @@ class LayarIsiBarang extends ConsumerStatefulWidget {
   /// Kosong berarti barang baru.
   final RincianBarang? rincian;
 
+  /// Kode barang baru yang sudah diketahui, misalnya dari scan.
+  final String? kode;
+
   @override
   ConsumerState<LayarIsiBarang> createState() => _LayarIsiBarangState();
 }
@@ -63,7 +67,7 @@ class LayarIsiBarang extends ConsumerStatefulWidget {
 class _LayarIsiBarangState extends ConsumerState<LayarIsiBarang> {
   late final Barang? _lama = widget.rincian?.barang;
   late final _nama = TextEditingController(text: _lama?.nama);
-  late final _kode = TextEditingController(text: _lama?.kode);
+  late final _kode = TextEditingController(text: _lama?.kode ?? widget.kode);
   late final _hargaBeli = TextEditingController(
     text: _lihatModal ? isianRupiah(_lama?.hargaBeli) : '',
   );

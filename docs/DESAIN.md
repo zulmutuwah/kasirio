@@ -50,6 +50,7 @@ Acuan tampilan adalah [prototipe](../prototipe/README.md). Dokumen ini mencatat 
 - **Pesan gangguan** menyebut apa yang tetap aman, misalnya "notanya sudah tersimpan", lalu langkah berikutnya.
 - **Total dan kembalian** adalah angka terbesar di layar bayar dan layar selesai.
 - Tindakan yang bisa dibatalkan menyediakan **Urungkan**.
+- Kabar singkat tidak menutupi total atau tombol utama: di atas bilah bawah di HP, dan di kiri bawah di layar lebar.
 - Tindakan yang tidak bisa dibatalkan menjelaskan akibatnya lebih dulu.
 - Tidak memakai gradasi, bayangan berwarna, ikon kilau, atau emoji sebagai hiasan.
 

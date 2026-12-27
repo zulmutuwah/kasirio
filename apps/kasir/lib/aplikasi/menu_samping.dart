@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/data_kasirio.dart';
+import '../data/izin.dart';
 import '../tampilan/tampilan.dart';
 import 'versi.dart';
 
 /// Halaman yang dibuka dari menu samping. Yang belum jadi tidak didaftarkan.
 enum HalamanMenu {
+  kasir('Kasir', 'Transaksi Kasir', Icons.point_of_sale_outlined),
   manajemen('Kelola Toko', 'Manajemen', Icons.widgets_outlined),
   pengaturan('Akun dan Bantuan', 'Pengaturan', Icons.settings_outlined),
   bantuan('Akun dan Bantuan', 'Pusat Bantuan', Icons.help_outline),
@@ -66,16 +68,22 @@ class MenuSamping extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (final (i, h) in HalamanMenu.values.indexed) ...[
-                      if (i == 0 ||
-                          HalamanMenu.values[i - 1].kelompok != h.kelompok)
-                        _JudulKelompok(h.kelompok),
-                      _Butir(
-                        h,
-                        aktif: h == aktif,
-                        ditekan: () => tutupLalu(() => dipilih(h)),
+                    if (petugas.peran.bolehJualan)
+                      Tombol(
+                        HalamanMenu.kasir.judul,
+                        ditekan: () =>
+                            tutupLalu(() => dipilih(HalamanMenu.kasir)),
                       ),
-                    ],
+                    for (final (i, h) in HalamanMenu.values.indexed)
+                      if (h != HalamanMenu.kasir) ...[
+                        if (HalamanMenu.values[i - 1].kelompok != h.kelompok)
+                          _JudulKelompok(h.kelompok),
+                        _Butir(
+                          h,
+                          aktif: h == aktif,
+                          ditekan: () => tutupLalu(() => dipilih(h)),
+                        ),
+                      ],
                   ],
                 ),
               ),

@@ -49,6 +49,8 @@ void main() {
           await periksa();
         }
         await uji.kembali();
+        await periksa();
+        await uji.ke('Pengaturan');
         await uji.gantiKasir();
         await periksa();
         await uji.ketuk('Sari Rahmawati');
@@ -84,6 +86,8 @@ void main() {
     await uji.ketikPin('7391');
     await uji.ketuk('Masuk');
     expect(find.text('Sari sekarang bertugas.'), findsOneWidget);
+    expect(find.text('Transaksi Kasir'), findsOneWidget);
+    await uji.ke('Pengaturan');
 
     // Kasir tidak melihat pengaturan toko, staf, dan PIN pemilik.
     expect(find.text('Toko Kenanga'), findsNothing);
@@ -94,11 +98,13 @@ void main() {
 
     // Dibuka lagi tetap sebagai Sari, bukan pemilik.
     await uji.bukaLagi();
+    await uji.ke('Pengaturan');
     expect(find.text('Staf'), findsNothing);
     await uji.gantiKasir();
     await uji.ketuk('Kasir Utama');
     await uji.ketikPin('2580');
     await uji.ketuk('Masuk');
+    await uji.ke('Pengaturan');
     expect(find.text('Staf'), findsOneWidget);
     await uji.tutup();
   });
@@ -120,6 +126,7 @@ void main() {
     // Di layar lebar daftarnya tetap terlihat. Dimas tidak punya PIN.
     await uji.ketuk('Dimas');
     expect(find.text('Dimas sekarang bertugas.'), findsOneWidget);
+    await uji.ke('Pengaturan');
     expect(find.text('Toko Kenanga'), findsOneWidget);
     expect(find.text('Staf'), findsNothing);
     await uji.tutup();
@@ -183,6 +190,7 @@ void main() {
     final kode = uji.kodeDiLayar();
     await uji.ketuk('Sudah saya simpan');
     await uji.ketuk('Lewati');
+    await uji.ke('Pengaturan');
     await uji.gantiKasir();
     await uji.ketuk('Kasir Utama');
     await uji.ketuk('Lupa PIN');
@@ -217,7 +225,7 @@ void main() {
     expect(find.text('PIN salah. Coba lagi.'), findsOneWidget);
     await uji.ketikPin('7391');
     await uji.ketuk('Masuk');
-    expect(find.text('Pengaturan'), findsOneWidget);
+    expect(find.text('Transaksi Kasir'), findsOneWidget);
     await uji.tutup();
   });
 
@@ -277,7 +285,7 @@ void main() {
     expect(find.text('Tidak ditemukan. Coba kata lain.'), findsOneWidget);
     // Tombol kembali membawa ke halaman awal dulu.
     await uji.kembali();
-    expect(find.text('Lainnya'), findsOneWidget);
+    expect(find.text('Transaksi Kasir'), findsOneWidget);
     await uji.bukaMenu();
     await uji.ketuk('Kasir Utama');
     expect(find.text('Sedang masuk'), findsOneWidget);

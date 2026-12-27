@@ -35,6 +35,7 @@ Sumber: `docs/MODEL-DATA.md` dan bagian Aturan offline di `docs/ARSITEKTUR.md`.
 - Setelah aplikasi dibagikan, setiap perubahan tabel menaikkan `schemaVersion` dan membawa migrasi di `lib/data/migrasi`. `drift_schemas` versi lama tidak diubah.
 - Penjaga data ada di `lib/data/tabel/aturan.drift`. Tabel **T** yang baru wajib ditambahkan ke sana.
 - Nota disimpan setelah baris, modal, bayar, dan biayanya, dalam satu transaksi.
+- Memantau beberapa tabel sekaligus memakai `setiapBerubah` di `simpanan/umum.dart`. Jangan menulis `customSelect` yang SQL-nya sama untuk tabel yang berbeda: Drift menganggapnya satu pantauan, dan layarnya tidak ikut berubah.
 
 ## Pengiriman data
 

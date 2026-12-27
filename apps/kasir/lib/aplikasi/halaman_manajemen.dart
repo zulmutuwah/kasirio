@@ -2,11 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/data_kasirio.dart';
+import '../data/izin.dart';
 import '../data/simpanan/umum.dart';
 import '../data/tabel/staf.dart';
 import '../fitur/barang/layar_barang.dart';
 import '../fitur/barang/layar_kategori.dart';
 import '../fitur/barang/layar_stok.dart';
+import '../fitur/pelanggan/layar_pelanggan.dart';
+import '../fitur/potongan/layar_potongan.dart';
 import '../tampilan/tampilan.dart';
 import 'penyedia_barang.dart';
 
@@ -69,6 +72,24 @@ final bagianManajemen = <String, List<ButirManajemen>>{
           '${r.menipisAtauHabis} perlu diisi',
         _ => null,
       },
+    ),
+  ],
+  'Orang': [
+    ButirManajemen(
+      'Pelanggan',
+      Icons.people_outline,
+      (tempat, petugas) =>
+          LayarPelanggan(tempat: tempat, pelaku: Pelaku(petugas.id)),
+      boleh: (peran) => peran.bolehJualan,
+    ),
+  ],
+  'Uang': [
+    ButirManajemen(
+      'Diskon, Pajak, Biaya',
+      Icons.percent,
+      (tempat, petugas) =>
+          LayarPotongan(tempat: tempat, pelaku: Pelaku(petugas.id)),
+      boleh: (peran) => peran.bolehAturPotongan,
     ),
   ],
 };

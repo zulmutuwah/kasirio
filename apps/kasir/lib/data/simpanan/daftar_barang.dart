@@ -203,31 +203,23 @@ class DaftarBarang {
         );
   }
 
-  Stream<RingkasanStok> pantauRingkasan(Tempat tempat) => _setiapBerubah({
+  Stream<RingkasanStok> pantauRingkasan(Tempat tempat) => _data.setiapBerubah({
     _data.tabelBarang,
     _data.tabelStok,
     _data.tabelStokLapisan,
     _data.tabelPengaturan,
-  }, () => _ringkasan(tempat));
+  }, () => _data.transaction(() => _ringkasan(tempat)));
 
   /// Kosong kalau barangnya tidak ada atau sudah dihapus.
   Stream<RincianBarang?> pantauRincian(Tempat tempat, String barangId) =>
-      _setiapBerubah({
+      _data.setiapBerubah({
         _data.tabelBarang,
         _data.tabelKategori,
         _data.tabelStok,
         _data.tabelStokLapisan,
         _data.tabelPengaturan,
         _data.tabelNotaBaris,
-      }, () => _rincian(tempat, barangId));
-
-  Stream<T> _setiapBerubah<T>(
-    Set<ResultSetImplementation<HasResultSet, dynamic>> tabel,
-    Future<T> Function() baca,
-  ) => _data
-      .customSelect('SELECT 1', readsFrom: tabel)
-      .watch()
-      .asyncMap((_) => _data.transaction(baca));
+      }, () => _data.transaction(() => _rincian(tempat, barangId)));
 
   Future<RingkasanStok> _ringkasan(Tempat tempat) async {
     final metode = await _pengaturan.ambil(tempat, setelanMetodeModal);

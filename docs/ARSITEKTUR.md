@@ -62,10 +62,15 @@ apps/kasir/
 | `kasir` | Barang, keranjang, bayar, dan selesai | 2 |
 | `barang` | Barang dan jasa, kategori, stok, dan metode modal | 2 |
 | `pelanggan`, `shift`, `laporan` | Sesuai namanya | 2 |
+| `potongan` | Diskon, Pajak, Biaya | 2 |
 | `pembelian` | Pembelian supplier dan supplier | 3 |
 | `kasbon`, `keuangan` | Kasbon, hutang, kas, dan bank | 4 |
 
 Fitur tahap 6 mendapat foldernya sendiri saat dibuat. `perangkat/` dimulai di tahap 1 untuk folder data, dan `kirim_data/` di tahap 5.
+
+Fitur yang membuka halaman fitur lain memakai titik sambung, bukan memanggilnya langsung. Untuk kasir ada di `aplikasi/sambungan.dart`: Tambah barang, Bayar, Tahan, dan Atur printer. Yang kosong tidak tampil di layar.
+
+Keranjang hanya diubah lewat `KendaliKeranjang`. Setiap perubahan langsung tampil, lalu ditulis satu per satu di belakangnya. Kalau perubahan datang lebih cepat dari penulisannya, yang ditulis berikutnya adalah isi yang paling baru.
 
 Contoh isi satu fitur:
 
@@ -162,6 +167,11 @@ Layar hanya menampilkan "Mode Online", "Mode Offline", dan jumlah data yang belu
 Android dibuat lebih dulu, lalu Windows. iPhone belum dijadwalkan.
 
 Printer, kamera, scanner, lokasi, dan tombol bagikan diakses lewat satu lapisan. Layar tidak memanggil perangkat langsung.
+
+- Alat scan USB dan Bluetooth bekerja seperti papan ketik. `perangkat/alat_scan.dart` mengumpulkan ketikan cepat sampai Enter atau Tab, selama tidak ada kolom yang sedang diisi dan tidak ada dialog di depan.
+- Scan kamera ada di `perangkat/kamera_ponsel.dart`, memakai paket `mobile_scanner` yang bekerja tanpa internet. Hanya berkas itu yang mengenal paketnya. Di perangkat yang belum bisa, `penyediaScanKamera` kosong dan tombolnya tidak tampil.
+- Kode yang sama dihitung lagi setelah hilang 1,2 detik dari kamera. Kalau ada beberapa kode, barcode garis didahulukan, dan yang meragukan dilewati.
+- Pembaca kode di Android adalah ML Kit dari Google. Gambar dan isi kodenya diolah di HP, tetapi ML Kit bisa mengirim data teknis (jenis HP, versi aplikasi, kecepatan, dan kode kesalahan) ke Google saat ada internet. Ini wajib ditulis di kebijakan privasi dan formulir Data safety sebelum aplikasi terbit ([keterangan Google](https://developers.google.com/ml-kit/android-data-disclosure)).
 
 | Fitur | Android | Komputer Windows | iPhone |
 |---|---|---|---|

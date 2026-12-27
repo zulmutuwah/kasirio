@@ -62,16 +62,16 @@ Batasnya:
 - Pesanan tertahan memakai mode **Stok fisik**. Mode **Stok dipesan** menyusul setelah layarnya digambar.
 - Kasbon hanya dicatat. Pembayaran dan batasnya di tahap 4.
 
-- [ ] Barang dasar: nama, kode, harga, satuan, stok
-- [ ] Kasir: cari, scan, keranjang, diskon, pajak, biaya layanan, biaya, pembulatan
-- [ ] Lapisan stok dan metode modal
+- [x] Barang dasar: nama, kode, harga, satuan, stok
+- [ ] Kasir: cari, scan, keranjang, diskon, pajak, biaya layanan, biaya, pembulatan (kurang: layar pengaturan layanan dan pembulatan, di tugas 5)
+- [x] Lapisan stok dan metode modal
 - [ ] Bayar: tunai, QRIS, transfer, kartu, MDR, kasbon, pisah bayar, pisah nota
 - [ ] Pesanan tertahan dengan mode Stok fisik, gabung pesanan, batal nota, retur, dan tukar barang
 - [ ] Struk di layar dan printer, struk yang gagal, dan cetak ulang
 - [ ] Ruang khusus nota dan pengingat penyimpanan
 - [ ] Shift dan uang laci
 - [ ] Laporan penjualan dan ringkasan harian sederhana
-- [ ] Kasir yang masih kosong, langkah pertama, dan Ketik harga saja
+- [x] Kasir yang masih kosong, langkah pertama, dan Ketik harga saja
 - [ ] Layar Pembuka, simpan cadangan, pengingatnya, dan kembalikan dari cadangan
 - [ ] `CHANGELOG.md`, dimulai saat versi pertama dipasang di toko uji
 - [ ] `SECURITY.md`: cara melaporkan celah keamanan, sebelum dipakai toko sungguhan

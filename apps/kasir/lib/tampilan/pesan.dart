@@ -78,7 +78,10 @@ class Pesan extends StatelessWidget {
 }
 
 /// Kabar singkat di bawah layar, dengan Urungkan kalau bisa dibatalkan.
+///
+/// Di layar lebar tempatnya di kiri bawah, supaya tidak menutupi tombol Bayar.
 void kabari(BuildContext context, String teks, {VoidCallback? urungkan}) {
+  final lebar = MediaQuery.sizeOf(context).width;
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(
@@ -86,6 +89,9 @@ void kabari(BuildContext context, String teks, {VoidCallback? urungkan}) {
         content: Text(teks, style: Huruf.label.copyWith(color: Colors.white)),
         backgroundColor: Warna.navy,
         behavior: SnackBarBehavior.floating,
+        margin: layarHp(context)
+            ? null
+            : EdgeInsets.fromLTRB(16, 0, lebar - 16 - lebarSatuTugas, 16),
         elevation: 0,
         shape: const RoundedRectangleBorder(borderRadius: sudutTombol),
         duration: const Duration(seconds: 5),

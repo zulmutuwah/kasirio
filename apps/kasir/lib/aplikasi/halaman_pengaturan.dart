@@ -8,6 +8,7 @@ import '../fitur/barang/layar_metode_modal.dart';
 import '../fitur/pengaturan/layar_lainnya.dart';
 import '../fitur/pengaturan/layar_profil.dart';
 import '../fitur/pengaturan/layar_toko.dart';
+import '../fitur/pengaturan/layar_transaksi.dart';
 import '../fitur/staf/layar_staf.dart';
 import '../tampilan/tampilan.dart';
 import 'penyedia.dart';
@@ -89,6 +90,13 @@ class HalamanPengaturan extends ConsumerWidget {
         Kartu(
           judul: 'Aplikasi',
           isi: [
+            if (petugas.peran.bolehUbahToko)
+              baris(
+                'Transaksi',
+                Icons.receipt_long_outlined,
+                'Tampilan kasir dan pengaman harga',
+                LayarTransaksi(tempat: tempat, petugas: petugas),
+              ),
             baris(
               'Lainnya',
               Icons.info_outline,

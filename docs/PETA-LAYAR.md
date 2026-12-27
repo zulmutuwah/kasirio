@@ -277,12 +277,22 @@ Disetujui 26 Desember 2026, prototipe versi 10. Setiap berkas `TLH` (HP) punya p
 
 Yang berbeda dari gambar selama tahap 1:
 
-- Aplikasi dibuka di Pengaturan, karena layar Kasir baru ada di tahap 2.
 - Kotak cari di Pengaturan menyusul saat isinya sudah banyak.
 - Lainnya berisi versi dan lisensi. Hapus data menyusul bersama cadangan, dan keluar bersama akun.
 - Nomor HP staf belum ditanyakan.
 - Pusat Bantuan hanya menjelaskan yang sudah ada di aplikasi. Hubungi kami menunggu nomor dan alamat bantuan.
 - Halaman tanpa izin disembunyikan. Membukanya sekali dengan PIN pemilik menyusul bersama hak akses di tahap 5.
+
+Yang berbeda dari gambar di Transaksi Kasir dan halamannya, tahap 2 (tangkapan layar di [gambar/kasir](gambar/kasir)):
+
+- Kasir adalah halaman pertama setelah masuk. Yang tidak berizin Jualan masuk ke Pengaturan.
+- Kolom cari selalu tampil di HP, bukan di balik ikon.
+- Pelanggan, Meja, Diskon, Pajak, Biaya, dan Catatan ada di dalam keranjang, dan tulisannya memuat isinya. Peran tanpa izin diskon tidak melihat tombol Diskon.
+- Barang yang ditimbang atau diukur menanyakan jumlahnya dulu, dengan pilihan ¼ sampai 2. Jumlah pecahan bisa diketik untuk semua barang.
+- "Jual menurut nominal" tampil sebagai pilihan **Uang pembeli**.
+- Mengosongkan keranjang boleh untuk semua yang berjualan, dengan Urungkan. Izin Batalkan nota hanya untuk nota yang sudah jadi.
+- Bayar dan Tahan tampil setelah halamannya disambungkan.
+- Transaksi (`trxset`) belum berisi scan terus-menerus dan nota terlewat. Kamera selalu tetap menyala sampai Selesai ditekan. Layanan dan pembulatan diatur di Pembayaran.
 
 ## Absensi
 
