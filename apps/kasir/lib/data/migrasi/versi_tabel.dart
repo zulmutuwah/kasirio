@@ -1046,6 +1046,8 @@ final class Schema2 extends i0.VersionedSchema {
         'CHECK (diskon_persen IS NULL OR diskon_rupiah IS NULL)',
         'CHECK (diskon_persen BETWEEN 0 AND 10000)',
         'CHECK (diskon_rupiah BETWEEN 0 AND harga)',
+        'CHECK (nominal > 0)',
+        'CHECK (nominal IS NULL OR (diskon_persen IS NULL AND diskon_rupiah IS NULL))',
       ],
       columns: [
         _column_0,
@@ -1063,6 +1065,7 @@ final class Schema2 extends i0.VersionedSchema {
         _column_80,
         _column_81,
         _column_82,
+        _column_129,
         _column_31,
         _column_32,
         _column_43,
@@ -1124,8 +1127,8 @@ final class Schema2 extends i0.VersionedSchema {
         _column_6,
         _column_12,
         _column_4,
-        _column_129,
         _column_130,
+        _column_131,
       ],
       attachedDatabase: database,
     ),
@@ -1148,8 +1151,8 @@ final class Schema2 extends i0.VersionedSchema {
         _column_6,
         _column_12,
         _column_4,
-        _column_131,
         _column_132,
+        _column_133,
       ],
       attachedDatabase: database,
     ),
@@ -1169,8 +1172,8 @@ final class Schema2 extends i0.VersionedSchema {
         _column_6,
         _column_12,
         _column_4,
-        _column_133,
         _column_134,
+        _column_135,
       ],
       attachedDatabase: database,
     ),
@@ -1228,10 +1231,10 @@ final class Schema2 extends i0.VersionedSchema {
         _column_2,
         _column_3,
         _column_6,
-        _column_135,
         _column_136,
         _column_137,
         _column_138,
+        _column_139,
       ],
       attachedDatabase: database,
     ),
@@ -3101,6 +3104,8 @@ class Shape28 extends i0.VersionedTable {
       columnsByName['harga']! as i1.GeneratedColumn<int>;
   i1.GeneratedColumn<int> get hargaAsal =>
       columnsByName['harga_asal']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get nominal =>
+      columnsByName['nominal']! as i1.GeneratedColumn<int>;
   i1.GeneratedColumn<int> get diskonPersen =>
       columnsByName['diskon_persen']! as i1.GeneratedColumn<int>;
   i1.GeneratedColumn<int> get diskonRupiah =>
@@ -3116,6 +3121,14 @@ i1.GeneratedColumn<String> _column_128(String aliasedName) =>
       false,
       type: i1.DriftSqlType.string,
       $customConstraints: 'NOT NULL REFERENCES pesanan_tertahan(id)',
+    );
+i1.GeneratedColumn<int> _column_129(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'nominal',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NULL',
     );
 
 class Shape29 extends i0.VersionedTable {
@@ -3164,7 +3177,7 @@ class Shape30 extends i0.VersionedTable {
       columnsByName['rupiah']! as i1.GeneratedColumn<int>;
 }
 
-i1.GeneratedColumn<int> _column_129(String aliasedName) =>
+i1.GeneratedColumn<int> _column_130(String aliasedName) =>
     i1.GeneratedColumn<int>(
       'persen',
       aliasedName,
@@ -3172,7 +3185,7 @@ i1.GeneratedColumn<int> _column_129(String aliasedName) =>
       type: i1.DriftSqlType.int,
       $customConstraints: 'NULL',
     );
-i1.GeneratedColumn<int> _column_130(String aliasedName) =>
+i1.GeneratedColumn<int> _column_131(String aliasedName) =>
     i1.GeneratedColumn<int>(
       'rupiah',
       aliasedName,
@@ -3203,7 +3216,7 @@ class Shape31 extends i0.VersionedTable {
       columnsByName['bawaan']! as i1.GeneratedColumn<int>;
 }
 
-i1.GeneratedColumn<int> _column_131(String aliasedName) =>
+i1.GeneratedColumn<int> _column_132(String aliasedName) =>
     i1.GeneratedColumn<int>(
       'persen',
       aliasedName,
@@ -3211,7 +3224,7 @@ i1.GeneratedColumn<int> _column_131(String aliasedName) =>
       type: i1.DriftSqlType.int,
       $customConstraints: 'NOT NULL',
     );
-i1.GeneratedColumn<int> _column_132(String aliasedName) =>
+i1.GeneratedColumn<int> _column_133(String aliasedName) =>
     i1.GeneratedColumn<int>(
       'bawaan',
       aliasedName,
@@ -3243,7 +3256,7 @@ class Shape32 extends i0.VersionedTable {
       columnsByName['otomatis']! as i1.GeneratedColumn<int>;
 }
 
-i1.GeneratedColumn<int> _column_133(String aliasedName) =>
+i1.GeneratedColumn<int> _column_134(String aliasedName) =>
     i1.GeneratedColumn<int>(
       'rupiah',
       aliasedName,
@@ -3251,7 +3264,7 @@ i1.GeneratedColumn<int> _column_133(String aliasedName) =>
       type: i1.DriftSqlType.int,
       $customConstraints: 'NOT NULL',
     );
-i1.GeneratedColumn<int> _column_134(String aliasedName) =>
+i1.GeneratedColumn<int> _column_135(String aliasedName) =>
     i1.GeneratedColumn<int>(
       'otomatis',
       aliasedName,
@@ -3283,7 +3296,7 @@ class Shape33 extends i0.VersionedTable {
       columnsByName['nilai']! as i1.GeneratedColumn<String>;
 }
 
-i1.GeneratedColumn<String> _column_135(String aliasedName) =>
+i1.GeneratedColumn<String> _column_136(String aliasedName) =>
     i1.GeneratedColumn<String>(
       'lingkup',
       aliasedName,
@@ -3291,7 +3304,7 @@ i1.GeneratedColumn<String> _column_135(String aliasedName) =>
       type: i1.DriftSqlType.string,
       $customConstraints: 'NOT NULL',
     );
-i1.GeneratedColumn<String> _column_136(String aliasedName) =>
+i1.GeneratedColumn<String> _column_137(String aliasedName) =>
     i1.GeneratedColumn<String>(
       'pemilik_id',
       aliasedName,
@@ -3299,7 +3312,7 @@ i1.GeneratedColumn<String> _column_136(String aliasedName) =>
       type: i1.DriftSqlType.string,
       $customConstraints: 'NOT NULL',
     );
-i1.GeneratedColumn<String> _column_137(String aliasedName) =>
+i1.GeneratedColumn<String> _column_138(String aliasedName) =>
     i1.GeneratedColumn<String>(
       'kunci',
       aliasedName,
@@ -3307,7 +3320,7 @@ i1.GeneratedColumn<String> _column_137(String aliasedName) =>
       type: i1.DriftSqlType.string,
       $customConstraints: 'NOT NULL',
     );
-i1.GeneratedColumn<String> _column_138(String aliasedName) =>
+i1.GeneratedColumn<String> _column_139(String aliasedName) =>
     i1.GeneratedColumn<String>(
       'nilai',
       aliasedName,

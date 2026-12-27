@@ -1,10 +1,12 @@
 import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:inti_dart/inti_dart.dart';
 import 'package:kasir/data/data_kasirio.dart';
 import 'package:kasir/data/simpanan/simpanan_barang.dart';
 import 'package:kasir/data/tabel/cadangan.dart';
 import 'package:kasir/data/tabel/nota.dart';
 import 'package:kasir/data/tabel/pembayaran.dart';
+import 'package:kasir/data/tabel/pesanan.dart';
 import 'package:kasir/data/tabel/printer.dart';
 import 'package:kasir/data/tabel/shift.dart';
 import 'package:kasir/data/tabel/stok.dart';
@@ -449,6 +451,93 @@ void main() {
         }),
         ditolakTabel('UNIQUE'),
       );
+    });
+  });
+
+  group('pesanan dengan jual menurut nominal', () {
+    late String pesananId;
+
+    setUp(() async {
+      pesananId = idBaru();
+      final waktu = data.sekarang();
+      await data
+          .into(data.tabelPesananTertahan)
+          .insert(
+            TabelPesananTertahanCompanion.insert(
+              id: pesananId,
+              usahaId: toko.tempat.usahaId,
+              tokoId: toko.tempat.tokoId,
+              perangkatId: toko.tempat.perangkatId,
+              stafId: toko.pemilik.stafId,
+              jenis: JenisPesanan.umum,
+              dibuatPada: waktu,
+              diubahPada: waktu,
+            ),
+          );
+    });
+
+    Future<void> simpan({
+      required int jumlah,
+      int? nominal,
+      int? diskonPersen,
+      int? diskonRupiah,
+    }) async {
+      final waktu = data.sekarang();
+      await data
+          .into(data.tabelPesananBaris)
+          .insert(
+            TabelPesananBarisCompanion.insert(
+              id: idBaru(),
+              usahaId: toko.tempat.usahaId,
+              tokoId: toko.tempat.tokoId,
+              pesananId: pesananId,
+              urutan: 0,
+              nama: 'Barang uji',
+              jumlah: jumlah,
+              harga: 15000,
+              nominal: Value(nominal),
+              diskonPersen: Value(diskonPersen),
+              diskonRupiah: Value(diskonRupiah),
+              dibuatPada: waktu,
+              diubahPada: waktu,
+            ),
+          );
+    }
+
+    test('yang ditagih tetap sama setelah dibuka lagi', () async {
+      final awal = hitungBarisNominal(harga: 15000, nominal: 10000);
+      await simpan(jumlah: awal.jumlah.perseribu, nominal: 10000);
+
+      final baris = await data.select(data.tabelPesananBaris).getSingle();
+      expect(baris.jumlah, 667);
+      expect(baris.nominal, 10000);
+      final lagi = hitungBarisNominal(
+        harga: baris.harga,
+        nominal: baris.nominal!,
+      );
+      expect(lagi.subtotal, 10000);
+      expect(lagi.jumlah.perseribu, baris.jumlah);
+    });
+
+    test('nominal harus lebih dari nol dan tanpa diskon baris', () async {
+      for (final salah in [0, -1]) {
+        await expectLater(
+          simpan(jumlah: 667, nominal: salah),
+          ditolakTabel('CHECK constraint failed'),
+        );
+      }
+      await expectLater(
+        simpan(jumlah: 667, nominal: 10000, diskonPersen: 1000),
+        ditolakTabel('CHECK constraint failed'),
+      );
+      await expectLater(
+        simpan(jumlah: 667, nominal: 10000, diskonRupiah: 500),
+        ditolakTabel('CHECK constraint failed'),
+      );
+      expect(await jumlahBaris('pesanan_baris'), 0);
+
+      await simpan(jumlah: 1000, diskonPersen: 1000);
+      expect(await jumlahBaris('pesanan_baris'), 1);
     });
   });
 

@@ -20012,6 +20012,17 @@ class $TabelPesananBarisTable extends TabelPesananBaris
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _nominalMeta = const VerificationMeta(
+    'nominal',
+  );
+  @override
+  late final GeneratedColumn<int> nominal = GeneratedColumn<int>(
+    'nominal',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _diskonPersenMeta = const VerificationMeta(
     'diskonPersen',
   );
@@ -20062,6 +20073,7 @@ class $TabelPesananBarisTable extends TabelPesananBaris
     jumlah,
     harga,
     hargaAsal,
+    nominal,
     diskonPersen,
     diskonRupiah,
     catatan,
@@ -20163,6 +20175,12 @@ class $TabelPesananBarisTable extends TabelPesananBaris
         hargaAsal.isAcceptableOrUnknown(data['harga_asal']!, _hargaAsalMeta),
       );
     }
+    if (data.containsKey('nominal')) {
+      context.handle(
+        _nominalMeta,
+        nominal.isAcceptableOrUnknown(data['nominal']!, _nominalMeta),
+      );
+    }
     if (data.containsKey('diskon_persen')) {
       context.handle(
         _diskonPersenMeta,
@@ -20262,6 +20280,10 @@ class $TabelPesananBarisTable extends TabelPesananBaris
         DriftSqlType.int,
         data['${effectivePrefix}harga_asal'],
       ),
+      nominal: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}nominal'],
+      ),
       diskonPersen: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}diskon_persen'],
@@ -20318,6 +20340,10 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
 
   /// Harga sebelum diganti kasir. Kosong berarti bukan harga sementara.
   final int? hargaAsal;
+
+  /// Rupiah yang diketik di "Jual menurut nominal". Yang ditagih tepat sebesar
+  /// ini, karena [jumlah] sudah dibulatkan.
+  final int? nominal;
   final int? diskonPersen;
   final int? diskonRupiah;
   final String? catatan;
@@ -20337,6 +20363,7 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
     required this.jumlah,
     required this.harga,
     this.hargaAsal,
+    this.nominal,
     this.diskonPersen,
     this.diskonRupiah,
     this.catatan,
@@ -20377,6 +20404,9 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
     if (!nullToAbsent || hargaAsal != null) {
       map['harga_asal'] = Variable<int>(hargaAsal);
     }
+    if (!nullToAbsent || nominal != null) {
+      map['nominal'] = Variable<int>(nominal);
+    }
     if (!nullToAbsent || diskonPersen != null) {
       map['diskon_persen'] = Variable<int>(diskonPersen);
     }
@@ -20414,6 +20444,9 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
       hargaAsal: hargaAsal == null && nullToAbsent
           ? const Value.absent()
           : Value(hargaAsal),
+      nominal: nominal == null && nullToAbsent
+          ? const Value.absent()
+          : Value(nominal),
       diskonPersen: diskonPersen == null && nullToAbsent
           ? const Value.absent()
           : Value(diskonPersen),
@@ -20447,6 +20480,7 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
       jumlah: serializer.fromJson<int>(json['jumlah']),
       harga: serializer.fromJson<int>(json['harga']),
       hargaAsal: serializer.fromJson<int?>(json['hargaAsal']),
+      nominal: serializer.fromJson<int?>(json['nominal']),
       diskonPersen: serializer.fromJson<int?>(json['diskonPersen']),
       diskonRupiah: serializer.fromJson<int?>(json['diskonRupiah']),
       catatan: serializer.fromJson<String?>(json['catatan']),
@@ -20471,6 +20505,7 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
       'jumlah': serializer.toJson<int>(jumlah),
       'harga': serializer.toJson<int>(harga),
       'hargaAsal': serializer.toJson<int?>(hargaAsal),
+      'nominal': serializer.toJson<int?>(nominal),
       'diskonPersen': serializer.toJson<int?>(diskonPersen),
       'diskonRupiah': serializer.toJson<int?>(diskonRupiah),
       'catatan': serializer.toJson<String?>(catatan),
@@ -20493,6 +20528,7 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
     int? jumlah,
     int? harga,
     Value<int?> hargaAsal = const Value.absent(),
+    Value<int?> nominal = const Value.absent(),
     Value<int?> diskonPersen = const Value.absent(),
     Value<int?> diskonRupiah = const Value.absent(),
     Value<String?> catatan = const Value.absent(),
@@ -20512,6 +20548,7 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
     jumlah: jumlah ?? this.jumlah,
     harga: harga ?? this.harga,
     hargaAsal: hargaAsal.present ? hargaAsal.value : this.hargaAsal,
+    nominal: nominal.present ? nominal.value : this.nominal,
     diskonPersen: diskonPersen.present ? diskonPersen.value : this.diskonPersen,
     diskonRupiah: diskonRupiah.present ? diskonRupiah.value : this.diskonRupiah,
     catatan: catatan.present ? catatan.value : this.catatan,
@@ -20539,6 +20576,7 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
       jumlah: data.jumlah.present ? data.jumlah.value : this.jumlah,
       harga: data.harga.present ? data.harga.value : this.harga,
       hargaAsal: data.hargaAsal.present ? data.hargaAsal.value : this.hargaAsal,
+      nominal: data.nominal.present ? data.nominal.value : this.nominal,
       diskonPersen: data.diskonPersen.present
           ? data.diskonPersen.value
           : this.diskonPersen,
@@ -20567,6 +20605,7 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
           ..write('jumlah: $jumlah, ')
           ..write('harga: $harga, ')
           ..write('hargaAsal: $hargaAsal, ')
+          ..write('nominal: $nominal, ')
           ..write('diskonPersen: $diskonPersen, ')
           ..write('diskonRupiah: $diskonRupiah, ')
           ..write('catatan: $catatan')
@@ -20591,6 +20630,7 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
     jumlah,
     harga,
     hargaAsal,
+    nominal,
     diskonPersen,
     diskonRupiah,
     catatan,
@@ -20614,6 +20654,7 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
           other.jumlah == this.jumlah &&
           other.harga == this.harga &&
           other.hargaAsal == this.hargaAsal &&
+          other.nominal == this.nominal &&
           other.diskonPersen == this.diskonPersen &&
           other.diskonRupiah == this.diskonRupiah &&
           other.catatan == this.catatan);
@@ -20635,6 +20676,7 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
   final Value<int> jumlah;
   final Value<int> harga;
   final Value<int?> hargaAsal;
+  final Value<int?> nominal;
   final Value<int?> diskonPersen;
   final Value<int?> diskonRupiah;
   final Value<String?> catatan;
@@ -20655,6 +20697,7 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
     this.jumlah = const Value.absent(),
     this.harga = const Value.absent(),
     this.hargaAsal = const Value.absent(),
+    this.nominal = const Value.absent(),
     this.diskonPersen = const Value.absent(),
     this.diskonRupiah = const Value.absent(),
     this.catatan = const Value.absent(),
@@ -20676,6 +20719,7 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
     required int jumlah,
     required int harga,
     this.hargaAsal = const Value.absent(),
+    this.nominal = const Value.absent(),
     this.diskonPersen = const Value.absent(),
     this.diskonRupiah = const Value.absent(),
     this.catatan = const Value.absent(),
@@ -20706,6 +20750,7 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
     Expression<int>? jumlah,
     Expression<int>? harga,
     Expression<int>? hargaAsal,
+    Expression<int>? nominal,
     Expression<int>? diskonPersen,
     Expression<int>? diskonRupiah,
     Expression<String>? catatan,
@@ -20727,6 +20772,7 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
       if (jumlah != null) 'jumlah': jumlah,
       if (harga != null) 'harga': harga,
       if (hargaAsal != null) 'harga_asal': hargaAsal,
+      if (nominal != null) 'nominal': nominal,
       if (diskonPersen != null) 'diskon_persen': diskonPersen,
       if (diskonRupiah != null) 'diskon_rupiah': diskonRupiah,
       if (catatan != null) 'catatan': catatan,
@@ -20750,6 +20796,7 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
     Value<int>? jumlah,
     Value<int>? harga,
     Value<int?>? hargaAsal,
+    Value<int?>? nominal,
     Value<int?>? diskonPersen,
     Value<int?>? diskonRupiah,
     Value<String?>? catatan,
@@ -20771,6 +20818,7 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
       jumlah: jumlah ?? this.jumlah,
       harga: harga ?? this.harga,
       hargaAsal: hargaAsal ?? this.hargaAsal,
+      nominal: nominal ?? this.nominal,
       diskonPersen: diskonPersen ?? this.diskonPersen,
       diskonRupiah: diskonRupiah ?? this.diskonRupiah,
       catatan: catatan ?? this.catatan,
@@ -20832,6 +20880,9 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
     if (hargaAsal.present) {
       map['harga_asal'] = Variable<int>(hargaAsal.value);
     }
+    if (nominal.present) {
+      map['nominal'] = Variable<int>(nominal.value);
+    }
     if (diskonPersen.present) {
       map['diskon_persen'] = Variable<int>(diskonPersen.value);
     }
@@ -20865,6 +20916,7 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
           ..write('jumlah: $jumlah, ')
           ..write('harga: $harga, ')
           ..write('hargaAsal: $hargaAsal, ')
+          ..write('nominal: $nominal, ')
           ..write('diskonPersen: $diskonPersen, ')
           ..write('diskonRupiah: $diskonRupiah, ')
           ..write('catatan: $catatan, ')

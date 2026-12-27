@@ -6961,6 +6961,16 @@
             "dsl_features": []
           },
           {
+            "name": "nominal",
+            "getter_name": "nominal",
+            "moor_type": "int",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
             "name": "diskon_persen",
             "getter_name": "diskonPersen",
             "moor_type": "int",
@@ -6997,7 +7007,9 @@
           "CHECK (jumlah > 0 AND isi >= 1 AND harga >= 0)",
           "CHECK (diskon_persen IS NULL OR diskon_rupiah IS NULL)",
           "CHECK (diskon_persen BETWEEN 0 AND 10000)",
-          "CHECK (diskon_rupiah BETWEEN 0 AND harga)"
+          "CHECK (diskon_rupiah BETWEEN 0 AND harga)",
+          "CHECK (nominal > 0)",
+          "CHECK (nominal IS NULL OR (diskon_persen IS NULL AND diskon_rupiah IS NULL))"
         ],
         "strict": true,
         "explicit_pk": [
@@ -8784,7 +8796,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"pesanan_baris\" (\"id\" TEXT NOT NULL, \"dibuat_pada\" INTEGER NOT NULL, \"diubah_pada\" INTEGER NOT NULL, \"dihapus_pada\" INTEGER NULL, \"usaha_id\" TEXT NOT NULL REFERENCES usaha (id), \"toko_id\" TEXT NOT NULL REFERENCES toko (id), \"pesanan_id\" TEXT NOT NULL REFERENCES pesanan_tertahan (id), \"urutan\" INTEGER NOT NULL, \"barang_id\" TEXT NULL REFERENCES barang (id), \"nama\" TEXT NOT NULL, \"satuan\" TEXT NULL, \"isi\" INTEGER NOT NULL DEFAULT 1, \"jumlah\" INTEGER NOT NULL, \"harga\" INTEGER NOT NULL, \"harga_asal\" INTEGER NULL, \"diskon_persen\" INTEGER NULL, \"diskon_rupiah\" INTEGER NULL, \"catatan\" TEXT NULL, PRIMARY KEY (\"id\"), CHECK (jumlah > 0 AND isi >= 1 AND harga >= 0), CHECK (diskon_persen IS NULL OR diskon_rupiah IS NULL), CHECK (diskon_persen BETWEEN 0 AND 10000), CHECK (diskon_rupiah BETWEEN 0 AND harga)) STRICT;"
+          "sql": "CREATE TABLE IF NOT EXISTS \"pesanan_baris\" (\"id\" TEXT NOT NULL, \"dibuat_pada\" INTEGER NOT NULL, \"diubah_pada\" INTEGER NOT NULL, \"dihapus_pada\" INTEGER NULL, \"usaha_id\" TEXT NOT NULL REFERENCES usaha (id), \"toko_id\" TEXT NOT NULL REFERENCES toko (id), \"pesanan_id\" TEXT NOT NULL REFERENCES pesanan_tertahan (id), \"urutan\" INTEGER NOT NULL, \"barang_id\" TEXT NULL REFERENCES barang (id), \"nama\" TEXT NOT NULL, \"satuan\" TEXT NULL, \"isi\" INTEGER NOT NULL DEFAULT 1, \"jumlah\" INTEGER NOT NULL, \"harga\" INTEGER NOT NULL, \"harga_asal\" INTEGER NULL, \"nominal\" INTEGER NULL, \"diskon_persen\" INTEGER NULL, \"diskon_rupiah\" INTEGER NULL, \"catatan\" TEXT NULL, PRIMARY KEY (\"id\"), CHECK (jumlah > 0 AND isi >= 1 AND harga >= 0), CHECK (diskon_persen IS NULL OR diskon_rupiah IS NULL), CHECK (diskon_persen BETWEEN 0 AND 10000), CHECK (diskon_rupiah BETWEEN 0 AND harga), CHECK (nominal > 0), CHECK (nominal IS NULL OR (diskon_persen IS NULL AND diskon_rupiah IS NULL))) STRICT;"
         }
       ]
     },

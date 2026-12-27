@@ -88,7 +88,7 @@ Sudah dibuat di tahap 2: `stok_riwayat`, `stok`, dan `stok_lapisan`.
 | `pesanan_pelanggan` | Nomor, pemesan, telepon, tanggal diambil, isi keranjang, catatan, status (menunggu, diambil, batal), nota. Uang mukanya ada di `uang_catatan` |
 | `surat_jalan`, `surat_jalan_baris`, `surat_jalan_riwayat` **T** | Nota, penerima, alamat, pengirim, kendaraan, status; barang dan jumlahnya |
 | `pesanan_tertahan` | Jenis (umum, makan di tempat, online, QR meja), nama, meja, catatan, pelanggan, diskon, layanan, pajak, pembuat, selesai, diarsipkan |
-| `pesanan_baris`, `pesanan_biaya` | Isi pesanan: barang, nama, satuan dan isi, jumlah, harga, harga sebelum diganti, diskon, catatan; nama biaya dan jumlah |
+| `pesanan_baris`, `pesanan_biaya` | Isi pesanan: barang, nama, satuan dan isi, jumlah, harga, harga sebelum diganti, nominal yang diketik, diskon, catatan; nama biaya dan jumlah |
 | `cara_bayar` | Per toko: jenis (tunai, QRIS, transfer, kartu, lainnya), nama, aktif, urutan, MDR persen, MDR rupiah. Akun uang tujuannya menyusul di tahap 4 |
 | `diskon`, `pajak`, `biaya` | Per toko, pilihan cepat di kasir. Satu pajak bisa menjadi bawaan, dan biaya bisa masuk sendiri ke setiap nota |
 

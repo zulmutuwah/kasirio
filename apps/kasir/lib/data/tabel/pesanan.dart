@@ -85,6 +85,10 @@ class TabelPesananBaris extends Table with KolomUmum, KolomToko {
 
   /// Harga sebelum diganti kasir. Kosong berarti bukan harga sementara.
   late final hargaAsal = integer().nullable()();
+
+  /// Rupiah yang diketik di "Jual menurut nominal". Yang ditagih tepat sebesar
+  /// ini, karena [jumlah] sudah dibulatkan.
+  late final nominal = integer().nullable()();
   late final diskonPersen = integer().nullable()();
   late final diskonRupiah = integer().nullable()();
   late final catatan = text().nullable()();
@@ -95,6 +99,9 @@ class TabelPesananBaris extends Table with KolomUmum, KolomToko {
     'CHECK (diskon_persen IS NULL OR diskon_rupiah IS NULL)',
     'CHECK (diskon_persen BETWEEN 0 AND 10000)',
     'CHECK (diskon_rupiah BETWEEN 0 AND harga)',
+    'CHECK (nominal > 0)',
+    'CHECK (nominal IS NULL OR '
+        '(diskon_persen IS NULL AND diskon_rupiah IS NULL))',
   ];
 }
 
