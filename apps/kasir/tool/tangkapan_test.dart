@@ -549,6 +549,104 @@ void main() {
       await uji.tutup();
     });
 
+    testWidgets('nota $nama', (tester) async {
+      aturLayar(tester, ukuran);
+      final uji = await LayarUji.buka(tester, bingkai: bingkai);
+      final toko = uji.toko;
+      Future<void> potret(String layar) => simpan(tester, 'nota/$layar-$nama');
+      final beras = await uji.barang(
+        'Beras Pandan Wangi 5 kg',
+        hargaBeli: 62000,
+        hargaJual: 72000,
+        stok: 20000,
+      );
+      final kopi = await uji.barang(
+        'Kopi Sachet',
+        hargaBeli: 1500,
+        hargaJual: 2000,
+        stok: 90000,
+      );
+      final siti = await uji.kerjakan(toko.pelanggan('Bu Siti'));
+      Future<void> jual(
+        List<(String, String, int, int)> barang, {
+        String? pelangganId,
+        int? uangMuka,
+      }) async {
+        uji.aplikasi.maju(const Duration(minutes: 17));
+        await uji.kerjakan(
+          toko.jualNota(
+            toko.isiKeranjang([
+              for (final (id, nama, jumlah, harga) in barang)
+                toko.baris(id, nama: nama, jumlah: jumlah, harga: harga),
+            ], pelangganId: pelangganId),
+            bayar: uangMuka == null ? null : [(JenisBayar.tunai, uangMuka)],
+            kasbon: uangMuka != null,
+          ),
+        );
+      }
+
+      await jual(
+        [
+          (beras, 'Beras Pandan Wangi 5 kg', 2000, 72000),
+          (kopi, 'Kopi Sachet', 10000, 2000),
+        ],
+        pelangganId: siti,
+        uangMuka: 100000,
+      );
+      await jual([(kopi, 'Kopi Sachet', 5000, 2000)]);
+      await jual([(beras, 'Beras Pandan Wangi 5 kg', 1000, 72000)]);
+
+      await uji.menu('Daftar Nota');
+      await uji.ketuk('Nota 1, Bu Siti');
+      await potret('1-rincian');
+      await uji.ketuk('Retur atau tukar barang');
+      await tester.tap(find.byTooltip('Tambah Beras Pandan Wangi 5 kg'));
+      await tester.pumpAndSettle();
+      await uji.ketuk('Barang rusak');
+      await tester.drag(
+        find.byType(SingleChildScrollView).last,
+        const Offset(0, 900),
+      );
+      await potret('2-retur');
+      await tester.drag(
+        find.byType(SingleChildScrollView).last,
+        const Offset(0, -900),
+      );
+      await potret('3-retur-uang');
+      await uji.ketuk('Simpan retur');
+      await uji.kabarHilang();
+      await potret('4-catatan-retur');
+      await uji.kembali();
+      await potret('5-sudah-diretur');
+      await uji.kembali();
+      await uji.ketuk('Nota 2');
+      await uji.ketuk('Batalkan nota');
+      await uji.ketuk('Salah input', di: uji.dialog);
+      await potret('6-batal');
+      await uji.ketuk('Batalkan nota', di: uji.dialog);
+      await uji.kabarHilang();
+      await uji.kembali();
+      await uji.kembali();
+      await potret('7-daftar');
+      await uji.menu('Transaksi Kasir');
+      await tester.tap(find.byTooltip('Tutup panduan'));
+      await tester.pumpAndSettle();
+      await uji.menu('Daftar Nota');
+      await uji.ketuk('Nota 3');
+      await uji.ketuk('Retur atau tukar barang');
+      await uji.ketuk('Pilih semua');
+      await uji.ketuk('Pelanggan batal');
+      await uji.ketuk('Tukar barang');
+      await uji.kabarHilang();
+      await uji.ketuk('Kopi Sachet');
+      await potret('8-tukar');
+      if (nama == 'hp') {
+        await uji.ketuk('Lanjut');
+        await potret('9-tukar-keranjang');
+      }
+      await uji.tutup();
+    });
+
     testWidgets('kasir $nama', (tester) async {
       aturLayar(tester, ukuran);
       final uji = await AplikasiUji.buka(tester, bingkai: bingkai);
