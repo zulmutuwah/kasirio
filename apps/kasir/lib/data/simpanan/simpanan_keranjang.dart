@@ -9,11 +9,32 @@ class IsiKeranjang {
     this.keranjang, {
     this.baris = const [],
     this.biaya = const [],
+    this.tukar,
   });
 
   final Keranjang keranjang;
   final List<KeranjangBaris> baris;
   final List<KeranjangBiaya> biaya;
+
+  /// Retur yang dilanjutkan nota ini. Hanya diingat selama aplikasi terbuka.
+  /// Kalau hilang, uangnya tetap benar. Notanya hanya tidak lagi terhubung ke
+  /// returnya.
+  final TukarBarang? tukar;
+}
+
+/// Retur yang dilanjutkan dengan nota baru.
+class TukarBarang {
+  const TukarBarang({
+    required this.notaReturId,
+    required this.nomor,
+    required this.uangKembali,
+  });
+
+  final String notaReturId;
+  final String nomor;
+
+  /// Uang retur yang belum diserahkan ke pembeli.
+  final int uangKembali;
 }
 
 /// Keranjang yang sedang diisi di perangkat ini.
