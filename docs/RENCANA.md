@@ -8,7 +8,7 @@ Status: ✅ selesai · 🟡 berjalan · ⚪ belum mulai
 |---|---|---|
 | 0. Persiapan | Dokumen, prototipe, repo baru | 🟡 |
 | 1. Kerangka | Proyek, model data, menu, komponen | ✅ |
-| 2. Jualan | Kasir sampai struk, shift | ⚪ |
+| 2. Jualan | Kasir sampai struk, shift | 🟡 |
 | 3. Barang | Barang lengkap, stok, pembelian | ⚪ |
 | 4. Uang | Kasbon, hutang, keuangan, laporan | ⚪ |
 | 5. Tim | Server, banyak perangkat, hak akses, Back Office | ⚪ |
@@ -45,11 +45,28 @@ Menu yang halamannya belum jadi tidak ditampilkan.
 
 ## Tahap 2: Jualan
 
+Dikerjakan dalam 12 tugas, disetujui 27 Desember 2026. Hasil tiap tugas digabung ke branch lokal `tahap-2`, lalu diunggah sebagai satu PR setelah semuanya selesai.
+
+| Gelombang | Tugas |
+|---|---|
+| A | 1. Hitungan jualan · 2. Tabel dan migrasi |
+| B | 3. Barang dan stok · 4. Kasir dan keranjang |
+| C | 5. Bayar dan nota selesai |
+| D | 6. Pesanan tertahan · 7. Struk dan printer · 8. Shift dan uang laci |
+| E | 9. Batal, retur, dan tukar barang · 10. Cadangan, layar Pembuka, dan ruang khusus nota |
+| F | 11. Laporan dan Ringkasan Harian |
+| G | 12. Uji akhir, `CHANGELOG.md`, dan `SECURITY.md` |
+
+Batasnya:
+
+- Pesanan tertahan memakai mode **Stok fisik**. Mode **Stok dipesan** menyusul setelah layarnya digambar.
+- Kasbon hanya dicatat. Pembayaran dan batasnya di tahap 4.
+
 - [ ] Barang dasar: nama, kode, harga, satuan, stok
 - [ ] Kasir: cari, scan, keranjang, diskon, pajak, biaya layanan, biaya, pembulatan
 - [ ] Lapisan stok dan metode modal
 - [ ] Bayar: tunai, QRIS, transfer, kartu, MDR, kasbon, pisah bayar, pisah nota
-- [ ] Pesanan tertahan dengan mode stok, gabung pesanan, batal nota, retur, dan tukar barang
+- [ ] Pesanan tertahan dengan mode Stok fisik, gabung pesanan, batal nota, retur, dan tukar barang
 - [ ] Struk di layar dan printer, struk yang gagal, dan cetak ulang
 - [ ] Ruang khusus nota dan pengingat penyimpanan
 - [ ] Shift dan uang laci
