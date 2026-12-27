@@ -66,10 +66,11 @@ Batasnya:
 - [x] Kasir: cari, scan, keranjang, diskon, pajak, biaya layanan, biaya, pembulatan
 - [x] Lapisan stok dan metode modal
 - [x] Bayar: tunai, QRIS, transfer, kartu, MDR, kasbon, dan bagi dua cara bayar
-- [ ] Pesanan tertahan dengan mode Stok fisik, pisah nota, gabung pesanan, batal nota, retur, dan tukar barang
-- [ ] Struk di layar dan printer, struk yang gagal, dan cetak ulang
+- [x] Pesanan tertahan dengan mode Stok fisik, pisah nota, dan gabung pesanan
+- [ ] Batal nota, retur, dan tukar barang
+- [x] Struk di layar dan printer, struk yang gagal, dan cetak ulang
 - [ ] Ruang khusus nota dan pengingat penyimpanan
-- [ ] Shift dan uang laci
+- [x] Shift dan uang laci
 - [ ] Laporan penjualan dan ringkasan harian sederhana
 - [x] Kasir yang masih kosong, langkah pertama, dan Ketik harga saja
 - [ ] Layar Pembuka, simpan cadangan, pengingatnya, dan kembalikan dari cadangan
