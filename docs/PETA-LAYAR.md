@@ -284,8 +284,8 @@ Yang berbeda dari gambar di Transaksi Kasir dan halamannya, tahap 2 (tangkapan l
 - Barang yang ditimbang atau diukur menanyakan jumlahnya dulu, dengan pilihan ¼ sampai 2. Jumlah pecahan bisa diketik untuk semua barang.
 - "Jual menurut nominal" tampil sebagai pilihan **Uang pembeli**.
 - Mengosongkan keranjang boleh untuk semua yang berjualan, dengan Urungkan. Izin Batalkan nota hanya untuk nota yang sudah jadi.
-- Bayar, Tahan, Tambah barang, dan Langkah pertama tampil setelah halamannya disambungkan. Scan kamera menunggu paketnya disetujui.
-- Transaksi (`trxset`) belum berisi scan terus-menerus dan nota terlewat. Layanan dan pembulatan diatur di Pembayaran.
+- Bayar, Tahan, Tambah barang, dan Langkah pertama tampil setelah halamannya disambungkan.
+- Transaksi (`trxset`) belum berisi scan terus-menerus dan nota terlewat. Kamera selalu tetap menyala sampai Selesai ditekan. Layanan dan pembulatan diatur di Pembayaran.
 
 ## Absensi
 

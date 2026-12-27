@@ -14,13 +14,16 @@ import 'package:kasir/data/simpanan/simpanan_potongan.dart';
 import 'package:kasir/data/tabel/umum.dart';
 import 'package:kasir/fitur/pelanggan/layar_pelanggan.dart';
 import 'package:kasir/fitur/potongan/layar_potongan.dart';
+import 'package:kasir/perangkat/kamera_ponsel.dart';
 import 'package:kasir/tampilan/tampilan.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../test/alat.dart';
 import '../test/alat_aplikasi.dart';
 import '../test/data/alat_data.dart';
 import '../test/data/alat_jualan.dart';
+import '../test/perangkat/kamera_uji.dart';
 
 void main() {
   setUpAll(muatHuruf);
@@ -156,6 +159,21 @@ void main() {
             .push(MaterialPageRoute<void>(builder: (_) => halaman));
         await potret(layar);
       }
+      final kamera = KameraUji();
+      MobileScannerPlatform.instance = kamera;
+      tester
+          .state<NavigatorState>(find.byType(Navigator).first)
+          .push(
+            MaterialPageRoute<void>(
+              builder: (_) => LayarKamera(
+                terbaca: (_) async => 'Teh Botol 350 ml: 2 Botol di keranjang',
+              ),
+            ),
+          );
+      await tester.pumpAndSettle();
+      kamera.lihat([barcode('8990001')]);
+      await tester.pumpAndSettle();
+      await potret('13-scan-kamera');
       await uji.tutup();
     });
   }

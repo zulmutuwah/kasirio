@@ -70,13 +70,24 @@ class _LayarKasirState extends ConsumerState<LayarKasir> {
     );
   }
 
-  /// Dari alat scan, kamera, atau kode yang diketik di kolom cari.
-  Future<void> _dariKode(String kode) async {
+  /// Dari alat scan, kamera, atau kode yang diketik di kolom cari. Hasilnya
+  /// isi keranjang untuk barang itu, supaya terlihat di layar kamera.
+  Future<String?> _dariKode(String kode) async {
     final barang = await ref
         .read(penyediaSimpananKasir)
         .denganKode(widget.tempat, kode);
-    if (!mounted) return;
-    if (barang != null) return _pilih(barang);
+    if (!mounted) return null;
+    if (barang != null) {
+      await _pilih(barang);
+      if (!mounted) return null;
+      final isi = ref.read(penyediaKeranjang).value?.isi;
+      final jumlah = (isi?.baris ?? const [])
+          .where((b) => b.barangId == barang.barang.id)
+          .fold(0, (j, b) => j + b.jumlah);
+      if (jumlah == 0) return null;
+      return '${barang.barang.nama}: ${tulisJumlah(jumlah)} '
+          '${barang.barang.satuan} di keranjang';
+    }
     // Memakai dialog, supaya barang yang gagal terbaca tidak terlewat.
     await bukaDialog<void>(
       context,
@@ -95,6 +106,7 @@ class _LayarKasirState extends ConsumerState<LayarKasir> {
         },
       ),
     );
+    return null;
   }
 
   bool get _bisaTambah =>

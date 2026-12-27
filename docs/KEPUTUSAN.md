@@ -73,6 +73,7 @@
 | 27 Des 2026 | Barang yang datang menutup stok minus dulu. Modal nota lama tidak berubah ([aturannya](ATURAN-BISNIS.md#stok-minus)). |
 | 27 Des 2026 | Retur sebagian mengembalikan modal yang terakhir keluar lebih dulu, ke lapisan asalnya. MDR berkurang sesuai bagian yang diretur. |
 | 27 Des 2026 | Metode harga terakhir mengurangi lapisan stok paling lama. |
+| 27 Des 2026 | Scan kamera memakai paket `mobile_scanner`, dengan pembaca yang menyatu di aplikasi supaya jalan tanpa internet. |
 | 27 Des 2026 | Batas diskon staf dihitung per baris dan untuk seluruh nota, tanpa diskon bawaan dan promosi ([aturannya](ATURAN-BISNIS.md#batas-diskon-staf)). Batas harga modal ikut memeriksa diskon nota. |
 | 27 Des 2026 | Pisah nota hanya mengosongkan diskon, layanan, dan biaya di nota yang dipisah. Sisa pesanannya tidak berubah. |
 | 27 Des 2026 | Di nota yang berisi Ketik harga saja, diskon nota, layanan, dan pembulatan masuk untung hanya sebesar bagian barang yang modalnya diketahui. |

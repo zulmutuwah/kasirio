@@ -10,11 +10,13 @@ import 'package:kasir/data/tabel/umum.dart';
 import 'package:kasir/fitur/kasir/kendali_keranjang.dart';
 import 'package:kasir/tampilan/tampilan.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../alat.dart';
 import '../../alat_aplikasi.dart';
 import '../../data/alat_data.dart';
 import '../../data/alat_jualan.dart';
+import '../../perangkat/kamera_uji.dart';
 
 void main() {
   setUpAll(muatHuruf);
@@ -242,6 +244,45 @@ void main() {
     await tester.pump(const Duration(milliseconds: 50));
     await tester.pumpAndSettle();
     expect(find.text('Barang tidak ditemukan'), findsOneWidget);
+    await uji.tutup();
+  });
+
+  testWidgets('scan kamera menambah barang dan bertanya di depannya', (
+    tester,
+  ) async {
+    final kamera = KameraUji();
+    MobileScannerPlatform.instance = kamera;
+    aturLayar(tester, const Size(360, 780));
+    final uji = await AplikasiUji.buka(tester);
+    await uji.siap(halaman: 'Transaksi Kasir');
+    await barang(uji, 'Teh', kode: '8990001');
+    await barang(uji, 'Telur', kode: '8990002', satuan: 'kg');
+    Future<void> lihat(String kode) async {
+      kamera.lihat([barcode(kode)]);
+      await tester.pump(const Duration(milliseconds: 50));
+      await tester.pumpAndSettle();
+    }
+
+    await ketukTanda(tester, 'Scan dengan kamera');
+    await lihat('8990001');
+    expect(find.text('Teh: 1 Pcs di keranjang'), findsOneWidget);
+
+    // Selama dialog terbuka, yang terlihat kamera tidak dihitung.
+    await lihat('8990002');
+    await lihat('8990001');
+    await uji.isi('Jumlah (kg)', '0,5');
+    await uji.ketuk('Tambahkan', di: uji.dialog);
+    expect(find.text('Telur: 0,5 kg di keranjang'), findsOneWidget);
+
+    await lihat('777');
+    expect(find.text('Barang belum ada'), findsOneWidget);
+    await uji.ketuk('Ketik harga saja', di: uji.dialog);
+    await lihat('8990001');
+    await tester.tap(find.byTooltip('Tutup'));
+    await tester.pumpAndSettle();
+    await uji.ketuk('Selesai');
+    expect(kamera.menyala, isFalse);
+    expect(find.text('2 barang'), findsOneWidget);
     await uji.tutup();
   });
 
