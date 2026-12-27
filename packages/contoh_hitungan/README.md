@@ -17,6 +17,7 @@ Soal dan jawaban untuk menguji inti Dart dan inti TypeScript. Keduanya wajib men
 | `pesanan.json` | Pisah nota dan gabung pesanan |
 | `shift.json` | Isi laci, selisih, dan hitung lembar |
 | `nomor_urut.json` | Nomor urut struk: harian, mingguan, bulanan, tahunan, dan tidak pernah |
+| `laporan.json` | Untung dan penjualan tanpa modal di laporan, persen naik turun, dan masa pembandingnya |
 
 ## Cara menulis soal
 

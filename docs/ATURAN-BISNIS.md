@@ -490,6 +490,13 @@ Makin besar nilainya, makin lama barang mengendap.
 - Persen naik turun dibandingkan dengan masa sebelumnya yang sama panjang.
 - Margin = (harga jual − harga beli) ÷ harga jual. Markup = (harga jual − harga beli) ÷ harga beli.
 - Semua laporan bisa disaring menurut waktu, staf, dan cara bayar.
+- Menyaring menurut cara bayar menghitung seluruh nota yang memakai cara itu, termasuk yang dibayar dengan dua cara.
+- Batas hari mengikuti jam perangkat, sama seperti nomor nota. Batal dan retur mengurangi hari saat dicatat, bukan hari nota asalnya.
+- Banyak transaksi dihitung dari nota jual saja, termasuk yang kemudian dibatalkan dan nota pengganti barang yang ditukar. Banyak pembatalan dan retur ditulis di sampingnya.
+- Masa yang masih berjalan dibandingkan sampai jam yang sama di masa sebelumnya. Persennya tidak ditulis kalau pembandingnya nol atau minus.
+- Barang yang modalnya tidak diketahui tidak menambah untung. Jumlah penjualannya ditulis terpisah. Barang berharga beli Rp 0 dihitung untung penuh, dengan peringatan.
+- Laporan hanya untuk pemilik dan pengelola. Kalau hitungan laci disembunyikan, nota di shift yang masih berjalan tidak dihitung bagi yang tidak boleh melihatnya, dan laporannya memberi tahu.
+- Laporan Shift memakai tanggal shiftnya dibuka, dan hanya menghitung shift yang sudah ditutup.
 
 ## Shift
 

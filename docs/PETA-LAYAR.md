@@ -324,7 +324,7 @@ Yang berbeda dari gambar di printer dan struk, tahap 2 (tangkapan layar di [gamb
 
 Yang berbeda dari gambar di shift, tahap 2 (tangkapan layar di [gambar/shift](gambar/shift)):
 
-- Riwayat Shift sederhana ada di halaman Shift Kasir. Laporan Shift (`lshift`) menyusul bersama laporan lain.
+- Riwayat Shift sederhana ada di halaman Shift Kasir. Laporan Shift (`lshift`) ada di menu Laporan.
 - Pengingat tampil sebagai pita di atas layar kasir, setelah pita struk yang belum tercetak kalau ada. Kalau ditutup, tampil lagi setelah aplikasi dibuka ulang.
 - Rincian Shift memuat setiap gerakan uang dengan isi laci setelahnya.
 - Hitungan lembar hanya membantu menjumlahkan dan tidak disimpan.
@@ -340,6 +340,15 @@ Yang berbeda dari gambar di batal nota dan retur, tahap 2 (tangkapan layar di [g
 - Rincian Nota tetap menampilkan total satu nota, juga saat hitungan shift disembunyikan.
 - Struk batal dan retur tidak tercetak otomatis.
 - Nomor seri dan poin menyusul bersama fiturnya.
+
+Yang berbeda dari gambar di laporan, tahap 2 (tangkapan layar di [gambar/laporan](gambar/laporan)):
+
+- Menu Laporan hanya memuat empat laporan yang sudah jadi. Kotak carinya menyusul saat laporannya bertambah di tahap 4.
+- Grafiknya batang untuk satu angka saja: omzet, untung, atau transaksi. Batangnya bisa ditekan untuk melihat angkanya.
+- Rincian dari omzet ke untung ada di Ringkasan Harian dan Laporan Penjualan. Penjualan yang harga modalnya tidak diketahui ditulis terpisah.
+- Ringkasan Harian belum memuat hutang ke supplier, karena pembelian baru ada di tahap 3.
+- Laporan Shift memisahkan uang kurang dan uang lebih, supaya tidak saling menutupi.
+- Unduh laporan menyusul di tahap 4, jadi tombolnya belum ada.
 
 Yang berbeda dari gambar di Pembuka, cadangan, dan penyimpanan, tahap 2 (tangkapan layar di [gambar/cadangan](gambar/cadangan)):
 

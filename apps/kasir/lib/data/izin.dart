@@ -67,3 +67,10 @@ extension IzinStruk on Peran {
   /// Mencetak, mencetak ulang, dan membagikan struk.
   bool get bolehCetakStruk => bolehJualan;
 }
+
+/// Laporan. Modal dan untung di dalamnya tetap mengikuti
+/// [IzinBarang.bolehLihatModal].
+extension IzinLaporan on Peran {
+  bool get bolehLihatLaporan =>
+      this == Peran.pemilik || this == Peran.pengelola;
+}

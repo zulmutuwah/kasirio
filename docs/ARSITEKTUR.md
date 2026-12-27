@@ -88,6 +88,8 @@ Kalau aplikasi mati tepat saat struk sedang dikirim, pencetakan itu tidak tercat
 
 Keranjang hanya diubah lewat `KendaliKeranjang`. Setiap perubahan langsung tampil, lalu ditulis satu per satu di belakangnya. Kalau perubahan datang lebih cepat dari penulisannya, yang ditulis berikutnya adalah isi yang paling baru.
 
+Angka laporan hanya dibaca lewat `PembacaLaporan`, yang memeriksa izin dan menjumlahkan semua nota di database dalam satu bacaan. Batas hari, bulan, dan masa sebelumnya dihitung oleh `Masa` di `inti_dart`. Daftar laporannya ada di `aplikasi/halaman_laporan.dart`.
+
 Nota hanya disimpan lewat `SimpananNota`, dalam satu transaksi dengan stok, kasbon, uang laci, dan pengosongan keranjang. ID notanya dibuat saat layar bayar dibuka, jadi mengulang simpan tidak membuat nota kedua. Uang laci hanya ditulis lewat `UangLaci`, yang menolak shift yang sudah ditutup. Buka dan tutup shift lewat `SimpananShift`, yang juga menyaring hitungan tersembunyi sebelum sampai ke layar. Nota lengkap dibaca lewat `PembacaNota`. Batal dan retur disimpan lewat `SimpananRetur` dengan cara yang sama: satu transaksi, dan ID dibuat saat layarnya dibuka.
 
 Pesanan tertahan hanya diubah lewat `SimpananPesanan`. Menahan dan membuka pesanan mengubah keranjang dalam transaksi yang sama, dan pesanan ditutup di transaksi notanya. Layarnya ada di `fitur/kasir/pesanan/`.

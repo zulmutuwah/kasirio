@@ -5,6 +5,7 @@ import '../izin.dart';
 import '../setelan_shift.dart';
 import '../tabel/nota.dart';
 import '../tabel/umum.dart';
+import 'pembaca_laporan.dart';
 import 'pembaca_nota.dart';
 import 'simpanan_pengaturan.dart';
 import 'umum.dart';
@@ -21,9 +22,12 @@ enum SaringNota {
   final String nama;
 }
 
-/// [sampai] tidak termasuk. Kosong berarti tanpa batas.
+/// [sampai] tidak termasuk. Kosong berarti tanpa batas. [cara] adalah ID cara
+/// bayar atau `caraKasbon`.
 typedef PermintaanDaftarNota = ({
   String teks,
+  String? stafId,
+  String? cara,
   SaringNota saring,
   DateTime? mulai,
   DateTime? sampai,
@@ -108,6 +112,15 @@ class DaftarNota {
     final syarat = [
       'n.toko_id = ?1',
       if (!staf.peran.bolehLihatSemuaNota) 'n.staf_id = ${v(stafId)}',
+      if (minta.stafId case final s?) 'n.staf_id = ${v(s)}',
+      if (minta.cara case final c?) ...[
+        syaratCara(v(c)),
+        // Yang cara bayarnya disembunyikan tidak boleh ketahuan dari
+        // saringannya.
+        if (sembunyi)
+          'NOT EXISTS (SELECT 1 FROM shift h WHERE h.id = n.shift_id '
+              'AND h.ditutup_pada IS NULL)',
+      ],
       if (minta.mulai case final m?) 'n.waktu >= ${v(ms(m))}',
       if (minta.sampai case final s?) 'n.waktu < ${v(ms(s))}',
       ...switch (minta.saring) {
