@@ -1,0 +1,26 @@
+{
+  "hitungan": "laporan",
+  "angka": [
+    { "nama": "Contoh total di ATURAN-BISNIS.md", "transaksi": 1, "omzet": 107000, "pajak": 10395, "biaya_lain": 2000, "modal": 60000, "untung_nota": 34605, "mdr": 749, "hasil": { "untung": 33856, "tanpa_modal": 0, "rata_rata": 107000 } },
+    { "nama": "Rata-rata dibulatkan, tepat setengah ke atas", "transaksi": 2, "omzet": 25001, "modal": 20000, "untung_nota": 5001, "hasil": { "untung": 5001, "tanpa_modal": 0, "rata_rata": 12501 } },
+    { "nama": "Ada yang modalnya tidak diketahui", "transaksi": 3, "omzet": 50000, "modal": 20000, "untung_nota": 10000, "hasil": { "untung": 10000, "tanpa_modal": 20000, "rata_rata": 16667 } },
+    { "nama": "Belum ada nota", "transaksi": 0, "omzet": 0, "hasil": { "untung": 0, "tanpa_modal": 0, "rata_rata": 0 } },
+    { "nama": "Hanya retur, MDR ikut kembali", "transaksi": 0, "omzet": -10000, "pajak": -1000, "modal": -6000, "untung_nota": -3000, "mdr": -70, "hasil": { "untung": -2930, "tanpa_modal": 0, "rata_rata": 0 } }
+  ],
+  "persen": [
+    { "nama": "Naik", "kini": 120000, "lalu": 100000, "hasil": 20 },
+    { "nama": "Turun, dibulatkan", "kini": 200, "lalu": 300, "hasil": -33 },
+    { "nama": "Tetap", "kini": 5000, "lalu": 5000, "hasil": 0 },
+    { "nama": "Menjadi minus", "kini": -5000, "lalu": 10000, "hasil": -150 },
+    { "nama": "Sebelumnya nol", "kini": 5000, "lalu": 0, "hasil": null },
+    { "nama": "Sebelumnya minus", "kini": 5000, "lalu": -1000, "hasil": null }
+  ],
+  "sebelumnya": [
+    { "nama": "Hari yang sudah lewat", "mulai": "2026-12-26", "sampai": "2026-12-26", "kini": "2026-12-27T14:05", "hasil": ["2026-12-25T00:00", "2026-12-26T00:00"] },
+    { "nama": "Hari ini, sampai jam yang sama", "mulai": "2026-12-27", "sampai": "2026-12-27", "kini": "2026-12-27T14:05", "hasil": ["2026-12-26T00:00", "2026-12-26T14:05"] },
+    { "nama": "Tepat tengah malam", "mulai": "2026-12-27", "sampai": "2026-12-27", "kini": "2026-12-28T00:00", "hasil": ["2026-12-26T00:00", "2026-12-27T00:00"] },
+    { "nama": "Tujuh hari terakhir", "mulai": "2026-12-21", "sampai": "2026-12-27", "kini": "2026-12-27T09:30", "hasil": ["2026-12-14T00:00", "2026-12-20T09:30"] },
+    { "nama": "Bulan yang baru berjalan lima hari", "mulai": "2027-01-01", "sampai": "2027-01-31", "kini": "2027-01-05T10:00", "hasil": ["2026-12-27T00:00", "2026-12-31T10:00"] },
+    { "nama": "Februari penuh di tahun kabisat", "mulai": "2028-02-01", "sampai": "2028-02-29", "kini": "2028-06-01T00:00", "hasil": ["2028-01-03T00:00", "2028-02-01T00:00"] }
+  ]
+}

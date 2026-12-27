@@ -24,11 +24,18 @@ void main() {
     DateTime? mulai,
     DateTime? sampai,
     int paling = 50,
-  }) => DaftarNota(toko.data).pantau(
-    toko.tempat,
-    stafId ?? toko.pemilik.stafId,
-    (teks: teks, saring: saring, mulai: mulai, sampai: sampai, paling: paling),
-  ).first;
+    String? olehStaf,
+    String? cara,
+  }) =>
+      DaftarNota(toko.data).pantau(toko.tempat, stafId ?? toko.pemilik.stafId, (
+        teks: teks,
+        stafId: olehStaf,
+        cara: cara,
+        saring: saring,
+        mulai: mulai,
+        sampai: sampai,
+        paling: paling,
+      )).first;
 
   test('dari yang terbaru, beserta statusnya', () async {
     final a = await toko.jualNota(

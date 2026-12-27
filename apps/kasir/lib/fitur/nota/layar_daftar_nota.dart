@@ -76,6 +76,8 @@ class _LayarDaftarNotaState extends ConsumerState<LayarDaftarNota> {
       stafId: widget.petugas.id,
       minta: (
         teks: _teks,
+        stafId: null,
+        cara: null,
         saring: _saring,
         mulai: mulai,
         sampai: sampai,
