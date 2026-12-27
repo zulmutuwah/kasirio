@@ -63,13 +63,14 @@ apps/kasir/
 | `barang` | Barang dan jasa, kategori, stok, dan metode modal | 2 |
 | `pelanggan`, `shift`, `laporan` | Sesuai namanya | 2 |
 | `potongan` | Diskon, Pajak, Biaya | 2 |
+| `nota` | Daftar nota, batal nota, retur, dan tukar barang | 2 |
 | `struk` | Printer, isi struk, struk gagal, dan rincian nota | 2 |
 | `pembelian` | Pembelian supplier dan supplier | 3 |
 | `kasbon`, `keuangan` | Kasbon, hutang, kas, dan bank | 4 |
 
 Fitur tahap 6 mendapat foldernya sendiri saat dibuat. `perangkat/` dimulai di tahap 1 untuk folder data, dan `kirim_data/` di tahap 5.
 
-Fitur yang membuka halaman fitur lain memakai titik sambung, bukan memanggilnya langsung. Untuk kasir ada di `aplikasi/sambungan.dart`: Tambah barang, Bayar, Tahan, dan Atur printer. Yang kosong tidak tampil di layar. Tahan diisi di `aplikasi/sambungan_pesanan.dart`, sedangkan printer dan struk di `aplikasi/sambungan_struk.dart`. Pengingat shift di kasir dan cetak rekap di printer utama ada di `aplikasi/sambungan_shift.dart`.
+Fitur yang membuka halaman fitur lain memakai titik sambung, bukan memanggilnya langsung. Untuk kasir ada di `aplikasi/sambungan.dart`: Tambah barang, Bayar, Tahan, dan Atur printer. Yang kosong tidak tampil di layar. Tahan diisi di `aplikasi/sambungan_pesanan.dart`, sedangkan printer dan struk di `aplikasi/sambungan_struk.dart`. Pengingat shift di kasir dan cetak rekap di printer utama ada di `aplikasi/sambungan_shift.dart`. Batal, retur, dan tukar barang dari Rincian Nota ada di `aplikasi/sambungan_nota.dart`.
 
 ### Printer
 
@@ -87,7 +88,7 @@ Kalau aplikasi mati tepat saat struk sedang dikirim, pencetakan itu tidak tercat
 
 Keranjang hanya diubah lewat `KendaliKeranjang`. Setiap perubahan langsung tampil, lalu ditulis satu per satu di belakangnya. Kalau perubahan datang lebih cepat dari penulisannya, yang ditulis berikutnya adalah isi yang paling baru.
 
-Nota hanya disimpan lewat `SimpananNota`, dalam satu transaksi dengan stok, kasbon, uang laci, dan pengosongan keranjang. ID notanya dibuat saat layar bayar dibuka, jadi mengulang simpan tidak membuat nota kedua. Uang laci hanya ditulis lewat `UangLaci`, yang menolak shift yang sudah ditutup. Buka dan tutup shift lewat `SimpananShift`, yang juga menyaring hitungan tersembunyi sebelum sampai ke layar. Nota lengkap dibaca lewat `PembacaNota`.
+Nota hanya disimpan lewat `SimpananNota`, dalam satu transaksi dengan stok, kasbon, uang laci, dan pengosongan keranjang. ID notanya dibuat saat layar bayar dibuka, jadi mengulang simpan tidak membuat nota kedua. Uang laci hanya ditulis lewat `UangLaci`, yang menolak shift yang sudah ditutup. Buka dan tutup shift lewat `SimpananShift`, yang juga menyaring hitungan tersembunyi sebelum sampai ke layar. Nota lengkap dibaca lewat `PembacaNota`. Batal dan retur disimpan lewat `SimpananRetur` dengan cara yang sama: satu transaksi, dan ID dibuat saat layarnya dibuka.
 
 Pesanan tertahan hanya diubah lewat `SimpananPesanan`. Menahan dan membuka pesanan mengubah keranjang dalam transaksi yang sama, dan pesanan ditutup di transaksi notanya. Layarnya ada di `fitur/kasir/pesanan/`.
 

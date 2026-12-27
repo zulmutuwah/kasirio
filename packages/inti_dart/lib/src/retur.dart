@@ -11,6 +11,7 @@ import 'untung.dart';
 class NilaiRetur {
   const NilaiRetur._({
     required this.nilai,
+    required this.subtotalBaris,
     required this.modal,
     required this.mdr,
     required this.untung,
@@ -18,6 +19,10 @@ class NilaiRetur {
 
   /// Setiap bagian total yang kembali.
   final TotalNota nilai;
+
+  /// Subtotal yang kembali per baris nota. Jumlahnya sama dengan subtotal
+  /// [nilai].
+  final List<int> subtotalBaris;
 
   /// Modal yang kembali per baris nota, untuk `barangKembali`.
   final List<List<BagianModal>> modal;
@@ -71,6 +76,10 @@ NilaiRetur hitungRetur({
       biayaLain: 0,
       pembulatan: akhir.nilai.pembulatan - awal.nilai.pembulatan,
     ),
+    subtotalBaris: [
+      for (var i = 0; i < baris.length; i++)
+        akhir.subtotalBaris[i] - awal.subtotalBaris[i],
+    ],
     modal: [
       for (final (i, b) in baris.indexed)
         modalKembali(
@@ -94,6 +103,7 @@ NilaiRetur hitungPembatalan({
   tidakMinus(mdr, 'mdr');
   return NilaiRetur._(
     nilai: total,
+    subtotalBaris: [for (final b in baris) b.subtotal],
     modal: [
       for (final b in baris)
         modalKembali(
@@ -119,6 +129,33 @@ NilaiRetur hitungPembatalan({
   return (potongKasbon: potong, uangKembali: nilai - potong);
 }
 
+/// Membagi [uang] yang kembali seperti saat notanya dibayar: cara pertama
+/// dulu, paling banyak sebesar sisa yang belum dikembalikan lewat cara itu.
+///
+/// [dibayar] dan [sudahKembali] diisi per cara bayar, tanpa kasbon. `diLuar`
+/// adalah uang yang masuk setelah notanya selesai, misalnya pelunasan kasbon.
+({List<int> perCara, int diLuar}) bagiCaraKembali({
+  required int uang,
+  required List<int> dibayar,
+  List<int>? sudahKembali,
+}) {
+  tidakMinus(uang, 'uang');
+  final sudah = sudahKembali ?? List.filled(dibayar.length, 0);
+  if (sudah.length != dibayar.length) {
+    throw ArgumentError('Isi sudahKembali harus sebanyak cara bayarnya.');
+  }
+  var sisa = uang;
+  final perCara = <int>[];
+  for (final (i, d) in dibayar.indexed) {
+    tidakMinus(d, 'dibayar');
+    tidakMinus(sudah[i], 'sudahKembali');
+    final jumlah = min(sisa, max(d - sudah[i], 0));
+    perCara.add(jumlah);
+    sisa -= jumlah;
+  }
+  return (perCara: perCara, diLuar: sisa);
+}
+
 /// Nilai semua barang yang sudah kembali sampai satu titik.
 class _Kumulatif {
   _Kumulatif(TotalNota total, List<BarisTerjual> baris, List<Jumlah> kembali) {
@@ -132,6 +169,7 @@ class _Kumulatif {
       int sebagian(int nilai) =>
           bagian(nilai, jumlah.perseribu, b.jumlah.perseribu);
       final nilai = sebagian(b.subtotal);
+      subtotalBaris.add(nilai);
       subtotal += nilai;
       if (jumlah < b.jumlah) habis = false;
       if (b.modal case final m?) {
@@ -144,13 +182,21 @@ class _Kumulatif {
       }
     }
     int bagi(int nilai) => bagianNota(nilai, total, subtotal, habis: habis);
+    final diskon = bagi(total.diskon);
+    final layanan = bagi(total.layanan);
+    final pajak = bagi(total.pajak);
+    // Setiap bagian dibulatkan sendiri, jadi jumlahnya bisa meleset satu dua
+    // rupiah. Yang kembali tidak boleh minus atau melebihi total notanya.
+    final sebelum = subtotal - diskon + layanan + pajak;
+    final batas = max(total.total - total.biayaLain, 0);
+    final semua = min(max(sebelum + bagi(total.pembulatan), 0), batas);
     nilai = TotalNota(
       subtotal: subtotal,
-      diskon: bagi(total.diskon),
-      layanan: bagi(total.layanan),
-      pajak: bagi(total.pajak),
+      diskon: diskon,
+      layanan: layanan,
+      pajak: pajak,
       biayaLain: 0,
-      pembulatan: bagi(total.pembulatan),
+      pembulatan: semua - sebelum,
     );
     untung =
         subtotalBermodal -
@@ -158,6 +204,7 @@ class _Kumulatif {
         untungBagianNota(total, subtotalBermodal, habis: bermodalHabis);
   }
 
+  final subtotalBaris = <int>[];
   late final TotalNota nilai;
   late final int untung;
 }

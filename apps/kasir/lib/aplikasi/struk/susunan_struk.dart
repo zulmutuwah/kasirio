@@ -2,6 +2,7 @@ import '../../data/data_kasirio.dart';
 import '../../data/setelan_struk.dart';
 import '../../data/simpanan/pembaca_nota.dart';
 import '../../data/tabel/nota.dart';
+import '../../data/tabel/pembayaran.dart';
 import '../../perangkat/esc_pos.dart';
 import '../../tampilan/penyaring_angka.dart';
 import '../../tampilan/waktu.dart';
@@ -46,6 +47,14 @@ List<BarisCetak> susunStruk(
     ..dua('Nota', nota.nomor)
     ..dua('Nomor urut', '${nota.nomorUrut}')
     ..dua('Tanggal', tulisWaktu(nota.waktu));
+  final kembali =
+      nota.jenis == JenisNota.batal || nota.jenis == JenisNota.retur;
+  if (n.nomorAsal case final asal?) {
+    p.dua(kembali ? 'Nota asal' : 'Tukar dari', asal);
+  }
+  if (nota.alasan case final alasan?) {
+    p.dua('Alasan', nota.keteranganAlasan ?? alasan.nama);
+  }
   if (setelan.kasir) p.dua('Kasir', n.kasir);
   if (nota.namaPelanggan case final nama?) p.dua('Pelanggan', nama);
   if (setelan.alamatPelanggan) {
@@ -111,7 +120,14 @@ List<BarisCetak> susunStruk(
   }
   p.dua('TOTAL', tulisRupiah(nota.total), tebal: true);
   for (final b in n.bayar) {
-    p.dua(b.nama, tulisAngka(b.diterima ?? b.jumlah));
+    // Ditulis positif, karena namanya sudah menyebut arah uangnya.
+    if (!kembali) {
+      p.dua(b.nama, tulisAngka(b.diterima ?? b.jumlah));
+    } else if (b.jenis == JenisBayar.kasbon) {
+      p.dua('Kasbon berkurang', tulisAngka(-b.jumlah));
+    } else {
+      p.dua('Kembali ${b.nama}', tulisAngka(-b.jumlah));
+    }
   }
   if (n.kembalian != 0) p.dua('Kembalian', tulisAngka(n.kembalian));
   if (n.jatuhTempo case final tempo?) p.dua('Jatuh tempo', tulisTanggal(tempo));
@@ -121,7 +137,7 @@ List<BarisCetak> susunStruk(
       ..kiri(keterangan);
   }
   p.garis();
-  if (setelan.tandaTangan && n.kasbon != 0) {
+  if (setelan.tandaTangan && n.kasbon > 0) {
     p
       ..tengah('Tanda tangan')
       ..kosong(3)

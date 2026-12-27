@@ -7,7 +7,11 @@ int bagian(int nilai, int ambil, int jumlah) {
   final dua = BigInt.two;
   final penyebut = BigInt.from(jumlah);
   final pembilang = BigInt.from(nilai) * BigInt.from(ambil);
-  return ((pembilang * dua + penyebut) ~/ (penyebut * dua)).toInt();
+  // `~/` memotong ke arah nol. Untuk nilai minus, misalnya pembulatan ke bawah,
+  // hasilnya harus ke bawah.
+  final atas = pembilang * dua + penyebut;
+  final bawah = penyebut * dua;
+  return ((atas - atas % bawah) ~/ bawah).toInt();
 }
 
 /// Membagi [nilai] menurut [jumlah] masing-masing. Hasilnya selalu berjumlah

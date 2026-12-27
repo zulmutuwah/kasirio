@@ -386,7 +386,14 @@ Kode hanya ditampilkan sekali, hanya bisa dipakai sekali, dan diganti kode baru 
 - Promosi yang syaratnya tidak lagi terpenuhi tidak dihitung ulang.
 - Poin dari nota itu: **[?]**.
 - Nota yang sudah diretur sebagian tidak bisa dibatalkan. Sisanya diretur.
-- **Tukar barang** adalah retur yang dilanjutkan dengan nota baru.
+- **Tukar barang** adalah retur yang dilanjutkan dengan nota baru. Uang returnya dicatat kembali penuh dan nota barunya dibayar penuh, jadi kasir hanya menyerahkan atau menerima selisihnya.
+- Alasan lain wajib diberi keterangan.
+- Uang kembali lewat cara bayar yang sama seperti saat dibayar, dibagi menurut jumlahnya, atau lewat satu cara yang dipilih kasir. Kasbon yang sudah dilunasi kembali sebagai tunai. Uang tunainya keluar dari shift yang sedang berjalan, bukan shift nota asalnya.
+- Selain pemilik, membatalkan dan meretur nota perlu izin dan PIN pemilik.
+- Laci yang kurang hanya diperingatkan, tidak menolak returnya. Peringatannya tidak tampil kalau hitungan shift disembunyikan dari kasir.
+- Barang rusak tetap kembali ke stok. Yang tidak bisa dijual lagi dikurangi lewat Manajemen Stok.
+- Membatalkan nota tidak membuka lagi pesanan tertahannya.
+- Kasir hanya melihat nota yang dibuatnya sendiri di Daftar Nota. Pemilik dan pengelola melihat semuanya. Kalau hitungan shift disembunyikan, daftar untuk kasir tidak menampilkan total dan cara bayar nota di shift yang masih berjalan.
 
 ## Stok
 

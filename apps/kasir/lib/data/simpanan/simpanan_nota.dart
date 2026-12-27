@@ -179,6 +179,7 @@ class SimpananNota {
               nomor: nomor.nomor,
               nomorUrut: nomor.urut,
               jenis: JenisNota.jual,
+              notaAsalId: Value(await _tukar(tempat, isi)),
               waktu: waktu,
               stafId: pelaku.stafId,
               disetujuiOleh: Value(pelaku.disetujuiOleh),
@@ -251,6 +252,22 @@ class SimpananNota {
       throw const TidakBisaDisimpan('Pilih pelanggan yang berhutang dulu.');
     }
     return pelanggan;
+  }
+
+  /// Retur yang dilanjutkan nota ini. Kalau tidak cocok, jualannya tetap jalan
+  /// tanpa tautan itu.
+  Future<String?> _tukar(Tempat tempat, IsiKeranjang isi) async {
+    final id = isi.tukar?.notaReturId;
+    if (id == null) return null;
+    final retur =
+        await (_data.select(_data.tabelNota)..where(
+              (t) =>
+                  t.id.equals(id) &
+                  t.tokoId.equals(tempat.tokoId) &
+                  t.jenis.equalsValue(JenisNota.retur),
+            ))
+            .getSingleOrNull();
+    return retur?.id;
   }
 
   DateTime? _jatuhTempo(PermintaanNota minta) {

@@ -5,6 +5,7 @@ import '../data/data_kasirio.dart';
 import '../data/izin.dart';
 import '../data/simpanan/umum.dart';
 import '../fitur/kasir/layar_kasir.dart';
+import '../fitur/nota/layar_daftar_nota.dart';
 import '../fitur/pengaturan/layar_akun.dart';
 import '../fitur/pengaturan/layar_bantuan.dart';
 import '../fitur/pengaturan/layar_profil.dart';
@@ -13,6 +14,7 @@ import 'halaman_manajemen.dart';
 import 'halaman_pengaturan.dart';
 import 'menu_samping.dart';
 import 'penyedia.dart';
+import 'sambungan_nota.dart';
 
 /// Halaman-halaman menu untuk orang yang sedang bertugas.
 ///
@@ -37,6 +39,7 @@ class _RangkaState extends ConsumerState<Rangka> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(penyediaKeKasir, (_, _) => _ke(HalamanMenu.kasir));
     final menu = MenuSamping(
       petugas: widget.petugas,
       toko: ref.watch(penyediaToko).value?.nama,
@@ -66,6 +69,10 @@ class _RangkaState extends ConsumerState<Rangka> {
         ),
         HalamanMenu.shift => LayarShift(
           tempat: widget.tempat,
+          petugas: widget.petugas,
+          menu: menu,
+        ),
+        HalamanMenu.nota => LayarDaftarNota(
           petugas: widget.petugas,
           menu: menu,
         ),

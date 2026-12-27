@@ -25,6 +25,17 @@ extension IzinPeran on Peran {
   bool get bolehAturStaf => this == Peran.pemilik;
 }
 
+/// Nota yang sudah jadi. Selain pemilik, setiap tindakannya tetap meminta PIN
+/// pemilik.
+extension IzinNota on Peran {
+  bool get bolehBatalNota => this == Peran.pemilik || this == Peran.pengelola;
+  bool get bolehRetur => this == Peran.pemilik || this == Peran.pengelola;
+
+  /// Tanpa izin ini, Daftar Nota hanya berisi notanya sendiri.
+  bool get bolehLihatSemuaNota =>
+      this == Peran.pemilik || this == Peran.pengelola;
+}
+
 /// Shift dan uang laci. Membuka shift mengikuti [IzinPeran.bolehJualan].
 extension IzinShift on Peran {
   /// Menutup shift staf lain, dan melihat riwayat semua shift. Yang tidak boleh

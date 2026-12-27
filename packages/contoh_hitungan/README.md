@@ -12,6 +12,7 @@ Soal dan jawaban untuk menguji inti Dart dan inti TypeScript. Keduanya wajib men
 | `uang_cepat.json` | Pilihan cepat uang yang diserahkan pembeli |
 | `untung.json` | Untung baris, untung nota, dan untung bersih |
 | `retur.json` | Retur bertahap dan pembatalan nota |
+| `uang_retur.json` | Kasbon yang berkurang dan uang yang kembali lewat tiap cara bayar |
 | `batas_staf.json` | Batas diskon staf dan batas harga modal |
 | `pesanan.json` | Pisah nota dan gabung pesanan |
 | `shift.json` | Isi laci, selisih, dan hitung lembar |

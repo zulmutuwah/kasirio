@@ -11,6 +11,7 @@ enum HalamanMenu {
   kasir('Kasir', 'Transaksi Kasir', Icons.point_of_sale_outlined),
   manajemen('Kelola Toko', 'Manajemen', Icons.widgets_outlined),
   shift('Operasional', 'Shift Kasir', Icons.savings_outlined),
+  nota('Operasional', 'Daftar Nota', Icons.receipt_long_outlined),
   pengaturan('Akun dan Bantuan', 'Pengaturan', Icons.settings_outlined),
   bantuan('Akun dan Bantuan', 'Pusat Bantuan', Icons.help_outline),
   akun('Akun dan Bantuan', 'Status Akun', Icons.verified_user_outlined);
@@ -24,7 +25,7 @@ enum HalamanMenu {
 
   /// Yang tidak diizinkan tidak tampil di menu.
   bool boleh(Peran peran) => switch (this) {
-    kasir || shift => peran.bolehJualan,
+    kasir || shift || nota => peran.bolehJualan,
     _ => true,
   };
 }

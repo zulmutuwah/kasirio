@@ -5,6 +5,9 @@ import 'package:inti_dart/inti_dart.dart' hide Diskon;
 import 'package:material_ui/material_ui.dart';
 
 import '../../aplikasi/penyedia.dart';
+import '../../aplikasi/penyedia_nota.dart';
+import '../../aplikasi/sambungan_nota.dart';
+import '../../aplikasi/sebutan_nota.dart';
 import '../../aplikasi/struk/pencetak.dart';
 import '../../aplikasi/struk/penyedia_struk.dart';
 import '../../aplikasi/struk/susunan_struk.dart';
@@ -13,6 +16,7 @@ import '../../data/izin.dart';
 import '../../data/simpanan/pembaca_nota.dart';
 import '../../data/simpanan/simpanan_struk.dart';
 import '../../data/tabel/nota.dart';
+import '../../data/tabel/pembayaran.dart';
 import '../../tampilan/tampilan.dart';
 import 'cetak.dart';
 import 'lembar_struk.dart';
@@ -49,19 +53,36 @@ class LayarRincianNota extends ConsumerWidget {
     }
     final nota = n.nota;
     final riwayat = ref.watch(penyediaRiwayatCetak(notaId)).value;
-    final bolehCetak =
-        ref.watch(penyediaPetugas).value?.peran.bolehCetakStruk ?? false;
+    final peran = ref.watch(penyediaPetugas).value?.peran;
+    final bolehCetak = peran?.bolehCetakStruk ?? false;
+    final keadaan = nota.jenis == JenisNota.terlewat
+        ? null
+        : ref.watch(penyediaKeadaanNota(notaId)).value;
+    final sambungan = ref.watch(penyediaSambunganNota);
+    final kembali =
+        nota.jenis == JenisNota.batal || nota.jenis == JenisNota.retur;
     final tunggu =
         ref.watch(penyediaPencetak.select((s) => s[notaId]?.tahap)) ==
         TahapCetak.jalan;
 
     return Halaman(
-      judul: 'Nota ${nota.nomorUrut}',
+      judul: sebutanNota(nota.jenis, nota.nomorUrut),
       isi: [
         if (nota.jenis == JenisNota.batal)
           const Pesan('Ini catatan nota yang dibatalkan.')
         else if (nota.jenis == JenisNota.retur)
-          const Pesan('Ini catatan retur.', jenis: JenisPesan.peringatan),
+          const Pesan('Ini catatan retur.', jenis: JenisPesan.peringatan)
+        else if (keadaan != null && keadaan.status != StatusNota.selesai)
+          Pesan(
+            switch (keadaan.status) {
+              StatusNota.dibatalkan => 'Nota ini sudah dibatalkan.',
+              StatusNota.diretur => 'Semua barangnya sudah diretur.',
+              _ => 'Sebagian barangnya sudah diretur.',
+            },
+            jenis: keadaan.status == StatusNota.dibatalkan
+                ? JenisPesan.bahaya
+                : JenisPesan.peringatan,
+          ),
         KotakAngka([
           Angka('Total', tulisRupiah(nota.total)),
           Angka('Kasir', n.kasir, keterangan: tulisWaktu(nota.waktu)),
@@ -90,17 +111,28 @@ class LayarRincianNota extends ConsumerWidget {
               BarisNilai('Pembulatan', tulisRupiah(nota.pembulatan)),
             BarisNilai('Total', tulisRupiah(nota.total)),
             for (final b in n.bayar)
-              BarisNilai(b.nama, tulisRupiah(b.diterima ?? b.jumlah)),
+              if (!kembali)
+                BarisNilai(b.nama, tulisRupiah(b.diterima ?? b.jumlah))
+              else if (b.jenis == JenisBayar.kasbon)
+                BarisNilai('Kasbon berkurang', tulisRupiah(-b.jumlah))
+              else
+                BarisNilai('Kembali ${b.nama}', tulisRupiah(-b.jumlah)),
             if (n.kembalian != 0)
               BarisNilai('Kembalian', tulisRupiah(n.kembalian)),
             if (n.jatuhTempo case final tempo?)
               BarisNilai('Jatuh tempo', tulisTanggal(tempo)),
           ],
         ),
+        if (keadaan != null) _NotaTerkait(nota, keadaan, buka: sambungan.buka),
         Kartu(
           judul: 'Catatan',
           isi: [
             BarisNilai('Nomor nota', nota.nomor),
+            if (nota.alasan case final alasan?)
+              BarisNilai(
+                'Alasan',
+                [alasan.nama, ?nota.keteranganAlasan].join(', '),
+              ),
             if (nota.namaPelanggan case final nama?)
               BarisNilai('Pelanggan', nama),
             if (nota.meja case final meja?) BarisNilai('Meja', meja),
@@ -110,6 +142,22 @@ class LayarRincianNota extends ConsumerWidget {
             if (riwayat != null) BarisNilai('Struk', _tulisRiwayat(riwayat)),
           ],
         ),
+        if (nota.jenis == JenisNota.jual && keadaan != null) ...[
+          if (sambungan.retur case final retur?
+              when (peran?.bolehRetur ?? false) && keadaan.bisaDiretur)
+            Tombol(
+              'Retur atau tukar barang',
+              jenis: JenisTombol.garis,
+              ditekan: () => unawaited(retur(context, n)),
+            ),
+          if (sambungan.batalkan case final batalkan?
+              when (peran?.bolehBatalNota ?? false) && keadaan.bisaDibatalkan)
+            Tombol(
+              'Batalkan nota',
+              jenis: JenisTombol.bahaya,
+              ditekan: () => unawaited(batalkan(context, n)),
+            ),
+        ],
       ],
       bawah: bolehCetak
           ? Row(
@@ -127,6 +175,39 @@ class LayarRincianNota extends ConsumerWidget {
               ],
             )
           : null,
+    );
+  }
+}
+
+/// Batal, retur, atau tukar barang yang berhubungan dengan nota ini.
+class _NotaTerkait extends StatelessWidget {
+  const _NotaTerkait(this.nota, this.keadaan, {required this.buka});
+
+  final Nota nota;
+  final KeadaanNota keadaan;
+  final Future<void> Function(BuildContext context, String notaId) buka;
+
+  @override
+  Widget build(BuildContext context) {
+    final terkait = [
+      if (keadaan.asal case final asal?)
+        (asal, nota.jenis == JenisNota.jual ? 'Barang yang ditukar' : null),
+      if (keadaan.batal case final batal?) (batal, null),
+      for (final r in keadaan.retur) (r, null),
+      if (keadaan.tukar case final tukar?) (tukar, 'Barang penggantinya'),
+    ];
+    if (terkait.isEmpty) return const SizedBox.shrink();
+    return Kartu(
+      judul: 'Nota terkait',
+      isi: [
+        for (final (t, sebagai) in terkait)
+          Baris(
+            sebutanNota(t.jenis, t.nomorUrut),
+            keterangan: [?sebagai, tulisWaktu(t.waktu)].join(', '),
+            akhir: Text(tulisRupiah(t.total), style: Huruf.label),
+            ditekan: () => unawaited(buka(context, t.id)),
+          ),
+      ],
     );
   }
 }

@@ -13,6 +13,7 @@ import '../../../tampilan/tampilan.dart';
 import '../../../data/hitungan_keranjang.dart';
 import '../kendali_keranjang.dart';
 import 'langkah_pertama.dart';
+import 'pita_tukar.dart';
 
 const _sekaliMuat = 60;
 
@@ -149,6 +150,7 @@ class _DaftarBarangKasirState extends ConsumerState<DaftarBarangKasir> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        const PitaTukar(jarak: EdgeInsets.fromLTRB(16, 12, 16, 0)),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
           child: _KolomCari(

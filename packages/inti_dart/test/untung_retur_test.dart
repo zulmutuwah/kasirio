@@ -135,6 +135,7 @@ void main() {
         );
         expect(r.total, greaterThanOrEqualTo(0));
         expect(r.mdr, greaterThanOrEqualTo(0));
+        expect(r.subtotalBaris.fold(0, (a, b) => a + b), r.nilai.subtotal);
         nilai += r.total;
         untung += r.untung;
         mdrKembali += r.mdr;
@@ -148,19 +149,82 @@ void main() {
     }
   });
 
-  test('kasbon berkurang dulu, sisanya uang', () {
-    expect(bagiUangRetur(nilai: 10500, sisaKasbon: 7000), (
-      potongKasbon: 7000,
-      uangKembali: 3500,
-    ));
-    expect(bagiUangRetur(nilai: 10500, sisaKasbon: 20000), (
-      potongKasbon: 10500,
-      uangKembali: 0,
-    ));
-    expect(bagiUangRetur(nilai: 10500, sisaKasbon: 0), (
-      potongKasbon: 0,
-      uangKembali: 10500,
-    ));
+  group('contoh uang retur', () {
+    for (final soal in daftar(bacaContoh('uang_retur')['soal'])) {
+      test(soal['nama'], () {
+        final uang = bagiUangRetur(
+          nilai: soal['nilai'] as int,
+          sisaKasbon: soal['sisa_kasbon'] as int,
+        );
+        final cara = bagiCaraKembali(
+          uang: uang.uangKembali,
+          dibayar: (soal['dibayar'] as List<dynamic>).cast<int>(),
+          sudahKembali: (soal['sudah_kembali'] as List<dynamic>?)?.cast<int>(),
+        );
+        expect({
+          'potong_kasbon': uang.potongKasbon,
+          'uang_kembali': uang.uangKembali,
+          'per_cara': cara.perCara,
+          'di_luar': cara.diLuar,
+        }, soal['hasil']);
+      });
+    }
+  });
+
+  test('retur bertahap tidak pernah minus dan jumlahnya tepat', () {
+    final acak = Random(1);
+    for (var n = 0; n < 5000; n++) {
+      final baris = [
+        for (var i = 0; i <= acak.nextInt(4); i++)
+          BarisTerjual(
+            jumlah: Jumlah(1000 * (1 + acak.nextInt(4))),
+            subtotal: acak.nextInt(8) == 0 ? 0 : 100 * (1 + acak.nextInt(300)),
+            modal: null,
+          ),
+      ];
+      final subtotal = baris.fold(0, (a, b) => a + b.subtotal);
+      // Potongannya sering habis-habisan, karena di situ pembulatannya terasa.
+      final diskon = acak.nextBool() ? subtotal : acak.nextInt(subtotal + 1);
+      final layanan = acak.nextInt(subtotal ~/ 10 + 1);
+      final kotor = subtotal - diskon + layanan;
+      final kelipatan = const [1, 100, 500, 1000][acak.nextInt(4)];
+      final total = TotalNota(
+        subtotal: subtotal,
+        diskon: diskon,
+        layanan: layanan,
+        pajak: 0,
+        biayaLain: 0,
+        pembulatan: acak.nextBool() ? -(kotor % kelipatan) : -kotor % kelipatan,
+      );
+      var sudah = [for (final _ in baris) Jumlah.nol];
+      var sisa = total.total;
+      while (true) {
+        final kembali = [
+          for (final (i, b) in baris.indexed)
+            Jumlah(
+              1000 *
+                  acak.nextInt(
+                    (b.jumlah.perseribu - sudah[i].perseribu) ~/ 1000 + 1,
+                  ),
+            ),
+        ];
+        final r = hitungRetur(
+          total: total,
+          baris: baris,
+          kembali: kembali,
+          sudahKembali: sudah,
+        );
+        expect(r.total, greaterThanOrEqualTo(0));
+        sisa -= r.total;
+        expect(sisa, greaterThanOrEqualTo(0));
+        sudah = [for (var i = 0; i < baris.length; i++) sudah[i] + kembali[i]];
+        if ([for (final (i, b) in baris.indexed) sudah[i] == b.jumlah]
+            .every((habis) => habis)) {
+          break;
+        }
+      }
+      expect(sisa, 0);
+    }
   });
 
   test('masukan yang salah ditolak', () {
@@ -182,6 +246,10 @@ void main() {
       throwsArgumentError,
     );
     expect(
+      () => bagiCaraKembali(uang: 1, dibayar: [1], sudahKembali: const []),
+      throwsArgumentError,
+    );
+    expect(
       () => untungNota(hitungTotalNota(subtotal: 999), baris),
       throwsArgumentError,
     );
@@ -190,6 +258,7 @@ void main() {
 
 Map<String, Object> _tulis(NilaiRetur r) => {
   'subtotal': r.nilai.subtotal,
+  'subtotal_baris': r.subtotalBaris,
   'diskon': r.nilai.diskon,
   'layanan': r.nilai.layanan,
   'pajak': r.nilai.pajak,
