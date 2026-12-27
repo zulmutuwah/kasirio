@@ -22,6 +22,7 @@ import '../pesanan/layar_pisah.dart';
 import '../pesanan/umum.dart';
 import 'isian_baris.dart';
 import 'isian_nota.dart';
+import 'pita_tukar.dart';
 import 'rincian_total.dart';
 
 /// Isi keranjang, pilihan untuk seluruh nota, dan totalnya.
@@ -159,6 +160,8 @@ class _PanelKeranjangState extends ConsumerState<PanelKeranjang> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 12,
               children: [
+                // Di layar lebar sudah tampil di atas daftar barang.
+                if (!widget.kaki && isi.tukar != null) const PitaTukar(),
                 ..._peringatan(keadaan, periksa),
                 Row(
                   children: [

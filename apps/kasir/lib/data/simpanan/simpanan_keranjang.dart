@@ -20,6 +20,24 @@ class IsiKeranjang {
   /// Kalau hilang, uangnya tetap benar. Notanya hanya tidak lagi terhubung ke
   /// returnya.
   final TukarBarang? tukar;
+
+  /// Tidak berisi barang, dan bukan pesanan yang sedang dibuka.
+  bool get lepas => baris.isEmpty && keranjang.pesananId == null;
+
+  /// Mengganti sebagian isinya. Tukar barangnya tetap terbawa.
+  IsiKeranjang dengan({
+    Keranjang? keranjang,
+    List<KeranjangBaris>? baris,
+    List<KeranjangBiaya>? biaya,
+  }) => IsiKeranjang(
+    keranjang ?? this.keranjang,
+    baris: baris ?? this.baris,
+    biaya: biaya ?? this.biaya,
+    tukar: tukar,
+  );
+
+  IsiKeranjang untukTukar(TukarBarang? tukar) =>
+      IsiKeranjang(keranjang, baris: baris, biaya: biaya, tukar: tukar);
 }
 
 /// Retur yang dilanjutkan dengan nota baru.

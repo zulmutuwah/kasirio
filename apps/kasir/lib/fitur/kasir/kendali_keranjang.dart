@@ -166,7 +166,7 @@ class KendaliKeranjang extends AsyncNotifier<KeadaanKeranjang> {
     _bawaan = baru;
     final k = state.value;
     if (k == null || !k.isi.kosong || k.isi.keranjang.pesananId != null) return;
-    state = AsyncData(k._dengan(isi: _baru()));
+    state = AsyncData(k._dengan(isi: _baru().untukTukar(k.isi.tukar)));
   }
 
   // Isi keranjang
@@ -279,7 +279,7 @@ class KendaliKeranjang extends AsyncNotifier<KeadaanKeranjang> {
   /// Mengembalikan isi sebelumnya, untuk [kembalikan].
   IsiKeranjang kosongkan() {
     final lama = _isi;
-    _ubah(_baru());
+    _ubah(_baru().untukTukar(lama.tukar));
     return lama;
   }
 
@@ -298,6 +298,7 @@ class KendaliKeranjang extends AsyncNotifier<KeadaanKeranjang> {
         lama.keranjang,
         baris: _urut([...lama.baris, ...sekarang.baris]),
         biaya: lama.biaya,
+        tukar: sekarang.tukar,
       ),
     );
   }
@@ -337,9 +338,7 @@ class KendaliKeranjang extends AsyncNotifier<KeadaanKeranjang> {
   }
 
   void aturBiaya(List<({String nama, int jumlah})> biaya) => _ubah(
-    IsiKeranjang(
-      _isi.keranjang,
-      baris: _isi.baris,
+    _isi.dengan(
       biaya: [
         for (final (i, b) in biaya.indexed)
           KeranjangBiaya(
@@ -352,9 +351,17 @@ class KendaliKeranjang extends AsyncNotifier<KeadaanKeranjang> {
     ),
   );
 
-  void _aturNota(Keranjang Function(Keranjang k) ganti) => _ubah(
-    IsiKeranjang(ganti(_isi.keranjang), baris: _isi.baris, biaya: _isi.biaya),
-  );
+  void _aturNota(Keranjang Function(Keranjang k) ganti) =>
+      _ubah(_isi.dengan(keranjang: ganti(_isi.keranjang)));
+
+  /// Barang berikutnya menggantikan yang diretur. Keranjangnya harus kosong.
+  void mulaiTukar(TukarBarang tukar) {
+    if (!_isi.lepas) throw StateError('Keranjang masih berisi.');
+    _ubah(_baru().untukTukar(tukar));
+  }
+
+  /// Returnya tetap tersimpan. Hanya notanya tidak lagi dihubungkan.
+  void lepasTukar() => _ubah(_isi.untukTukar(null));
 
   // Batas dan persetujuan
 
@@ -412,9 +419,8 @@ class KendaliKeranjang extends AsyncNotifier<KeadaanKeranjang> {
 
   // Penyimpanan
 
-  void _aturBaris(List<KeranjangBaris> baris) => _ubah(
-    IsiKeranjang(_isi.keranjang, baris: _urut(baris), biaya: _isi.biaya),
-  );
+  void _aturBaris(List<KeranjangBaris> baris) =>
+      _ubah(_isi.dengan(baris: _urut(baris)));
 
   List<KeranjangBaris> _urut(List<KeranjangBaris> baris) => [
     for (final (i, b) in baris.indexed) b.copyWith(urutan: i),
@@ -475,7 +481,7 @@ class KendaliKeranjang extends AsyncNotifier<KeadaanKeranjang> {
   /// dalam transaksinya. Kalau gagal, isi keranjangnya tetap.
   Future<IsiKeranjang> gantiDengan(
     Future<IsiKeranjang> Function(IsiKeranjang isi) simpan,
-  ) => _ganti(simpan, (baru) => baru);
+  ) => _ganti(simpan, (baru) => baru.untukTukar(_isi.tukar));
 
   Future<T> _ganti<T>(
     Future<T> Function(IsiKeranjang isi) simpan,
