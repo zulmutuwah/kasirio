@@ -1,11 +1,13 @@
 // Membuat tangkapan layar untuk PR:
 //   flutter test tool/tangkapan_test.dart
 // Hasilnya ada di build/tangkapan.
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:inti_dart/inti_dart.dart';
 import 'package:kasir/data/simpanan/simpanan_kategori.dart';
@@ -15,6 +17,10 @@ import 'package:kasir/data/setelan_kasir.dart';
 import 'package:kasir/data/simpanan/simpanan_pengaturan.dart';
 import 'package:kasir/data/simpanan/simpanan_potongan.dart';
 import 'package:kasir/data/tabel/umum.dart';
+import 'package:kasir/data/simpanan/simpanan_printer.dart';
+import 'package:kasir/data/tabel/printer.dart';
+import 'package:kasir/fitur/struk/layar_rincian_nota.dart';
+import 'package:kasir/perangkat/printer.dart';
 import 'package:kasir/fitur/pelanggan/layar_pelanggan.dart';
 import 'package:kasir/fitur/potongan/layar_potongan.dart';
 import 'package:kasir/perangkat/kamera_ponsel.dart';
@@ -29,9 +35,20 @@ import '../test/fitur/barang/alat_layar_barang.dart';
 import '../test/data/alat_data.dart';
 import '../test/data/alat_jualan.dart';
 import '../test/perangkat/kamera_uji.dart';
+import '../test/struk/alat_struk.dart';
 
 void main() {
-  setUpAll(muatHuruf);
+  setUpAll(() async {
+    await muatHuruf();
+    // Pengganti huruf mesin ketik di struk, kalau komputernya punya.
+    final struk = File('C:/Windows/Fonts/consola.ttf');
+    if (struk.existsSync()) {
+      final isi = await struk.readAsBytes();
+      await (FontLoader(
+        'monospace',
+      )..addFont(Future.value(ByteData.sublistView(isi)))).load();
+    }
+  });
 
   Future<void> simpan(WidgetTester tester, String nama) async {
     await tester.pumpAndSettle();
@@ -293,6 +310,98 @@ void main() {
       await uji.ketuk('Transaksi');
       await tester.ensureVisible(find.text('Nomor urut struk'));
       await potret('10-nomor-urut');
+      await uji.tutup();
+    });
+
+    testWidgets('struk $nama', (tester) async {
+      aturLayar(tester, ukuran);
+      final uji = await AplikasiUji.buka(tester, bingkai: bingkai);
+      Future<void> potret(String layar) => simpan(tester, 'struk/$layar-$nama');
+      await uji.siap(halaman: 'Transaksi Kasir');
+      final toko = await _isiToko(uji.data);
+      final bluetooth = PrinterCariUji()
+        ..ditemukan = [
+          (nama: 'Printer Struk 58', alamat: '00:11:22:33:44:55'),
+          (nama: 'Speaker', alamat: '00:11:22:33:44:66'),
+        ];
+      uji.ganti = [
+        penyediaJalurPrinter.overrideWithValue({
+          Sambungan.bluetooth: bluetooth,
+          Sambungan.usb: PrinterCariUji(),
+          Sambungan.jaringan: PrinterUji(),
+        }),
+      ];
+      await uji.bukaLagi();
+      if (find.text('Masuk').evaluate().isNotEmpty) {
+        await uji.ketikPin('2580');
+        await uji.ketuk('Masuk');
+      }
+      Future<void> jual() async {
+        await uji.ketuk('Beras Pandan Wangi 5 kg');
+        await uji.ketuk('Kopi Sachet');
+        if (nama == 'hp') await uji.ketuk('Lanjut');
+        await uji.ketuk('Bayar');
+        await uji.ketuk('100.000');
+        await uji.ketuk('Selesaikan');
+      }
+
+      await uji.ke('Pengaturan');
+      await uji.ketuk('Printer');
+      await potret('1-kosong');
+      await uji.ketuk('Tambah printer');
+      await potret('2-tambah');
+      await uji.ketuk('Printer Struk 58');
+      await potret('3-atur');
+      await uji.ketuk('Cetak otomatis');
+      await uji.ketuk('Simpan');
+      await SimpananPrinter(uji.data).tambah(
+        toko.tempat,
+        toko.pemilik,
+        sambungan: Sambungan.jaringan,
+        alamat: '192.168.1.50',
+        nama: 'Printer meja 2',
+        lebarKertas: 80,
+      );
+      await uji.kabarHilang();
+      await potret('4-daftar');
+      await uji.ketuk('Isi struk');
+      await uji.ketuk('Persen pajak');
+      await tester.drag(
+        find.byType(SingleChildScrollView).last,
+        const Offset(0, 900),
+      );
+      await potret('5-isi-struk');
+      await uji.kembali();
+      await uji.ketuk('Buang perubahan');
+      await uji.kembali();
+      await uji.ke('Transaksi Kasir');
+      await tester.tap(find.byTooltip('Tutup panduan'));
+      await tester.pumpAndSettle();
+      bluetooth.sebab = SebabGagalCetak.kertasHabis;
+      await jual();
+      await tester.ensureVisible(find.text('Cara memperbaiki'));
+      await potret('6-gagal');
+      await uji.ketuk('Cara memperbaiki');
+      await potret('7-periksa');
+      await uji.kembali();
+      await uji.ketuk('Transaksi baru');
+      await jual();
+      await uji.ketuk('Transaksi baru');
+      await potret('8-pita');
+      await uji.ketuk('Lihat');
+      await potret('9-belum-tercetak');
+      bluetooth.sebab = null;
+      await uji.ketuk('Cetak semua');
+      await uji.kabarHilang();
+      await uji.kembali();
+      final nota = (await uji.data.select(uji.data.tabelNota).get()).last.id;
+      unawaited(
+        bukaRincianNota(tester.element(find.byType(Scaffold).last), nota),
+      );
+      await tester.pumpAndSettle();
+      await potret('10-rincian');
+      await uji.ketuk('Cetak struk');
+      await potret('11-cetak-ulang');
       await uji.tutup();
     });
 
