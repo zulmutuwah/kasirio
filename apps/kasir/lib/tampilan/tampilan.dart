@@ -11,6 +11,7 @@ export 'isian_cari.dart';
 export 'isian_dropdown.dart';
 export 'jaga_perubahan.dart';
 export 'kartu.dart';
+export 'papan_angka.dart';
 export 'penyaring_angka.dart';
 export 'pesan.dart';
 export 'pilihan.dart';

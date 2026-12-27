@@ -17,7 +17,7 @@ import 'bagian/daftar_barang.dart';
 import 'bagian/isian_baris.dart';
 import 'bagian/isian_ketik_harga.dart';
 import 'bagian/panel_keranjang.dart';
-import 'hitungan_keranjang.dart';
+import '../../data/hitungan_keranjang.dart';
 import 'kendali_keranjang.dart';
 
 /// Transaksi Kasir. Di HP, daftar barang dan keranjang bergantian. Di layar
@@ -136,6 +136,14 @@ class _LayarKasirState extends ConsumerState<LayarKasir> {
     final adaIsi = ref.watch(
       penyediaKeranjang.select((k) => !(k.value?.isi.kosong ?? true)),
     );
+    // Setelah dibayar, HP kembali ke daftar barang untuk pembeli berikutnya.
+    ref.listen(penyediaKeranjang.select((k) => k.value?.isi.kosong ?? true), (
+      _,
+      kosong,
+    ) {
+      final diDepan = ModalRoute.of(context)?.isCurrent ?? true;
+      if (kosong && !diDepan && _lihatKeranjang) _aturKeranjang(false);
+    });
     final hp = layarHp(context);
     final diKeranjang = hp && _lihatKeranjang;
     final kamera = ref.watch(penyediaScanKamera);

@@ -68,9 +68,11 @@ apps/kasir/
 
 Fitur tahap 6 mendapat foldernya sendiri saat dibuat. `perangkat/` dimulai di tahap 1 untuk folder data, dan `kirim_data/` di tahap 5.
 
-Fitur yang membuka halaman fitur lain memakai titik sambung, bukan memanggilnya langsung. Untuk kasir ada di `aplikasi/sambungan.dart`: Tambah barang, Bayar, Tahan, dan Atur printer. Yang kosong tidak tampil di layar.
+Fitur yang membuka halaman fitur lain memakai titik sambung, bukan memanggilnya langsung. Untuk kasir ada di `aplikasi/sambungan.dart`: Tambah barang, Bayar, Tahan, dan Atur printer. Yang kosong tidak tampil di layar. Tahan diisi di `aplikasi/sambungan_pesanan.dart`, sedangkan printer dan struk di `aplikasi/sambungan_struk.dart`.
 
 Keranjang hanya diubah lewat `KendaliKeranjang`. Setiap perubahan langsung tampil, lalu ditulis satu per satu di belakangnya. Kalau perubahan datang lebih cepat dari penulisannya, yang ditulis berikutnya adalah isi yang paling baru.
+
+Nota hanya disimpan lewat `SimpananNota`, dalam satu transaksi dengan stok, kasbon, uang laci, dan pengosongan keranjang. ID notanya dibuat saat layar bayar dibuka, jadi mengulang simpan tidak membuat nota kedua. Uang laci hanya ditulis lewat `UangLaci`, dan nota lengkap dibaca lewat `PembacaNota`.
 
 Contoh isi satu fitur:
 

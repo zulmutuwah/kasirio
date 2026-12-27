@@ -233,6 +233,69 @@ void main() {
       await uji.tutup();
     });
 
+    testWidgets('bayar $nama', (tester) async {
+      aturLayar(tester, ukuran);
+      final uji = await AplikasiUji.buka(tester, bingkai: bingkai);
+      Future<void> potret(String layar) => simpan(tester, 'bayar/$layar-$nama');
+      Future<void> bayar() async {
+        await uji.ketuk('Beras Pandan Wangi 5 kg');
+        await uji.ketuk('Kopi Sachet');
+        if (nama == 'hp') await uji.ketuk('Lanjut');
+        await uji.ketuk('Bayar');
+      }
+
+      await uji.siap(halaman: 'Transaksi Kasir');
+      await _isiToko(uji.data);
+      await tester.pumpAndSettle();
+      await bayar();
+      await potret('1-tunai');
+      await uji.ketuk('100.000');
+      await potret('2-kembalian');
+      await uji.ketuk('Selesaikan');
+      await potret('3-selesai');
+      await uji.ketuk('Transaksi baru');
+
+      await bayar();
+      await uji.ketuk('QRIS');
+      await potret('4-qris');
+      await uji.ketuk('Bagi dua');
+      for (final angka in ['5', '0', '000']) {
+        await uji.ketuk(angka, di: find.byType(PapanAngka));
+      }
+      await potret('5-bagi-dua');
+      await uji.ketuk('Kasbon');
+      await uji.ketuk('Pilih pelanggan');
+      await uji.ketuk('Bu Rina', di: uji.dialog);
+      await uji.ketuk('Tanpa batas');
+      await uji.ketuk('7 hari');
+      for (final angka in ['2', '0', '000']) {
+        await uji.ketuk(angka, di: find.byType(PapanAngka));
+      }
+      await tester.drag(
+        find.byType(SingleChildScrollView).last,
+        const Offset(0, 600),
+      );
+      await potret('6-kasbon');
+      await uji.ketuk('Selesaikan');
+      await potret('7-selesai-kasbon');
+      await uji.ketuk('Transaksi baru');
+
+      await uji.ke('Pengaturan');
+      await uji.ketuk('Pembayaran');
+      await uji.ketuk('Rp\u00a0500');
+      await potret('8-pengaturan');
+      await uji.ketuk('QRIS');
+      await uji.isi('Potongan bank (%)', '0,7');
+      await potret('9-cara-bayar');
+      await uji.ketuk('Simpan', di: uji.dialog);
+      await uji.kabarHilang();
+      await uji.kembali();
+      await uji.ketuk('Transaksi');
+      await tester.ensureVisible(find.text('Nomor urut struk'));
+      await potret('10-nomor-urut');
+      await uji.tutup();
+    });
+
     testWidgets('kasir $nama', (tester) async {
       aturLayar(tester, ukuran);
       final uji = await AplikasiUji.buka(tester, bingkai: bingkai);
@@ -249,6 +312,9 @@ void main() {
       await tutupDialog();
 
       final toko = await _isiToko(uji.data);
+      await tester.pumpAndSettle();
+      // Panduannya mendorong daftar barang ke luar layar.
+      await tester.tap(find.byTooltip('Tutup panduan'));
       await tester.pumpAndSettle();
       for (var i = 0; i < 2; i++) {
         await tester.tap(find.text('Teh Botol 350 ml').first);

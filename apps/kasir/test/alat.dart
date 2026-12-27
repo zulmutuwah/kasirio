@@ -32,3 +32,25 @@ void aturLayar(WidgetTester tester, Size ukuran, {double skala = 1}) {
   addTearDown(tester.view.reset);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 }
+
+/// Setiap tombol punya nama dan minimal 44 px. Layarnya ditinggikan sebentar,
+/// karena tombol yang terpotong tepi geseran terbaca terlalu kecil.
+Future<void> periksaSentuh(WidgetTester tester) async {
+  expect(tester.takeException(), isNull);
+  final asli = tester.view.physicalSize;
+  tester.view.physicalSize = Size(asli.width, 3000);
+  await tester.pumpAndSettle();
+  await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+  await expectLater(
+    tester,
+    meetsGuideline(
+      const MinimumTapTargetGuideline(
+        size: Size(44, 44),
+        link: 'docs/DESAIN.md',
+      ),
+    ),
+  );
+  tester.view.physicalSize = asli;
+  await tester.pumpAndSettle();
+  expect(tester.takeException(), isNull);
+}

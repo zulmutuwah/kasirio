@@ -2,17 +2,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../aplikasi/minta_pin.dart';
+import '../../aplikasi/penyedia_bayar.dart';
 import '../../aplikasi/penyedia_kasir.dart';
 import '../../data/data_kasirio.dart';
 import '../../data/izin.dart';
 import '../../data/setelan_kasir.dart';
+import '../../data/simpanan/nomor_nota.dart';
 import '../../data/simpanan/simpanan_kasir.dart';
 import '../../data/simpanan/simpanan_pengaturan.dart';
 import '../../data/simpanan/umum.dart';
 import '../../data/tabel/staf.dart';
 import '../../tampilan/tampilan.dart';
 
-/// Pengaturan Transaksi: tampilan kasir dan pengaman harga.
+/// Pengaturan Transaksi: tampilan kasir, pengaman harga, dan nomor urut.
 class LayarTransaksi extends ConsumerWidget {
   const LayarTransaksi({
     super.key,
@@ -30,15 +32,18 @@ class LayarTransaksi extends ConsumerWidget {
       return const Halaman(judul: 'Transaksi', isi: []);
     }
 
-    Future<void> simpan(Future<void> Function(SimpananKasir s) tindakan) async {
+    Future<void> coba(Future<void> Function() tindakan) async {
       try {
-        await tindakan(ref.read(penyediaSimpananKasir));
+        await tindakan();
       } on TidakBisaDisimpan catch (e) {
         if (context.mounted) kabari(context, e.pesan);
       } on Exception {
         if (context.mounted) kabari(context, 'Belum tersimpan. Coba lagi.');
       }
     }
+
+    Future<void> simpan(Future<void> Function(SimpananKasir s) tindakan) =>
+        coba(() => tindakan(ref.read(penyediaSimpananKasir)));
 
     Future<void> atur<T>(Setelan<T> setelan, T nilai, {String? disetujui}) =>
         simpan(
@@ -149,6 +154,30 @@ class LayarTransaksi extends ConsumerWidget {
             ),
           ],
         ),
+        if (ref.watch(penyediaUlangUrut).value case final ulang?)
+          Kartu(
+            judul: 'Nomor urut struk',
+            isi: [
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: IsianDropdown<UlangUrut>(
+                  label: 'Mulai lagi dari 1',
+                  contoh: 'Pilih',
+                  daftar: {for (final u in UlangUrut.values) u: u.nama},
+                  terpilih: ulang,
+                  dipilih: (u) => atur(NomorNota.setelanUlang, u),
+                ),
+              ),
+              _NomorBerikutnya(
+                ref.watch(penyediaNomorUrut).value ?? 1,
+                mulaiLagi: () => coba(
+                  () => ref
+                      .read(penyediaNomorNota)
+                      .mulaiLagi(tempat, Pelaku(petugas.id)),
+                ),
+              ),
+            ],
+          ),
         if (pilihan.panduanDitutup)
           Tombol(
             'Tampilkan lagi panduan Langkah pertama',
@@ -160,4 +189,30 @@ class LayarTransaksi extends ConsumerWidget {
       ],
     );
   }
+}
+
+class _NomorBerikutnya extends StatelessWidget {
+  const _NomorBerikutnya(this.nomor, {required this.mulaiLagi});
+
+  final int nomor;
+  final VoidCallback mulaiLagi;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text('Nota berikutnya nomor $nomor', style: Huruf.baris),
+        ),
+        if (nomor > 1)
+          Tombol(
+            'Mulai dari 1',
+            jenis: JenisTombol.tautan,
+            penuh: false,
+            ditekan: mulaiLagi,
+          ),
+      ],
+    ),
+  );
 }

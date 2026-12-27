@@ -18,6 +18,12 @@ enum Tindakan implements Berkode {
   /// Ganti kasir.
   kasirMasuk('kasir_masuk'),
   pengaturanDiubah('pengaturan_diubah'),
+  caraBayarDitambah('cara_bayar_ditambah'),
+  caraBayarDiubah('cara_bayar_diubah'),
+  caraBayarDihapus('cara_bayar_dihapus'),
+
+  /// Potongan melebihi batas atau harga di bawah modal, disetujui pemilik.
+  notaDisetujui('nota_disetujui'),
   pelangganDitambah('pelanggan_ditambah'),
   pelangganDiubah('pelanggan_diubah'),
 

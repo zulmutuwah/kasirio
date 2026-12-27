@@ -15,10 +15,11 @@ import '../../../data/simpanan/simpanan_keranjang.dart';
 import '../../../data/simpanan/umum.dart';
 import '../../../tampilan/tampilan.dart';
 import '../../pelanggan/pilih_pelanggan.dart';
-import '../hitungan_keranjang.dart';
+import '../../../data/hitungan_keranjang.dart';
 import '../kendali_keranjang.dart';
 import 'isian_baris.dart';
 import 'isian_nota.dart';
+import 'rincian_total.dart';
 
 /// Isi keranjang, pilihan untuk seluruh nota, dan totalnya.
 class PanelKeranjang extends ConsumerStatefulWidget {
@@ -191,7 +192,7 @@ class _PanelKeranjangState extends ConsumerState<PanelKeranjang> {
                   ],
                 ),
                 _untukNota(isi, pilihan),
-                _Rincian(isi, total: total),
+                RincianTotal(isi, total: total),
                 if (pilihan.perkiraanUntung &&
                     widget.petugas.peran.bolehLihatModal)
                   _Untung(periksa),
@@ -458,66 +459,6 @@ class _BarisKeranjang extends StatelessWidget {
   }
 }
 
-/// Bagian total yang tidak nol. Kalau tidak ada, cukup totalnya di bawah.
-class _Rincian extends StatelessWidget {
-  const _Rincian(this.isi, {required this.total});
-
-  final IsiKeranjang isi;
-  final TotalNota total;
-
-  @override
-  Widget build(BuildContext context) {
-    final k = isi.keranjang;
-    final rincian = [
-      if (total.diskon > 0)
-        (
-          [
-            'Diskon',
-            ?k.namaDiskon,
-            if (k.diskonPersen != null) tulisPersen(k.diskonPersen!),
-          ].join(' '),
-          -total.diskon,
-        ),
-      if (total.layanan > 0)
-        ('Layanan ${tulisPersen(k.layananPersen)}', total.layanan),
-      if (total.pajak > 0)
-        (
-          '${k.namaPajak ?? 'Pajak'} ${tulisPersen(k.pajakPersen)}',
-          total.pajak,
-        ),
-      for (final b in isi.biaya) (b.nama, b.jumlah),
-      if (total.pembulatan > 0) ('Pembulatan', total.pembulatan),
-    ];
-    if (rincian.isEmpty) return const SizedBox();
-    return Column(
-      spacing: 4,
-      children: [
-        for (final (nama, jumlah) in [('Subtotal', total.subtotal), ...rincian])
-          _BarisUang(nama, tulisRupiah(jumlah)),
-      ],
-    );
-  }
-}
-
-class _BarisUang extends StatelessWidget {
-  const _BarisUang(this.nama, this.jumlah);
-
-  final String nama;
-  final String jumlah;
-
-  @override
-  Widget build(BuildContext context) => MergeSemantics(
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 12,
-      children: [
-        Expanded(child: Text(nama, style: Huruf.isi)),
-        Text(jumlah, style: Huruf.baris),
-      ],
-    ),
-  );
-}
-
 class _Untung extends StatelessWidget {
   const _Untung(this.periksa);
 
@@ -527,7 +468,7 @@ class _Untung extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      _BarisUang('Perkiraan untung', tulisRupiah(periksa.untung)),
+      BarisUang('Perkiraan untung', tulisRupiah(periksa.untung)),
       if (periksa.adaTanpaModal)
         Text(
           'Belum termasuk barang yang harga belinya tidak diketahui.',

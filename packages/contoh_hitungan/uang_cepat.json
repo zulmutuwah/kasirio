@@ -1,0 +1,10 @@
+{
+  "hitungan": "uang_cepat",
+  "soal": [
+    { "nama": "Belanja kecil", "total": 3000, "hasil": [5000, 10000, 20000, 50000] },
+    { "nama": "Pecahan yang sama tidak diulang", "total": 78500, "hasil": [80000, 100000] },
+    { "nama": "Lebih dari seratus ribu", "total": 107000, "hasil": [110000, 120000, 150000, 200000] },
+    { "nama": "Total yang sudah pas satu lembar tidak ikut, karena itu Uang pas", "total": 50000, "hasil": [60000, 100000] },
+    { "nama": "Total nol tidak butuh uang", "total": 0, "hasil": [] }
+  ]
+}

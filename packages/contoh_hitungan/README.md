@@ -9,6 +9,7 @@ Soal dan jawaban untuk menguji inti Dart dan inti TypeScript. Keduanya wajib men
 | `harga_jual.json` | Harga jual dari persen untung, dan persen untung dari harga jual |
 | `modal.json` | Lapisan stok untuk empat metode modal: masuk, keluar, stok minus, kembali, dan harga beli yang diperbaiki |
 | `pembayaran.json` | Kembalian, bagi dua cara bayar, MDR, kasbon, dan pembayaran yang ditolak |
+| `uang_cepat.json` | Pilihan cepat uang yang diserahkan pembeli |
 | `untung.json` | Untung baris, untung nota, dan untung bersih |
 | `retur.json` | Retur bertahap dan pembatalan nota |
 | `batas_staf.json` | Batas diskon staf dan batas harga modal |
