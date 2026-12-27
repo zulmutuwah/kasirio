@@ -67,7 +67,13 @@ enum Tindakan implements Berkode {
   shiftSelisih('shift_selisih'),
   laciDitambah('laci_ditambah'),
   laciDiubah('laci_diubah'),
-  laciDihapus('laci_dihapus');
+  laciDihapus('laci_dihapus'),
+
+  /// Pemilik menyimpan cadangan ke file.
+  cadanganDisimpan('cadangan_disimpan'),
+
+  /// Data di perangkat ini berasal dari file cadangan.
+  cadanganDikembalikan('cadangan_dikembalikan');
 
   const Tindakan(this.kode);
 

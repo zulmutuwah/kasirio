@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/cadangan/ruang_nota.dart';
+import '../data/cadangan/tempat_cadangan.dart';
 import '../data/data_kasirio.dart';
 import '../data/hash_pin.dart';
 import '../data/simpanan/simpanan_pin.dart';
@@ -7,14 +9,30 @@ import '../data/simpanan/simpanan_sesi.dart';
 import '../data/simpanan/simpanan_staf.dart';
 import '../data/simpanan/simpanan_toko.dart';
 import '../data/simpanan/umum.dart';
+import '../perangkat/penyimpanan.dart';
 
-/// Data di perangkat. Dibuka sekali saat aplikasi mulai.
+/// Tempat data dan cadangan di perangkat.
+final penyediaTempatCadangan = FutureProvider<TempatCadangan>(
+  (_) async => TempatCadangan(await folderData()),
+  retry: (_, _) => null,
+);
+
+/// Ruang yang disisihkan supaya nota tetap bisa disimpan saat perangkat penuh.
+final penyediaRuangNota = FutureProvider<RuangNota>(
+  (ref) async =>
+      RuangNota((await ref.watch(penyediaTempatCadangan.future)).folder),
+  retry: (_, _) => null,
+);
+
+/// Data di perangkat. Dibuka sekali saat aplikasi mulai, dan sekali lagi
+/// setelah cadangan dikembalikan.
 final penyediaData = FutureProvider<DataKasirio>((ref) async {
-  final data = await bukaDataKasirio();
+  final tempat = await ref.watch(penyediaTempatCadangan.future);
+  final data = await bukaDataKasirio(
+    tempat.folder,
+    ruang: await ref.watch(penyediaRuangNota.future),
+  );
   ref.onDispose(data.close);
-  // Membaca sesuatu, supaya data yang rusak atau terlalu baru ketahuan di
-  // sini, bukan di tengah jualan.
-  await data.customSelect('SELECT 1').get();
   return data;
 }, retry: (_, _) => null);
 
