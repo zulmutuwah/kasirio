@@ -223,6 +223,59 @@ int nilaiStok(
     ? Jumlah(_semua(stok.lapisan)).kali(hargaBeli)
     : _nilai(stok.lapisan);
 
+/// Modal satu satuan untuk penjualan berikutnya, hanya untuk ditampilkan. Yang
+/// disimpan di nota selalu hasil [barangKeluar].
+int modalSatuan(
+  StokBarang stok, {
+  required MetodeModal metode,
+  required int hargaBeli,
+}) {
+  if (metode == MetodeModal.hargaTerakhir) return hargaBeli;
+  final ada = stok.lapisan.where((l) => l.sisa > Jumlah.nol);
+  if (ada.isEmpty) return hargaBeli;
+  return switch (metode) {
+    MetodeModal.fifo => _perSatuan(ada.first.nilai, ada.first.sisa.perseribu),
+    MetodeModal.lifo => _perSatuan(ada.last.nilai, ada.last.sisa.perseribu),
+    _ => _perSatuan(_nilai(stok.lapisan), _semua(stok.lapisan)),
+  };
+}
+
+/// Membetulkan harga beli lapisan [id]. Hanya mengenai yang belum terjual.
+///
+/// Dengan rata-rata, selisihnya dibagi ke semua lapisan. Nilai stok paling
+/// sedikit nol.
+StokBarang perbaikiHargaBeli(
+  StokBarang stok, {
+  required String id,
+  required MetodeModal metode,
+  required int hargaLama,
+  required int hargaBaru,
+}) {
+  final i = stok.lapisan.indexWhere((l) => l.id == id);
+  if (i < 0) throw ArgumentError.value(id, 'id', 'lapisan tidak ada');
+  final sisa = stok.lapisan[i].sisa;
+  final List<int> nilai;
+  if (metode == MetodeModal.rataRata) {
+    final semua =
+        _nilai(stok.lapisan) + sisa.kali(hargaBaru) - sisa.kali(hargaLama);
+    nilai = sebar(semua < 0 ? 0 : semua, [
+      for (final l in stok.lapisan) l.sisa.perseribu,
+    ]);
+  } else {
+    nilai = [for (final l in stok.lapisan) l.nilai];
+    nilai[i] = sisa.kali(hargaBaru);
+  }
+  return StokBarang(
+    lapisan: [
+      for (final (j, l) in stok.lapisan.indexed)
+        Lapisan(id: l.id, sisa: l.sisa, nilai: nilai[j]),
+    ],
+    minus: stok.minus,
+  );
+}
+
+int _perSatuan(int nilai, int perseribu) => bagian(nilai, 1000, perseribu);
+
 HasilMasuk _masuk(
   StokBarang stok,
   String id,

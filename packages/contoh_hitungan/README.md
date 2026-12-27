@@ -6,7 +6,8 @@ Soal dan jawaban untuk menguji inti Dart dan inti TypeScript. Keduanya wajib men
 |---|---|
 | `total_nota.json` | Total nota: diskon, layanan, pajak, biaya lain, dan pembulatan |
 | `harga_baris.json` | Harga satu baris: diskon per satuan, jumlah pecahan, dan jual menurut nominal |
-| `modal.json` | Lapisan stok untuk empat metode modal: masuk, keluar, stok minus, dan kembali |
+| `harga_jual.json` | Harga jual dari persen untung, dan persen untung dari harga jual |
+| `modal.json` | Lapisan stok untuk empat metode modal: masuk, keluar, stok minus, kembali, dan harga beli yang diperbaiki |
 | `pembayaran.json` | Kembalian, bagi dua cara bayar, MDR, kasbon, dan pembayaran yang ditolak |
 | `untung.json` | Untung baris, untung nota, dan untung bersih |
 | `retur.json` | Retur bertahap dan pembatalan nota |

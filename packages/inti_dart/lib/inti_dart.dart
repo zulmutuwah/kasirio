@@ -3,6 +3,7 @@ library;
 
 export 'src/batas_staf.dart';
 export 'src/harga_baris.dart';
+export 'src/harga_jual.dart';
 export 'src/jumlah.dart';
 export 'src/modal.dart';
 export 'src/nomor_urut.dart';
