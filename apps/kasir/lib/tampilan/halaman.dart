@@ -24,14 +24,49 @@ class Halaman extends StatelessWidget {
   final Widget? bawah;
 
   @override
-  Widget build(BuildContext context) {
-    Widget tengah(Widget anak) => Center(
-      heightFactor: 1,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: lebarHalaman),
-        child: anak,
+  Widget build(BuildContext context) => KerangkaHalaman(
+    judul: judul,
+    menu: menu,
+    bawah: bawah,
+    isi: SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: _tengah(
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 14,
+          children: isi,
+        ),
       ),
-    );
+    ),
+  );
+}
+
+Widget _tengah(Widget anak) => Center(
+  heightFactor: 1,
+  child: ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: lebarHalaman),
+    child: anak,
+  ),
+);
+
+/// Bilah judul dan tombol bawah. Isinya mengatur gesernya sendiri. Dipakai
+/// oleh [Halaman] dan `HalamanDaftar`.
+class KerangkaHalaman extends StatelessWidget {
+  const KerangkaHalaman({
+    super.key,
+    required this.judul,
+    required this.isi,
+    this.menu,
+    this.bawah,
+  });
+
+  final String judul;
+  final Widget isi;
+  final Widget? menu;
+  final Widget? bawah;
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(judul)),
       drawer: menu,
@@ -42,21 +77,10 @@ class Halaman extends StatelessWidget {
           : SafeArea(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                child: tengah(bawah!),
+                child: _tengah(bawah!),
               ),
             ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: tengah(
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 14,
-              children: isi,
-            ),
-          ),
-        ),
-      ),
+      body: SafeArea(child: isi),
     );
   }
 }

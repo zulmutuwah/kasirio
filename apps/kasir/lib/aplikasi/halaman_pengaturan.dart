@@ -4,12 +4,14 @@ import 'package:material_ui/material_ui.dart';
 import '../data/data_kasirio.dart';
 import '../data/izin.dart';
 import '../data/simpanan/umum.dart';
+import '../fitur/barang/layar_metode_modal.dart';
 import '../fitur/pengaturan/layar_lainnya.dart';
 import '../fitur/pengaturan/layar_profil.dart';
 import '../fitur/pengaturan/layar_toko.dart';
 import '../fitur/staf/layar_staf.dart';
 import '../tampilan/tampilan.dart';
 import 'penyedia.dart';
+import 'penyedia_barang.dart';
 
 /// Daftar pengaturan. Yang tidak diizinkan untuk [petugas] tidak ditampilkan.
 class HalamanPengaturan extends ConsumerWidget {
@@ -61,6 +63,13 @@ class HalamanPengaturan extends ConsumerWidget {
                 Icons.storefront_outlined,
                 toko,
                 LayarToko(tempat: tempat, pelaku: pelaku),
+              ),
+            if (petugas.peran.bolehUbahToko)
+              baris(
+                'Metode Modal',
+                Icons.calculate_outlined,
+                ref.watch(penyediaMetodeModal).value?.nama,
+                LayarMetodeModal(tempat: tempat, petugas: petugas),
               ),
             baris(
               'Profil dan PIN',
