@@ -80,6 +80,10 @@
 | 27 Des 2026 | Keranjang yang sedang diisi muncul lagi setelah aplikasi mati ([aturannya](ATURAN-BISNIS.md#keranjang-yang-sedang-diisi)). |
 | 27 Des 2026 | Tutup shift hanya menyimpan jumlah uangnya. Rincian lembar uang tidak disimpan. |
 | 27 Des 2026 | Printer Bluetooth dan USB memakai kode sendiri, tanpa paket baru dan tanpa izin lokasi. Printer Bluetooth dipasangkan dulu di pengaturan perangkat ([batasnya](ARSITEKTUR.md#printer)). |
+| 27 Des 2026 | Cadangan boleh dikunci dengan kata sandi, bawaannya tidak. Kata sandi yang lupa membuat cadangan itu tidak bisa dibuka siapa pun. |
+| 27 Des 2026 | Memilih dan menyimpan file cadangan memakai kode sendiri di Android, tanpa paket baru. Windows menyusul bersama versi Windows. |
+| 27 Des 2026 | Hanya pemilik yang boleh menyimpan cadangan, dengan PIN kalau sudah dibuat. Pengingatnya tetap tampil saat kasir bertugas. |
+| 27 Des 2026 | Setelah cadangan disimpan, pengingatnya muncul lagi kalau cadangan terakhir lebih dari 7 hari dan ada penjualan baru. |
 
 Urutan acuan kalau berbeda: aturan utama di [PRODUK.md](PRODUK.md#aturan-utama), lalu [ATURAN-BISNIS.md](ATURAN-BISNIS.md), lalu prototipe. Bagian yang masih usulan di [ARSITEKTUR.md](ARSITEKTUR.md) dan isi [RENCANA.md](RENCANA.md) menunggu persetujuan pemilik.
 

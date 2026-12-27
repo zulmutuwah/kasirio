@@ -56,7 +56,13 @@ const _tanyaJawab = [
   (
     'Di mana data toko disimpan?',
     'Di perangkat ini. Jangan menghapus aplikasi Kasirio, karena data toko '
-        'ikut terhapus.',
+        'ikut terhapus. Simpan cadangan di Pengaturan, bagian Cadangan.',
+  ),
+  (
+    'Bagaimana kalau ganti HP?',
+    'Pemilik menyimpan cadangan di HP lama, lalu memindahkan filenya ke HP '
+        'baru. Di HP baru, pilih Kembalikan dari cadangan di layar pertama. '
+        'Setelah itu berhenti jualan di HP lama.',
   ),
 ];
 

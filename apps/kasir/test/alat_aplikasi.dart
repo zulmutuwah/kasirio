@@ -26,13 +26,17 @@ class AplikasiUji {
   String? disalin;
   var _ke = 0;
 
+  /// Berhenti di isian toko baru, atau di layar Pembuka kalau [pembuka].
   /// [gagal] adalah kesalahan yang muncul lebih dulu saat data dibuka.
   static Future<AplikasiUji> buka(
     WidgetTester tester, {
     List<Object> gagal = const [],
     Widget Function(Widget aplikasi)? bingkai,
+    bool pembuka = false,
+    List<Override> ganti = const [],
   }) async {
-    final uji = AplikasiUji._(tester, [...gagal], bingkai ?? (a) => a);
+    final uji = AplikasiUji._(tester, [...gagal], bingkai ?? (a) => a)
+      ..ganti = ganti;
     final kurir = tester.binding.defaultBinaryMessenger;
     kurir.setMockMethodCallHandler(SystemChannels.platform, (p) async {
       if (p.method == 'Clipboard.setData') {
@@ -44,6 +48,7 @@ class AplikasiUji {
       () => kurir.setMockMethodCallHandler(SystemChannels.platform, null),
     );
     await uji.bukaLagi();
+    if (!pembuka && gagal.isEmpty) await uji.ketuk('Mulai toko baru');
     return uji;
   }
 
@@ -92,6 +97,9 @@ class AplikasiUji {
   }
 
   Future<void> isiToko([String nama = 'Toko Kenanga']) async {
+    if (find.text('Mulai toko baru').evaluate().isNotEmpty) {
+      await ketuk('Mulai toko baru');
+    }
     await tester.enterText(find.byType(TextField).first, nama);
     await ketuk('Lanjut');
   }

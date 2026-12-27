@@ -15,6 +15,7 @@ export 'papan_angka.dart';
 export 'penyaring_angka.dart';
 export 'pesan.dart';
 export 'pilihan.dart';
+export 'pita.dart';
 export 'saklar.dart';
 export 'satu_tugas.dart';
 export 'tema.dart';

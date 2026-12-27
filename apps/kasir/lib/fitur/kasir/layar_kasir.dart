@@ -6,8 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../aplikasi/penyedia_kasir.dart';
 import '../../aplikasi/sambungan.dart';
-import '../../aplikasi/sambungan_struk.dart';
-import '../../aplikasi/sambungan_shift.dart';
+import '../../aplikasi/susunan_pita.dart';
 import '../../data/data_kasirio.dart';
 import '../../data/izin.dart';
 import '../../data/simpanan/simpanan_barang.dart';
@@ -150,15 +149,13 @@ class _LayarKasirState extends ConsumerState<LayarKasir> {
     final hp = layarHp(context);
     final diKeranjang = hp && _lihatKeranjang;
     final kamera = ref.watch(penyediaScanKamera);
-    // Di keranjang HP tempatnya dipakai isi keranjang.
-    final pitaShift = diKeranjang
-        ? null
-        : ref
-              .watch(penyediaSambunganShift)
-              .pita
-              ?.call(widget.tempat, widget.petugas);
-    final pitaStruk = ref.watch(penyediaSambunganStruk).pita;
-    final pita = pitaStruk == null ? pitaShift : pitaStruk(pitaShift);
+    final pita = susunPita(
+      ref,
+      tempat: widget.tempat,
+      petugas: widget.petugas,
+      // Di keranjang HP tempatnya dipakai isi keranjang.
+      ringkas: diKeranjang,
+    );
     final daftar = DaftarBarangKasir(
       petugas: widget.petugas,
       dipilih: _pilih,
@@ -249,7 +246,7 @@ class _LayarKasirState extends ConsumerState<LayarKasir> {
         body: SafeArea(
           child: Column(
             children: [
-              ?pita,
+              pita,
               Expanded(
                 child: hp
                     // Daftarnya tetap ada, supaya posisi gesernya tidak hilang.

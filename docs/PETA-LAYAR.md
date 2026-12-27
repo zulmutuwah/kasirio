@@ -279,7 +279,7 @@ Disetujui 26 Desember 2026, prototipe versi 10. Setiap berkas `TLH` (HP) punya p
 Yang berbeda dari gambar selama tahap 1:
 
 - Kotak cari di Pengaturan menyusul saat isinya sudah banyak.
-- Lainnya berisi versi dan lisensi. Hapus data menyusul bersama cadangan, dan keluar bersama akun.
+- Lainnya berisi versi dan lisensi. Hapus data belum dibuat, dan keluar bersama akun.
 - Nomor HP staf belum ditanyakan.
 - Pusat Bantuan hanya menjelaskan yang sudah ada di aplikasi. Hubungi kami menunggu nomor dan alamat bantuan.
 - Halaman tanpa izin disembunyikan. Membukanya sekali dengan PIN pemilik menyusul bersama hak akses di tahap 5.
@@ -340,6 +340,14 @@ Yang berbeda dari gambar di batal nota dan retur, tahap 2 (tangkapan layar di [g
 - Rincian Nota tetap menampilkan total satu nota, juga saat hitungan shift disembunyikan.
 - Struk batal dan retur tidak tercetak otomatis.
 - Nomor seri dan poin menyusul bersama fiturnya.
+
+Yang berbeda dari gambar di Pembuka, cadangan, dan penyimpanan, tahap 2 (tangkapan layar di [gambar/cadangan](gambar/cadangan)):
+
+- Pembuka berisi Mulai toko baru dan Kembalikan dari cadangan. Tombol akun menyusul di tahap 5.
+- Cadangan dan Penyimpanan punya halaman sendiri di Pengaturan sampai Data dan Sinkronisasi dibuat. Cadangan hanya tampil untuk pemilik.
+- Cadangan bisa disimpan ke file atau dibagikan, dan bisa dikunci dengan kata sandi. File terkunci meminta kata sandinya sebelum isinya tampil.
+- Kalimat tentang foto barang belum ditampilkan, karena foto barang belum ada.
+- Pengingat genting hanya menulis "Jualan tetap jalan" di halaman Penyimpanan, dan hanya kalau ruang khusus notanya memang ada.
 
 ## Absensi
 

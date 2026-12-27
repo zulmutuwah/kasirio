@@ -36,6 +36,7 @@ Sumber: `docs/MODEL-DATA.md` dan bagian Aturan offline di `docs/ARSITEKTUR.md`.
 - Penjaga data ada di `lib/data/tabel/aturan.drift`. Tabel **T** yang baru wajib ditambahkan ke sana.
 - Nota disimpan setelah baris, modal, bayar, dan biayanya, dalam satu transaksi.
 - Memantau beberapa tabel sekaligus memakai `setiapBerubah` di `simpanan/umum.dart`. Jangan menulis `customSelect` yang SQL-nya sama untuk tabel yang berbeda: Drift menganggapnya satu pantauan, dan layarnya tidak ikut berubah.
+- Isi `transaction` bisa dijalankan lebih dari sekali kalau penyimpanan penuh. Jangan mencetak, mengirim, atau mengubah keadaan layar di dalamnya. Lakukan setelah transaksinya selesai.
 
 ## Pengiriman data
 

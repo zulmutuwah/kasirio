@@ -45,7 +45,7 @@ Acuan tampilan adalah [prototipe](../prototipe/README.md). Dokumen ini mencatat 
 - **Isian yang menentukan isian lain**, misalnya Jenis barang, diletakkan paling atas. Isian yang tidak berlaku disembunyikan. Kalau pilihannya diganti dan ada isian yang akan hilang, tanyakan dulu.
 - **Isian yang jarang dipakai** disimpan di balik tombol "Isian lain".
 - **Layar yang boleh dilewati** selalu punya tombol "Nanti saja" yang jelas terlihat.
-- **Pita pengingat** muncul di atas layar Kasir, satu saja pada satu waktu, dengan satu tindakan dan tombol tutup. Pita tidak menutupi daftar barang atau tombol Bayar.
+- **Pita pengingat** muncul di atas layar Kasir, satu saja pada satu waktu, dengan satu tindakan dan tombol tutup. Pita tidak menutupi daftar barang atau tombol Bayar. Urutannya: penyimpanan hampir habis, struk belum tercetak, shift belum dibuka, cadangan, lalu penyimpanan hampir penuh.
 - **Gangguan setelah bayar**, misalnya struk gagal tercetak, muncul di bawah tombol "Transaksi baru". Kasir tidak perlu menyelesaikannya dulu.
 - **Pesan gangguan** menyebut apa yang tetap aman, misalnya "notanya sudah tersimpan", lalu langkah berikutnya.
 - **Total dan kembalian** adalah angka terbesar di layar bayar dan layar selesai.

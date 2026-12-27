@@ -20,16 +20,24 @@ class _Ditutup extends Notifier<Set<String>> {
 /// Pengingat belum buka shift di atas daftar barang. Hanya mengingatkan:
 /// kalau datanya gagal dibaca, pitanya tidak tampil dan jualan tetap jalan.
 class PitaShift extends ConsumerWidget {
-  const PitaShift({super.key, required this.tempat, required this.petugas});
+  const PitaShift({
+    super.key,
+    required this.tempat,
+    required this.petugas,
+    this.lain,
+  });
 
   final Tempat tempat;
   final Staf petugas;
+
+  /// Pengingat lain yang tampil kalau yang ini tidak perlu.
+  final Widget? lain;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final perlu = ref.watch(penyediaPerluBukaShift(petugas.id)).value ?? false;
     if (!perlu || ref.watch(_penyediaDitutup).contains(petugas.id)) {
-      return const SizedBox();
+      return lain ?? const SizedBox();
     }
     return Semantics(
       container: true,

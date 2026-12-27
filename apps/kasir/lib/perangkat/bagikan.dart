@@ -14,3 +14,12 @@ Future<void> bagikanGambar(Uint8List png, {required String nama}) =>
         fileNameOverrides: ['$nama.png'],
       ),
     );
+
+/// Membagikan satu file. `false` kalau pemilik menutupnya tanpa memilih
+/// tujuan. Aplikasi tujuannya tidak memberi tahu apakah kirimannya sampai.
+Future<bool> bagikanFile(String jalur) async {
+  final hasil = await SharePlus.instance.share(
+    ShareParams(files: [XFile(jalur, mimeType: 'application/octet-stream')]),
+  );
+  return hasil.status == ShareResultStatus.success;
+}

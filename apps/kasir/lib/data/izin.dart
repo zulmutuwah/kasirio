@@ -23,6 +23,9 @@ extension IzinPeran on Peran {
 
   /// Khusus pemilik, dan tidak bisa diberikan ke peran lain.
   bool get bolehAturStaf => this == Peran.pemilik;
+
+  /// Isinya seluruh data toko. Khusus pemilik, dengan PIN kalau sudah dibuat.
+  bool get bolehSimpanCadangan => this == Peran.pemilik;
 }
 
 /// Nota yang sudah jadi. Selain pemilik, setiap tindakannya tetap meminta PIN
