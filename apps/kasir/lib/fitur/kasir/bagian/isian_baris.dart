@@ -58,7 +58,7 @@ class _Banyaknya {
   bool menurutNominal;
   String? salah;
 
-  int? get isiNominal => menurutNominal ? bacaRupiah(nominal.text) : null;
+  int? get isiNominal => menurutNominal ? bacaUang(nominal.text) : null;
 
   int get isiJumlahnya => bacaJumlah(jumlah.text)?.perseribu ?? 0;
 
@@ -318,7 +318,7 @@ class _IsianBarisState extends ConsumerState<IsianBaris> {
     super.dispose();
   }
 
-  int get _isiHarga => bacaRupiah(_harga.text) ?? 0;
+  int get _isiHarga => bacaUang(_harga.text) ?? 0;
 
   /// Baris menurut isian sekarang. Kosong kalau isiannya belum lengkap.
   KeranjangBaris? _rancangan() {

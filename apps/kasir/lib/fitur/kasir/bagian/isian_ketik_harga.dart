@@ -29,7 +29,7 @@ class _IsianKetikHargaState extends ConsumerState<IsianKetikHarga> {
   }
 
   void _tambahkan() {
-    final harga = bacaRupiah(_harga.text) ?? 0;
+    final harga = bacaUang(_harga.text) ?? 0;
     final jumlah = bacaJumlah(_jumlah.text)?.perseribu ?? 0;
     setState(() {
       _salahHarga = harga == 0 ? 'Isi harganya dulu.' : null;

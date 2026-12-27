@@ -27,7 +27,7 @@ class PenyaringRupiah extends TextInputFormatter {
 String tulisAngka(int nilai) => tulisJumlah(nilai * 1000);
 
 /// Kosong kalau belum diisi.
-int? bacaRupiah(String teks) =>
+int? bacaUang(String teks) =>
     int.tryParse(teks.replaceAll(RegExp('[^0-9]'), ''));
 
 /// Jumlah barang dan persen: angka dengan paling banyak [pecahan] angka di
@@ -57,7 +57,7 @@ String isiJumlah(int perseribu) => tulisJumlah(perseribu).replaceAll('.', '');
 
 /// Perseratus persen, misalnya "7,5" menjadi 750. Kosong kalau belum diisi
 /// atau lebih dari 100.
-int? bacaPersen(String teks) {
+int? bacaPersenPotongan(String teks) {
   final nilai = bacaJumlah(teks);
   if (nilai == null || nilai.perseribu > 100000) return null;
   return nilai.perseribu ~/ 10;

@@ -29,9 +29,8 @@ class PengendaliPotongan {
 
   /// Perseratus persen. Kosong kalau bukan diskon persen.
   int? get persen =>
-      _jenis == _Jenis.persen ? bacaPersen(_isiPersen.text) : null;
-  int? get rupiah =>
-      _jenis == _Jenis.rupiah ? bacaRupiah(_isiRupiah.text) : null;
+      _jenis == _Jenis.persen ? bacaPersenPotongan(_isiPersen.text) : null;
+  int? get rupiah => _jenis == _Jenis.rupiah ? bacaUang(_isiRupiah.text) : null;
 
   /// [paling] kosong berarti rupiahnya tidak dibatasi.
   bool sah(int? paling) => switch (_jenis) {

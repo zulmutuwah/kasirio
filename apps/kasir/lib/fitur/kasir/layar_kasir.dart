@@ -139,7 +139,7 @@ class _LayarKasirState extends ConsumerState<LayarKasir> {
     final hp = layarHp(context);
     final diKeranjang = hp && _lihatKeranjang;
     final kamera = ref.watch(penyediaScanKamera);
-    final daftar = DaftarBarang(
+    final daftar = DaftarBarangKasir(
       petugas: widget.petugas,
       dipilih: _pilih,
       kode: _dariKode,

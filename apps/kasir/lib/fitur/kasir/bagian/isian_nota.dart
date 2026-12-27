@@ -182,7 +182,7 @@ class _IsianBiayaNotaState extends ConsumerState<IsianBiayaNota> {
 
   void _tambahkan() {
     final nama = _nama.text.trim();
-    final jumlah = bacaRupiah(_jumlah.text) ?? 0;
+    final jumlah = bacaUang(_jumlah.text) ?? 0;
     setState(() {
       _salahNama = nama.isEmpty ? 'Isi nama biayanya dulu.' : null;
       _salahJumlah = jumlah == 0 ? 'Isi besar biayanya dulu.' : null;

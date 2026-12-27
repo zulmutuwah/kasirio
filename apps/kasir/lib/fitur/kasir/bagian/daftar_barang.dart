@@ -21,8 +21,8 @@ const _semua = '';
 const _tersedia = '*';
 
 /// Cari, kategori, dan daftar barang yang dijual.
-class DaftarBarang extends ConsumerStatefulWidget {
-  const DaftarBarang({
+class DaftarBarangKasir extends ConsumerStatefulWidget {
+  const DaftarBarangKasir({
     super.key,
     required this.petugas,
     required this.dipilih,
@@ -40,10 +40,10 @@ class DaftarBarang extends ConsumerStatefulWidget {
   final VoidCallback ketikHarga;
 
   @override
-  ConsumerState<DaftarBarang> createState() => _DaftarBarangState();
+  ConsumerState<DaftarBarangKasir> createState() => _DaftarBarangKasirState();
 }
 
-class _DaftarBarangState extends ConsumerState<DaftarBarang> {
+class _DaftarBarangKasirState extends ConsumerState<DaftarBarangKasir> {
   final _cari = TextEditingController();
   final _geser = ScrollController();
   String _kelompok = _semua;

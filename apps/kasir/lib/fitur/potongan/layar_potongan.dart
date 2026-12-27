@@ -204,8 +204,8 @@ class _IsianPilihanState extends ConsumerState<_IsianPilihan> {
   SimpananPotongan get _simpanan => ref.read(penyediaSimpananPotongan);
 
   Future<void> _simpan() async {
-    final persen = bacaPersen(_besar.text);
-    final rupiah = bacaRupiah(_besar.text);
+    final persen = bacaPersenPotongan(_besar.text);
+    final rupiah = bacaUang(_besar.text);
     final besarSah = switch (widget.jenis) {
       _Jenis.diskon => _potongan.periksa(null),
       _Jenis.pajak => persen != null,
