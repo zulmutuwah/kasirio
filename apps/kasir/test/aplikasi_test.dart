@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kasir/contoh/halaman_contoh.dart';
+import 'package:kasir/data/cadangan/ruang_nota.dart';
 import 'package:kasir/data/data_kasirio.dart';
 import 'package:kasir/main.dart';
 import 'package:material_ui/material_ui.dart';
@@ -250,7 +251,24 @@ void main() {
     final uji = await AplikasiUji.buka(tester, gagal: [Exception('rusak')]);
     expect(find.text('Data toko belum bisa dibuka'), findsOneWidget);
     await uji.ketuk('Coba lagi');
-    expect(find.text('Toko baru'), findsOneWidget);
+    expect(find.text('Mulai toko baru'), findsOneWidget);
+    await uji.tutup();
+  });
+
+  testWidgets('tidak ada ruang untuk cadangan sebelum versi baru', (
+    tester,
+  ) async {
+    final uji = await AplikasiUji.buka(
+      tester,
+      gagal: [const PenyimpananPenuh()],
+    );
+    expect(find.text('Penyimpanan perangkat habis'), findsOneWidget);
+    expect(
+      find.textContaining('Jangan menghapus aplikasi Kasirio'),
+      findsOneWidget,
+    );
+    await uji.ketuk('Coba lagi');
+    expect(find.text('Mulai toko baru'), findsOneWidget);
     await uji.tutup();
   });
 

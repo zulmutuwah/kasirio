@@ -97,6 +97,9 @@ class AplikasiUji {
   }
 
   Future<void> isiToko([String nama = 'Toko Kenanga']) async {
+    if (find.text('Mulai toko baru').evaluate().isNotEmpty) {
+      await ketuk('Mulai toko baru');
+    }
     await tester.enterText(find.byType(TextField).first, nama);
     await ketuk('Lanjut');
   }

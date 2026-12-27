@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -170,7 +171,18 @@ class _LayarPulihState extends ConsumerState<LayarPulih> {
   void _kembali() {
     if (_kerja != _Kerja.diam) return;
     if (_isi != null || _terkunci != null) return _ulang();
+    unawaited(_buangPilihan());
     widget.kembali();
+  }
+
+  /// File yang tidak jadi dipakai berisi data pelanggan. Kalau gagal di sini,
+  /// dibuang saat aplikasi dibuka lagi.
+  Future<void> _buangPilihan() async {
+    try {
+      await (await ref.read(penyediaTempatCadangan.future)).bersihkan();
+    } on Object {
+      return;
+    }
   }
 
   @override

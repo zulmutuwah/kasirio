@@ -26,7 +26,7 @@ class LayarPenyimpanan extends ConsumerWidget {
       judul: 'Penyimpanan',
       isi: [
         if (ruang != null) ...[
-          _keadaan(keadaanRuang(ruang.bebas)),
+          _keadaan(keadaanRuang(ruang.bebas), khusus: (pakai?.khusus ?? 0) > 0),
           _Sisa(ruang),
         ] else if (!data.isLoading)
           Pesan(
@@ -97,10 +97,17 @@ class LayarPenyimpanan extends ConsumerWidget {
     );
   }
 
-  static Widget _keadaan(KeadaanRuang keadaan) => switch (keadaan) {
-    KeadaanRuang.genting => const Pesan(
-      'Penyimpanan hampir habis. Jualan tetap jalan, karena Kasirio '
-      'menyisihkan ruang khusus untuk nota. Kosongkan sebagian secepatnya.',
+  static Widget _keadaan(
+    KeadaanRuang keadaan, {
+    required bool khusus,
+  }) => switch (keadaan) {
+    KeadaanRuang.genting => Pesan(
+      khusus
+          ? 'Penyimpanan hampir habis. Jualan tetap jalan, karena Kasirio '
+                'menyisihkan ruang khusus untuk nota. Kosongkan sebagian '
+                'secepatnya.'
+          : 'Penyimpanan hampir habis. Kosongkan sebagian sekarang, supaya '
+                'nota tetap bisa disimpan.',
     ),
     KeadaanRuang.sedikit => const Pesan(
       'Penyimpanan perangkat hampir penuh. Kosongkan sebagian supaya aplikasi '

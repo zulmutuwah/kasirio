@@ -71,12 +71,28 @@ KeadaanRuang keadaanRuang(int bebas) => bebas < batasRuangGenting
     ? KeadaanRuang.sedikit
     : KeadaanRuang.cukup;
 
-/// Kapan pengingat untuk keadaan itu terakhir ditutup.
-final penyediaRuangDitunda = StreamProvider.family<int, KeadaanRuang>(
-  (ref, keadaan) =>
-      SimpananPengaturan(ref.watch(penyediaData).requireValue)
-          .pantau(_tempat(ref), setelanRuangDitunda(keadaan)),
-);
+/// Pengingat untuk keadaan itu perlu tampil. Waktunya diperiksa lagi setiap
+/// ada nota baru, supaya muncul lagi walaupun aplikasinya tidak pernah ditutup.
+final penyediaIngatRuang = StreamProvider.family<bool, KeadaanRuang>((
+  ref,
+  keadaan,
+) {
+  final data = ref.watch(penyediaData).requireValue;
+  final tempat = _tempat(ref);
+  final bebas = ref.watch(penyediaRuang).value?.bebas;
+  if (bebas == null || keadaanRuang(bebas) != keadaan) {
+    return Stream.value(false);
+  }
+  return data.setiapBerubah({data.tabelNota, data.tabelPengaturan}, () async {
+    final ditunda = await SimpananPengaturan(data)
+        .ambil(tempat, setelanRuangDitunda(keadaan));
+    // Jam perangkat bisa dimundurkan, jadi selisihnya tidak bertanda.
+    final sejak = data.sekarang().difference(
+      DateTime.fromMillisecondsSinceEpoch(ditunda),
+    );
+    return sejak.abs() >= SetelanRuang.jeda;
+  }).distinct();
+});
 
 Setelan<int> setelanRuangDitunda(KeadaanRuang keadaan) =>
     keadaan == KeadaanRuang.genting

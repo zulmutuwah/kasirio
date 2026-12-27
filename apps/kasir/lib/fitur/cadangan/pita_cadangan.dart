@@ -33,7 +33,7 @@ class PitaCadangan extends ConsumerWidget {
       return lain ?? const SizedBox();
     }
     return PitaPengingat(
-      'Penjualan terbaru hanya ada di perangkat ini.',
+      'Penjualan baru belum dicadangkan.',
       tindakan: 'Simpan cadangan',
       ditekan: () => unawaited(
         bukaSimpanCadangan(context, ref, tempat: tempat, petugas: petugas),

@@ -10,7 +10,13 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:inti_dart/inti_dart.dart';
+import 'package:kasir/aplikasi/penyedia.dart';
+import 'package:kasir/aplikasi/penyedia_cadangan.dart';
+import 'package:kasir/data/cadangan/berkas_cadangan.dart';
+import 'package:kasir/data/cadangan/ruang_nota.dart';
 import 'package:kasir/data/simpanan/simpanan_kategori.dart';
+import 'package:kasir/data/simpanan/simpanan_shift.dart';
+import 'package:kasir/perangkat/berkas.dart';
 import 'package:kasir/data/tabel/stok.dart';
 import 'package:kasir/data/data_kasirio.dart';
 import 'package:kasir/data/setelan_kasir.dart';
@@ -34,6 +40,7 @@ import '../test/alat.dart';
 import '../test/alat_aplikasi.dart';
 import '../test/data/alat_barang.dart';
 import '../test/fitur/barang/alat_layar_barang.dart';
+import '../test/fitur/cadangan/alat_layar_cadangan.dart';
 import '../test/data/alat_data.dart';
 import '../test/data/alat_jualan.dart';
 import '../test/data/alat_nota.dart';
@@ -474,6 +481,82 @@ void main() {
       await potret('10-rincian');
       await uji.ketuk('Cetak struk');
       await potret('11-cetak-ulang');
+      await uji.tutup();
+    });
+
+    testWidgets('cadangan $nama', (tester) async {
+      aturLayar(tester, ukuran);
+      final tempat = TempatUji()
+        ..daftarOtomatis = [DateTime(2026, 12, 20, 9), DateTime(2026, 8, 2, 7)];
+      var bebas = 212 * satuMb;
+      final uji = await AplikasiUji.buka(
+        tester,
+        bingkai: bingkai,
+        pembuka: true,
+        ganti: [
+          penyediaTempatCadangan.overrideWith((_) async => tempat),
+          penyediaRuangNota.overrideWith((_) async => RuangUji()),
+          penyediaBacaRuang.overrideWithValue(
+            () async => (bebas: bebas, semua: 64 * 1024 * satuMb),
+          ),
+        ],
+      );
+      uji.ganti = [
+        ...uji.ganti,
+        penyediaJendelaBerkas.overrideWithValue(JendelaUji()),
+      ];
+      await uji.bukaLagi();
+      Future<void> potret(String layar) =>
+          simpan(tester, 'cadangan/$layar-$nama');
+      await potret('01-pembuka');
+      await uji.ketuk('Kembalikan dari cadangan');
+      await potret('02-pilih-file');
+      tempat.hasilPeriksa = (_) => const BukanCadangan();
+      await uji.ketuk('Pilih file cadangan');
+      await potret('03-salah');
+      tempat.hasilPeriksa = (sandi) =>
+          sandi == null ? const KataSandiCadangan(salah: false) : contohIsi;
+      await uji.ketuk('Pilih file cadangan');
+      await potret('04-terkunci');
+      await uji.isi('Kata sandi', 'contoh saja');
+      await uji.ketuk('Buka');
+      await potret('05-isi');
+      await uji.kembali();
+      await uji.kembali();
+      await uji.siap(halaman: 'Transaksi Kasir');
+      final toko = await _isiToko(uji.data);
+      await SimpananShift(uji.data).buka(
+        toko.tempat,
+        toko.pemilik,
+        laciId: (await uji.data.select(uji.data.tabelLaci).getSingle()).id,
+        uangAwal: 100000,
+      );
+      await toko.jualNota(toko.isiKeranjang([toko.baris(null, harga: 10000)]));
+      await uji.bukaLagi();
+      if (find.text('Masuk').evaluate().isNotEmpty) {
+        await uji.ketikPin('2580');
+        await uji.ketuk('Masuk');
+      }
+      await potret('06-pita-cadangan');
+      await uji.ketuk('Simpan cadangan');
+      await uji.ketikPin('2580');
+      await uji.ketuk('Lanjut');
+      await uji.ketuk('Kunci dengan kata sandi');
+      await potret('07-simpan');
+      await tester.tap(find.byTooltip('Tutup'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Ingatkan nanti'));
+      await uji.kabarHilang();
+      await potret('08-pita-sedikit');
+      await uji.ketuk('Kosongkan ruang');
+      await potret('09-penyimpanan');
+      await uji.kembali();
+      bebas = 38 * satuMb;
+      await uji.bukaLagi();
+      await potret('10-pita-genting');
+      await uji.ke('Pengaturan');
+      await uji.ketuk('Cadangan');
+      await potret('11-cadangan');
       await uji.tutup();
     });
 

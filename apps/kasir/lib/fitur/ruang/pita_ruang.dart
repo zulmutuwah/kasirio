@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../aplikasi/penyedia.dart';
 import '../../aplikasi/penyedia_cadangan.dart';
 import '../../data/data_kasirio.dart';
-import '../../data/setelan_ruang.dart';
 import '../../data/simpanan/simpanan_pengaturan.dart';
 import '../../data/simpanan/umum.dart';
 import '../../tampilan/tampilan.dart';
@@ -31,23 +30,14 @@ class PitaRuang extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final bebas = ref.watch(penyediaRuang).value?.bebas;
-    final ditunda = ref.watch(penyediaRuangDitunda(keadaan)).value;
-    final data = ref.watch(penyediaData).requireValue;
-    if (bebas == null ||
-        keadaanRuang(bebas) != keadaan ||
-        ditunda == null ||
-        data
-                .sekarang()
-                .difference(DateTime.fromMillisecondsSinceEpoch(ditunda))
-                .abs() <
-            SetelanRuang.jeda) {
+    if (!(ref.watch(penyediaIngatRuang(keadaan)).value ?? false)) {
       return lain ?? const SizedBox();
     }
+    final data = ref.watch(penyediaData).requireValue;
     final genting = keadaan == KeadaanRuang.genting;
     return PitaPengingat(
       genting
-          ? 'Penyimpanan hampir habis. Jualan tetap jalan.'
+          ? 'Penyimpanan perangkat hampir habis.'
           : 'Penyimpanan perangkat hampir penuh.',
       jenis: genting ? JenisPesan.bahaya : JenisPesan.peringatan,
       tindakan: 'Kosongkan ruang',
