@@ -1,0 +1,27 @@
+{
+  "hitungan": "pembayaran",
+  "soal": [
+    { "nama": "Tunai pas", "total": 107000, "bayar": [{ "jumlah": 107000, "tunai": true }], "hasil": { "diterima": [107000], "kembalian": 0, "mdr": [0], "sisa_kasbon": 0, "tunai_masuk": 107000 } },
+    { "nama": "Tunai lebih menghasilkan kembalian", "total": 107000, "bayar": [{ "jumlah": 150000, "tunai": true }], "hasil": { "diterima": [107000], "kembalian": 43000, "mdr": [0], "sisa_kasbon": 0, "tunai_masuk": 107000 } },
+    { "nama": "Tunai kurang", "total": 107000, "bayar": [{ "jumlah": 106999, "tunai": true }], "masalah": "kurang" },
+    { "nama": "Total nol", "total": 0, "bayar": [{ "jumlah": 0, "tunai": true }], "hasil": { "diterima": [0], "kembalian": 0, "mdr": [0], "sisa_kasbon": 0, "tunai_masuk": 0 } },
+    { "nama": "MDR tetap tidak dipotong kalau tidak ada uang masuk", "total": 0, "bayar": [{ "jumlah": 0, "mdr_rupiah": 2000 }], "hasil": { "diterima": [0], "kembalian": 0, "mdr": [0], "sisa_kasbon": 0, "tunai_masuk": 0 } },
+    { "nama": "MDR contoh di ATURAN-BISNIS.md", "total": 107000, "bayar": [{ "jumlah": 107000, "mdr_persen": 70 }], "hasil": { "diterima": [107000], "kembalian": 0, "mdr": [749], "sisa_kasbon": 0, "tunai_masuk": 0 } },
+    { "nama": "MDR tepat setengah dibulatkan ke atas", "total": 500, "bayar": [{ "jumlah": 500, "mdr_persen": 70 }], "hasil": { "diterima": [500], "kembalian": 0, "mdr": [4], "sisa_kasbon": 0, "tunai_masuk": 0 } },
+    { "nama": "Selain tunai tidak boleh lebih", "total": 107000, "bayar": [{ "jumlah": 107001 }], "masalah": "melebihi_total" },
+    { "nama": "Dua cara, MDR hanya di QRIS", "total": 100000, "bayar": [{ "jumlah": 40000, "tunai": true }, { "jumlah": 60000, "mdr_persen": 70 }], "hasil": { "diterima": [40000, 60000], "kembalian": 0, "mdr": [0, 420], "sisa_kasbon": 0, "tunai_masuk": 40000 } },
+    { "nama": "Dua cara, kembalian dari tunai yang kedua", "total": 100000, "bayar": [{ "jumlah": 60000, "mdr_persen": 70 }, { "jumlah": 50000, "tunai": true }], "hasil": { "diterima": [60000, 40000], "kembalian": 10000, "mdr": [420, 0], "sisa_kasbon": 0, "tunai_masuk": 40000 } },
+    { "nama": "Dua cara, kembalian dari tunai yang pertama", "total": 100000, "bayar": [{ "jumlah": 50000, "tunai": true }, { "jumlah": 60000 }], "hasil": { "diterima": [40000, 60000], "kembalian": 10000, "mdr": [0, 0], "sisa_kasbon": 0, "tunai_masuk": 40000 } },
+    { "nama": "Dua cara, dua MDR berbeda", "total": 107000, "bayar": [{ "jumlah": 57000, "mdr_persen": 100, "mdr_rupiah": 2000 }, { "jumlah": 50000, "mdr_persen": 70 }], "hasil": { "diterima": [57000, 50000], "kembalian": 0, "mdr": [2570, 350], "sisa_kasbon": 0, "tunai_masuk": 0 } },
+    { "nama": "Dua cara, ber-MDR harus tepat sebesar sisa tagihan", "total": 100000, "bayar": [{ "jumlah": 50000, "tunai": true }, { "jumlah": 60000, "mdr_persen": 70 }], "masalah": "mdr_harus_pas" },
+    { "nama": "Dua cara bukan tunai tidak boleh lebih", "total": 100000, "bayar": [{ "jumlah": 60000 }, { "jumlah": 50000 }], "masalah": "melebihi_total" },
+    { "nama": "Dua cara, tunai tidak boleh kembali semuanya", "total": 100000, "bayar": [{ "jumlah": 50000, "tunai": true }, { "jumlah": 100000 }], "masalah": "melebihi_total" },
+    { "nama": "Dua cara, yang pertama harus kurang dari total", "total": 100000, "bayar": [{ "jumlah": 100000, "tunai": true }, { "jumlah": 10000, "tunai": true }], "masalah": "pertama_harus_kurang" },
+    { "nama": "Dua cara, salah satunya nol", "total": 100000, "bayar": [{ "jumlah": 50000, "tunai": true }, { "jumlah": 0 }], "masalah": "ada_yang_nol" },
+    { "nama": "Dua cara, jumlahnya kurang", "total": 100000, "bayar": [{ "jumlah": 50000, "tunai": true }, { "jumlah": 49999 }], "masalah": "kurang" },
+    { "nama": "Kasbon dengan uang muka", "total": 100000, "kasbon": true, "bayar": [{ "jumlah": 30000, "tunai": true }], "hasil": { "diterima": [30000], "kembalian": 0, "mdr": [0], "sisa_kasbon": 70000, "tunai_masuk": 30000 } },
+    { "nama": "Kasbon tanpa uang muka", "total": 100000, "kasbon": true, "bayar": [], "hasil": { "diterima": [], "kembalian": 0, "mdr": [], "sisa_kasbon": 100000, "tunai_masuk": 0 } },
+    { "nama": "Uang muka kasbon harus kurang dari total", "total": 100000, "kasbon": true, "bayar": [{ "jumlah": 100000, "tunai": true }], "masalah": "uang_muka_harus_kurang" },
+    { "nama": "Kasbon tidak bisa memakai cara ber-MDR", "total": 100000, "kasbon": true, "bayar": [{ "jumlah": 30000, "mdr_persen": 70 }], "masalah": "kasbon_tanpa_mdr" }
+  ]
+}

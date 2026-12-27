@@ -1,0 +1,38 @@
+{
+  "hitungan": "pesanan",
+  "pisah": [
+    {
+      "nama": "Sebagian barang dan pecahan",
+      "pesanan": [{ "barang": "kopi", "jumlah": 3000, "diskon_rupiah": 500 }, { "barang": "gula", "jumlah": 1500, "harga_sementara": 14000 }, { "barang": "teh", "jumlah": 1000 }],
+      "dibayar": [1000, 333, 0],
+      "dipisah": [{ "barang": "kopi", "jumlah": 1000 }, { "barang": "gula", "jumlah": 333, "harga_sementara": 14000 }],
+      "sisa": [{ "barang": "kopi", "jumlah": 2000, "diskon_rupiah": 500 }, { "barang": "gula", "jumlah": 1167, "harga_sementara": 14000 }, { "barang": "teh", "jumlah": 1000 }]
+    },
+    {
+      "nama": "Semua dibayar",
+      "pesanan": [{ "barang": "kopi", "jumlah": 3000 }, { "barang": "beras", "jumlah": 667, "nominal": 10000 }],
+      "dibayar": [3000, 667],
+      "dipisah": [{ "barang": "kopi", "jumlah": 3000 }, { "barang": "beras", "jumlah": 667, "nominal": 10000 }],
+      "sisa": []
+    },
+    {
+      "nama": "Barang menurut nominal yang dipisah sebagian kembali ke harga biasa",
+      "pesanan": [{ "barang": "beras", "jumlah": 667, "nominal": 10000 }],
+      "dibayar": [300],
+      "dipisah": [{ "barang": "beras", "jumlah": 300 }],
+      "sisa": [{ "barang": "beras", "jumlah": 367 }]
+    }
+  ],
+  "gabung": [
+    {
+      "nama": "Barang yang sama dijumlahkan dan kembali ke bawaan",
+      "pesanan": [
+        [{ "barang": "kopi", "jumlah": 2000, "diskon_rupiah": 500 }, { "barang": "gula", "jumlah": 500, "harga_sementara": 14000 }],
+        [{ "barang": "teh", "jumlah": 1000 }, { "barang": "kopi", "jumlah": 1000, "harga_sementara": 9000 }]
+      ],
+      "hasil": [{ "barang": "kopi", "jumlah": 3000 }, { "barang": "gula", "jumlah": 500, "harga_sementara": 14000 }, { "barang": "teh", "jumlah": 1000 }],
+      "kembali_bawaan": ["kopi"]
+    },
+    { "nama": "Pesanan kosong", "pesanan": [[], []], "hasil": [], "kembali_bawaan": [] }
+  ]
+}

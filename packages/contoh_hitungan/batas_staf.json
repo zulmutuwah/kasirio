@@ -1,0 +1,26 @@
+{
+  "hitungan": "batas_staf",
+  "diskon": [
+    { "nama": "Tepat di batas", "batas": 1000, "baris": [{ "harga_normal": 10000, "harga_jual": 9000, "jumlah": 1000 }], "hasil": { "baris": [], "nota": false } },
+    { "nama": "Lewat satu rupiah", "batas": 1000, "baris": [{ "harga_normal": 10000, "harga_jual": 8999, "jumlah": 1000 }], "hasil": { "baris": [0], "nota": true } },
+    { "nama": "Diskon bawaan tidak dihitung", "batas": 1000, "baris": [{ "harga_normal": 10000, "diskon_bawaan": 2000, "harga_jual": 7200, "jumlah": 1000 }], "hasil": { "baris": [], "nota": false } },
+    { "nama": "Lewat batas setelah diskon bawaan", "batas": 1000, "baris": [{ "harga_normal": 10000, "diskon_bawaan": 2000, "harga_jual": 7199, "jumlah": 1000 }], "hasil": { "baris": [0], "nota": true } },
+    { "nama": "Diskon baris ditumpuk diskon nota", "batas": 1000, "diskon_nota": 900, "baris": [{ "harga_normal": 10000, "harga_jual": 9000, "jumlah": 1000 }], "hasil": { "baris": [], "nota": true } },
+    { "nama": "Satu baris lewat, seluruh nota tidak", "batas": 1000, "baris": [{ "harga_normal": 100000, "harga_jual": 100000, "jumlah": 1000 }, { "harga_normal": 10000, "harga_jual": 5000, "jumlah": 1000 }], "hasil": { "baris": [1], "nota": false } },
+    { "nama": "Harga yang dinaikkan tidak menutup potongan lain", "batas": 1000, "diskon_nota": 1001, "baris": [{ "harga_normal": 10000, "harga_jual": 15000, "jumlah": 1000 }, { "harga_normal": 10000, "harga_jual": 9000, "jumlah": 1000 }], "hasil": { "baris": [], "nota": true } },
+    { "nama": "Pembulatan diskon baris 10% tidak dianggap lewat", "batas": 1000, "baris": [{ "harga_normal": 105, "harga_jual": 94, "jumlah": 100000 }], "hasil": { "baris": [], "nota": false } },
+    { "nama": "Pembulatan diskon nota 10% tidak dianggap lewat", "batas": 1000, "diskon_nota": 1040, "baris": [{ "harga_normal": 104, "harga_jual": 104, "jumlah": 100000 }], "hasil": { "baris": [], "nota": false } },
+    { "nama": "Batas nol", "batas": 0, "baris": [{ "harga_normal": 10000, "harga_jual": 9999, "jumlah": 1000 }], "hasil": { "baris": [0], "nota": true } },
+    { "nama": "Tanpa potongan dengan batas nol", "batas": 0, "baris": [{ "harga_normal": 10000, "harga_jual": 10000, "jumlah": 333 }], "hasil": { "baris": [], "nota": false } }
+  ],
+  "modal": [
+    { "nama": "Tepat sebesar modal", "baris": [[10000, 10000]], "hasil": { "baris": [], "nota": false } },
+    { "nama": "Kurang satu rupiah", "baris": [[9999, 10000]], "hasil": { "baris": [0], "nota": true } },
+    { "nama": "Diskon nota tepat di batas", "diskon_nota": 3000, "baris": [[12000, 10000], [8000, 7000]], "hasil": { "baris": [], "nota": false } },
+    { "nama": "Diskon nota melewati batas", "diskon_nota": 3001, "baris": [[12000, 10000], [8000, 7000]], "hasil": { "baris": [], "nota": true } },
+    { "nama": "Satu baris rugi, seluruh nota untung", "baris": [[12000, 5000], [6000, 7000]], "hasil": { "baris": [1], "nota": false } },
+    { "nama": "Barang tanpa modal menanggung bagian diskonnya", "diskon_nota": 2000, "baris": [[10000, 9000], [10000, null]], "hasil": { "baris": [], "nota": false } },
+    { "nama": "Barang tanpa modal, lewat batas", "diskon_nota": 2002, "baris": [[10000, 9000], [10000, null]], "hasil": { "baris": [], "nota": true } },
+    { "nama": "Semua tanpa modal", "diskon_nota": 10000, "baris": [[10000, null]], "hasil": { "baris": [], "nota": false } }
+  ]
+}

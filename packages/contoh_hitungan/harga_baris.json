@@ -1,0 +1,18 @@
+{
+  "hitungan": "harga_baris",
+  "soal": [
+    { "nama": "Diskon persen", "masukan": { "harga": 15000, "diskon_persen": 1000, "jumlah": 2000 }, "hasil": { "diskon": 1500, "jumlah": 2000, "subtotal": 27000 } },
+    { "nama": "Diskon rupiah", "masukan": { "harga": 15000, "diskon_rupiah": 2000, "jumlah": 3000 }, "hasil": { "diskon": 2000, "jumlah": 3000, "subtotal": 39000 } },
+    { "nama": "Diskon dibulatkan per satuan, bukan per baris", "masukan": { "harga": 333, "diskon_persen": 1000, "jumlah": 3000 }, "hasil": { "diskon": 33, "jumlah": 3000, "subtotal": 900 } },
+    { "nama": "Diskon paling banyak sebesar harga", "masukan": { "harga": 1000, "diskon_rupiah": 1500, "jumlah": 2000 }, "hasil": { "diskon": 1000, "jumlah": 2000, "subtotal": 0 } },
+    { "nama": "Diskon tidak mengenai tambahan", "masukan": { "harga": 15000, "diskon_persen": 10000, "jumlah": 2000, "tambahan": 6000 }, "hasil": { "diskon": 15000, "jumlah": 2000, "subtotal": 6000 } },
+    { "nama": "Jual 0,333 kg, tepat setengah dibulatkan ke atas", "masukan": { "harga": 15500, "jumlah": 333 }, "hasil": { "diskon": 0, "jumlah": 333, "subtotal": 5162 } },
+    { "nama": "Jual 22,5 kg", "masukan": { "harga": 12000, "jumlah": 22500 }, "hasil": { "diskon": 0, "jumlah": 22500, "subtotal": 270000 } },
+    { "nama": "Jumlah terkecil di bawah setengah rupiah", "masukan": { "harga": 499, "jumlah": 1 }, "hasil": { "diskon": 0, "jumlah": 1, "subtotal": 0 } },
+    { "nama": "Jumlah nol", "masukan": { "harga": 15000, "jumlah": 0 }, "hasil": { "diskon": 0, "jumlah": 0, "subtotal": 0 } },
+    { "nama": "Jumlah dan harga besar", "masukan": { "harga": 987654321, "jumlah": 1000000500 }, "hasil": { "diskon": 0, "jumlah": 1000000500, "subtotal": 987654814827161 } },
+    { "nama": "Menurut nominal, jumlah dibulatkan dan tagihan tetap", "masukan": { "harga": 15000, "nominal": 10000 }, "hasil": { "diskon": 0, "jumlah": 667, "subtotal": 10000 } },
+    { "nama": "Menurut nominal yang pas", "masukan": { "harga": 16000, "nominal": 10000 }, "hasil": { "diskon": 0, "jumlah": 625, "subtotal": 10000 } },
+    { "nama": "Menurut nominal, paling sedikit 0,001", "masukan": { "harga": 15000, "nominal": 1 }, "hasil": { "diskon": 0, "jumlah": 1, "subtotal": 1 } }
+  ]
+}

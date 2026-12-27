@@ -1,0 +1,52 @@
+{
+  "hitungan": "retur",
+  "soal": [
+    {
+      "nama": "Tiga kali sampai habis, nota berdiskon, berpajak, dan berpembulatan",
+      "total": { "subtotal": 29997, "diskon_persen": 1000, "layanan_persen": 500, "pajak_persen": 1100, "biaya_lain": 2000, "kelipatan": 500 },
+      "baris": [{ "jumlah": 3000, "subtotal": 29997, "modal": [["A", 1000, 6000], ["B", 2000, 13000]] }],
+      "mdr": 235,
+      "retur": [
+        { "kembali": [1000], "hasil": { "subtotal": 9999, "diskon": 1000, "layanan": 450, "pajak": 1039, "biaya_lain": 0, "pembulatan": 12, "total": 10500, "mdr": 74, "untung": 2961, "modal": [[["B", 1000, 6500]]] } },
+        { "kembali": [1000], "hasil": { "subtotal": 9999, "diskon": 1000, "layanan": 450, "pajak": 1040, "biaya_lain": 0, "pembulatan": 11, "total": 10500, "mdr": 73, "untung": 2960, "modal": [[["B", 1000, 6500]]] } },
+        { "kembali": [1000], "hasil": { "subtotal": 9999, "diskon": 1000, "layanan": 450, "pajak": 1039, "biaya_lain": 0, "pembulatan": 12, "total": 10500, "mdr": 74, "untung": 3461, "modal": [[["A", 1000, 6000]]] } }
+      ],
+      "batal": { "subtotal": 29997, "diskon": 3000, "layanan": 1350, "pajak": 3118, "biaya_lain": 2000, "pembulatan": 35, "total": 33500, "mdr": 235, "untung": 9382, "modal": [[["B", 2000, 13000], ["A", 1000, 6000]]] }
+    },
+    {
+      "nama": "Satu retur mengambil dari dua lapisan",
+      "total": { "subtotal": 30000 },
+      "baris": [{ "jumlah": 3000, "subtotal": 30000, "modal": [["A", 1000, 6000], ["B", 2000, 13000]] }],
+      "retur": [
+        { "kembali": [2500], "hasil": { "subtotal": 25000, "diskon": 0, "layanan": 0, "pajak": 0, "biaya_lain": 0, "pembulatan": 0, "total": 25000, "mdr": 0, "untung": 9000, "modal": [[["B", 2000, 13000], ["A", 500, 3000]]] } }
+      ]
+    },
+    {
+      "nama": "Barang timbangan dikembalikan sebagian",
+      "total": { "subtotal": 5162 },
+      "baris": [{ "jumlah": 333, "subtotal": 5162, "modal": [["A", 333, 4111]] }],
+      "retur": [
+        { "kembali": [100], "hasil": { "subtotal": 1550, "diskon": 0, "layanan": 0, "pajak": 0, "biaya_lain": 0, "pembulatan": 0, "total": 1550, "mdr": 0, "untung": 315, "modal": [[["A", 100, 1235]]] } },
+        { "kembali": [233], "hasil": { "subtotal": 3612, "diskon": 0, "layanan": 0, "pajak": 0, "biaya_lain": 0, "pembulatan": 0, "total": 3612, "mdr": 0, "untung": 736, "modal": [[["A", 233, 2876]]] } }
+      ]
+    },
+    {
+      "nama": "Barang tanpa modal tidak mengubah untung",
+      "total": { "subtotal": 100000, "diskon_persen": 1000 },
+      "baris": [{ "jumlah": 2000, "subtotal": 60000, "modal": [["A", 2000, 40000]] }, { "jumlah": 1000, "subtotal": 40000 }],
+      "retur": [
+        { "kembali": [0, 1000], "hasil": { "subtotal": 40000, "diskon": 4000, "layanan": 0, "pajak": 0, "biaya_lain": 0, "pembulatan": 0, "total": 36000, "mdr": 0, "untung": 0, "modal": [[], []] } },
+        { "kembali": [1000, 0], "hasil": { "subtotal": 30000, "diskon": 3000, "layanan": 0, "pajak": 0, "biaya_lain": 0, "pembulatan": 0, "total": 27000, "mdr": 0, "untung": 7000, "modal": [[["A", 1000, 20000]], []] } }
+      ]
+    },
+    {
+      "nama": "Barang gratis, sisa nilai kembali di retur terakhir",
+      "total": { "subtotal": 0, "biaya_lain": 2300, "kelipatan": 500 },
+      "baris": [{ "jumlah": 2000, "subtotal": 0, "modal": [["A", 2000, 10000]] }],
+      "retur": [
+        { "kembali": [1000], "hasil": { "subtotal": 0, "diskon": 0, "layanan": 0, "pajak": 0, "biaya_lain": 0, "pembulatan": 0, "total": 0, "mdr": 0, "untung": -5000, "modal": [[["A", 1000, 5000]]] } },
+        { "kembali": [1000], "hasil": { "subtotal": 0, "diskon": 0, "layanan": 0, "pajak": 0, "biaya_lain": 0, "pembulatan": 200, "total": 200, "mdr": 0, "untung": -4800, "modal": [[["A", 1000, 5000]]] } }
+      ]
+    }
+  ]
+}
