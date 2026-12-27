@@ -56,8 +56,17 @@ Menu yang halamannya belum jadi tidak ditampilkan.
 - [ ] Laporan penjualan dan ringkasan harian sederhana
 - [ ] Kasir yang masih kosong, langkah pertama, dan Ketik harga saja
 - [ ] Layar Pembuka, simpan cadangan, pengingatnya, dan kembalikan dari cadangan
+- [ ] `CHANGELOG.md`, dimulai saat versi pertama dipasang di toko uji
+- [ ] `SECURITY.md`: cara melaporkan celah keamanan, sebelum dipakai toko sungguhan
 
 **Selesai jika:** satu hari jualan penuh bisa dijalankan tanpa internet, uang laci cocok, dan struk tercetak di printer sungguhan.
+
+## Sebelum dibagikan ke umum
+
+Tidak terikat pada satu tahap.
+
+- [ ] `LICENSE`, sebelum promosi. Jenisnya menunggu keputusan pemilik ([KEPUTUSAN.md](KEPUTUSAN.md))
+- [ ] Kebijakan privasi, sebelum masuk Play Store
 
 ## Tahap 3: Barang
 
