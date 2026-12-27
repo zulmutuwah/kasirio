@@ -313,6 +313,13 @@ Untuk barang yang dipesan sekarang dan diambil nanti. Berbeda dari pesanan terta
 - Struk yang gagal masuk daftar **Struk Belum Tercetak**. Struk tidak dicetak sendiri saat printer tersambung lagi. Kasir memilih yang mau dicetak.
 - Kalau struk pertama sudah terkirim ke printer, struk berikutnya diberi tulisan **CETAK ULANG**. Kalau belum pernah terkirim, tidak diberi tulisan.
 - Tidak semua printer bisa melaporkan kertas habis, jadi tombol **Cetak lagi** selalu ada.
+- Struk dianggap **terkirim** kalau semua isinya diterima printer. Kertas habis atau sambungan putus di tengah dianggap gagal, jadi struk berikutnya tidak diberi tulisan CETAK ULANG.
+- Daftar Struk Belum Tercetak dan printer berlaku per perangkat. Isi struk berlaku untuk seluruh toko.
+- Mengosongkan daftar tidak menghapus notanya, dan bisa diurungkan. Struk yang dikosongkan masuk lagi kalau gagal dicetak lagi.
+- Cetak otomatis hanya berlaku di printer utama. Lembar per nota 1 sampai 5, dan cetak ulang 1 sampai 3.
+- Angka di struk disalin dari notanya, tidak dihitung ulang. Jumlah pecahan selalu disertai satuannya.
+- Membagikan struk mengirim gambarnya, dan tidak dihitung sebagai cetak.
+- Nota batal dan retur diberi judul di struknya.
 
 ## Catat transaksi terlewat
 
