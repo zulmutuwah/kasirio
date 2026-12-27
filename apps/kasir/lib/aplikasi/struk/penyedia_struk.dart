@@ -36,7 +36,12 @@ final penyediaSetelanStruk = StreamProvider<SetelanStruk>(
 
 /// Struk Belum Tercetak di perangkat ini.
 final penyediaStrukBelum = StreamProvider<List<StrukBelum>>(
-  (ref) => ref.watch(penyediaSimpananStruk).pantauBelum(_tempat(ref)),
+  (ref) => ref
+      .watch(penyediaSimpananStruk)
+      .pantauBelum(
+        _tempat(ref),
+        ref.watch(penyediaPetugas.select((p) => p.value?.id)),
+      ),
 );
 
 final penyediaRiwayatCetak = StreamProvider.autoDispose

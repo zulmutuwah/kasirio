@@ -164,6 +164,19 @@ void main() {
       );
     });
 
+    test('kasbon yang dimatikan ditolak, cara lain tetap bisa', () async {
+      final rina = await toko.pelanggan('Bu Rina');
+      await SimpananPengaturan(data)
+          .simpan(toko.tempat, toko.pemilik, SetelanKasir.kasbon, false);
+      await expectLater(
+        toko.jualNota(seratusRibu(pelangganId: rina), bayar: [], kasbon: true),
+        ditolak('Kasbon sedang dimatikan. Pilih cara bayar lain.'),
+      );
+      expect(await toko.banyak('nota'), 0);
+      await toko.jualNota(seratusRibu(pelangganId: rina));
+      expect(await toko.banyak('nota'), 1);
+    });
+
     test('yang tidak benar ditolak tanpa menyimpan apa pun', () async {
       final rina = await toko.pelanggan('Bu Rina');
       final qris = await toko.caraBayar(JenisBayar.qris);

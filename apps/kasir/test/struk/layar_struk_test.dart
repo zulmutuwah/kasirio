@@ -64,8 +64,9 @@ class _Uji {
   Future<String> notaTerakhir() async =>
       (await layar.data.select(layar.data.tabelNota).get()).last.id;
 
-  Future<int> belum() async =>
-      (await SimpananStruk(layar.data).pantauBelum(toko.tempat).first).length;
+  Future<int> belum() async => (await SimpananStruk(
+    layar.data,
+  ).pantauBelum(toko.tempat, toko.pemilik.stafId).first).length;
 
   void bukaNota(String id) => unawaited(
     bukaRincianNota(tester.element(find.byType(Scaffold).last), id),
