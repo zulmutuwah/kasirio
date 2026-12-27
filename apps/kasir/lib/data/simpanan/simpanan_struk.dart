@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../data_kasirio.dart';
 import '../izin.dart';
+import '../setelan_shift.dart';
 import '../setelan_struk.dart';
 import '../tabel/printer.dart';
 import '../tabel/umum.dart';
@@ -26,7 +27,9 @@ typedef StrukBelum = ({
   String nomor,
   int nomorUrut,
   DateTime waktu,
-  int total,
+
+  /// Kosong kalau hitungan lacinya disembunyikan dari pembacanya.
+  int? total,
 });
 
 /// Isi struk dan catatan pencetakannya.
@@ -123,32 +126,56 @@ class SimpananStruk {
 
   /// Nota yang struknya pernah gagal di perangkat ini, belum pernah terkirim,
   /// dan belum dikeluarkan dari daftar. Yang terbaru lebih dulu.
-  Stream<List<StrukBelum>> pantauBelum(Tempat tempat) => _data
-      .customSelect(
-        'SELECT n.id, n.nomor, n.nomor_urut, n.waktu, n.total FROM nota n '
-        'WHERE n.toko_id = ?1 AND n.id IN ('
-        'SELECT c.nota_id FROM cetak_struk c '
-        "WHERE c.perangkat_id = ?2 AND c.hasil = 'gagal' "
-        'AND NOT EXISTS (SELECT 1 FROM cetak_struk d '
-        "WHERE d.nota_id = c.nota_id AND (d.hasil = 'terkirim' "
-        "OR (d.hasil = 'dilewati' AND d.rowid > c.rowid)))) "
-        'ORDER BY n.waktu DESC, n.rowid DESC',
-        variables: [Variable(tempat.tokoId), Variable(tempat.perangkatId)],
-        readsFrom: {_data.tabelNota, _data.tabelCetakStruk},
-      )
-      .watch()
-      .map(
-        (baris) => [
-          for (final b in baris)
-            (
-              notaId: b.read<String>('id'),
-              nomor: b.read<String>('nomor'),
-              nomorUrut: b.read<int>('nomor_urut'),
-              waktu: const PengubahWaktu().fromSql(b.read<int>('waktu')),
-              total: b.read<int>('total'),
-            ),
-        ],
-      );
+  ///
+  /// Totalnya mengikuti Daftar Nota: selama shiftnya berjalan, jumlah notanya
+  /// bisa dijumlahkan menjadi isi laci. [stafId] kosong diperlakukan seperti
+  /// kasir.
+  Stream<List<StrukBelum>> pantauBelum(Tempat tempat, String? stafId) =>
+      _data.setiapBerubah({
+        _data.tabelNota,
+        _data.tabelCetakStruk,
+        _data.tabelShift,
+        _data.tabelStaf,
+        _data.tabelPengaturan,
+      }, () => _data.transaction(() => _belum(tempat, stafId)));
+
+  Future<List<StrukBelum>> _belum(Tempat tempat, String? stafId) async {
+    final staf = stafId == null
+        ? null
+        : await (_data.select(
+            _data.tabelStaf,
+          )..where((t) => t.id.equals(stafId))).getSingleOrNull();
+    final sembunyi =
+        !(staf?.peran.bolehKelolaShift ?? false) &&
+        await _pengaturan.ambil(tempat, SetelanShift.sembunyikan);
+    final baris = await _data
+        .customSelect(
+          'SELECT n.id, n.nomor, n.nomor_urut, n.waktu, n.total, '
+          'EXISTS (SELECT 1 FROM shift h WHERE h.id = n.shift_id '
+          'AND h.ditutup_pada IS NULL) AS berjalan FROM nota n '
+          'WHERE n.toko_id = ?1 AND n.id IN ('
+          'SELECT c.nota_id FROM cetak_struk c '
+          "WHERE c.perangkat_id = ?2 AND c.hasil = 'gagal' "
+          'AND NOT EXISTS (SELECT 1 FROM cetak_struk d '
+          "WHERE d.nota_id = c.nota_id AND (d.hasil = 'terkirim' "
+          "OR (d.hasil = 'dilewati' AND d.rowid > c.rowid)))) "
+          'ORDER BY n.waktu DESC, n.rowid DESC',
+          variables: [Variable(tempat.tokoId), Variable(tempat.perangkatId)],
+        )
+        .get();
+    return [
+      for (final b in baris)
+        (
+          notaId: b.read<String>('id'),
+          nomor: b.read<String>('nomor'),
+          nomorUrut: b.read<int>('nomor_urut'),
+          waktu: const PengubahWaktu().fromSql(b.read<int>('waktu')),
+          total: sembunyi && b.read<bool>('berjalan')
+              ? null
+              : b.read<int>('total'),
+        ),
+    ];
+  }
 
   /// Mengeluarkan nota dari daftar Struk Belum Tercetak. Notanya tetap ada.
   Future<void> lewati(Tempat tempat, Pelaku pelaku, List<String> notaId) =>

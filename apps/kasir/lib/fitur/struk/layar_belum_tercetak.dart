@@ -160,7 +160,10 @@ class _LayarBelumTercetakState extends ConsumerState<LayarBelumTercetak> {
           children: [
             Expanded(
               child: Baris(
-                'Nota ${s.nomorUrut}, ${tulisRupiah(s.total)}',
+                [
+                  'Nota ${s.nomorUrut}',
+                  if (s.total case final t?) tulisRupiah(t),
+                ].join(', '),
                 keterangan: tulisWaktu(s.waktu),
                 ditekan: () => unawaited(bukaRincianNota(context, s.notaId)),
               ),

@@ -136,6 +136,11 @@ class SimpananNota {
         'uang yang diterima.',
       );
     }
+    if (minta.kasbon && !pilihan.kasbon) {
+      throw const TidakBisaDisimpan(
+        'Kasbon sedang dimatikan. Pilih cara bayar lain.',
+      );
+    }
     final pelanggan = await _pelanggan(tempat, minta);
     final jatuhTempo = _jatuhTempo(minta);
     final bayar = await _hitungBayar(tempat, minta);

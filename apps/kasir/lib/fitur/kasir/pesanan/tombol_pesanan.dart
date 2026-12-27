@@ -5,7 +5,6 @@ import '../../../aplikasi/penyedia_pesanan.dart';
 import '../../../data/data_kasirio.dart' show Staf;
 import '../../../data/simpanan/umum.dart';
 import '../../../tampilan/tampilan.dart';
-import '../bagian/panel_keranjang.dart';
 import 'layar_pesanan.dart';
 
 /// Pembuka Pesanan Tertahan di kanan atas Transaksi Kasir, dengan banyaknya
@@ -21,28 +20,24 @@ class TombolPesanan extends ConsumerWidget {
   final Tempat tempat;
   final Staf petugas;
 
-  /// Pesanannya sudah ada di keranjang.
-  final VoidCallback dibuka;
+  /// Pesanannya sudah ada di keranjang. Di HP tombol ini hilang begitu
+  /// keranjangnya tampil, jadi lanjutannya dikerjakan layar yang memasangnya.
+  final ValueChanged<PesananDibuka> dibuka;
 
-  Future<void> _buka(BuildContext context, WidgetRef ref) async {
+  Future<void> _buka(BuildContext context) async {
     final hasil = await Navigator.of(context).push(
       MaterialPageRoute<PesananDibuka>(
         builder: (_) => LayarPesanan(tempat: tempat, petugas: petugas),
       ),
     );
-    if (hasil == null || !context.mounted) return;
-    dibuka();
-    if (hasil.adaYangDitahan) {
-      kabari(context, 'Isi keranjang sebelumnya ikut ditahan.');
-    }
-    if (hasil.pisah) await bukaPisahNota(context, ref, tempat);
+    if (hasil != null && context.mounted) dibuka(hasil);
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final banyak = ref.watch(penyediaBanyakPesanan).value ?? 0;
     return IconButton(
-      onPressed: () => _buka(context, ref),
+      onPressed: () => _buka(context),
       tooltip: banyak == 0 ? 'Pesanan tertahan' : 'Pesanan tertahan, $banyak',
       icon: Badge(
         isLabelVisible: banyak > 0,

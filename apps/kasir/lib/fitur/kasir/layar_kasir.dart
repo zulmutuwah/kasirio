@@ -20,6 +20,7 @@ import 'bagian/isian_ketik_harga.dart';
 import 'bagian/panel_keranjang.dart';
 import '../../data/hitungan_keranjang.dart';
 import 'kendali_keranjang.dart';
+import 'pesanan/layar_pesanan.dart' show PesananDibuka;
 import 'pesanan/tombol_pesanan.dart';
 
 /// Transaksi Kasir. Di HP, daftar barang dan keranjang bergantian. Di layar
@@ -132,6 +133,14 @@ class _LayarKasirState extends ConsumerState<LayarKasir> {
     setState(() => _lihatKeranjang = lihat);
   }
 
+  void _pesananDibuka(PesananDibuka hasil) {
+    _aturKeranjang(true);
+    if (hasil.adaYangDitahan) {
+      kabari(context, 'Isi keranjang sebelumnya ikut ditahan.');
+    }
+    if (hasil.pisah) unawaited(bukaPisahNota(context, ref, widget.tempat));
+  }
+
   @override
   Widget build(BuildContext context) {
     // Dari dialog atau alat scan, isinya bisa habis selagi keranjang terbuka.
@@ -207,7 +216,7 @@ class _LayarKasirState extends ConsumerState<LayarKasir> {
                   TombolPesanan(
                     tempat: widget.tempat,
                     petugas: widget.petugas,
-                    dibuka: () => _aturKeranjang(true),
+                    dibuka: _pesananDibuka,
                   ),
                   // Di HP tempatnya tidak cukup untuk semua ikon.
                   if (hp)

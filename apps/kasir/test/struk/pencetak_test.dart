@@ -8,8 +8,11 @@ import 'package:kasir/aplikasi/penyedia.dart';
 import 'package:kasir/aplikasi/struk/pencetak.dart';
 import 'package:kasir/aplikasi/struk/penyedia_struk.dart';
 import 'package:kasir/data/data_kasirio.dart';
+import 'package:kasir/data/setelan_shift.dart';
 import 'package:kasir/data/setelan_struk.dart';
+import 'package:kasir/data/simpanan/simpanan_pengaturan.dart';
 import 'package:kasir/data/simpanan/simpanan_printer.dart';
+import 'package:kasir/data/simpanan/simpanan_shift.dart';
 import 'package:kasir/data/simpanan/simpanan_staf.dart';
 import 'package:kasir/data/simpanan/simpanan_struk.dart';
 import 'package:kasir/data/simpanan/simpanan_toko.dart';
@@ -59,7 +62,9 @@ void main() {
           .id;
 
   Future<List<String>> belum() async => [
-    for (final s in await simpanan().pantauBelum(toko.tempat).first) s.notaId,
+    for (final s
+        in await simpanan().pantauBelum(toko.tempat, toko.pemilik.stafId).first)
+      s.notaId,
   ];
 
   Future<PekerjaanCetak> cetak(String id, Printer p, {int? lembar}) =>
@@ -270,8 +275,49 @@ void main() {
 
     data = dataUji(NativeDatabase(berkas));
     lain = await TokoUji.dariData(data);
-    final daftar = await SimpananStruk(data).pantauBelum(lain.tempat).first;
+    final daftar = await SimpananStruk(data)
+        .pantauBelum(lain.tempat, lain.pemilik.stafId)
+        .first;
     expect([for (final s in daftar) (s.notaId, s.total)], [(n.nota.id, 14000)]);
     await data.close();
+  });
+
+  test('total nota di shift berjalan disembunyikan dari kasir', () async {
+    final kasir = await staf(Peran.kasir);
+    final pengelola = await staf(Peran.pengelola);
+    await SimpananPengaturan(toko.data)
+        .simpan(toko.tempat, toko.pemilik, SetelanShift.sembunyikan, true);
+    final shift = await toko.bukaShift(kasir.stafId);
+    final n = await toko.jualNota(
+      toko.isiKeranjang([toko.baris(null, harga: 14000)]),
+      pelaku: kasir,
+    );
+    await simpanan().catat(
+      toko.tempat,
+      kasir,
+      n.nota.id,
+      printerId: null,
+      lembar: 1,
+      sebab: SebabGagalCetak.tidakTersambung,
+    );
+
+    Future<int?> total(String? stafId) async =>
+        (await simpanan().pantauBelum(toko.tempat, stafId).first).single.total;
+    expect(await total(kasir.stafId), isNull);
+    expect(await total(null), isNull);
+    expect(await total(pengelola.stafId), 14000);
+    expect(await total(toko.pemilik.stafId), 14000);
+
+    // Setelah shiftnya ditutup, daftarnya berubah sendiri.
+    final kiriman = expectLater(
+      simpanan()
+          .pantauBelum(toko.tempat, kasir.stafId)
+          .map((d) => d.single.total),
+      emitsInOrder([null, 14000]),
+    );
+    await pumpEventQueue();
+    await SimpananShift(toko.data)
+        .tutup(toko.tempat, kasir, shift.id, terhitung: 14000);
+    await kiriman;
   });
 }

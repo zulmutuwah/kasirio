@@ -248,6 +248,25 @@ void main() {
     await uji.tutup();
   });
 
+  for (final (nama, ukuran) in ukuranLayar) {
+    testWidgets('pisah dari daftar pesanan juga ke pembayaran, $nama', (
+      tester,
+    ) async {
+      final (uji, toko, teh: _, beras: _) = await siap(tester, ukuran: ukuran);
+      await isi(uji, ['Teh', 'Teh']);
+      await tahan(uji, 'Bu Sri');
+      await bukaDaftar(tester);
+      await uji.ketuk('Bu Sri');
+      await uji.ketuk('Pisah nota');
+      await tanda(tester, 'Tambah Teh');
+      await uji.ketuk('Bayar yang dipilih');
+      expect(find.byType(LayarBayar), findsOneWidget);
+      await uji.ketuk('Selesaikan');
+      expect((await daftar(toko)).single.isi.baris.single.jumlah, 1000);
+      await uji.tutup();
+    });
+  }
+
   testWidgets('semua barang dipilih tidak bisa dipisah', (tester) async {
     final (uji, _, teh: _, beras: _) = await siap(tester);
     await isi(uji, ['Teh', 'Teh']);
