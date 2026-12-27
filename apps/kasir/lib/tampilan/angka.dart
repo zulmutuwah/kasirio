@@ -137,3 +137,21 @@ class Lencana extends StatelessWidget {
     ),
   );
 }
+
+/// Ukuran file atau penyimpanan, misalnya "240 MB" dan "1,5 GB".
+String tulisUkuran(int byte) {
+  const kb = 1024;
+  const mb = kb * 1024;
+  const gb = mb * 1024;
+  String satuan(int isi, String nama) {
+    // Dibulatkan ke bawah, supaya sisa ruang tidak terlihat lebih banyak.
+    final persepuluh = byte * 10 ~/ isi;
+    final utuh = persepuluh ~/ 10;
+    final koma = persepuluh % 10;
+    return utuh >= 10 || koma == 0 ? '$utuh $nama' : '$utuh,$koma $nama';
+  }
+
+  if (byte >= gb) return satuan(gb, 'GB');
+  if (byte >= mb) return satuan(mb, 'MB');
+  return satuan(kb, 'KB');
+}

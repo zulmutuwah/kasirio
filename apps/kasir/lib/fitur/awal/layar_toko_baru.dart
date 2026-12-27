@@ -6,12 +6,13 @@ import '../../aplikasi/penyedia.dart';
 import '../../data/tabel/usaha.dart';
 import '../../tampilan/tampilan.dart';
 
-/// Layar pertama di perangkat baru. Yang wajib hanya nama toko.
+/// Membuat toko di perangkat baru. Yang wajib hanya nama toko.
 class LayarTokoBaru extends ConsumerStatefulWidget {
-  const LayarTokoBaru({super.key, required this.dibuat});
+  const LayarTokoBaru({super.key, required this.dibuat, this.kembali});
 
   /// Dipanggil setelah toko tersimpan.
   final VoidCallback dibuat;
+  final VoidCallback? kembali;
 
   @override
   ConsumerState<LayarTokoBaru> createState() => _LayarTokoBaruState();
@@ -70,6 +71,7 @@ class _LayarTokoBaruState extends ConsumerState<LayarTokoBaru> {
   @override
   Widget build(BuildContext context) {
     return LayarSatuTugas(
+      kembali: _menyimpan ? null : widget.kembali,
       judul: 'Toko baru',
       penjelasan: 'Cukup nama toko. Yang lain bisa diisi nanti di Pengaturan.',
       isi: [

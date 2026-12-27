@@ -30,6 +30,16 @@ class TempatCadangan {
   Directory get _pulih => Directory('$folder/pulih');
   Directory get _otomatis => Directory('$folder/cadangan-otomatis');
 
+  /// Ukuran data toko di penyimpanan.
+  Future<int> ukuranData() async {
+    var jumlah = 0;
+    for (final akhiran in ['', '-wal']) {
+      final file = File('${database.path}$akhiran');
+      if (await file.exists()) jumlah += await file.length();
+    }
+    return jumlah;
+  }
+
   /// Membuang sisa pekerjaan yang terputus. Isinya data pelanggan, jadi tidak
   /// dibiarkan tertinggal.
   Future<void> bersihkan() async {

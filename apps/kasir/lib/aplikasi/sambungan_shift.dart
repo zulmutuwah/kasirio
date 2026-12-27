@@ -12,8 +12,9 @@ import '../fitur/struk/cetak.dart';
 class SambunganShift {
   const SambunganShift({this.pita, this.cetakRekap});
 
-  /// Pengingat di atas daftar barang. Tidak pernah menghalangi jualan.
-  final Widget Function(Tempat tempat, Staf petugas)? pita;
+  /// Pengingat di atas daftar barang. Tidak pernah menghalangi jualan. Kalau
+  /// tidak perlu, menampilkan pengingat [lain].
+  final Widget Function(Tempat tempat, Staf petugas, Widget? lain)? pita;
 
   /// Tombol Cetak rekap di Rincian Shift. Isinya dari `RekapShift.baris`
   /// sesuai lebar kertasnya. Kalau gagal, lempar kesalahannya.
@@ -23,7 +24,8 @@ class SambunganShift {
 
 final penyediaSambunganShift = Provider<SambunganShift>(
   (ref) => SambunganShift(
-    pita: (tempat, petugas) => PitaShift(tempat: tempat, petugas: petugas),
+    pita: (tempat, petugas, lain) =>
+        PitaShift(tempat: tempat, petugas: petugas, lain: lain),
     cetakRekap: (context, rekap) => cetakLembar(context, 'Rekap', rekap.baris),
   ),
 );
