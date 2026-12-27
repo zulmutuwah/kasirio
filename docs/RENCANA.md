@@ -7,7 +7,7 @@ Status: ✅ selesai · 🟡 berjalan · ⚪ belum mulai
 | Tahap | Isi | Status |
 |---|---|---|
 | 0. Persiapan | Dokumen, prototipe, repo baru | 🟡 |
-| 1. Kerangka | Proyek, model data, menu, komponen | 🟡 |
+| 1. Kerangka | Proyek, model data, menu, komponen | ✅ |
 | 2. Jualan | Kasir sampai struk, shift | ⚪ |
 | 3. Barang | Barang lengkap, stok, pembelian | ⚪ |
 | 4. Uang | Kasbon, hutang, keuangan, laporan | ⚪ |
@@ -37,7 +37,7 @@ Dikerjakan dalam lima PR, disetujui 26 Desember 2026:
 - [x] Data di perangkat: usaha, toko, perangkat, staf, pengaturan, dan aktivitas. Sudah siap untuk banyak toko
 - [x] Toko baru, PIN pemilik, kode pemulihan, dan lupa PIN
 - [x] Menu samping, ganti kasir, staf sederhana, dan pengaturan
-- [ ] Dicoba di HP Android sungguhan, dalam mode pesawat
+- [x] Dicoba di HP Android sungguhan, dalam mode pesawat
 
 Menu yang halamannya belum jadi tidak ditampilkan.
 

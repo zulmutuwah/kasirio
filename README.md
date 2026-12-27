@@ -4,7 +4,7 @@
 
 Aplikasi kasir dan pengelolaan toko untuk UMKM Indonesia. Kasir tetap bisa berjualan tanpa internet.
 
-**Status:** tahap 1, kerangka aplikasi Android. Belum bisa dipakai jualan.
+**Status:** tahap 1, kerangka aplikasi Android, sudah selesai. Berikutnya tahap 2, jualan. Belum bisa dipakai jualan.
 
 ## Isi repo
 
