@@ -182,13 +182,21 @@ class _Kumulatif {
       }
     }
     int bagi(int nilai) => bagianNota(nilai, total, subtotal, habis: habis);
+    final diskon = bagi(total.diskon);
+    final layanan = bagi(total.layanan);
+    final pajak = bagi(total.pajak);
+    // Setiap bagian dibulatkan sendiri, jadi jumlahnya bisa meleset satu dua
+    // rupiah. Yang kembali tidak boleh minus atau melebihi total notanya.
+    final sebelum = subtotal - diskon + layanan + pajak;
+    final batas = max(total.total - total.biayaLain, 0);
+    final semua = min(max(sebelum + bagi(total.pembulatan), 0), batas);
     nilai = TotalNota(
       subtotal: subtotal,
-      diskon: bagi(total.diskon),
-      layanan: bagi(total.layanan),
-      pajak: bagi(total.pajak),
+      diskon: diskon,
+      layanan: layanan,
+      pajak: pajak,
       biayaLain: 0,
-      pembulatan: bagi(total.pembulatan),
+      pembulatan: semua - sebelum,
     );
     untung =
         subtotalBermodal -
