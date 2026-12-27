@@ -135,6 +135,8 @@ batasnya       = persen batas × (harga normal − diskon bawaan)
 
 Harga yang diturunkan langsung juga dihitung sebagai potongan. Diskon bawaan barang dan promosi tidak dihitung. Harga yang dinaikkan di satu baris tidak menutup potongan di baris lain.
 
+Batas bawaannya 10%, dan tidak berlaku untuk pemilik. PIN diminta paling lambat saat Bayar. Persetujuannya berlaku untuk isi yang disetujui saja: kalau potongan atau jumlahnya berubah, atau kasirnya berganti, PIN diminta lagi. Batas harga modal memakai cara yang sama, dan mematikan pengamannya butuh PIN pemilik.
+
 ## Total nota
 
 | Urutan | Bagian | Cara hitung |
@@ -256,6 +258,10 @@ Selain nomor yang tidak pernah kembar ([MODEL-DATA.md](MODEL-DATA.md#aturan-umum
 - Keranjang yang berasal dari pesanan tertahan tetap terhubung ke pesanan itu.
 - Keranjang tidak tampil di Pesanan Tertahan atau Arsip, dan tidak mengurangi stok.
 - Setelah dibayar atau disimpan sebagai pesanan, keranjang langsung kosong.
+- Pajak, layanan, dan biaya bawaan diambil saat keranjang masih kosong. Mengubah bawaannya tidak mengubah keranjang yang sudah berisi.
+- Harga di keranjang tidak ikut berubah kalau harga barangnya diganti. Keranjang memberi tahu harga barunya.
+- Barang yang sama menambah jumlah baris terakhirnya, kecuali baris yang dijual menurut nominal.
+- Kalau keranjang gagal tersimpan, kasir diberi tahu dan tetap bisa berjualan.
 
 ## Pesanan tertahan
 

@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kasir/aplikasi/gerbang.dart';
 import 'package:kasir/aplikasi/penyedia.dart';
@@ -15,6 +16,9 @@ class AplikasiUji {
   AplikasiUji._(this.tester, this._gagal, this._bingkai);
 
   final WidgetTester tester;
+
+  /// Pengganti penyedia, misalnya titik sambung ke fitur lain.
+  List<Override> ganti = const [];
   final List<Object> _gagal;
   final Widget Function(Widget aplikasi) _bingkai;
   DateTime _jam = DateTime.utc(2026, 12, 26, 8);
@@ -54,6 +58,7 @@ class AplikasiUji {
             return data;
           }),
           penyediaHash.overrideWithValue(const HashUji()),
+          ...ganti,
         ],
         child: _bingkai(const AplikasiKasir(Gerbang())),
       ),
@@ -104,8 +109,8 @@ class AplikasiUji {
     await ketuk('Simpan PIN');
   }
 
-  /// Dari toko baru sampai ke Pengaturan, dengan PIN 2580 kalau [pin].
-  Future<void> siap({bool pin = true}) async {
+  /// Dari toko baru sampai ke [halaman], dengan PIN 2580 kalau [pin].
+  Future<void> siap({bool pin = true, String halaman = 'Pengaturan'}) async {
     await isiToko();
     if (pin) {
       await buatPin('2580');
@@ -115,6 +120,13 @@ class AplikasiUji {
       await ketuk('Nanti saja');
     }
     await kabarHilang();
+    if (halaman != 'Transaksi Kasir') await ke(halaman);
+  }
+
+  /// Membuka halaman lewat menu samping.
+  Future<void> ke(String halaman) async {
+    await bukaMenu();
+    await ketuk(halaman, di: find.byType(Drawer));
   }
 
   /// Menunggu kabar singkat di bawah layar hilang.

@@ -17,6 +17,7 @@ class Isian extends StatefulWidget {
     this.rahasia = false,
     this.kode = false,
     this.besarkanKata = false,
+    this.langsungIsi = false,
     this.papanKetik,
     this.penyaring,
     this.berubah,
@@ -39,6 +40,9 @@ class Isian extends StatefulWidget {
 
   /// Papan ketik memulai setiap kata dengan huruf besar, untuk nama.
   final bool besarkanKata;
+
+  /// Papan ketik langsung terbuka. Hanya untuk isian utama di dialog.
+  final bool langsungIsi;
   final TextInputType? papanKetik;
   final List<TextInputFormatter>? penyaring;
   final ValueChanged<String>? berubah;
@@ -69,6 +73,7 @@ class _IsianState extends State<Isian> {
           label: widget.label,
           child: TextField(
             controller: widget.pengendali,
+            autofocus: widget.langsungIsi,
             style: widget.kode ? Huruf.isianKode : Huruf.isian,
             textAlign: widget.kode ? TextAlign.center : TextAlign.start,
             textCapitalization: widget.kode
