@@ -6,6 +6,7 @@ import '../data/izin.dart';
 import '../data/simpanan/umum.dart';
 import '../fitur/barang/layar_metode_modal.dart';
 import '../fitur/pengaturan/layar_lainnya.dart';
+import '../fitur/pengaturan/layar_pembayaran.dart';
 import '../fitur/pengaturan/layar_profil.dart';
 import '../fitur/pengaturan/layar_toko.dart';
 import '../fitur/pengaturan/layar_transaksi.dart';
@@ -96,6 +97,13 @@ class HalamanPengaturan extends ConsumerWidget {
                 Icons.receipt_long_outlined,
                 'Tampilan kasir dan pengaman harga',
                 LayarTransaksi(tempat: tempat, petugas: petugas),
+              ),
+            if (petugas.peran.bolehUbahToko)
+              baris(
+                'Pembayaran',
+                Icons.payments_outlined,
+                'Cara bayar, kasbon, layanan, dan pembulatan',
+                LayarPembayaran(tempat: tempat, petugas: petugas),
               ),
             baris(
               'Lainnya',

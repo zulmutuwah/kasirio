@@ -229,6 +229,15 @@ class SimpananKasir {
           : (p) => p.bolehUbahToko,
       untuk: 'mengubah pengaturan toko',
     );
+    if (setelan.kunci == SetelanKasir.layanan.kunci &&
+        nilai is int &&
+        (nilai < 0 || nilai > 10000)) {
+      throw const TidakBisaDisimpan('Biaya layanannya paling banyak 100%.');
+    }
+    if (setelan.kunci == SetelanKasir.pembulatan.kunci &&
+        !SetelanKasir.pilihanPembulatan.contains(nilai)) {
+      throw const TidakBisaDisimpan('Pilih pembulatannya lagi.');
+    }
     await _pengaturan.simpan(tempat, pelaku, setelan, nilai);
   });
 

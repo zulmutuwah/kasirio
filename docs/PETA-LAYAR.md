@@ -291,8 +291,17 @@ Yang berbeda dari gambar di Transaksi Kasir dan halamannya, tahap 2 (tangkapan l
 - Barang yang ditimbang atau diukur menanyakan jumlahnya dulu, dengan pilihan ¼ sampai 2. Jumlah pecahan bisa diketik untuk semua barang.
 - "Jual menurut nominal" tampil sebagai pilihan **Uang pembeli**.
 - Mengosongkan keranjang boleh untuk semua yang berjualan, dengan Urungkan. Izin Batalkan nota hanya untuk nota yang sudah jadi.
-- Bayar dan Tahan tampil setelah halamannya disambungkan.
+- Tahan tampil setelah halamannya disambungkan.
 - Transaksi (`trxset`) belum berisi scan terus-menerus dan nota terlewat. Kamera selalu tetap menyala sampai Selesai ditekan. Layanan dan pembulatan diatur di Pembayaran.
+
+Yang berbeda dari gambar di pembayaran, tahap 2 (tangkapan layar di [gambar/bayar](gambar/bayar)):
+
+- Uang diterima sudah terisi uang pas, dan angka pertama yang ditekan menggantikannya.
+- Kasbon dan Bagi dua berada sejajar dengan cara bayar. Sisa uang tunai yang kurang bisa langsung dicatat sebagai kasbon.
+- Potongan bank tidak ditampilkan ke kasir.
+- Setelah selesai, HP kembali ke daftar barang.
+- Cetak dan bagikan struk tampil setelah fiturnya disambungkan. Poin, komisi, dan nomor seri menyusul bersama fiturnya.
+- Nomor urut struk diatur di Transaksi (`trxset`), bukan di halaman struk. Saklar kasbon ada di Pembayaran (`bayarset`).
 
 ## Absensi
 

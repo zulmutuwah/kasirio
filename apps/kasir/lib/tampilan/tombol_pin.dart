@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:inti_dart/inti_dart.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'papan_angka.dart';
 import 'tema.dart';
 import 'warna.dart';
 
@@ -61,7 +62,7 @@ class TombolPin extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget angka(String a) => _Tuts(
+    Widget angka(String a) => TombolAngka(
       ditekan: aktif ? () => _tambah(a) : null,
       child: Text(a, style: Huruf.tombolPin),
     );
@@ -118,7 +119,7 @@ class TombolPin extends StatelessWidget {
                   const Expanded(child: SizedBox(height: 56)),
                   Expanded(child: angka('0')),
                   Expanded(
-                    child: _Tuts(
+                    child: TombolAngka(
                       ditekan: aktif && pin.isNotEmpty ? _hapus : null,
                       child: Text('Hapus', style: Huruf.label),
                     ),
@@ -156,40 +157,6 @@ class _Titik extends StatelessWidget {
               : wajib
               ? Warna.garisIsian
               : Warna.garisKontrol,
-        ),
-      ),
-    );
-  }
-}
-
-class _Tuts extends StatelessWidget {
-  const _Tuts({required this.ditekan, required this.child});
-
-  final VoidCallback? ditekan;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      enabled: ditekan != null,
-      child: Material(
-        color: ditekan == null ? Warna.latar : Warna.permukaan,
-        shape: const RoundedRectangleBorder(
-          borderRadius: sudutTombol,
-          side: BorderSide(color: Warna.garisKontrol),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: ditekan,
-          highlightColor: Warna.sekunder,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 56),
-            child: Center(
-              heightFactor: 1,
-              child: Opacity(opacity: ditekan == null ? 0.5 : 1, child: child),
-            ),
-          ),
         ),
       ),
     );

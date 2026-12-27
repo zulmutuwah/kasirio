@@ -24,6 +24,8 @@ class Isian extends StatefulWidget {
     this.penyaring,
     this.berubah,
     this.selesai,
+    this.fokus,
+    this.ditekan,
   });
 
   final String label;
@@ -53,6 +55,8 @@ class Isian extends StatefulWidget {
   final List<TextInputFormatter>? penyaring;
   final ValueChanged<String>? berubah;
   final ValueChanged<String>? selesai;
+  final FocusNode? fokus;
+  final VoidCallback? ditekan;
 
   @override
   State<Isian> createState() => _IsianState();
@@ -79,6 +83,8 @@ class _IsianState extends State<Isian> {
           label: widget.label,
           child: TextField(
             controller: widget.pengendali,
+            focusNode: widget.fokus,
+            onTap: widget.ditekan,
             autofocus: widget.langsungIsi,
             style: widget.kode ? Huruf.isianKode : Huruf.isian,
             textAlign: widget.kode ? TextAlign.center : TextAlign.start,

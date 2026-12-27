@@ -237,19 +237,27 @@ Supaya tetap sama walaupun nilainya tidak habis dibagi, setiap lapisan menyimpan
 
 - Cara bayar bawaan: Tunai, QRIS, Transfer, Kartu, dan cara lain yang ditambahkan toko. Minimal satu harus menyala.
 - **Tunai** boleh lebih dan menghasilkan kembalian. **Selain tunai** tidak boleh melebihi total.
-- **Bagi dua cara bayar:** jumlah pertama harus kurang dari total, keduanya tidak boleh nol, dan jumlahnya minimal sebesar total. Kembalian hanya dari bagian tunai.
+- **Bagi dua cara bayar:** jumlah pertama harus kurang dari total, keduanya tidak boleh nol, dan jumlahnya minimal sebesar total. Kembalian hanya dari bagian tunai. Kedua caranya harus berbeda.
+- Uang tunai yang diterima sudah terisi uang pas. Pilihan cepatnya adalah total yang dibulatkan ke atas ke Rp 5.000, 10.000, 20.000, 50.000, dan 100.000, paling banyak empat.
+- Nota bertotal nol langsung bisa diselesaikan, tanpa cara bayar.
+- Nama cara bayar tidak boleh kembar, dan tidak boleh "Kasbon". Cara bayar bawaan bisa dimatikan, tetapi tidak bisa dihapus atau diganti namanya. Nota lama tidak berubah saat MDR diganti.
 - **MDR** adalah potongan dari penyedia pembayaran: persen dari jumlah yang dibayar lewat cara itu, ditambah rupiah tetap. Persennya dihitung dari jumlah yang benar-benar diterima, dan dibulatkan per cara bayar. MDR ditanggung toko, jadi tidak menambah total. Pembayaran ber-MDR harus tepat sebesar tagihan.
 - Selesai setelah pelanggan, meja, keterangan, dan kasir pelayan diisi kalau perlu. Pelanggan bisa diwajibkan lewat hak akses.
 
-Saat nota selesai, dalam satu kesatuan: nota tersimpan, stok berkurang, kasbon dan poin berubah, dan uang tunai masuk hitungan shift.
+Saat nota selesai, dalam satu kesatuan: nota tersimpan, stok berkurang, kasbon dan poin berubah, dan uang tunai masuk hitungan shift. Kalau salah satunya gagal, tidak ada yang tersimpan dan isi keranjang tetap ada. Menekan Selesaikan dua kali tetap menghasilkan satu nota.
+
+Total, MDR, modal, serta batas potongan dan harga modal staf dihitung lagi saat nota disimpan. Nota yang disetujui dengan PIN masuk catatan aktivitas.
 
 ### Nomor nota
 
 Selain nomor yang tidak pernah kembar ([MODEL-DATA.md](MODEL-DATA.md#aturan-umum)), struk menampilkan **nomor urut** yang pendek. Nomor urut mulai lagi dari 1 setiap hari (bawaan), minggu (mulai Senin), bulan, atau tahun, atau tidak pernah. Di aplikasi Kasir, nomornya juga bisa dimulai lagi dari 1 kapan saja. Dua perangkat bisa punya nomor urut yang sama.
 
+Angka terakhir nomor nota (`0001`) dihitung per perangkat per hari menurut jam perangkat, dan tidak ikut dimulai lagi bersama nomor urut.
+
 ### Kasbon
 
-- Wajib memilih pelanggan. Uang muka harus kurang dari total. Jatuh tempo boleh kosong.
+- Wajib memilih pelanggan. Uang muka harus kurang dari total. Jatuh tempo boleh kosong, atau 1 sampai 999 hari lagi.
+- Kasbon bisa dimatikan di pengaturan Pembayaran. Bawaannya menyala.
 - Tidak bisa memakai cara bayar ber-MDR, dan tidak memberi poin.
 - **Batas kasbon** per pelanggan boleh kosong. Kalau sisa kasbon ditambah kasbon baru melewati batas, aplikasi meminta PIN pemilik dan mencatatnya. Cara bayar lain tetap bisa dipakai.
 - Toko bisa menyalakan PIN untuk kasbon baru selama kasbon lama pelanggan itu lewat jatuh tempo. Bawaannya mati.
@@ -461,7 +469,8 @@ Makin besar nilainya, makin lama barang mengendap.
 
 - Satu laci hanya dipakai satu staf dalam satu waktu. Satu staf hanya punya satu shift berjalan.
 - Seharusnya di laci = uang awal + penjualan tunai + pembayaran kasbon tunai + kas masuk − kas keluar − pengembalian tunai − pembelian tunai dari laci.
-- Pembayaran selain tunai tidak menambah isi laci. Untuk nota dengan dua cara bayar, hanya bagian tunainya yang dihitung.
+- Pembayaran selain tunai tidak menambah isi laci. Untuk nota dengan dua cara bayar, hanya bagian tunainya yang dihitung, sesudah dikurangi kembalian.
+- Penjualan masuk ke shift kasirnya sendiri. Kalau ia belum membuka shift, masuk ke shift yang terbuka di perangkat itu. Kalau tidak ada, notanya tetap tersimpan tanpa shift.
 - Setiap gerakan uang laci tercatat: waktu, jenis, jumlah, dan saldo setelahnya.
 - Uang awal terisi dari uang yang ditinggal shift sebelumnya.
 - Tutup shift bisa mengetik jumlah atau menghitung lembar, dengan catatan. Yang disimpan hanya jumlah uangnya, bukan rincian lembarnya. Uang yang ditinggal tidak boleh melebihi isi laci.
