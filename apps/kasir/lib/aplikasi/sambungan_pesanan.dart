@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/simpanan/pembaca_nota.dart';
 import '../data/simpanan/umum.dart';
+import '../fitur/kasir/pesanan/isian_tahan.dart';
+import 'penyedia_pesanan.dart';
 
 /// Yang diisi fitur pesanan tertahan.
 class SambunganPesanan {
@@ -19,5 +21,9 @@ class SambunganPesanan {
 }
 
 final penyediaSambunganPesanan = Provider<SambunganPesanan>(
-  (ref) => const SambunganPesanan(),
+  (ref) => SambunganPesanan(
+    tahan: bukaTahan,
+    setelahBayar: (tempat, _, nota) =>
+        ref.read(penyediaSimpananPesanan).selesaikan(tempat, nota.nota),
+  ),
 );

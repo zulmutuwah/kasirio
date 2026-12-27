@@ -133,8 +133,7 @@ void main() {
     await uji.ketuk('Lanjut');
     expect(find.text('Keranjang'), findsOneWidget);
     expect(find.text('Bayar'), findsOneWidget);
-    // Pesanan belum disambungkan.
-    expect(find.text('Tahan'), findsNothing);
+    expect(find.text('Tahan'), findsOneWidget);
 
     await ketukTanda(tester, 'Hapus Sabun');
     expect(find.text('1 barang'), findsOneWidget);

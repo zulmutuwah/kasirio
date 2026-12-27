@@ -19,6 +19,7 @@ import 'bagian/isian_ketik_harga.dart';
 import 'bagian/panel_keranjang.dart';
 import '../../data/hitungan_keranjang.dart';
 import 'kendali_keranjang.dart';
+import 'pesanan/tombol_pesanan.dart';
 
 /// Transaksi Kasir. Di HP, daftar barang dan keranjang bergantian. Di layar
 /// lebar berdampingan.
@@ -167,7 +168,7 @@ class _LayarKasirState extends ConsumerState<LayarKasir> {
       },
       child: Scaffold(
         appBar: AppBar(
-          // Tiga tombol di kanan menyisakan sedikit tempat untuk judul di HP.
+          // Tombol di kanan menyisakan sedikit tempat untuk judul di HP.
           titleSpacing: hp ? 4 : null,
           title: Text(diKeranjang ? 'Keranjang' : 'Transaksi Kasir'),
           leading: diKeranjang
@@ -183,17 +184,41 @@ class _LayarKasirState extends ConsumerState<LayarKasir> {
                       tooltip: 'Scan dengan kamera',
                       icon: const Icon(Icons.qr_code_scanner),
                     ),
-                  if (_bisaTambah)
+                  if (!hp && _bisaTambah)
                     IconButton(
                       onPressed: _tambahBarang,
                       tooltip: 'Tambah barang',
                       icon: const Icon(Icons.add_box_outlined),
                     ),
-                  IconButton(
-                    onPressed: _ketikHarga,
-                    tooltip: 'Ketik harga saja',
-                    icon: const Icon(Icons.dialpad),
+                  if (!hp)
+                    IconButton(
+                      onPressed: _ketikHarga,
+                      tooltip: 'Ketik harga saja',
+                      icon: const Icon(Icons.dialpad),
+                    ),
+                  TombolPesanan(
+                    tempat: widget.tempat,
+                    petugas: widget.petugas,
+                    dibuka: () => _aturKeranjang(true),
                   ),
+                  // Di HP tempatnya tidak cukup untuk semua ikon.
+                  if (hp)
+                    PopupMenuButton<VoidCallback>(
+                      tooltip: 'Pilihan lain',
+                      color: Warna.permukaan,
+                      onSelected: (tindakan) => tindakan(),
+                      itemBuilder: (_) => [
+                        if (_bisaTambah)
+                          PopupMenuItem(
+                            value: _tambahBarang,
+                            child: Text('Tambah barang', style: Huruf.baris),
+                          ),
+                        PopupMenuItem(
+                          value: _ketikHarga,
+                          child: Text('Ketik harga saja', style: Huruf.baris),
+                        ),
+                      ],
+                    ),
                   const SizedBox(width: 4),
                 ],
         ),

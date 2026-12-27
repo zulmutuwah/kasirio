@@ -24,6 +24,14 @@ enum Tindakan implements Berkode {
 
   /// Potongan melebihi batas atau harga di bawah modal, disetujui pemilik.
   notaDisetujui('nota_disetujui'),
+  pesananDitahan('pesanan_ditahan'),
+  pesananDiubah('pesanan_diubah'),
+
+  /// Masuk Arsip.
+  pesananDihapus('pesanan_dihapus'),
+  pesananDipulihkan('pesanan_dipulihkan'),
+  pesananDipisah('pesanan_dipisah'),
+  pesananDigabung('pesanan_digabung'),
   pelangganDitambah('pelanggan_ditambah'),
   pelangganDiubah('pelanggan_diubah'),
 

@@ -59,7 +59,7 @@ apps/kasir/
 |---|---|---|
 | `awal` | Toko baru, PIN, dan kode pemulihan | 1 |
 | `staf`, `pengaturan` | Staf, ganti kasir, dan pengaturan | 1 |
-| `kasir` | Barang, keranjang, bayar, dan selesai | 2 |
+| `kasir` | Barang, keranjang, pesanan tertahan, bayar, dan selesai | 2 |
 | `barang` | Barang dan jasa, kategori, stok, dan metode modal | 2 |
 | `pelanggan`, `shift`, `laporan` | Sesuai namanya | 2 |
 | `potongan` | Diskon, Pajak, Biaya | 2 |
@@ -73,6 +73,8 @@ Fitur yang membuka halaman fitur lain memakai titik sambung, bukan memanggilnya 
 Keranjang hanya diubah lewat `KendaliKeranjang`. Setiap perubahan langsung tampil, lalu ditulis satu per satu di belakangnya. Kalau perubahan datang lebih cepat dari penulisannya, yang ditulis berikutnya adalah isi yang paling baru.
 
 Nota hanya disimpan lewat `SimpananNota`, dalam satu transaksi dengan stok, kasbon, uang laci, dan pengosongan keranjang. ID notanya dibuat saat layar bayar dibuka, jadi mengulang simpan tidak membuat nota kedua. Uang laci hanya ditulis lewat `UangLaci`, dan nota lengkap dibaca lewat `PembacaNota`.
+
+Pesanan tertahan hanya diubah lewat `SimpananPesanan`. Menahan dan membuka pesanan mengubah keranjang dalam transaksi yang sama, dan pesanan ditutup di transaksi notanya. Layarnya ada di `fitur/kasir/pesanan/`.
 
 Contoh isi satu fitur:
 

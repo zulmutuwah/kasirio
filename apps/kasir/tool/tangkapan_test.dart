@@ -15,6 +15,7 @@ import 'package:kasir/data/setelan_kasir.dart';
 import 'package:kasir/data/simpanan/simpanan_pengaturan.dart';
 import 'package:kasir/data/simpanan/simpanan_potongan.dart';
 import 'package:kasir/data/tabel/umum.dart';
+import 'package:kasir/fitur/kasir/bagian/daftar_barang.dart';
 import 'package:kasir/fitur/pelanggan/layar_pelanggan.dart';
 import 'package:kasir/fitur/potongan/layar_potongan.dart';
 import 'package:kasir/perangkat/kamera_ponsel.dart';
@@ -293,6 +294,75 @@ void main() {
       await uji.ketuk('Transaksi');
       await tester.ensureVisible(find.text('Nomor urut struk'));
       await potret('10-nomor-urut');
+      await uji.tutup();
+    });
+
+    testWidgets('pesanan $nama', (tester) async {
+      aturLayar(tester, ukuran);
+      final uji = await AplikasiUji.buka(tester, bingkai: bingkai);
+      Future<void> potret(String layar) =>
+          simpan(tester, 'pesanan/$layar-$nama');
+      Future<void> isi(List<String> barang) async {
+        for (final b in barang) {
+          await uji.ketuk(b, di: find.byType(DaftarBarangKasir));
+        }
+        if (nama == 'hp') await uji.ketuk('Lanjut');
+      }
+
+      Future<void> tahan(String sebutan, String meja) async {
+        await uji.isi('Nama pesanan (boleh kosong)', sebutan);
+        await uji.isi('Nomor meja (boleh kosong)', meja);
+        await uji.ketuk('Tahan', di: uji.dialog);
+        await uji.kabarHilang();
+      }
+
+      Future<void> daftar() async {
+        await tester.tap(find.byIcon(Icons.receipt_long_outlined));
+        await tester.pumpAndSettle();
+      }
+
+      await uji.siap(halaman: 'Transaksi Kasir');
+      final toko = await _isiToko(uji.data);
+      await SimpananPengaturan(uji.data)
+          .simpan(toko.tempat, toko.pemilik, SetelanKasir.nomorMeja, true);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Tutup panduan'));
+      await tester.pumpAndSettle();
+      const teh = 'Teh Botol 350 ml';
+      const kopi = 'Kopi Sachet';
+      await isi([teh, teh, kopi]);
+      await uji.ketuk('Tahan');
+      await potret('1-tahan');
+      await tahan('Bu Rina', '5');
+      uji.maju(const Duration(minutes: 12));
+      await isi([kopi, 'Sampo Botol']);
+      await uji.ketuk('Tahan');
+      await tahan('Pak Budi', '');
+      uji.maju(const Duration(minutes: 3));
+      await uji.ketuk('Gula Pasir', di: find.byType(DaftarBarangKasir));
+      await uji.ketuk('1½');
+      await uji.ketuk('Tambahkan', di: uji.dialog);
+      await potret('2-kasir');
+      await daftar();
+      await potret('3-daftar');
+      await uji.ketuk('Bu Rina');
+      await potret('4-rincian');
+      await uji.ketuk('Gabung dengan pesanan lain');
+      await uji.ketuk('Pak Budi', di: uji.dialog);
+      await potret('5-pilih-gabung');
+      await uji.ketuk('Lanjut', di: uji.dialog);
+      await potret('6-setuju-gabung');
+      await tester.tap(find.byTooltip('Tutup'));
+      await tester.pumpAndSettle();
+      await uji.ketuk('Bu Rina');
+      await uji.ketuk('Buka pesanan');
+      await potret('7-dibuka');
+      await uji.kabarHilang();
+      await uji.ketuk('Pisah nota');
+      await tester.tap(find.byTooltip('Tambah $teh'));
+      await potret('8-pisah');
+      await uji.ketuk('Bayar yang dipilih');
+      await potret('9-bayar-yang-dipisah');
       await uji.tutup();
     });
 

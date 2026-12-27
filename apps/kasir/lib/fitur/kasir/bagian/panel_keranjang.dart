@@ -12,11 +12,14 @@ import '../../../data/izin.dart';
 import '../../../data/simpanan/simpanan_barang.dart';
 import '../../../data/simpanan/simpanan_kasir.dart';
 import '../../../data/simpanan/simpanan_keranjang.dart';
+import '../../../data/simpanan/simpanan_pesanan.dart';
 import '../../../data/simpanan/umum.dart';
 import '../../../tampilan/tampilan.dart';
 import '../../pelanggan/pilih_pelanggan.dart';
 import '../../../data/hitungan_keranjang.dart';
 import '../kendali_keranjang.dart';
+import '../pesanan/layar_pisah.dart';
+import '../pesanan/umum.dart';
 import 'isian_baris.dart';
 import 'isian_nota.dart';
 import 'rincian_total.dart';
@@ -57,7 +60,7 @@ class _PanelKeranjangState extends ConsumerState<PanelKeranjang> {
     final lama = kendali.hapus(urutan);
     kabari(
       context,
-      '$nama dihapus.',
+      '$nama dihapus.${_masihTertahan(lama)}',
       urungkan: () => kendali.kembalikan(lama, urutan: urutan),
     );
   }
@@ -67,9 +70,18 @@ class _PanelKeranjangState extends ConsumerState<PanelKeranjang> {
     final lama = kendali.kosongkan();
     kabari(
       context,
-      'Keranjang dikosongkan.',
+      'Keranjang dikosongkan.${_masihTertahan(lama)}',
       urungkan: () => kendali.kembalikan(lama),
     );
+  }
+
+  /// Mengosongkan keranjang tidak menghapus pesanan asalnya.
+  String _masihTertahan(IsiKeranjang lama) {
+    final sekarang = ref.read(penyediaKeranjang).requireValue.isi;
+    return lama.keranjang.pesananId != null &&
+            sekarang.keranjang.pesananId == null
+        ? ' Pesanannya masih tertahan.'
+        : '';
   }
 
   void _dialog(String judul, Widget isi) =>
@@ -151,14 +163,30 @@ class _PanelKeranjangState extends ConsumerState<PanelKeranjang> {
                 Row(
                   children: [
                     Expanded(
-                      child: Semantics(
-                        header: true,
-                        child: Text(
-                          '${isi.baris.length} barang',
-                          style: Huruf.judulKartu,
-                        ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Semantics(
+                            header: true,
+                            child: Text(
+                              '${isi.baris.length} barang',
+                              style: Huruf.judulKartu,
+                            ),
+                          ),
+                          if (isi.keranjang.pesananId != null)
+                            Text(_sebutan(isi.keranjang), style: Huruf.label),
+                        ],
                       ),
                     ),
+                    if (bisaDipisah(isi))
+                      Tombol(
+                        'Pisah nota',
+                        jenis: JenisTombol.tautan,
+                        penuh: false,
+                        ditekan: () => unawaited(
+                          bukaPisahNota(context, ref, widget.tempat),
+                        ),
+                      ),
                     Tombol(
                       'Kosongkan',
                       jenis: JenisTombol.tautan,
@@ -207,6 +235,15 @@ class _PanelKeranjangState extends ConsumerState<PanelKeranjang> {
       ],
     );
   }
+
+  /// Pesanan tertahan yang sedang dibuka.
+  String _sebutan(Keranjang k) => sebutanPesanan(
+    nama: k.nama,
+    pelanggan: k.pelangganId == null
+        ? null
+        : ref.watch(penyediaSatuPelanggan(k.pelangganId!)).value?.nama,
+    meja: k.meja,
+  );
 
   List<Widget> _peringatan(
     KeadaanKeranjang keadaan,
@@ -511,6 +548,36 @@ Future<bool> _setujui(
   }
 }
 
+/// Memeriksa batas potongan dan modal, lalu membuka pembayaran.
+Future<void> bayarKeranjang(
+  BuildContext context,
+  WidgetRef ref,
+  Tempat tempat,
+) async {
+  final buka = ref.read(penyediaSambunganKasir).bayar;
+  if (buka == null || !await _setujui(context, ref, tempat)) return;
+  final siap = await ref.read(penyediaKeranjang.notifier).siapkan();
+  if (siap != null && context.mounted) await buka(context, siap);
+}
+
+/// Membuka Pisah Nota, lalu membayar bagian yang dipilih.
+Future<void> bukaPisahNota(
+  BuildContext context,
+  WidgetRef ref,
+  Tempat tempat,
+) async {
+  final dipisah = await Navigator.of(
+    context,
+  ).push(MaterialPageRoute<bool>(builder: (_) => LayarPisah(tempat: tempat)));
+  if (dipisah != true || !context.mounted) return;
+  try {
+    await bayarKeranjang(context, ref, tempat);
+  } on Exception {
+    // Yang dipisah sudah ada di keranjang, jadi cukup tekan Bayar.
+    if (context.mounted) kabari(context, 'Belum berhasil. Tekan Bayar lagi.');
+  }
+}
+
 /// Total, Bayar, dan Tahan. Tombolnya tampil setelah disambungkan.
 class KakiKeranjang extends ConsumerStatefulWidget {
   const KakiKeranjang({super.key, required this.tempat});
@@ -536,14 +603,6 @@ class _KakiKeranjangState extends ConsumerState<KakiKeranjang> {
     }
   }
 
-  Future<void> _bayar(
-    Future<void> Function(BuildContext context, KeranjangSiap siap) buka,
-  ) async {
-    if (!await _setujui(context, ref, widget.tempat)) return;
-    final siap = await ref.read(penyediaKeranjang.notifier).siapkan();
-    if (siap != null && mounted) await buka(context, siap);
-  }
-
   @override
   Widget build(BuildContext context) {
     final isi = ref.watch(penyediaKeranjang).value?.isi;
@@ -559,12 +618,16 @@ class _KakiKeranjangState extends ConsumerState<KakiKeranjang> {
             ditekan: _sibuk ? null : () => _sekali(() => buka(context)),
           ),
         ),
-      if (sambungan.bayar case final buka?)
+      if (sambungan.bayar != null)
         Expanded(
           flex: 2,
           child: Tombol(
             'Bayar',
-            ditekan: _sibuk ? null : () => _sekali(() => _bayar(buka)),
+            ditekan: _sibuk
+                ? null
+                : () => _sekali(
+                    () => bayarKeranjang(context, ref, widget.tempat),
+                  ),
           ),
         ),
     ];
