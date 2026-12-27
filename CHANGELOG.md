@@ -2,7 +2,7 @@
 
 Yang baru di aplikasi Kasir, ditulis untuk pemakai toko. Versi terbaru di atas.
 
-## Belum dirilis
+## 0.2.0, belum dirilis
 
 Versi pertama yang bisa dipakai jualan. Masih untuk dicoba dengan toko contoh, belum untuk toko sungguhan.
 

@@ -84,6 +84,9 @@
 | 27 Des 2026 | Memilih dan menyimpan file cadangan memakai kode sendiri di Android, tanpa paket baru. Windows menyusul bersama versi Windows. |
 | 27 Des 2026 | Hanya pemilik yang boleh menyimpan cadangan, dengan PIN kalau sudah dibuat. Pengingatnya tetap tampil saat kasir bertugas. |
 | 27 Des 2026 | Setelah cadangan disimpan, pengingatnya muncul lagi kalau cadangan terakhir lebih dari 7 hari dan ada penjualan baru. |
+| 27 Des 2026 | Uang retur dari nota dengan dua cara bayar dikembalikan lewat cara pertama dulu, bukan dibagi menurut jumlahnya. |
+| 27 Des 2026 | Versi untuk dicoba di akhir tahap 2 adalah 0.2.0. |
+| 27 Des 2026 | PIN untuk kasbon baru saat kasbon lama lewat jatuh tempo, dan tempo bawaan per pelanggan, dibuat di tahap 4. |
 
 Urutan acuan kalau berbeda: aturan utama di [PRODUK.md](PRODUK.md#aturan-utama), lalu [ATURAN-BISNIS.md](ATURAN-BISNIS.md), lalu prototipe. Bagian yang masih usulan di [ARSITEKTUR.md](ARSITEKTUR.md) dan isi [RENCANA.md](RENCANA.md) menunggu persetujuan pemilik.
 

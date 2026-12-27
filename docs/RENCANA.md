@@ -102,6 +102,7 @@ Tidak terikat pada satu tahap.
 ## Tahap 4: Uang
 
 - [ ] Kasbon dan hutang dengan jatuh tempo, dan batas kasbon pelanggan
+- [ ] PIN untuk kasbon baru saat kasbon lama lewat jatuh tempo, dan tempo bawaan per pelanggan
 - [ ] Pesanan pelanggan dengan uang muka
 - [ ] Barang titipan, surat jalan, dan faktur
 - [ ] Keuangan, kas, dan bank
