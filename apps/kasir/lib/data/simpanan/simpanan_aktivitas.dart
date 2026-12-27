@@ -56,7 +56,10 @@ enum Tindakan implements Berkode {
   kategoriDihapus('kategori_dihapus'),
 
   /// Harga beli stok yang belum terjual dibetulkan.
-  hargaBeliDiperbaiki('harga_beli_diperbaiki');
+  hargaBeliDiperbaiki('harga_beli_diperbaiki'),
+  printerDitambah('printer_ditambah'),
+  printerDiubah('printer_diubah'),
+  printerDihapus('printer_dihapus');
 
   const Tindakan(this.kode);
 

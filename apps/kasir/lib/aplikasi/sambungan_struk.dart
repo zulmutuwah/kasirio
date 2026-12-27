@@ -2,6 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/simpanan/pembaca_nota.dart';
+import '../fitur/struk/cetak.dart';
+import '../fitur/struk/pita_struk.dart';
+import '../fitur/struk/status_struk.dart';
 
 /// Yang diisi fitur struk dan printer. Yang kosong tidak tampil.
 class SambunganStruk {
@@ -10,6 +13,7 @@ class SambunganStruk {
     this.cetak,
     this.bagikan,
     this.kabar,
+    this.pita,
   });
 
   /// Membuka pengaturan printer, untuk panduan Langkah pertama.
@@ -23,8 +27,18 @@ class SambunganStruk {
   /// Dibuat sekali untuk setiap nota, jadi struk yang dicetak sendiri dimulai
   /// dari sini.
   final Widget Function(NotaLengkap nota)? kabar;
+
+  /// Pengingat struk yang belum tercetak, di atas layar kasir.
+  final Widget? pita;
 }
 
 final penyediaSambunganStruk = Provider<SambunganStruk>(
-  (ref) => const SambunganStruk(),
+  (ref) => SambunganStruk(
+    aturPrinter: bukaPrinter,
+    cetak: (context, n) => mulaiCetak(context, n.nota.id),
+    bagikan: bagikanStruk,
+    kabar: (n) =>
+        StatusStruk(n.nota.id, key: ValueKey(n.nota.id), otomatis: true),
+    pita: const PitaStruk(),
+  ),
 );

@@ -311,6 +311,16 @@ Yang berbeda dari gambar di pembayaran, tahap 2 (tangkapan layar di [gambar/baya
 - Cetak dan bagikan struk tampil setelah fiturnya disambungkan. Poin, komisi, dan nomor seri menyusul bersama fiturnya.
 - Nomor urut struk diatur di Transaksi (`trxset`), bukan di halaman struk. Saklar kasbon ada di Pembayaran (`bayarset`).
 
+Yang berbeda dari gambar di printer dan struk, tahap 2 (tangkapan layar di [gambar/struk](gambar/struk)):
+
+- Isi struk dan Struk Belum Tercetak dibuka dari halaman Printer. Kasir bisa membuka halaman ini untuk memeriksa printer, tetapi tidak mengaturnya.
+- Tambah Printer hanya menampilkan cara sambung yang bekerja di perangkat itu. Bluetooth hanya menampilkan printer yang sudah dipasangkan di pengaturan perangkat.
+- Kategori per printer dan struk dapur menyusul.
+- Saklar cetak otomatis hanya ada di printer utama.
+- Huruf per baris dan baris kosong di akhir bisa diatur, karena ukuran setiap printer berbeda.
+- Logo, poin, dan kode QR di struk menyusul bersama fiturnya.
+- Daftar nota menyusul. Rincian Nota sementara dibuka dari Struk Belum Tercetak.
+
 ## Absensi
 
 | Layar | Kode | Isi | Izin | Tahap |

@@ -79,6 +79,7 @@
 | 27 Des 2026 | Di nota yang berisi Ketik harga saja, diskon nota, layanan, dan pembulatan masuk untung hanya sebesar bagian barang yang modalnya diketahui. |
 | 27 Des 2026 | Keranjang yang sedang diisi muncul lagi setelah aplikasi mati ([aturannya](ATURAN-BISNIS.md#keranjang-yang-sedang-diisi)). |
 | 27 Des 2026 | Tutup shift hanya menyimpan jumlah uangnya. Rincian lembar uang tidak disimpan. |
+| 27 Des 2026 | Printer Bluetooth dan USB memakai kode sendiri, tanpa paket baru dan tanpa izin lokasi. Printer Bluetooth dipasangkan dulu di pengaturan perangkat ([batasnya](ARSITEKTUR.md#printer)). |
 
 Urutan acuan kalau berbeda: aturan utama di [PRODUK.md](PRODUK.md#aturan-utama), lalu [ATURAN-BISNIS.md](ATURAN-BISNIS.md), lalu prototipe. Bagian yang masih usulan di [ARSITEKTUR.md](ARSITEKTUR.md) dan isi [RENCANA.md](RENCANA.md) menunggu persetujuan pemilik.
 

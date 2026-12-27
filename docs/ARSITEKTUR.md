@@ -63,12 +63,27 @@ apps/kasir/
 | `barang` | Barang dan jasa, kategori, stok, dan metode modal | 2 |
 | `pelanggan`, `shift`, `laporan` | Sesuai namanya | 2 |
 | `potongan` | Diskon, Pajak, Biaya | 2 |
+| `struk` | Printer, isi struk, struk gagal, dan rincian nota | 2 |
 | `pembelian` | Pembelian supplier dan supplier | 3 |
 | `kasbon`, `keuangan` | Kasbon, hutang, kas, dan bank | 4 |
 
 Fitur tahap 6 mendapat foldernya sendiri saat dibuat. `perangkat/` dimulai di tahap 1 untuk folder data, dan `kirim_data/` di tahap 5.
 
 Fitur yang membuka halaman fitur lain memakai titik sambung, bukan memanggilnya langsung. Untuk kasir ada di `aplikasi/sambungan.dart`: Tambah barang, Bayar, Tahan, dan Atur printer. Yang kosong tidak tampil di layar. Tahan diisi di `aplikasi/sambungan_pesanan.dart`, sedangkan printer dan struk di `aplikasi/sambungan_struk.dart`.
+
+### Printer
+
+Struk disusun sekali oleh `susunStruk`, lalu dipakai layar, gambar yang dibagikan, dan printer. `Pencetak` mencetak di belakang layar, satu per satu untuk setiap printer, jadi kasir tidak pernah menunggu. Setiap cara sambung mengikuti `JalurPrinter` di `perangkat/printer.dart` dan selalu selesai dalam waktu terbatas.
+
+| Sambungan | Cara kerja | Batas saat ini |
+|---|---|---|
+| Bluetooth | `JembatanPrinter.kt`, hanya printer yang sudah dipasangkan di pengaturan perangkat | Android saja. Bluetooth LE belum didukung |
+| USB | `JembatanPrinter.kt`, printer yang mengaku sebagai printer USB | Android saja. Izinnya ditanyakan lagi setiap kabel dicabut. Dua printer dengan model yang sama tidak bisa dibedakan |
+| Jaringan | Langsung dari Dart ke alamat IP, porta 9100 | Alamatnya diketik, belum dicari sendiri |
+
+Printer di Windows baru bisa lewat jaringan. Izin Android untuk printer: `BLUETOOTH_CONNECT` (Android 12 ke atas), `BLUETOOTH` (Android 11 ke bawah), dan `INTERNET` untuk printer jaringan. Tidak ada izin lokasi.
+
+Kalau aplikasi mati tepat saat struk sedang dikirim, pencetakan itu tidak tercatat. Notanya tetap ada, dan Rincian Nota menulis "Belum pernah tercetak".
 
 Keranjang hanya diubah lewat `KendaliKeranjang`. Setiap perubahan langsung tampil, lalu ditulis satu per satu di belakangnya. Kalau perubahan datang lebih cepat dari penulisannya, yang ditulis berikutnya adalah isi yang paling baru.
 

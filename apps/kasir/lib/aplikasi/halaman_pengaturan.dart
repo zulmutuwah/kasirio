@@ -11,6 +11,7 @@ import '../fitur/pengaturan/layar_profil.dart';
 import '../fitur/pengaturan/layar_toko.dart';
 import '../fitur/pengaturan/layar_transaksi.dart';
 import '../fitur/staf/layar_staf.dart';
+import '../fitur/struk/layar_printer.dart';
 import '../tampilan/tampilan.dart';
 import 'penyedia.dart';
 import 'penyedia_barang.dart';
@@ -104,6 +105,15 @@ class HalamanPengaturan extends ConsumerWidget {
                 Icons.payments_outlined,
                 'Cara bayar, kasbon, layanan, dan pembulatan',
                 LayarPembayaran(tempat: tempat, petugas: petugas),
+              ),
+            if (petugas.peran.bolehCetakStruk)
+              baris(
+                'Printer',
+                Icons.print_outlined,
+                petugas.peran.bolehAturPrinter
+                    ? 'Printer dan isi struk'
+                    : 'Periksa printer dan struk',
+                LayarPrinter(tempat: tempat, petugas: petugas),
               ),
             baris(
               'Lainnya',
