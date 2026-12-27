@@ -67,13 +67,13 @@ Batasnya:
 - [x] Lapisan stok dan metode modal
 - [x] Bayar: tunai, QRIS, transfer, kartu, MDR, kasbon, dan bagi dua cara bayar
 - [x] Pesanan tertahan dengan mode Stok fisik, pisah nota, dan gabung pesanan
-- [ ] Batal nota, retur, dan tukar barang
+- [x] Batal nota, retur, dan tukar barang
 - [x] Struk di layar dan printer, struk yang gagal, dan cetak ulang
-- [ ] Ruang khusus nota dan pengingat penyimpanan
+- [x] Ruang khusus nota dan pengingat penyimpanan
 - [x] Shift dan uang laci
 - [ ] Laporan penjualan dan ringkasan harian sederhana
 - [x] Kasir yang masih kosong, langkah pertama, dan Ketik harga saja
-- [ ] Layar Pembuka, simpan cadangan, pengingatnya, dan kembalikan dari cadangan
+- [x] Layar Pembuka, simpan cadangan, pengingatnya, dan kembalikan dari cadangan
 - [ ] `CHANGELOG.md`, dimulai saat versi pertama dipasang di toko uji
 - [ ] `SECURITY.md`: cara melaporkan celah keamanan, sebelum dipakai toko sungguhan
 
