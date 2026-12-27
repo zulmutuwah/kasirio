@@ -87,6 +87,9 @@ enum SebabGagalCetak implements Berkode {
   tidakTersambung('tidak_tersambung'),
   kertasHabis('kertas_habis'),
   bluetoothMati('bluetooth_mati'),
+
+  /// Perangkatnya belum mengizinkan aplikasi memakai printer itu.
+  izinDitolak('izin_ditolak'),
   lain('lain');
 
   const SebabGagalCetak(this.kode);

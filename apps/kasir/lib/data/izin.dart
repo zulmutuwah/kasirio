@@ -38,3 +38,11 @@ extension IzinBarang on Peran {
   /// Metode modal dan harga beli lapisan stok. Khusus pemilik, dengan PIN.
   bool get bolehAturModal => this == Peran.pemilik;
 }
+
+/// Printer dan struk.
+extension IzinStruk on Peran {
+  bool get bolehAturPrinter => this == Peran.pemilik || this == Peran.pengelola;
+
+  /// Mencetak, mencetak ulang, dan membagikan struk.
+  bool get bolehCetakStruk => bolehJualan;
+}

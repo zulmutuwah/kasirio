@@ -33,6 +33,16 @@ const _tanyaJawab = [
         'Catatan lamanya tetap ada.',
   ),
   (
+    'Bagaimana kalau struk tidak keluar?',
+    'Jualan tetap bisa jalan, karena notanya sudah tersimpan. Struknya masuk '
+        'Struk Belum Tercetak di Pengaturan, bagian Printer.',
+  ),
+  (
+    'Printer Bluetooth tidak ada di daftar?',
+    'Pasangkan dulu di pengaturan Bluetooth perangkat ini, lalu buka '
+        'Pengaturan, bagian Printer, Tambah printer.',
+  ),
+  (
     'Di mana data toko disimpan?',
     'Di perangkat ini. Jangan menghapus aplikasi Kasirio, karena data toko '
         'ikut terhapus.',

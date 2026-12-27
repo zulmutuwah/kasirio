@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../aplikasi/penyedia_kasir.dart';
 import '../../aplikasi/sambungan.dart';
+import '../../aplikasi/sambungan_struk.dart';
 import '../../data/data_kasirio.dart';
 import '../../data/izin.dart';
 import '../../data/simpanan/simpanan_barang.dart';
@@ -211,24 +212,34 @@ class _LayarKasirState extends ConsumerState<LayarKasir> {
                 child: SafeArea(child: KakiKeranjang(tempat: widget.tempat)),
               ),
         body: SafeArea(
-          child: hp
-              // Daftarnya tetap ada, supaya posisi gesernya tidak hilang.
-              ? IndexedStack(
-                  index: diKeranjang ? 1 : 0,
-                  sizing: StackFit.expand,
-                  children: [daftar, panel],
-                )
-              : Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(child: daftar),
-                    const VerticalDivider(width: 1, color: Warna.garis),
-                    SizedBox(
-                      width: 420,
-                      child: ColoredBox(color: Warna.permukaan, child: panel),
-                    ),
-                  ],
-                ),
+          child: Column(
+            children: [
+              ?ref.watch(penyediaSambunganStruk).pita,
+              Expanded(
+                child: hp
+                    // Daftarnya tetap ada, supaya posisi gesernya tidak hilang.
+                    ? IndexedStack(
+                        index: diKeranjang ? 1 : 0,
+                        sizing: StackFit.expand,
+                        children: [daftar, panel],
+                      )
+                    : Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(child: daftar),
+                          const VerticalDivider(width: 1, color: Warna.garis),
+                          SizedBox(
+                            width: 420,
+                            child: ColoredBox(
+                              color: Warna.permukaan,
+                              child: panel,
+                            ),
+                          ),
+                        ],
+                      ),
+              ),
+            ],
+          ),
         ),
       ),
     );
