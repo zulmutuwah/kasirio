@@ -78,6 +78,13 @@ Disetujui 26 Desember 2026. Setiap berkas `TBH` (HP) punya pasangan `TBP` (kompu
 | `TBHHarga` | Harga setiap satuan di Rincian Barang (`barang`) | 3 |
 | `TBHKasir` | Pilih satuan saat jualan | 3 |
 
+Yang berbeda dari gambar selama tahap 2:
+
+- Jenis barang baru ada dua: Barang biasa, dan Jasa atau tanpa stok. Foto, scan kode, dan Tambah cepat menyusul di tahap 3.
+- Manajemen hanya berisi halaman yang sudah jadi.
+- Barang dan Jasa memakai susunan yang sama di HP dan layar lebar.
+- Mengubah stok memakai dialog, dari Manajemen Stok dan dari Rincian Barang.
+
 ## Memecah satuan
 
 Disetujui 26 Desember 2026. Setiap berkas `PSH` (HP) punya pasangan `PSP` (komputer).

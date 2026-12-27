@@ -23,6 +23,10 @@ Tanda **[?]** berarti menunggu jawaban pemilik. Jangan membuat bagian itu sebelu
 | Tambahan (add on) | Dihitung | Menempel ke barang utama, atau dijual sendiri |
 
 - Barang biasa bisa ditandai **stok tidak dihitung**. Barang itu selalu bisa dijual.
+- **Kode** yang dikosongkan dibuatkan dari kode perangkat dan nomor urut, misalnya A1-0001, supaya dua perangkat tanpa internet tidak membuat kode yang sama. Kode barang yang sudah dihapus tidak dipakai lagi. Nama dan kode tidak boleh kembar, tanpa membedakan huruf besar dan kecil.
+- **Harga jual dari persen untung** = harga beli + persennya, dibulatkan ke atas ke kelipatan Rp 100. Contoh: Rp 12.500 dengan untung 25% menjadi Rp 15.625, lalu Rp 15.700. Harga jual tetap boleh diketik sendiri.
+- **Jenis barang** tidak bisa diganti setelah disimpan.
+- **Menghapus barang** hanya menyembunyikannya. Nota, stok, dan riwayatnya tetap ada, dan bisa diurungkan.
 - **Bahan baku** adalah sakelar di isian barang. Barangnya tidak tampil di kasir dan hanya dipakai di paket atau resep. Takarannya boleh pecahan sampai tiga angka, misalnya 0,018 Kg.
 - **Catat nomor seri** juga sakelar di isian barang ([aturannya](#nomor-seri-dan-garansi)).
 - Stok paket atau resep yang tampil = jumlah yang masih bisa dibuat dari isi yang paling sedikit.
@@ -205,6 +209,9 @@ Selama ada stok, harga beli hanya berubah lewat pembelian, Manajemen Stok, atau 
 
 **Memperbaiki lapisan:** pemilik bisa membetulkan harga beli untuk stok yang belum terjual. Aplikasi Kasir meminta PIN, dan perubahannya masuk catatan aktivitas. Nota lama tidak berubah. Mengganti metode modal juga meminta PIN pemilik di aplikasi Kasir.
 
+- Metode rata-rata: selisih harganya dibagi ke semua lapisan yang tersisa, dan modalnya tidak pernah di bawah nol. Metode lain: modal lapisan itu menjadi sisa × harga yang benar.
+- Kalau yang dibetulkan adalah barang yang terakhir datang, harga beli di data barang ikut dibetulkan.
+
 ### Metode rata-rata
 
 Setiap lapisan menyimpan dua angka: **harga beli asli**, dan **modal** yang dipakai menghitung untung. Sebelum barang keluar, modal semua lapisan disamakan menjadi rata-ratanya. Jadi rata-rata hanya berubah saat barang masuk, kembali, atau harga belinya diperbaiki, dan tidak berubah karena penjualan.
@@ -351,12 +358,14 @@ Kode hanya ditampilkan sekali, hanya bisa dipakai sekali, dan diganti kode baru 
 ## Stok
 
 - Alasan perubahan: stok awal, terjual, pembelian, retur, retur ke supplier, barang datang, rusak, kedaluwarsa, hilang, dipakai sendiri, koreksi, stok opname, dikirim, diterima.
-- **Barang datang** lewat Manajemen Stok wajib mengisi harga beli, karena membuat lapisan baru.
+- **Barang datang** lewat Manajemen Stok wajib mengisi harga beli, karena membuat lapisan baru. Harganya juga menjadi harga beli di data barang. Barang gratis diisi 0, dan harga beli di data barang tidak berubah.
+- **Koreksi yang menambah stok** memakai harga beli di data barang sebagai modalnya.
+- **Mengurangi stok** lewat Manajemen Stok wajib memakai alasan dan tidak boleh melebihi yang tercatat. Kalau hitungan di rak berbeda, pakai Samakan.
 - **Barang multi satuan** bisa masuk atau keluar dalam satuan mana pun, lalu dikali isi: 2 Dus isi 100 menjadi 200 Strip. Riwayat stok mencatat satuan yang dipakai, misalnya "+2 Dus".
-- **Samakan stok** menghitung tiap satuan terpisah, lalu dijumlahkan. Satuan yang dikosongkan dianggap nol.
+- **Samakan stok** menghitung tiap satuan terpisah, lalu dijumlahkan. Satuan yang dikosongkan dianggap nol. Kalau stoknya berubah selama menghitung, misalnya karena terjual, simpanannya ditolak dan stok yang baru ditampilkan.
 - **Stok kurang saat jualan:** kasir melihat sisa stok dan peringatan. Penjualan tetap boleh diteruskan, dan stoknya menjadi minus. Modal untuk jumlah yang minus memakai harga beli di data barang. Barang yang diperiksa termasuk isi paket, bahan baku, dan tambahan.
 - **Stok opname:** isi hitungan fisik, lihat selisih dan nilainya, lalu simpan. Hanya barang yang berbeda yang disesuaikan. Penjualan yang terjadi selama menghitung tidak boleh hilang dari hasilnya.
-- **Stok hampir habis:** stok di bawah batas minimum barang.
+- **Stok hampir habis:** stok di bawah batas minimum barang, tidak termasuk yang tepat sama dengan batasnya. **Habis:** stok nol atau minus.
 - **Impor Excel:** tampilkan hasilnya dulu. Kode yang sudah ada diperbarui, tetapi stoknya tidak berubah.
 
 ### Kedaluwarsa

@@ -60,7 +60,8 @@ apps/kasir/
 | `awal` | Toko baru, PIN, dan kode pemulihan | 1 |
 | `staf`, `pengaturan` | Staf, ganti kasir, dan pengaturan | 1 |
 | `kasir` | Barang, keranjang, bayar, dan selesai | 2 |
-| `barang`, `stok`, `pelanggan`, `shift`, `laporan` | Sesuai namanya | 2 |
+| `barang` | Barang dan jasa, kategori, stok, dan metode modal | 2 |
+| `pelanggan`, `shift`, `laporan` | Sesuai namanya | 2 |
 | `pembelian` | Pembelian supplier dan supplier | 3 |
 | `kasbon`, `keuangan` | Kasbon, hutang, kas, dan bank | 4 |
 
