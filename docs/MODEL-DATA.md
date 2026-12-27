@@ -127,7 +127,7 @@ Pembatalan catatan ditulis sebagai catatan pembalik. Sisa kasbon, hutang, dan sa
 
 ## Kasir dan staf
 
-Sudah dibuat di tahap 2: `laci`, `shift`, dan `shift_kas`.
+Sudah dibuat di tahap 2: `laci`, `shift`, dan `shift_kas`. Toko baru dan toko dari versi 1 langsung punya satu laci, "Laci utama".
 
 | Tabel | Isi penting |
 |---|---|

@@ -321,6 +321,15 @@ Yang berbeda dari gambar di printer dan struk, tahap 2 (tangkapan layar di [gamb
 - Logo, poin, dan kode QR di struk menyusul bersama fiturnya.
 - Daftar nota menyusul. Rincian Nota sementara dibuka dari Struk Belum Tercetak.
 
+Yang berbeda dari gambar di shift, tahap 2 (tangkapan layar di [gambar/shift](gambar/shift)):
+
+- Riwayat Shift sederhana ada di halaman Shift Kasir. Laporan Shift (`lshift`) menyusul bersama laporan lain.
+- Pengingat tampil sebagai pita di atas layar kasir, setelah pita struk yang belum tercetak kalau ada. Kalau ditutup, tampil lagi setelah aplikasi dibuka ulang.
+- Rincian Shift memuat setiap gerakan uang dengan isi laci setelahnya.
+- Hitungan lembar hanya membantu menjumlahkan dan tidak disimpan.
+- Rekap bisa dicetak di printer utama atau dibagikan sebagai teks.
+- Pilihan laci hanya tampil kalau tokonya punya lebih dari satu.
+
 ## Absensi
 
 | Layar | Kode | Isi | Izin | Tahap |

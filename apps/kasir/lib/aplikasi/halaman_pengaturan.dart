@@ -10,6 +10,7 @@ import '../fitur/pengaturan/layar_pembayaran.dart';
 import '../fitur/pengaturan/layar_profil.dart';
 import '../fitur/pengaturan/layar_toko.dart';
 import '../fitur/pengaturan/layar_transaksi.dart';
+import '../fitur/shift/layar_atur_shift.dart';
 import '../fitur/staf/layar_staf.dart';
 import '../fitur/struk/layar_printer.dart';
 import '../tampilan/tampilan.dart';
@@ -86,6 +87,13 @@ class HalamanPengaturan extends ConsumerWidget {
                 Icons.group_outlined,
                 aktif == null ? null : '$aktif orang',
                 LayarStaf(tempat: tempat, pelaku: pelaku),
+              ),
+            if (petugas.peran.bolehUbahToko)
+              baris(
+                'Shift',
+                Icons.savings_outlined,
+                'Laci dan cara menutup shift',
+                LayarAturShift(tempat: tempat, pelaku: pelaku),
               ),
           ],
         ),

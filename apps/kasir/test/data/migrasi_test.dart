@@ -6,8 +6,10 @@ import 'package:kasir/data/data_kasirio.dart';
 import 'package:kasir/data/simpanan/simpanan_barang.dart';
 import 'package:kasir/data/simpanan/simpanan_cara_bayar.dart';
 import 'package:kasir/data/simpanan/simpanan_pengaturan.dart';
+import 'package:kasir/data/simpanan/simpanan_shift.dart';
 import 'package:kasir/data/simpanan/simpanan_toko.dart';
 import 'package:kasir/data/tabel/pengaturan.dart';
+import 'package:kasir/data/tabel/shift.dart';
 import 'package:kasir/data/tabel/staf.dart';
 import 'package:sqlite3/sqlite3.dart';
 
@@ -91,6 +93,14 @@ void main() {
       'Kartu',
     ]);
     expect(await isi(baru.data), hasil);
+  });
+
+  test('toko lama dan toko baru sama-sama punya satu laci', () async {
+    for (final data in [await perbarui(), (await TokoUji.buat()).data]) {
+      final tempat = (await SimpananToko(data).tempat())!;
+      final laci = await SimpananShift(data).pantauLaci(tempat).first;
+      expect([for (final l in laci) l.laci.nama], [namaLaciPertama]);
+    }
   });
 
   test('tabel hasil pembaruan sama dengan pemasangan baru', () async {

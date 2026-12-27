@@ -25,6 +25,13 @@ extension IzinPeran on Peran {
   bool get bolehAturStaf => this == Peran.pemilik;
 }
 
+/// Shift dan uang laci. Membuka shift mengikuti [IzinPeran.bolehJualan].
+extension IzinShift on Peran {
+  /// Menutup shift staf lain, dan melihat riwayat semua shift. Yang tidak boleh
+  /// hanya melihat shiftnya sendiri.
+  bool get bolehKelolaShift => this == Peran.pemilik || this == Peran.pengelola;
+}
+
 /// Barang, stok, dan modal. Semua peran boleh melihat stok.
 extension IzinBarang on Peran {
   bool get bolehUbahStok => this != Peran.kasir;

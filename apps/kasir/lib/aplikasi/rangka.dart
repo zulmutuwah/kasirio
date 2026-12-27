@@ -8,6 +8,7 @@ import '../fitur/kasir/layar_kasir.dart';
 import '../fitur/pengaturan/layar_akun.dart';
 import '../fitur/pengaturan/layar_bantuan.dart';
 import '../fitur/pengaturan/layar_profil.dart';
+import '../fitur/shift/layar_shift.dart';
 import 'halaman_manajemen.dart';
 import 'halaman_pengaturan.dart';
 import 'menu_samping.dart';
@@ -59,6 +60,11 @@ class _RangkaState extends ConsumerState<Rangka> {
           menu: menu,
         ),
         HalamanMenu.manajemen => HalamanManajemen(
+          tempat: widget.tempat,
+          petugas: widget.petugas,
+          menu: menu,
+        ),
+        HalamanMenu.shift => LayarShift(
           tempat: widget.tempat,
           petugas: widget.petugas,
           menu: menu,

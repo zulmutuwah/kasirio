@@ -491,12 +491,18 @@ Makin besar nilainya, makin lama barang mengendap.
 - Pembayaran selain tunai tidak menambah isi laci. Untuk nota dengan dua cara bayar, hanya bagian tunainya yang dihitung, sesudah dikurangi kembalian.
 - Penjualan masuk ke shift kasirnya sendiri. Kalau ia belum membuka shift, masuk ke shift yang terbuka di perangkat itu. Kalau tidak ada, notanya tetap tersimpan tanpa shift.
 - Setiap gerakan uang laci tercatat: waktu, jenis, jumlah, dan saldo setelahnya.
-- Uang awal terisi dari uang yang ditinggal shift sebelumnya.
-- Tutup shift bisa mengetik jumlah atau menghitung lembar, dengan catatan. Yang disimpan hanya jumlah uangnya, bukan rincian lembarnya. Uang yang ditinggal tidak boleh melebihi isi laci.
-- Selisih masuk catatan aktivitas dan menyesuaikan saldo uang tunai.
-- Hitungan bisa disembunyikan dari kasir sampai shift ditutup.
+- Shift yang sudah ditutup tidak menerima uang lagi. Nota yang selesai sesudahnya masuk ke shift lain yang terbuka, atau tersimpan tanpa shift.
+- Uang awal terisi dari uang yang ditinggal shift sebelumnya di laci yang sama. Kalau yang dihitung berbeda, kedua angkanya masuk catatan aktivitas.
+- Membuka shift mengikuti izin Jualan. Yang boleh menutupnya: kasirnya sendiri, pemilik, atau pengelola.
+- Kas masuk dan keluar wajib berketerangan. Yang mencatatnya: staf yang uang jualannya masuk ke shift itu, pemilik, atau pengelola. Catatannya tidak dihapus; kalau salah, catat kebalikannya.
+- Staf melihat shiftnya sendiri. Pemilik dan pengelola melihat semua shift.
+- Tutup shift bisa mengetik jumlah atau menghitung lembar, dengan catatan. Yang disimpan hanya jumlah uangnya, bukan rincian lembarnya. Uang yang ditinggal tidak boleh melebihi isi laci, dan kalau tidak diisi, semuanya dianggap ditinggal.
+- Kalau ada uang masuk atau keluar sejak hitungannya dilihat, kasir memeriksanya lagi sebelum shift ditutup.
+- Selisih masuk catatan aktivitas dan menyesuaikan saldo uang tunai. Penyesuaian saldonya menyusul bersama Kas dan Bank di tahap 4.
+- Hitungan bisa disembunyikan dari kasir sampai shift ditutup. Pemilik dan pengelola tetap melihatnya. Selama tersembunyi, penjualan, saldo, dan selisih tidak tampil di mana pun, dan kas keluar yang melebihi isi laci tidak ditolak karena penolakannya membocorkan isi laci.
+- Setiap toko dimulai dengan satu laci dan paling sedikit punya satu. Laci yang sedang dipakai tidak bisa dihapus.
 - Rekap shift bisa dicetak dan diunduh.
-- Buka dan tutup shift tidak butuh internet. Belum buka shift hanya menampilkan pengingat.
+- Buka dan tutup shift tidak butuh internet. Belum buka shift hanya menampilkan pengingat, yang bisa ditutup atau dimatikan.
 
 ## Absensi
 

@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../data_kasirio.dart';
 import '../izin.dart';
+import '../tabel/shift.dart';
 import '../tabel/staf.dart';
 import '../tabel/umum.dart';
 import '../tabel/usaha.dart';
@@ -73,8 +74,8 @@ class SimpananToko {
     _data.tabelToko,
   )..where((t) => t.id.equals(tempat.tokoId))).getSingle();
 
-  /// Membuat usaha, toko, perangkat ini, pemilik, dan cara bayar bawaannya
-  /// sekaligus.
+  /// Membuat usaha, toko, perangkat ini, pemilik, cara bayar bawaan, dan laci
+  /// pertamanya sekaligus.
   Future<Tempat> buat({
     required String nama,
     JenisUsaha? jenis,
@@ -154,6 +155,18 @@ class SimpananToko {
             ),
           );
       await SimpananCaraBayar(_data).isiBawaan(baru);
+      await _data
+          .into(_data.tabelLaci)
+          .insert(
+            TabelLaciCompanion.insert(
+              id: idBaru(),
+              usahaId: baru.usahaId,
+              tokoId: baru.tokoId,
+              nama: namaLaciPertama,
+              dibuatPada: waktu,
+              diubahPada: waktu,
+            ),
+          );
       await _aktivitas.catat(
         baru,
         Pelaku(pemilikId),

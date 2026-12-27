@@ -28,8 +28,9 @@ class SambunganStruk {
   /// dari sini.
   final Widget Function(NotaLengkap nota)? kabar;
 
-  /// Pengingat struk yang belum tercetak, di atas layar kasir.
-  final Widget? pita;
+  /// Pengingat struk yang belum tercetak, di atas layar kasir. Kalau tidak ada
+  /// yang tertunda, menampilkan pengingat [lain].
+  final Widget Function(Widget? lain)? pita;
 }
 
 final penyediaSambunganStruk = Provider<SambunganStruk>(
@@ -39,6 +40,6 @@ final penyediaSambunganStruk = Provider<SambunganStruk>(
     bagikan: bagikanStruk,
     kabar: (n) =>
         StatusStruk(n.nota.id, key: ValueKey(n.nota.id), otomatis: true),
-    pita: const PitaStruk(),
+    pita: (lain) => PitaStruk(lain: lain),
   ),
 );

@@ -59,7 +59,15 @@ enum Tindakan implements Berkode {
   hargaBeliDiperbaiki('harga_beli_diperbaiki'),
   printerDitambah('printer_ditambah'),
   printerDiubah('printer_diubah'),
-  printerDihapus('printer_dihapus');
+  printerDihapus('printer_dihapus'),
+  shiftDibuka('shift_dibuka'),
+  shiftDitutup('shift_ditutup'),
+
+  /// Uang di laci berbeda dari hitungan saat shift ditutup.
+  shiftSelisih('shift_selisih'),
+  laciDitambah('laci_ditambah'),
+  laciDiubah('laci_diubah'),
+  laciDihapus('laci_dihapus');
 
   const Tindakan(this.kode);
 

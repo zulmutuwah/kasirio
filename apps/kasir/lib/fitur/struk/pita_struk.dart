@@ -19,7 +19,11 @@ final _penyediaDitutup = NotifierProvider<_Ditutup, Set<String>>(_Ditutup.new);
 
 /// Pengingat di atas layar kasir kalau ada struk yang belum tercetak.
 class PitaStruk extends ConsumerWidget {
-  const PitaStruk({super.key});
+  const PitaStruk({super.key, this.lain});
+
+  /// Pengingat lain yang tampil kalau tidak ada struk yang tertunda. Hanya
+  /// satu pita pada satu waktu.
+  final Widget? lain;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -27,7 +31,9 @@ class PitaStruk extends ConsumerWidget {
       for (final s in ref.watch(penyediaStrukBelum).value ?? const [])
         s.notaId as String,
     ];
-    if (ref.watch(_penyediaDitutup).containsAll(belum)) return const SizedBox();
+    if (ref.watch(_penyediaDitutup).containsAll(belum)) {
+      return lain ?? const SizedBox();
+    }
     const jenis = JenisPesan.peringatan;
     return Material(
       color: jenis.latar,

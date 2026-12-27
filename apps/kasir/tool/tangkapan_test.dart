@@ -16,6 +16,7 @@ import 'package:kasir/data/data_kasirio.dart';
 import 'package:kasir/data/setelan_kasir.dart';
 import 'package:kasir/data/simpanan/simpanan_pengaturan.dart';
 import 'package:kasir/data/simpanan/simpanan_potongan.dart';
+import 'package:kasir/data/tabel/pembayaran.dart';
 import 'package:kasir/data/tabel/umum.dart';
 import 'package:kasir/fitur/kasir/bagian/daftar_barang.dart';
 import 'package:kasir/data/simpanan/simpanan_printer.dart';
@@ -35,6 +36,7 @@ import '../test/data/alat_barang.dart';
 import '../test/fitur/barang/alat_layar_barang.dart';
 import '../test/data/alat_data.dart';
 import '../test/data/alat_jualan.dart';
+import '../test/data/alat_nota.dart';
 import '../test/perangkat/kamera_uji.dart';
 import '../test/struk/alat_struk.dart';
 
@@ -472,6 +474,78 @@ void main() {
       await potret('10-rincian');
       await uji.ketuk('Cetak struk');
       await potret('11-cetak-ulang');
+      await uji.tutup();
+    });
+
+    testWidgets('shift $nama', (tester) async {
+      aturLayar(tester, ukuran);
+      final uji = await LayarUji.buka(tester, bingkai: bingkai);
+      final toko = uji.toko;
+      Future<void> potret(String layar) => simpan(tester, 'shift/$layar-$nama');
+      Future<void> jual(int harga, [JenisBayar cara = JenisBayar.tunai]) async {
+        uji.aplikasi.maju(const Duration(minutes: 47));
+        await uji.kerjakan(
+          toko.jualNota(
+            toko.isiKeranjang([toko.baris(null, harga: harga)]),
+            bayar: [(cara, harga)],
+          ),
+        );
+      }
+
+      Future<void> kas(String jenis, String uang, String keterangan) async {
+        uji.aplikasi.maju(const Duration(minutes: 12));
+        await uji.ketuk(jenis, di: find.byType(Tombol));
+        await uji.isi('Jumlah', uang);
+        await uji.isi('Keterangan', keterangan);
+        if (jenis == 'Kas keluar') await potret('4-kas-keluar');
+        await uji.ketuk('Simpan', di: uji.dialog);
+        await uji.kabarHilang();
+      }
+
+      await _isiToko(uji.data);
+      await uji.menu('Transaksi Kasir');
+      await potret('1-pengingat');
+      await uji.menu('Shift Kasir');
+      await uji.isi('Uang awal di laci', '200000');
+      await potret('2-buka');
+      await uji.ketuk('Buka shift');
+      await uji.kabarHilang();
+      await jual(87500);
+      await jual(124000, JenisBayar.qris);
+      await jual(46000);
+      await kas('Kas masuk', '50000', 'Tambah uang receh');
+      await kas('Kas keluar', '21000', 'Beli galon');
+      await jual(132500);
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, 900));
+      await potret('3-berjalan');
+      await uji.ketuk('Tutup shift');
+      await uji.isi('Uang yang ada di laci', '490000');
+      await uji.isi('Ditinggal untuk shift berikutnya', '200000');
+      await uji.isi('Catatan (boleh kosong)', 'Kembalian kurang teliti');
+      await potret('5-tutup');
+      await uji.ketuk('Hitung lembar');
+      await potret('6-hitung-lembar');
+      await uji.ketuk('Ketik jumlah');
+      await uji.ketuk('Tutup shift');
+      await potret('7-pastikan');
+      await uji.ketuk('Ya, tutup shift');
+      await uji.kabarHilang();
+      await potret('8-rincian');
+      await uji.kembali();
+      await uji.ketuk('Riwayat Shift');
+      await potret('9-riwayat');
+      await uji.kembali();
+      await uji.ketuk('Pengaturan Shift');
+      await uji.ketuk('Sembunyikan hitungan dari kasir');
+      await potret('10-pengaturan');
+      await uji.kembali();
+      await uji.menu('Pengaturan');
+      await uji.sebagai('Sari Rahmawati');
+      await uji.menu('Shift Kasir');
+      await uji.ketuk('Buka shift');
+      await uji.kabarHilang();
+      await jual(64000);
+      await potret('11-tersembunyi');
       await uji.tutup();
     });
 

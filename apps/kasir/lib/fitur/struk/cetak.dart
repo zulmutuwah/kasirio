@@ -13,6 +13,8 @@ import '../../data/simpanan/pembaca_nota.dart';
 import '../../data/simpanan/umum.dart';
 import '../../data/tabel/printer.dart';
 import '../../perangkat/bagikan.dart';
+import '../../perangkat/esc_pos.dart';
+import '../../perangkat/printer.dart';
 import '../../tampilan/tampilan.dart';
 import 'layar_printer.dart';
 import 'lembar_struk.dart';
@@ -73,6 +75,35 @@ Future<void> mulaiCetak(
           lembar: lembar,
         ),
   );
+}
+
+/// Mencetak yang bukan nota di printer utama, misalnya rekap shift. [baris]
+/// menyusun isinya selebar kertasnya. Hasilnya langsung dikabarkan.
+Future<void> cetakLembar(
+  BuildContext context,
+  String nama,
+  List<String> Function(int lebar) baris,
+) async {
+  final wadah = ProviderScope.containerOf(context, listen: false);
+  final printer =
+      (await wadah
+              .read(penyediaSimpananPrinter)
+              .semua(wadah.read(penyediaTempat).requireValue!))
+          .firstOrNull;
+  if (printer == null) {
+    if (context.mounted) await bukaPrinter(context);
+    return;
+  }
+  String kabar;
+  try {
+    await wadah.read(penyediaPencetak.notifier).cetakBaris(printer, [
+      for (final b in baris(printer.hurufPerBaris)) BarisCetak(b),
+    ]);
+    kabar = '$nama dikirim ke ${printer.nama}.';
+  } on GagalCetak catch (e) {
+    kabar = tulisSebab(printer, e.sebab);
+  }
+  if (context.mounted) kabari(context, kabar);
 }
 
 Future<void> _belumAda(BuildContext context, Staf petugas) async {

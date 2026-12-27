@@ -5,6 +5,9 @@ import 'staf.dart';
 import 'umum.dart';
 import 'usaha.dart';
 
+/// Setiap toko mulai dengan satu laci.
+const namaLaciPertama = 'Laci utama';
+
 @DataClassName('Laci')
 @TableIndex.sql(
   'CREATE UNIQUE INDEX laci_nama '
