@@ -135,6 +135,7 @@ void main() {
         );
         expect(r.total, greaterThanOrEqualTo(0));
         expect(r.mdr, greaterThanOrEqualTo(0));
+        expect(r.subtotalBaris.fold(0, (a, b) => a + b), r.nilai.subtotal);
         nilai += r.total;
         untung += r.untung;
         mdrKembali += r.mdr;
@@ -148,19 +149,26 @@ void main() {
     }
   });
 
-  test('kasbon berkurang dulu, sisanya uang', () {
-    expect(bagiUangRetur(nilai: 10500, sisaKasbon: 7000), (
-      potongKasbon: 7000,
-      uangKembali: 3500,
-    ));
-    expect(bagiUangRetur(nilai: 10500, sisaKasbon: 20000), (
-      potongKasbon: 10500,
-      uangKembali: 0,
-    ));
-    expect(bagiUangRetur(nilai: 10500, sisaKasbon: 0), (
-      potongKasbon: 0,
-      uangKembali: 10500,
-    ));
+  group('contoh uang retur', () {
+    for (final soal in daftar(bacaContoh('uang_retur')['soal'])) {
+      test(soal['nama'], () {
+        final uang = bagiUangRetur(
+          nilai: soal['nilai'] as int,
+          sisaKasbon: soal['sisa_kasbon'] as int,
+        );
+        final cara = bagiCaraKembali(
+          uang: uang.uangKembali,
+          dibayar: (soal['dibayar'] as List<dynamic>).cast<int>(),
+          sudahKembali: (soal['sudah_kembali'] as List<dynamic>?)?.cast<int>(),
+        );
+        expect({
+          'potong_kasbon': uang.potongKasbon,
+          'uang_kembali': uang.uangKembali,
+          'per_cara': cara.perCara,
+          'di_luar': cara.diLuar,
+        }, soal['hasil']);
+      });
+    }
   });
 
   test('masukan yang salah ditolak', () {
@@ -182,6 +190,10 @@ void main() {
       throwsArgumentError,
     );
     expect(
+      () => bagiCaraKembali(uang: 1, dibayar: [1], sudahKembali: const []),
+      throwsArgumentError,
+    );
+    expect(
       () => untungNota(hitungTotalNota(subtotal: 999), baris),
       throwsArgumentError,
     );
@@ -190,6 +202,7 @@ void main() {
 
 Map<String, Object> _tulis(NilaiRetur r) => {
   'subtotal': r.nilai.subtotal,
+  'subtotal_baris': r.subtotalBaris,
   'diskon': r.nilai.diskon,
   'layanan': r.nilai.layanan,
   'pajak': r.nilai.pajak,
