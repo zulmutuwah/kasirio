@@ -30,3 +30,30 @@ extension type const Jumlah._(int perseribu) {
   /// Yang lebih kecil dari keduanya.
   Jumlah palingBanyak(Jumlah batas) => this > batas ? batas : this;
 }
+
+/// Menulis jumlah barang untuk layar dan struk, misalnya `1.250` dan `2,5`.
+/// Boleh minus, karena stok bisa minus.
+String tulisJumlah(int perseribu) {
+  final mutlak = perseribu.abs();
+  final utuh = (mutlak ~/ 1000).toString();
+  final pecahan = (mutlak % 1000)
+      .toString()
+      .padLeft(3, '0')
+      .replaceFirst(RegExp(r'0+$'), '');
+  final hasil = StringBuffer(perseribu < 0 ? '-' : '');
+  for (var i = 0; i < utuh.length; i++) {
+    if (i > 0 && (utuh.length - i) % 3 == 0) hasil.write('.');
+    hasil.write(utuh[i]);
+  }
+  if (pecahan.isNotEmpty) hasil.write(',$pecahan');
+  return hasil.toString();
+}
+
+/// Membaca jumlah yang diketik, misalnya `2` atau `2,5`. Kosong kalau bukan
+/// angka, atau lebih dari tiga angka di belakang koma.
+Jumlah? bacaJumlah(String teks) {
+  final cocok = RegExp(r'^(\d{1,9})(?:,(\d{0,3}))?$').firstMatch(teks.trim());
+  if (cocok == null) return null;
+  final pecahan = (cocok[2] ?? '').padRight(3, '0');
+  return Jumlah(int.parse(cocok[1]!) * 1000 + int.parse(pecahan));
+}

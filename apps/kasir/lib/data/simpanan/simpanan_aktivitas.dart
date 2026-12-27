@@ -18,6 +18,13 @@ enum Tindakan implements Berkode {
   /// Ganti kasir.
   kasirMasuk('kasir_masuk'),
   pengaturanDiubah('pengaturan_diubah'),
+  pelangganDitambah('pelanggan_ditambah'),
+  pelangganDiubah('pelanggan_diubah'),
+
+  /// Diskon, pajak, atau biaya.
+  potonganDitambah('potongan_ditambah'),
+  potonganDiubah('potongan_diubah'),
+  potonganDihapus('potongan_dihapus'),
   pinDibuat('pin_dibuat'),
   pinDiganti('pin_diganti'),
 

@@ -24,6 +24,15 @@ class TokoUji {
     return TokoUji._(data, tempat, Pelaku(pemilik.id));
   }
 
+  /// Toko yang sudah dibuat lewat layar.
+  static Future<TokoUji> dari(DataKasirio data) async {
+    final tempat = await SimpananToko(data).tempat();
+    final pemilik = await (data.select(
+      data.tabelStaf,
+    )..where((t) => t.peran.equalsValue(Peran.pemilik))).getSingle();
+    return TokoUji._(data, tempat!, Pelaku(pemilik.id));
+  }
+
   /// Berpura-pura PIN pemilik sudah dibuat.
   Future<void> isiPinPemilik() =>
       (data.update(data.tabelStaf)
@@ -57,7 +66,11 @@ DataKasirio dataUji([QueryExecutor? tempat, DateTime Function()? jamUji]) {
     tempat ?? NativeDatabase.memory(),
     jam: jamUji ?? () => jam = jam.add(const Duration(seconds: 1)),
   );
-  addTearDown(data.close);
+  // Test layar yang gagal di tengah jalan masih memegang datanya. Tanpa batas
+  // waktu, semua test sesudahnya ikut macet.
+  addTearDown(
+    () => data.close().timeout(const Duration(seconds: 2), onTimeout: () {}),
+  );
   return data;
 }
 
