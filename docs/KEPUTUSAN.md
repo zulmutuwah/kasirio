@@ -76,6 +76,8 @@
 | 27 Des 2026 | Batas diskon staf dihitung per baris dan untuk seluruh nota, tanpa diskon bawaan dan promosi ([aturannya](ATURAN-BISNIS.md#batas-diskon-staf)). Batas harga modal ikut memeriksa diskon nota. |
 | 27 Des 2026 | Pisah nota hanya mengosongkan diskon, layanan, dan biaya di nota yang dipisah. Sisa pesanannya tidak berubah. |
 | 27 Des 2026 | Di nota yang berisi Ketik harga saja, diskon nota, layanan, dan pembulatan masuk untung hanya sebesar bagian barang yang modalnya diketahui. |
+| 27 Des 2026 | Keranjang yang sedang diisi muncul lagi setelah aplikasi mati ([aturannya](ATURAN-BISNIS.md#keranjang-yang-sedang-diisi)). |
+| 27 Des 2026 | Tutup shift hanya menyimpan jumlah uangnya. Rincian lembar uang tidak disimpan. |
 
 Urutan acuan kalau berbeda: aturan utama di [PRODUK.md](PRODUK.md#aturan-utama), lalu [ATURAN-BISNIS.md](ATURAN-BISNIS.md), lalu prototipe. Bagian yang masih usulan di [ARSITEKTUR.md](ARSITEKTUR.md) dan isi [RENCANA.md](RENCANA.md) menunggu persetujuan pemilik.
 

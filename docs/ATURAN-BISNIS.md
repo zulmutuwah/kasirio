@@ -249,6 +249,14 @@ Selain nomor yang tidak pernah kembar ([MODEL-DATA.md](MODEL-DATA.md#aturan-umum
 - Pembayaran dari semua nota sekaligus melunasi yang paling dulu jatuh tempo. Satu nota juga bisa dipilih langsung.
 - Pelanggan di nota tidak bisa diganti setelah ada pembayaran.
 
+## Keranjang yang sedang diisi
+
+- Keranjang tersimpan setiap kali berubah, dan muncul lagi dengan isi yang sama setelah aplikasi mati. Setiap perangkat punya satu.
+- Isinya lengkap: barang, nominal yang diketik, diskon, pajak, layanan, biaya, pelanggan, meja, dan catatan.
+- Keranjang yang berasal dari pesanan tertahan tetap terhubung ke pesanan itu.
+- Keranjang tidak tampil di Pesanan Tertahan atau Arsip, dan tidak mengurangi stok.
+- Setelah dibayar atau disimpan sebagai pesanan, keranjang langsung kosong.
+
 ## Pesanan tertahan
 
 - Jenis: Umum, Makan di tempat (bernomor meja), Toko online, dan QR meja. Pesanan yang dihapus masuk **Arsip**.
@@ -441,7 +449,7 @@ Makin besar nilainya, makin lama barang mengendap.
 - Pembayaran selain tunai tidak menambah isi laci. Untuk nota dengan dua cara bayar, hanya bagian tunainya yang dihitung.
 - Setiap gerakan uang laci tercatat: waktu, jenis, jumlah, dan saldo setelahnya.
 - Uang awal terisi dari uang yang ditinggal shift sebelumnya.
-- Tutup shift bisa mengetik jumlah atau menghitung lembar, dengan catatan. Uang yang ditinggal tidak boleh melebihi isi laci.
+- Tutup shift bisa mengetik jumlah atau menghitung lembar, dengan catatan. Yang disimpan hanya jumlah uangnya, bukan rincian lembarnya. Uang yang ditinggal tidak boleh melebihi isi laci.
 - Selisih masuk catatan aktivitas dan menyesuaikan saldo uang tunai.
 - Hitungan bisa disembunyikan dari kasir sampai shift ditutup.
 - Rekap shift bisa dicetak dan diunduh.

@@ -1756,9 +1756,9 @@
       "references": [
         0,
         1,
+        11,
         2,
-        3,
-        11
+        3
       ],
       "type": "table",
       "data": {
@@ -1860,58 +1860,6 @@
                 "foreign_key": {
                   "to": {
                     "table": "toko",
-                    "column": "id"
-                  },
-                  "initially_deferred": false,
-                  "on_update": null,
-                  "on_delete": null
-                }
-              }
-            ]
-          },
-          {
-            "name": "perangkat_id",
-            "getter_name": "perangkatId",
-            "moor_type": "string",
-            "nullable": false,
-            "customConstraints": null,
-            "defaultConstraints": "REFERENCES perangkat (id)",
-            "dialectAwareDefaultConstraints": {
-              "sqlite": "REFERENCES perangkat (id)"
-            },
-            "default_dart": null,
-            "default_client_dart": null,
-            "dsl_features": [
-              {
-                "foreign_key": {
-                  "to": {
-                    "table": "perangkat",
-                    "column": "id"
-                  },
-                  "initially_deferred": false,
-                  "on_update": null,
-                  "on_delete": null
-                }
-              }
-            ]
-          },
-          {
-            "name": "staf_id",
-            "getter_name": "stafId",
-            "moor_type": "string",
-            "nullable": false,
-            "customConstraints": null,
-            "defaultConstraints": "REFERENCES staf (id)",
-            "dialectAwareDefaultConstraints": {
-              "sqlite": "REFERENCES staf (id)"
-            },
-            "default_dart": null,
-            "default_client_dart": null,
-            "dsl_features": [
-              {
-                "foreign_key": {
-                  "to": {
-                    "table": "staf",
                     "column": "id"
                   },
                   "initially_deferred": false,
@@ -2050,6 +1998,58 @@
             "default_dart": "const CustomExpression('0')",
             "default_client_dart": null,
             "dsl_features": []
+          },
+          {
+            "name": "perangkat_id",
+            "getter_name": "perangkatId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES perangkat (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES perangkat (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "perangkat",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "staf_id",
+            "getter_name": "stafId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES staf (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES staf (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "staf",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
           },
           {
             "name": "selesai_pada",
@@ -6726,8 +6726,8 @@
       "references": [
         0,
         1,
-        12,
-        8
+        8,
+        12
       ],
       "type": "table",
       "data": {
@@ -6829,32 +6829,6 @@
                 "foreign_key": {
                   "to": {
                     "table": "toko",
-                    "column": "id"
-                  },
-                  "initially_deferred": false,
-                  "on_update": null,
-                  "on_delete": null
-                }
-              }
-            ]
-          },
-          {
-            "name": "pesanan_id",
-            "getter_name": "pesananId",
-            "moor_type": "string",
-            "nullable": false,
-            "customConstraints": null,
-            "defaultConstraints": "REFERENCES pesanan_tertahan (id)",
-            "dialectAwareDefaultConstraints": {
-              "sqlite": "REFERENCES pesanan_tertahan (id)"
-            },
-            "default_dart": null,
-            "default_client_dart": null,
-            "dsl_features": [
-              {
-                "foreign_key": {
-                  "to": {
-                    "table": "pesanan_tertahan",
                     "column": "id"
                   },
                   "initially_deferred": false,
@@ -6999,6 +6973,32 @@
             "default_dart": null,
             "default_client_dart": null,
             "dsl_features": []
+          },
+          {
+            "name": "pesanan_id",
+            "getter_name": "pesananId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES pesanan_tertahan (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES pesanan_tertahan (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "pesanan_tertahan",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
           }
         ],
         "is_virtual": false,
@@ -7134,6 +7134,36 @@
             ]
           },
           {
+            "name": "urutan",
+            "getter_name": "urutan",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "nama",
+            "getter_name": "nama",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "jumlah",
+            "getter_name": "jumlah",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
             "name": "pesanan_id",
             "getter_name": "pesananId",
             "moor_type": "string",
@@ -7158,7 +7188,429 @@
                 }
               }
             ]
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [
+          "CHECK (jumlah >= 0)"
+        ],
+        "strict": true,
+        "explicit_pk": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": 84,
+      "references": [
+        11,
+        2,
+        12
+      ],
+      "type": "table",
+      "data": {
+        "name": "keranjang",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "jenis",
+            "getter_name": "jenis",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const PengubahKode(JenisPesanan.values,cadangan: JenisPesanan.umum)",
+              "dart_type_name": "JenisPesanan"
+            }
           },
+          {
+            "name": "nama",
+            "getter_name": "nama",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "meja",
+            "getter_name": "meja",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "catatan",
+            "getter_name": "catatan",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "pelanggan_id",
+            "getter_name": "pelangganId",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES pelanggan (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES pelanggan (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "pelanggan",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "nama_diskon",
+            "getter_name": "namaDiskon",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "diskon_persen",
+            "getter_name": "diskonPersen",
+            "moor_type": "int",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "diskon_rupiah",
+            "getter_name": "diskonRupiah",
+            "moor_type": "int",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "layanan_persen",
+            "getter_name": "layananPersen",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": "const CustomExpression('0')",
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "nama_pajak",
+            "getter_name": "namaPajak",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "pajak_persen",
+            "getter_name": "pajakPersen",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": "const CustomExpression('0')",
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "perangkat_id",
+            "getter_name": "perangkatId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES perangkat (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES perangkat (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "perangkat",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "pesanan_id",
+            "getter_name": "pesananId",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES pesanan_tertahan (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES pesanan_tertahan (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "pesanan_tertahan",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [
+          "CHECK (diskon_persen IS NULL OR diskon_rupiah IS NULL)",
+          "CHECK (diskon_persen BETWEEN 0 AND 10000 AND diskon_rupiah >= 0)",
+          "CHECK (layanan_persen BETWEEN 0 AND 10000)",
+          "CHECK (pajak_persen BETWEEN 0 AND 10000)"
+        ],
+        "strict": true,
+        "explicit_pk": [
+          "perangkat_id"
+        ]
+      }
+    },
+    {
+      "id": 85,
+      "references": [
+        8,
+        84
+      ],
+      "type": "table",
+      "data": {
+        "name": "keranjang_baris",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "urutan",
+            "getter_name": "urutan",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "barang_id",
+            "getter_name": "barangId",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES barang (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES barang (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "barang",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "nama",
+            "getter_name": "nama",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "satuan",
+            "getter_name": "satuan",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "isi",
+            "getter_name": "isi",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": "const CustomExpression('1')",
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "jumlah",
+            "getter_name": "jumlah",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "harga",
+            "getter_name": "harga",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "harga_asal",
+            "getter_name": "hargaAsal",
+            "moor_type": "int",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "nominal",
+            "getter_name": "nominal",
+            "moor_type": "int",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "diskon_persen",
+            "getter_name": "diskonPersen",
+            "moor_type": "int",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "diskon_rupiah",
+            "getter_name": "diskonRupiah",
+            "moor_type": "int",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "catatan",
+            "getter_name": "catatan",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "perangkat_id",
+            "getter_name": "perangkatId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES keranjang (perangkat_id) ON DELETE CASCADE",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES keranjang (perangkat_id) ON DELETE CASCADE"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "keranjang",
+                    "column": "perangkat_id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": "cascade"
+                }
+              }
+            ]
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [
+          "CHECK (jumlah > 0 AND isi >= 1 AND harga >= 0)",
+          "CHECK (diskon_persen IS NULL OR diskon_rupiah IS NULL)",
+          "CHECK (diskon_persen BETWEEN 0 AND 10000)",
+          "CHECK (diskon_rupiah BETWEEN 0 AND harga)",
+          "CHECK (nominal > 0)",
+          "CHECK (nominal IS NULL OR (diskon_persen IS NULL AND diskon_rupiah IS NULL))"
+        ],
+        "strict": true,
+        "explicit_pk": [
+          "perangkat_id",
+          "urutan"
+        ]
+      }
+    },
+    {
+      "id": 86,
+      "references": [
+        84
+      ],
+      "type": "table",
+      "data": {
+        "name": "keranjang_biaya",
+        "was_declared_in_moor": false,
+        "columns": [
           {
             "name": "urutan",
             "getter_name": "urutan",
@@ -7188,6 +7640,32 @@
             "default_dart": null,
             "default_client_dart": null,
             "dsl_features": []
+          },
+          {
+            "name": "perangkat_id",
+            "getter_name": "perangkatId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES keranjang (perangkat_id) ON DELETE CASCADE",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES keranjang (perangkat_id) ON DELETE CASCADE"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "keranjang",
+                    "column": "perangkat_id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": "cascade"
+                }
+              }
+            ]
           }
         ],
         "is_virtual": false,
@@ -7197,12 +7675,13 @@
         ],
         "strict": true,
         "explicit_pk": [
-          "id"
+          "perangkat_id",
+          "urutan"
         ]
       }
     },
     {
-      "id": 84,
+      "id": 87,
       "references": [
         12
       ],
@@ -7216,7 +7695,7 @@
       }
     },
     {
-      "id": 85,
+      "id": 88,
       "references": [
         82
       ],
@@ -7235,7 +7714,7 @@
       }
     },
     {
-      "id": 86,
+      "id": 89,
       "references": [
         83
       ],
@@ -7254,7 +7733,7 @@
       }
     },
     {
-      "id": 87,
+      "id": 90,
       "references": [
         0,
         1
@@ -7413,7 +7892,7 @@
       }
     },
     {
-      "id": 88,
+      "id": 91,
       "references": [
         0,
         1
@@ -7574,7 +8053,7 @@
       }
     },
     {
-      "id": 89,
+      "id": 92,
       "references": [
         0,
         1
@@ -7735,7 +8214,7 @@
       }
     },
     {
-      "id": 90,
+      "id": 93,
       "references": [
         26
       ],
@@ -7749,13 +8228,13 @@
       }
     },
     {
-      "id": 91,
+      "id": 94,
       "references": [
-        87
+        90
       ],
       "type": "index",
       "data": {
-        "on": 87,
+        "on": 90,
         "name": "diskon_toko",
         "sql": null,
         "unique": false,
@@ -7768,13 +8247,13 @@
       }
     },
     {
-      "id": 92,
+      "id": 95,
       "references": [
-        88
+        91
       ],
       "type": "index",
       "data": {
-        "on": 88,
+        "on": 91,
         "name": "pajak_toko",
         "sql": null,
         "unique": false,
@@ -7787,13 +8266,13 @@
       }
     },
     {
-      "id": 93,
+      "id": 96,
       "references": [
-        88
+        91
       ],
       "type": "index",
       "data": {
-        "on": 88,
+        "on": 91,
         "name": "pajak_bawaan",
         "sql": "CREATE UNIQUE INDEX pajak_bawaan ON pajak (toko_id) WHERE bawaan = 1 AND dihapus_pada IS NULL",
         "unique": true,
@@ -7801,13 +8280,13 @@
       }
     },
     {
-      "id": 94,
+      "id": 97,
       "references": [
-        89
+        92
       ],
       "type": "index",
       "data": {
-        "on": 89,
+        "on": 92,
         "name": "biaya_toko",
         "sql": null,
         "unique": false,
@@ -7820,7 +8299,7 @@
       }
     },
     {
-      "id": 95,
+      "id": 98,
       "references": [
         43
       ],
@@ -7843,7 +8322,7 @@
       }
     },
     {
-      "id": 96,
+      "id": 99,
       "references": [
         7
       ],
@@ -7857,7 +8336,7 @@
       }
     },
     {
-      "id": 97,
+      "id": 100,
       "references": [
         8
       ],
@@ -7871,7 +8350,7 @@
       }
     },
     {
-      "id": 98,
+      "id": 101,
       "references": [
         8
       ],
@@ -7885,7 +8364,7 @@
       }
     },
     {
-      "id": 99,
+      "id": 102,
       "references": [
         8
       ],
@@ -7904,7 +8383,7 @@
       }
     },
     {
-      "id": 100,
+      "id": 103,
       "references": [
         0
       ],
@@ -8166,7 +8645,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"pesanan_tertahan\" (\"id\" TEXT NOT NULL, \"dibuat_pada\" INTEGER NOT NULL, \"diubah_pada\" INTEGER NOT NULL, \"dihapus_pada\" INTEGER NULL, \"usaha_id\" TEXT NOT NULL REFERENCES usaha (id), \"toko_id\" TEXT NOT NULL REFERENCES toko (id), \"perangkat_id\" TEXT NOT NULL REFERENCES perangkat (id), \"staf_id\" TEXT NOT NULL REFERENCES staf (id), \"jenis\" TEXT NOT NULL, \"nama\" TEXT NULL, \"meja\" TEXT NULL, \"catatan\" TEXT NULL, \"pelanggan_id\" TEXT NULL REFERENCES pelanggan (id), \"nama_diskon\" TEXT NULL, \"diskon_persen\" INTEGER NULL, \"diskon_rupiah\" INTEGER NULL, \"layanan_persen\" INTEGER NOT NULL DEFAULT 0, \"nama_pajak\" TEXT NULL, \"pajak_persen\" INTEGER NOT NULL DEFAULT 0, \"selesai_pada\" INTEGER NULL, \"diarsipkan_pada\" INTEGER NULL, PRIMARY KEY (\"id\"), CHECK (diskon_persen IS NULL OR diskon_rupiah IS NULL), CHECK (diskon_persen BETWEEN 0 AND 10000 AND diskon_rupiah >= 0), CHECK (layanan_persen BETWEEN 0 AND 10000), CHECK (pajak_persen BETWEEN 0 AND 10000)) STRICT;"
+          "sql": "CREATE TABLE IF NOT EXISTS \"pesanan_tertahan\" (\"id\" TEXT NOT NULL, \"dibuat_pada\" INTEGER NOT NULL, \"diubah_pada\" INTEGER NOT NULL, \"dihapus_pada\" INTEGER NULL, \"usaha_id\" TEXT NOT NULL REFERENCES usaha (id), \"toko_id\" TEXT NOT NULL REFERENCES toko (id), \"jenis\" TEXT NOT NULL, \"nama\" TEXT NULL, \"meja\" TEXT NULL, \"catatan\" TEXT NULL, \"pelanggan_id\" TEXT NULL REFERENCES pelanggan (id), \"nama_diskon\" TEXT NULL, \"diskon_persen\" INTEGER NULL, \"diskon_rupiah\" INTEGER NULL, \"layanan_persen\" INTEGER NOT NULL DEFAULT 0, \"nama_pajak\" TEXT NULL, \"pajak_persen\" INTEGER NOT NULL DEFAULT 0, \"perangkat_id\" TEXT NOT NULL REFERENCES perangkat (id), \"staf_id\" TEXT NOT NULL REFERENCES staf (id), \"selesai_pada\" INTEGER NULL, \"diarsipkan_pada\" INTEGER NULL, PRIMARY KEY (\"id\"), CHECK (diskon_persen IS NULL OR diskon_rupiah IS NULL), CHECK (diskon_persen BETWEEN 0 AND 10000 AND diskon_rupiah >= 0), CHECK (layanan_persen BETWEEN 0 AND 10000), CHECK (pajak_persen BETWEEN 0 AND 10000)) STRICT;"
         }
       ]
     },
@@ -8796,7 +9275,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"pesanan_baris\" (\"id\" TEXT NOT NULL, \"dibuat_pada\" INTEGER NOT NULL, \"diubah_pada\" INTEGER NOT NULL, \"dihapus_pada\" INTEGER NULL, \"usaha_id\" TEXT NOT NULL REFERENCES usaha (id), \"toko_id\" TEXT NOT NULL REFERENCES toko (id), \"pesanan_id\" TEXT NOT NULL REFERENCES pesanan_tertahan (id), \"urutan\" INTEGER NOT NULL, \"barang_id\" TEXT NULL REFERENCES barang (id), \"nama\" TEXT NOT NULL, \"satuan\" TEXT NULL, \"isi\" INTEGER NOT NULL DEFAULT 1, \"jumlah\" INTEGER NOT NULL, \"harga\" INTEGER NOT NULL, \"harga_asal\" INTEGER NULL, \"nominal\" INTEGER NULL, \"diskon_persen\" INTEGER NULL, \"diskon_rupiah\" INTEGER NULL, \"catatan\" TEXT NULL, PRIMARY KEY (\"id\"), CHECK (jumlah > 0 AND isi >= 1 AND harga >= 0), CHECK (diskon_persen IS NULL OR diskon_rupiah IS NULL), CHECK (diskon_persen BETWEEN 0 AND 10000), CHECK (diskon_rupiah BETWEEN 0 AND harga), CHECK (nominal > 0), CHECK (nominal IS NULL OR (diskon_persen IS NULL AND diskon_rupiah IS NULL))) STRICT;"
+          "sql": "CREATE TABLE IF NOT EXISTS \"pesanan_baris\" (\"id\" TEXT NOT NULL, \"dibuat_pada\" INTEGER NOT NULL, \"diubah_pada\" INTEGER NOT NULL, \"dihapus_pada\" INTEGER NULL, \"usaha_id\" TEXT NOT NULL REFERENCES usaha (id), \"toko_id\" TEXT NOT NULL REFERENCES toko (id), \"urutan\" INTEGER NOT NULL, \"barang_id\" TEXT NULL REFERENCES barang (id), \"nama\" TEXT NOT NULL, \"satuan\" TEXT NULL, \"isi\" INTEGER NOT NULL DEFAULT 1, \"jumlah\" INTEGER NOT NULL, \"harga\" INTEGER NOT NULL, \"harga_asal\" INTEGER NULL, \"nominal\" INTEGER NULL, \"diskon_persen\" INTEGER NULL, \"diskon_rupiah\" INTEGER NULL, \"catatan\" TEXT NULL, \"pesanan_id\" TEXT NOT NULL REFERENCES pesanan_tertahan (id), PRIMARY KEY (\"id\"), CHECK (jumlah > 0 AND isi >= 1 AND harga >= 0), CHECK (diskon_persen IS NULL OR diskon_rupiah IS NULL), CHECK (diskon_persen BETWEEN 0 AND 10000), CHECK (diskon_rupiah BETWEEN 0 AND harga), CHECK (nominal > 0), CHECK (nominal IS NULL OR (diskon_persen IS NULL AND diskon_rupiah IS NULL))) STRICT;"
         }
       ]
     },
@@ -8805,7 +9284,34 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"pesanan_biaya\" (\"id\" TEXT NOT NULL, \"dibuat_pada\" INTEGER NOT NULL, \"diubah_pada\" INTEGER NOT NULL, \"dihapus_pada\" INTEGER NULL, \"usaha_id\" TEXT NOT NULL REFERENCES usaha (id), \"toko_id\" TEXT NOT NULL REFERENCES toko (id), \"pesanan_id\" TEXT NOT NULL REFERENCES pesanan_tertahan (id), \"urutan\" INTEGER NOT NULL, \"nama\" TEXT NOT NULL, \"jumlah\" INTEGER NOT NULL, PRIMARY KEY (\"id\"), CHECK (jumlah >= 0)) STRICT;"
+          "sql": "CREATE TABLE IF NOT EXISTS \"pesanan_biaya\" (\"id\" TEXT NOT NULL, \"dibuat_pada\" INTEGER NOT NULL, \"diubah_pada\" INTEGER NOT NULL, \"dihapus_pada\" INTEGER NULL, \"usaha_id\" TEXT NOT NULL REFERENCES usaha (id), \"toko_id\" TEXT NOT NULL REFERENCES toko (id), \"urutan\" INTEGER NOT NULL, \"nama\" TEXT NOT NULL, \"jumlah\" INTEGER NOT NULL, \"pesanan_id\" TEXT NOT NULL REFERENCES pesanan_tertahan (id), PRIMARY KEY (\"id\"), CHECK (jumlah >= 0)) STRICT;"
+        }
+      ]
+    },
+    {
+      "name": "keranjang",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"keranjang\" (\"jenis\" TEXT NOT NULL, \"nama\" TEXT NULL, \"meja\" TEXT NULL, \"catatan\" TEXT NULL, \"pelanggan_id\" TEXT NULL REFERENCES pelanggan (id), \"nama_diskon\" TEXT NULL, \"diskon_persen\" INTEGER NULL, \"diskon_rupiah\" INTEGER NULL, \"layanan_persen\" INTEGER NOT NULL DEFAULT 0, \"nama_pajak\" TEXT NULL, \"pajak_persen\" INTEGER NOT NULL DEFAULT 0, \"perangkat_id\" TEXT NOT NULL REFERENCES perangkat (id), \"pesanan_id\" TEXT NULL REFERENCES pesanan_tertahan (id), PRIMARY KEY (\"perangkat_id\"), CHECK (diskon_persen IS NULL OR diskon_rupiah IS NULL), CHECK (diskon_persen BETWEEN 0 AND 10000 AND diskon_rupiah >= 0), CHECK (layanan_persen BETWEEN 0 AND 10000), CHECK (pajak_persen BETWEEN 0 AND 10000)) STRICT;"
+        }
+      ]
+    },
+    {
+      "name": "keranjang_baris",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"keranjang_baris\" (\"urutan\" INTEGER NOT NULL, \"barang_id\" TEXT NULL REFERENCES barang (id), \"nama\" TEXT NOT NULL, \"satuan\" TEXT NULL, \"isi\" INTEGER NOT NULL DEFAULT 1, \"jumlah\" INTEGER NOT NULL, \"harga\" INTEGER NOT NULL, \"harga_asal\" INTEGER NULL, \"nominal\" INTEGER NULL, \"diskon_persen\" INTEGER NULL, \"diskon_rupiah\" INTEGER NULL, \"catatan\" TEXT NULL, \"perangkat_id\" TEXT NOT NULL REFERENCES keranjang (perangkat_id) ON DELETE CASCADE, PRIMARY KEY (\"perangkat_id\", \"urutan\"), CHECK (jumlah > 0 AND isi >= 1 AND harga >= 0), CHECK (diskon_persen IS NULL OR diskon_rupiah IS NULL), CHECK (diskon_persen BETWEEN 0 AND 10000), CHECK (diskon_rupiah BETWEEN 0 AND harga), CHECK (nominal > 0), CHECK (nominal IS NULL OR (diskon_persen IS NULL AND diskon_rupiah IS NULL))) STRICT;"
+        }
+      ]
+    },
+    {
+      "name": "keranjang_biaya",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"keranjang_biaya\" (\"urutan\" INTEGER NOT NULL, \"nama\" TEXT NOT NULL, \"jumlah\" INTEGER NOT NULL, \"perangkat_id\" TEXT NOT NULL REFERENCES keranjang (perangkat_id) ON DELETE CASCADE, PRIMARY KEY (\"perangkat_id\", \"urutan\"), CHECK (jumlah >= 0)) STRICT;"
         }
       ]
     },

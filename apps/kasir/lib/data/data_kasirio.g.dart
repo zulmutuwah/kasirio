@@ -6513,32 +6513,6 @@ class $TabelPesananTertahanTable extends TabelPesananTertahan
       'REFERENCES toko (id)',
     ),
   );
-  static const VerificationMeta _perangkatIdMeta = const VerificationMeta(
-    'perangkatId',
-  );
-  @override
-  late final GeneratedColumn<String> perangkatId = GeneratedColumn<String>(
-    'perangkat_id',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES perangkat (id)',
-    ),
-  );
-  static const VerificationMeta _stafIdMeta = const VerificationMeta('stafId');
-  @override
-  late final GeneratedColumn<String> stafId = GeneratedColumn<String>(
-    'staf_id',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES staf (id)',
-    ),
-  );
   @override
   late final GeneratedColumnWithTypeConverter<JenisPesanan, String> jenis =
       GeneratedColumn<String>(
@@ -6659,6 +6633,32 @@ class $TabelPesananTertahanTable extends TabelPesananTertahan
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _perangkatIdMeta = const VerificationMeta(
+    'perangkatId',
+  );
+  @override
+  late final GeneratedColumn<String> perangkatId = GeneratedColumn<String>(
+    'perangkat_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES perangkat (id)',
+    ),
+  );
+  static const VerificationMeta _stafIdMeta = const VerificationMeta('stafId');
+  @override
+  late final GeneratedColumn<String> stafId = GeneratedColumn<String>(
+    'staf_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES staf (id)',
+    ),
+  );
   @override
   late final GeneratedColumnWithTypeConverter<DateTime?, int> selesaiPada =
       GeneratedColumn<int>(
@@ -6689,8 +6689,6 @@ class $TabelPesananTertahanTable extends TabelPesananTertahan
     dihapusPada,
     usahaId,
     tokoId,
-    perangkatId,
-    stafId,
     jenis,
     nama,
     meja,
@@ -6702,6 +6700,8 @@ class $TabelPesananTertahanTable extends TabelPesananTertahan
     layananPersen,
     namaPajak,
     pajakPersen,
+    perangkatId,
+    stafId,
     selesaiPada,
     diarsipkanPada,
   ];
@@ -6737,25 +6737,6 @@ class $TabelPesananTertahanTable extends TabelPesananTertahan
       );
     } else if (isInserting) {
       context.missing(_tokoIdMeta);
-    }
-    if (data.containsKey('perangkat_id')) {
-      context.handle(
-        _perangkatIdMeta,
-        perangkatId.isAcceptableOrUnknown(
-          data['perangkat_id']!,
-          _perangkatIdMeta,
-        ),
-      );
-    } else if (isInserting) {
-      context.missing(_perangkatIdMeta);
-    }
-    if (data.containsKey('staf_id')) {
-      context.handle(
-        _stafIdMeta,
-        stafId.isAcceptableOrUnknown(data['staf_id']!, _stafIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_stafIdMeta);
     }
     if (data.containsKey('nama')) {
       context.handle(
@@ -6832,6 +6813,25 @@ class $TabelPesananTertahanTable extends TabelPesananTertahan
         ),
       );
     }
+    if (data.containsKey('perangkat_id')) {
+      context.handle(
+        _perangkatIdMeta,
+        perangkatId.isAcceptableOrUnknown(
+          data['perangkat_id']!,
+          _perangkatIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_perangkatIdMeta);
+    }
+    if (data.containsKey('staf_id')) {
+      context.handle(
+        _stafIdMeta,
+        stafId.isAcceptableOrUnknown(data['staf_id']!, _stafIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stafIdMeta);
+    }
     return context;
   }
 
@@ -6870,14 +6870,6 @@ class $TabelPesananTertahanTable extends TabelPesananTertahan
       tokoId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}toko_id'],
-      )!,
-      perangkatId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}perangkat_id'],
-      )!,
-      stafId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}staf_id'],
       )!,
       jenis: $TabelPesananTertahanTable.$converterjenis.fromSql(
         attachedDatabase.typeMapping.read(
@@ -6924,6 +6916,14 @@ class $TabelPesananTertahanTable extends TabelPesananTertahan
       pajakPersen: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}pajak_persen'],
+      )!,
+      perangkatId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}perangkat_id'],
+      )!,
+      stafId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}staf_id'],
       )!,
       selesaiPada: $TabelPesananTertahanTable.$converterselesaiPadan.fromSql(
         attachedDatabase.typeMapping.read(
@@ -6975,8 +6975,6 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
   final DateTime? dihapusPada;
   final String usahaId;
   final String tokoId;
-  final String perangkatId;
-  final String stafId;
   final JenisPesanan jenis;
   final String? nama;
   final String? meja;
@@ -6988,6 +6986,8 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
   final int layananPersen;
   final String? namaPajak;
   final int pajakPersen;
+  final String perangkatId;
+  final String stafId;
 
   /// Semua isinya sudah menjadi nota.
   final DateTime? selesaiPada;
@@ -7001,8 +7001,6 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
     this.dihapusPada,
     required this.usahaId,
     required this.tokoId,
-    required this.perangkatId,
-    required this.stafId,
     required this.jenis,
     this.nama,
     this.meja,
@@ -7014,6 +7012,8 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
     required this.layananPersen,
     this.namaPajak,
     required this.pajakPersen,
+    required this.perangkatId,
+    required this.stafId,
     this.selesaiPada,
     this.diarsipkanPada,
   });
@@ -7038,8 +7038,6 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
     }
     map['usaha_id'] = Variable<String>(usahaId);
     map['toko_id'] = Variable<String>(tokoId);
-    map['perangkat_id'] = Variable<String>(perangkatId);
-    map['staf_id'] = Variable<String>(stafId);
     {
       map['jenis'] = Variable<String>(
         $TabelPesananTertahanTable.$converterjenis.toSql(jenis),
@@ -7071,6 +7069,8 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
       map['nama_pajak'] = Variable<String>(namaPajak);
     }
     map['pajak_persen'] = Variable<int>(pajakPersen);
+    map['perangkat_id'] = Variable<String>(perangkatId);
+    map['staf_id'] = Variable<String>(stafId);
     if (!nullToAbsent || selesaiPada != null) {
       map['selesai_pada'] = Variable<int>(
         $TabelPesananTertahanTable.$converterselesaiPadan.toSql(selesaiPada),
@@ -7096,8 +7096,6 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
           : Value(dihapusPada),
       usahaId: Value(usahaId),
       tokoId: Value(tokoId),
-      perangkatId: Value(perangkatId),
-      stafId: Value(stafId),
       jenis: Value(jenis),
       nama: nama == null && nullToAbsent ? const Value.absent() : Value(nama),
       meja: meja == null && nullToAbsent ? const Value.absent() : Value(meja),
@@ -7121,6 +7119,8 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
           ? const Value.absent()
           : Value(namaPajak),
       pajakPersen: Value(pajakPersen),
+      perangkatId: Value(perangkatId),
+      stafId: Value(stafId),
       selesaiPada: selesaiPada == null && nullToAbsent
           ? const Value.absent()
           : Value(selesaiPada),
@@ -7142,8 +7142,6 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
       dihapusPada: serializer.fromJson<DateTime?>(json['dihapusPada']),
       usahaId: serializer.fromJson<String>(json['usahaId']),
       tokoId: serializer.fromJson<String>(json['tokoId']),
-      perangkatId: serializer.fromJson<String>(json['perangkatId']),
-      stafId: serializer.fromJson<String>(json['stafId']),
       jenis: serializer.fromJson<JenisPesanan>(json['jenis']),
       nama: serializer.fromJson<String?>(json['nama']),
       meja: serializer.fromJson<String?>(json['meja']),
@@ -7155,6 +7153,8 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
       layananPersen: serializer.fromJson<int>(json['layananPersen']),
       namaPajak: serializer.fromJson<String?>(json['namaPajak']),
       pajakPersen: serializer.fromJson<int>(json['pajakPersen']),
+      perangkatId: serializer.fromJson<String>(json['perangkatId']),
+      stafId: serializer.fromJson<String>(json['stafId']),
       selesaiPada: serializer.fromJson<DateTime?>(json['selesaiPada']),
       diarsipkanPada: serializer.fromJson<DateTime?>(json['diarsipkanPada']),
     );
@@ -7169,8 +7169,6 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
       'dihapusPada': serializer.toJson<DateTime?>(dihapusPada),
       'usahaId': serializer.toJson<String>(usahaId),
       'tokoId': serializer.toJson<String>(tokoId),
-      'perangkatId': serializer.toJson<String>(perangkatId),
-      'stafId': serializer.toJson<String>(stafId),
       'jenis': serializer.toJson<JenisPesanan>(jenis),
       'nama': serializer.toJson<String?>(nama),
       'meja': serializer.toJson<String?>(meja),
@@ -7182,6 +7180,8 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
       'layananPersen': serializer.toJson<int>(layananPersen),
       'namaPajak': serializer.toJson<String?>(namaPajak),
       'pajakPersen': serializer.toJson<int>(pajakPersen),
+      'perangkatId': serializer.toJson<String>(perangkatId),
+      'stafId': serializer.toJson<String>(stafId),
       'selesaiPada': serializer.toJson<DateTime?>(selesaiPada),
       'diarsipkanPada': serializer.toJson<DateTime?>(diarsipkanPada),
     };
@@ -7194,8 +7194,6 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
     Value<DateTime?> dihapusPada = const Value.absent(),
     String? usahaId,
     String? tokoId,
-    String? perangkatId,
-    String? stafId,
     JenisPesanan? jenis,
     Value<String?> nama = const Value.absent(),
     Value<String?> meja = const Value.absent(),
@@ -7207,6 +7205,8 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
     int? layananPersen,
     Value<String?> namaPajak = const Value.absent(),
     int? pajakPersen,
+    String? perangkatId,
+    String? stafId,
     Value<DateTime?> selesaiPada = const Value.absent(),
     Value<DateTime?> diarsipkanPada = const Value.absent(),
   }) => PesananTertahan(
@@ -7216,8 +7216,6 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
     dihapusPada: dihapusPada.present ? dihapusPada.value : this.dihapusPada,
     usahaId: usahaId ?? this.usahaId,
     tokoId: tokoId ?? this.tokoId,
-    perangkatId: perangkatId ?? this.perangkatId,
-    stafId: stafId ?? this.stafId,
     jenis: jenis ?? this.jenis,
     nama: nama.present ? nama.value : this.nama,
     meja: meja.present ? meja.value : this.meja,
@@ -7229,6 +7227,8 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
     layananPersen: layananPersen ?? this.layananPersen,
     namaPajak: namaPajak.present ? namaPajak.value : this.namaPajak,
     pajakPersen: pajakPersen ?? this.pajakPersen,
+    perangkatId: perangkatId ?? this.perangkatId,
+    stafId: stafId ?? this.stafId,
     selesaiPada: selesaiPada.present ? selesaiPada.value : this.selesaiPada,
     diarsipkanPada: diarsipkanPada.present
         ? diarsipkanPada.value
@@ -7248,10 +7248,6 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
           : this.dihapusPada,
       usahaId: data.usahaId.present ? data.usahaId.value : this.usahaId,
       tokoId: data.tokoId.present ? data.tokoId.value : this.tokoId,
-      perangkatId: data.perangkatId.present
-          ? data.perangkatId.value
-          : this.perangkatId,
-      stafId: data.stafId.present ? data.stafId.value : this.stafId,
       jenis: data.jenis.present ? data.jenis.value : this.jenis,
       nama: data.nama.present ? data.nama.value : this.nama,
       meja: data.meja.present ? data.meja.value : this.meja,
@@ -7275,6 +7271,10 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
       pajakPersen: data.pajakPersen.present
           ? data.pajakPersen.value
           : this.pajakPersen,
+      perangkatId: data.perangkatId.present
+          ? data.perangkatId.value
+          : this.perangkatId,
+      stafId: data.stafId.present ? data.stafId.value : this.stafId,
       selesaiPada: data.selesaiPada.present
           ? data.selesaiPada.value
           : this.selesaiPada,
@@ -7293,8 +7293,6 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
           ..write('dihapusPada: $dihapusPada, ')
           ..write('usahaId: $usahaId, ')
           ..write('tokoId: $tokoId, ')
-          ..write('perangkatId: $perangkatId, ')
-          ..write('stafId: $stafId, ')
           ..write('jenis: $jenis, ')
           ..write('nama: $nama, ')
           ..write('meja: $meja, ')
@@ -7306,6 +7304,8 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
           ..write('layananPersen: $layananPersen, ')
           ..write('namaPajak: $namaPajak, ')
           ..write('pajakPersen: $pajakPersen, ')
+          ..write('perangkatId: $perangkatId, ')
+          ..write('stafId: $stafId, ')
           ..write('selesaiPada: $selesaiPada, ')
           ..write('diarsipkanPada: $diarsipkanPada')
           ..write(')'))
@@ -7320,8 +7320,6 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
     dihapusPada,
     usahaId,
     tokoId,
-    perangkatId,
-    stafId,
     jenis,
     nama,
     meja,
@@ -7333,6 +7331,8 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
     layananPersen,
     namaPajak,
     pajakPersen,
+    perangkatId,
+    stafId,
     selesaiPada,
     diarsipkanPada,
   ]);
@@ -7346,8 +7346,6 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
           other.dihapusPada == this.dihapusPada &&
           other.usahaId == this.usahaId &&
           other.tokoId == this.tokoId &&
-          other.perangkatId == this.perangkatId &&
-          other.stafId == this.stafId &&
           other.jenis == this.jenis &&
           other.nama == this.nama &&
           other.meja == this.meja &&
@@ -7359,6 +7357,8 @@ class PesananTertahan extends DataClass implements Insertable<PesananTertahan> {
           other.layananPersen == this.layananPersen &&
           other.namaPajak == this.namaPajak &&
           other.pajakPersen == this.pajakPersen &&
+          other.perangkatId == this.perangkatId &&
+          other.stafId == this.stafId &&
           other.selesaiPada == this.selesaiPada &&
           other.diarsipkanPada == this.diarsipkanPada);
 }
@@ -7370,8 +7370,6 @@ class TabelPesananTertahanCompanion extends UpdateCompanion<PesananTertahan> {
   final Value<DateTime?> dihapusPada;
   final Value<String> usahaId;
   final Value<String> tokoId;
-  final Value<String> perangkatId;
-  final Value<String> stafId;
   final Value<JenisPesanan> jenis;
   final Value<String?> nama;
   final Value<String?> meja;
@@ -7383,6 +7381,8 @@ class TabelPesananTertahanCompanion extends UpdateCompanion<PesananTertahan> {
   final Value<int> layananPersen;
   final Value<String?> namaPajak;
   final Value<int> pajakPersen;
+  final Value<String> perangkatId;
+  final Value<String> stafId;
   final Value<DateTime?> selesaiPada;
   final Value<DateTime?> diarsipkanPada;
   final Value<int> rowid;
@@ -7393,8 +7393,6 @@ class TabelPesananTertahanCompanion extends UpdateCompanion<PesananTertahan> {
     this.dihapusPada = const Value.absent(),
     this.usahaId = const Value.absent(),
     this.tokoId = const Value.absent(),
-    this.perangkatId = const Value.absent(),
-    this.stafId = const Value.absent(),
     this.jenis = const Value.absent(),
     this.nama = const Value.absent(),
     this.meja = const Value.absent(),
@@ -7406,6 +7404,8 @@ class TabelPesananTertahanCompanion extends UpdateCompanion<PesananTertahan> {
     this.layananPersen = const Value.absent(),
     this.namaPajak = const Value.absent(),
     this.pajakPersen = const Value.absent(),
+    this.perangkatId = const Value.absent(),
+    this.stafId = const Value.absent(),
     this.selesaiPada = const Value.absent(),
     this.diarsipkanPada = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -7417,8 +7417,6 @@ class TabelPesananTertahanCompanion extends UpdateCompanion<PesananTertahan> {
     this.dihapusPada = const Value.absent(),
     required String usahaId,
     required String tokoId,
-    required String perangkatId,
-    required String stafId,
     required JenisPesanan jenis,
     this.nama = const Value.absent(),
     this.meja = const Value.absent(),
@@ -7430,6 +7428,8 @@ class TabelPesananTertahanCompanion extends UpdateCompanion<PesananTertahan> {
     this.layananPersen = const Value.absent(),
     this.namaPajak = const Value.absent(),
     this.pajakPersen = const Value.absent(),
+    required String perangkatId,
+    required String stafId,
     this.selesaiPada = const Value.absent(),
     this.diarsipkanPada = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -7438,9 +7438,9 @@ class TabelPesananTertahanCompanion extends UpdateCompanion<PesananTertahan> {
        diubahPada = Value(diubahPada),
        usahaId = Value(usahaId),
        tokoId = Value(tokoId),
+       jenis = Value(jenis),
        perangkatId = Value(perangkatId),
-       stafId = Value(stafId),
-       jenis = Value(jenis);
+       stafId = Value(stafId);
   static Insertable<PesananTertahan> custom({
     Expression<String>? id,
     Expression<int>? dibuatPada,
@@ -7448,8 +7448,6 @@ class TabelPesananTertahanCompanion extends UpdateCompanion<PesananTertahan> {
     Expression<int>? dihapusPada,
     Expression<String>? usahaId,
     Expression<String>? tokoId,
-    Expression<String>? perangkatId,
-    Expression<String>? stafId,
     Expression<String>? jenis,
     Expression<String>? nama,
     Expression<String>? meja,
@@ -7461,6 +7459,8 @@ class TabelPesananTertahanCompanion extends UpdateCompanion<PesananTertahan> {
     Expression<int>? layananPersen,
     Expression<String>? namaPajak,
     Expression<int>? pajakPersen,
+    Expression<String>? perangkatId,
+    Expression<String>? stafId,
     Expression<int>? selesaiPada,
     Expression<int>? diarsipkanPada,
     Expression<int>? rowid,
@@ -7472,8 +7472,6 @@ class TabelPesananTertahanCompanion extends UpdateCompanion<PesananTertahan> {
       if (dihapusPada != null) 'dihapus_pada': dihapusPada,
       if (usahaId != null) 'usaha_id': usahaId,
       if (tokoId != null) 'toko_id': tokoId,
-      if (perangkatId != null) 'perangkat_id': perangkatId,
-      if (stafId != null) 'staf_id': stafId,
       if (jenis != null) 'jenis': jenis,
       if (nama != null) 'nama': nama,
       if (meja != null) 'meja': meja,
@@ -7485,6 +7483,8 @@ class TabelPesananTertahanCompanion extends UpdateCompanion<PesananTertahan> {
       if (layananPersen != null) 'layanan_persen': layananPersen,
       if (namaPajak != null) 'nama_pajak': namaPajak,
       if (pajakPersen != null) 'pajak_persen': pajakPersen,
+      if (perangkatId != null) 'perangkat_id': perangkatId,
+      if (stafId != null) 'staf_id': stafId,
       if (selesaiPada != null) 'selesai_pada': selesaiPada,
       if (diarsipkanPada != null) 'diarsipkan_pada': diarsipkanPada,
       if (rowid != null) 'rowid': rowid,
@@ -7498,8 +7498,6 @@ class TabelPesananTertahanCompanion extends UpdateCompanion<PesananTertahan> {
     Value<DateTime?>? dihapusPada,
     Value<String>? usahaId,
     Value<String>? tokoId,
-    Value<String>? perangkatId,
-    Value<String>? stafId,
     Value<JenisPesanan>? jenis,
     Value<String?>? nama,
     Value<String?>? meja,
@@ -7511,6 +7509,8 @@ class TabelPesananTertahanCompanion extends UpdateCompanion<PesananTertahan> {
     Value<int>? layananPersen,
     Value<String?>? namaPajak,
     Value<int>? pajakPersen,
+    Value<String>? perangkatId,
+    Value<String>? stafId,
     Value<DateTime?>? selesaiPada,
     Value<DateTime?>? diarsipkanPada,
     Value<int>? rowid,
@@ -7522,8 +7522,6 @@ class TabelPesananTertahanCompanion extends UpdateCompanion<PesananTertahan> {
       dihapusPada: dihapusPada ?? this.dihapusPada,
       usahaId: usahaId ?? this.usahaId,
       tokoId: tokoId ?? this.tokoId,
-      perangkatId: perangkatId ?? this.perangkatId,
-      stafId: stafId ?? this.stafId,
       jenis: jenis ?? this.jenis,
       nama: nama ?? this.nama,
       meja: meja ?? this.meja,
@@ -7535,6 +7533,8 @@ class TabelPesananTertahanCompanion extends UpdateCompanion<PesananTertahan> {
       layananPersen: layananPersen ?? this.layananPersen,
       namaPajak: namaPajak ?? this.namaPajak,
       pajakPersen: pajakPersen ?? this.pajakPersen,
+      perangkatId: perangkatId ?? this.perangkatId,
+      stafId: stafId ?? this.stafId,
       selesaiPada: selesaiPada ?? this.selesaiPada,
       diarsipkanPada: diarsipkanPada ?? this.diarsipkanPada,
       rowid: rowid ?? this.rowid,
@@ -7569,12 +7569,6 @@ class TabelPesananTertahanCompanion extends UpdateCompanion<PesananTertahan> {
     }
     if (tokoId.present) {
       map['toko_id'] = Variable<String>(tokoId.value);
-    }
-    if (perangkatId.present) {
-      map['perangkat_id'] = Variable<String>(perangkatId.value);
-    }
-    if (stafId.present) {
-      map['staf_id'] = Variable<String>(stafId.value);
     }
     if (jenis.present) {
       map['jenis'] = Variable<String>(
@@ -7611,6 +7605,12 @@ class TabelPesananTertahanCompanion extends UpdateCompanion<PesananTertahan> {
     if (pajakPersen.present) {
       map['pajak_persen'] = Variable<int>(pajakPersen.value);
     }
+    if (perangkatId.present) {
+      map['perangkat_id'] = Variable<String>(perangkatId.value);
+    }
+    if (stafId.present) {
+      map['staf_id'] = Variable<String>(stafId.value);
+    }
     if (selesaiPada.present) {
       map['selesai_pada'] = Variable<int>(
         $TabelPesananTertahanTable.$converterselesaiPadan.toSql(
@@ -7640,8 +7640,6 @@ class TabelPesananTertahanCompanion extends UpdateCompanion<PesananTertahan> {
           ..write('dihapusPada: $dihapusPada, ')
           ..write('usahaId: $usahaId, ')
           ..write('tokoId: $tokoId, ')
-          ..write('perangkatId: $perangkatId, ')
-          ..write('stafId: $stafId, ')
           ..write('jenis: $jenis, ')
           ..write('nama: $nama, ')
           ..write('meja: $meja, ')
@@ -7653,6 +7651,8 @@ class TabelPesananTertahanCompanion extends UpdateCompanion<PesananTertahan> {
           ..write('layananPersen: $layananPersen, ')
           ..write('namaPajak: $namaPajak, ')
           ..write('pajakPersen: $pajakPersen, ')
+          ..write('perangkatId: $perangkatId, ')
+          ..write('stafId: $stafId, ')
           ..write('selesaiPada: $selesaiPada, ')
           ..write('diarsipkanPada: $diarsipkanPada, ')
           ..write('rowid: $rowid')
@@ -19918,20 +19918,6 @@ class $TabelPesananBarisTable extends TabelPesananBaris
       'REFERENCES toko (id)',
     ),
   );
-  static const VerificationMeta _pesananIdMeta = const VerificationMeta(
-    'pesananId',
-  );
-  @override
-  late final GeneratedColumn<String> pesananId = GeneratedColumn<String>(
-    'pesanan_id',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES pesanan_tertahan (id)',
-    ),
-  );
   static const VerificationMeta _urutanMeta = const VerificationMeta('urutan');
   @override
   late final GeneratedColumn<int> urutan = GeneratedColumn<int>(
@@ -20056,6 +20042,20 @@ class $TabelPesananBarisTable extends TabelPesananBaris
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _pesananIdMeta = const VerificationMeta(
+    'pesananId',
+  );
+  @override
+  late final GeneratedColumn<String> pesananId = GeneratedColumn<String>(
+    'pesanan_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES pesanan_tertahan (id)',
+    ),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -20064,7 +20064,6 @@ class $TabelPesananBarisTable extends TabelPesananBaris
     dihapusPada,
     usahaId,
     tokoId,
-    pesananId,
     urutan,
     barangId,
     nama,
@@ -20077,6 +20076,7 @@ class $TabelPesananBarisTable extends TabelPesananBaris
     diskonPersen,
     diskonRupiah,
     catatan,
+    pesananId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -20110,14 +20110,6 @@ class $TabelPesananBarisTable extends TabelPesananBaris
       );
     } else if (isInserting) {
       context.missing(_tokoIdMeta);
-    }
-    if (data.containsKey('pesanan_id')) {
-      context.handle(
-        _pesananIdMeta,
-        pesananId.isAcceptableOrUnknown(data['pesanan_id']!, _pesananIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_pesananIdMeta);
     }
     if (data.containsKey('urutan')) {
       context.handle(
@@ -20205,6 +20197,14 @@ class $TabelPesananBarisTable extends TabelPesananBaris
         catatan.isAcceptableOrUnknown(data['catatan']!, _catatanMeta),
       );
     }
+    if (data.containsKey('pesanan_id')) {
+      context.handle(
+        _pesananIdMeta,
+        pesananId.isAcceptableOrUnknown(data['pesanan_id']!, _pesananIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_pesananIdMeta);
+    }
     return context;
   }
 
@@ -20243,10 +20243,6 @@ class $TabelPesananBarisTable extends TabelPesananBaris
       tokoId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}toko_id'],
-      )!,
-      pesananId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}pesanan_id'],
       )!,
       urutan: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
@@ -20296,6 +20292,10 @@ class $TabelPesananBarisTable extends TabelPesananBaris
         DriftSqlType.string,
         data['${effectivePrefix}catatan'],
       ),
+      pesananId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pesanan_id'],
+      )!,
     );
   }
 
@@ -20323,7 +20323,6 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
   final DateTime? dihapusPada;
   final String usahaId;
   final String tokoId;
-  final String pesananId;
   final int urutan;
 
   /// Kosong untuk "Ketik harga saja".
@@ -20347,6 +20346,7 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
   final int? diskonPersen;
   final int? diskonRupiah;
   final String? catatan;
+  final String pesananId;
   const PesananBaris({
     required this.id,
     required this.dibuatPada,
@@ -20354,7 +20354,6 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
     this.dihapusPada,
     required this.usahaId,
     required this.tokoId,
-    required this.pesananId,
     required this.urutan,
     this.barangId,
     required this.nama,
@@ -20367,6 +20366,7 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
     this.diskonPersen,
     this.diskonRupiah,
     this.catatan,
+    required this.pesananId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -20389,7 +20389,6 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
     }
     map['usaha_id'] = Variable<String>(usahaId);
     map['toko_id'] = Variable<String>(tokoId);
-    map['pesanan_id'] = Variable<String>(pesananId);
     map['urutan'] = Variable<int>(urutan);
     if (!nullToAbsent || barangId != null) {
       map['barang_id'] = Variable<String>(barangId);
@@ -20416,6 +20415,7 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
     if (!nullToAbsent || catatan != null) {
       map['catatan'] = Variable<String>(catatan);
     }
+    map['pesanan_id'] = Variable<String>(pesananId);
     return map;
   }
 
@@ -20429,7 +20429,6 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
           : Value(dihapusPada),
       usahaId: Value(usahaId),
       tokoId: Value(tokoId),
-      pesananId: Value(pesananId),
       urutan: Value(urutan),
       barangId: barangId == null && nullToAbsent
           ? const Value.absent()
@@ -20456,6 +20455,7 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
       catatan: catatan == null && nullToAbsent
           ? const Value.absent()
           : Value(catatan),
+      pesananId: Value(pesananId),
     );
   }
 
@@ -20471,7 +20471,6 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
       dihapusPada: serializer.fromJson<DateTime?>(json['dihapusPada']),
       usahaId: serializer.fromJson<String>(json['usahaId']),
       tokoId: serializer.fromJson<String>(json['tokoId']),
-      pesananId: serializer.fromJson<String>(json['pesananId']),
       urutan: serializer.fromJson<int>(json['urutan']),
       barangId: serializer.fromJson<String?>(json['barangId']),
       nama: serializer.fromJson<String>(json['nama']),
@@ -20484,6 +20483,7 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
       diskonPersen: serializer.fromJson<int?>(json['diskonPersen']),
       diskonRupiah: serializer.fromJson<int?>(json['diskonRupiah']),
       catatan: serializer.fromJson<String?>(json['catatan']),
+      pesananId: serializer.fromJson<String>(json['pesananId']),
     );
   }
   @override
@@ -20496,7 +20496,6 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
       'dihapusPada': serializer.toJson<DateTime?>(dihapusPada),
       'usahaId': serializer.toJson<String>(usahaId),
       'tokoId': serializer.toJson<String>(tokoId),
-      'pesananId': serializer.toJson<String>(pesananId),
       'urutan': serializer.toJson<int>(urutan),
       'barangId': serializer.toJson<String?>(barangId),
       'nama': serializer.toJson<String>(nama),
@@ -20509,6 +20508,7 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
       'diskonPersen': serializer.toJson<int?>(diskonPersen),
       'diskonRupiah': serializer.toJson<int?>(diskonRupiah),
       'catatan': serializer.toJson<String?>(catatan),
+      'pesananId': serializer.toJson<String>(pesananId),
     };
   }
 
@@ -20519,7 +20519,6 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
     Value<DateTime?> dihapusPada = const Value.absent(),
     String? usahaId,
     String? tokoId,
-    String? pesananId,
     int? urutan,
     Value<String?> barangId = const Value.absent(),
     String? nama,
@@ -20532,6 +20531,7 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
     Value<int?> diskonPersen = const Value.absent(),
     Value<int?> diskonRupiah = const Value.absent(),
     Value<String?> catatan = const Value.absent(),
+    String? pesananId,
   }) => PesananBaris(
     id: id ?? this.id,
     dibuatPada: dibuatPada ?? this.dibuatPada,
@@ -20539,7 +20539,6 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
     dihapusPada: dihapusPada.present ? dihapusPada.value : this.dihapusPada,
     usahaId: usahaId ?? this.usahaId,
     tokoId: tokoId ?? this.tokoId,
-    pesananId: pesananId ?? this.pesananId,
     urutan: urutan ?? this.urutan,
     barangId: barangId.present ? barangId.value : this.barangId,
     nama: nama ?? this.nama,
@@ -20552,6 +20551,7 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
     diskonPersen: diskonPersen.present ? diskonPersen.value : this.diskonPersen,
     diskonRupiah: diskonRupiah.present ? diskonRupiah.value : this.diskonRupiah,
     catatan: catatan.present ? catatan.value : this.catatan,
+    pesananId: pesananId ?? this.pesananId,
   );
   PesananBaris copyWithCompanion(TabelPesananBarisCompanion data) {
     return PesananBaris(
@@ -20567,7 +20567,6 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
           : this.dihapusPada,
       usahaId: data.usahaId.present ? data.usahaId.value : this.usahaId,
       tokoId: data.tokoId.present ? data.tokoId.value : this.tokoId,
-      pesananId: data.pesananId.present ? data.pesananId.value : this.pesananId,
       urutan: data.urutan.present ? data.urutan.value : this.urutan,
       barangId: data.barangId.present ? data.barangId.value : this.barangId,
       nama: data.nama.present ? data.nama.value : this.nama,
@@ -20584,6 +20583,7 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
           ? data.diskonRupiah.value
           : this.diskonRupiah,
       catatan: data.catatan.present ? data.catatan.value : this.catatan,
+      pesananId: data.pesananId.present ? data.pesananId.value : this.pesananId,
     );
   }
 
@@ -20596,7 +20596,6 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
           ..write('dihapusPada: $dihapusPada, ')
           ..write('usahaId: $usahaId, ')
           ..write('tokoId: $tokoId, ')
-          ..write('pesananId: $pesananId, ')
           ..write('urutan: $urutan, ')
           ..write('barangId: $barangId, ')
           ..write('nama: $nama, ')
@@ -20608,7 +20607,8 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
           ..write('nominal: $nominal, ')
           ..write('diskonPersen: $diskonPersen, ')
           ..write('diskonRupiah: $diskonRupiah, ')
-          ..write('catatan: $catatan')
+          ..write('catatan: $catatan, ')
+          ..write('pesananId: $pesananId')
           ..write(')'))
         .toString();
   }
@@ -20621,7 +20621,6 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
     dihapusPada,
     usahaId,
     tokoId,
-    pesananId,
     urutan,
     barangId,
     nama,
@@ -20634,6 +20633,7 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
     diskonPersen,
     diskonRupiah,
     catatan,
+    pesananId,
   );
   @override
   bool operator ==(Object other) =>
@@ -20645,7 +20645,6 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
           other.dihapusPada == this.dihapusPada &&
           other.usahaId == this.usahaId &&
           other.tokoId == this.tokoId &&
-          other.pesananId == this.pesananId &&
           other.urutan == this.urutan &&
           other.barangId == this.barangId &&
           other.nama == this.nama &&
@@ -20657,7 +20656,8 @@ class PesananBaris extends DataClass implements Insertable<PesananBaris> {
           other.nominal == this.nominal &&
           other.diskonPersen == this.diskonPersen &&
           other.diskonRupiah == this.diskonRupiah &&
-          other.catatan == this.catatan);
+          other.catatan == this.catatan &&
+          other.pesananId == this.pesananId);
 }
 
 class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
@@ -20667,7 +20667,6 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
   final Value<DateTime?> dihapusPada;
   final Value<String> usahaId;
   final Value<String> tokoId;
-  final Value<String> pesananId;
   final Value<int> urutan;
   final Value<String?> barangId;
   final Value<String> nama;
@@ -20680,6 +20679,7 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
   final Value<int?> diskonPersen;
   final Value<int?> diskonRupiah;
   final Value<String?> catatan;
+  final Value<String> pesananId;
   final Value<int> rowid;
   const TabelPesananBarisCompanion({
     this.id = const Value.absent(),
@@ -20688,7 +20688,6 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
     this.dihapusPada = const Value.absent(),
     this.usahaId = const Value.absent(),
     this.tokoId = const Value.absent(),
-    this.pesananId = const Value.absent(),
     this.urutan = const Value.absent(),
     this.barangId = const Value.absent(),
     this.nama = const Value.absent(),
@@ -20701,6 +20700,7 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
     this.diskonPersen = const Value.absent(),
     this.diskonRupiah = const Value.absent(),
     this.catatan = const Value.absent(),
+    this.pesananId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   TabelPesananBarisCompanion.insert({
@@ -20710,7 +20710,6 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
     this.dihapusPada = const Value.absent(),
     required String usahaId,
     required String tokoId,
-    required String pesananId,
     required int urutan,
     this.barangId = const Value.absent(),
     required String nama,
@@ -20723,17 +20722,18 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
     this.diskonPersen = const Value.absent(),
     this.diskonRupiah = const Value.absent(),
     this.catatan = const Value.absent(),
+    required String pesananId,
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        dibuatPada = Value(dibuatPada),
        diubahPada = Value(diubahPada),
        usahaId = Value(usahaId),
        tokoId = Value(tokoId),
-       pesananId = Value(pesananId),
        urutan = Value(urutan),
        nama = Value(nama),
        jumlah = Value(jumlah),
-       harga = Value(harga);
+       harga = Value(harga),
+       pesananId = Value(pesananId);
   static Insertable<PesananBaris> custom({
     Expression<String>? id,
     Expression<int>? dibuatPada,
@@ -20741,7 +20741,6 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
     Expression<int>? dihapusPada,
     Expression<String>? usahaId,
     Expression<String>? tokoId,
-    Expression<String>? pesananId,
     Expression<int>? urutan,
     Expression<String>? barangId,
     Expression<String>? nama,
@@ -20754,6 +20753,7 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
     Expression<int>? diskonPersen,
     Expression<int>? diskonRupiah,
     Expression<String>? catatan,
+    Expression<String>? pesananId,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -20763,7 +20763,6 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
       if (dihapusPada != null) 'dihapus_pada': dihapusPada,
       if (usahaId != null) 'usaha_id': usahaId,
       if (tokoId != null) 'toko_id': tokoId,
-      if (pesananId != null) 'pesanan_id': pesananId,
       if (urutan != null) 'urutan': urutan,
       if (barangId != null) 'barang_id': barangId,
       if (nama != null) 'nama': nama,
@@ -20776,6 +20775,7 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
       if (diskonPersen != null) 'diskon_persen': diskonPersen,
       if (diskonRupiah != null) 'diskon_rupiah': diskonRupiah,
       if (catatan != null) 'catatan': catatan,
+      if (pesananId != null) 'pesanan_id': pesananId,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -20787,7 +20787,6 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
     Value<DateTime?>? dihapusPada,
     Value<String>? usahaId,
     Value<String>? tokoId,
-    Value<String>? pesananId,
     Value<int>? urutan,
     Value<String?>? barangId,
     Value<String>? nama,
@@ -20800,6 +20799,7 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
     Value<int?>? diskonPersen,
     Value<int?>? diskonRupiah,
     Value<String?>? catatan,
+    Value<String>? pesananId,
     Value<int>? rowid,
   }) {
     return TabelPesananBarisCompanion(
@@ -20809,7 +20809,6 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
       dihapusPada: dihapusPada ?? this.dihapusPada,
       usahaId: usahaId ?? this.usahaId,
       tokoId: tokoId ?? this.tokoId,
-      pesananId: pesananId ?? this.pesananId,
       urutan: urutan ?? this.urutan,
       barangId: barangId ?? this.barangId,
       nama: nama ?? this.nama,
@@ -20822,6 +20821,7 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
       diskonPersen: diskonPersen ?? this.diskonPersen,
       diskonRupiah: diskonRupiah ?? this.diskonRupiah,
       catatan: catatan ?? this.catatan,
+      pesananId: pesananId ?? this.pesananId,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -20852,9 +20852,6 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
     }
     if (tokoId.present) {
       map['toko_id'] = Variable<String>(tokoId.value);
-    }
-    if (pesananId.present) {
-      map['pesanan_id'] = Variable<String>(pesananId.value);
     }
     if (urutan.present) {
       map['urutan'] = Variable<int>(urutan.value);
@@ -20892,6 +20889,9 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
     if (catatan.present) {
       map['catatan'] = Variable<String>(catatan.value);
     }
+    if (pesananId.present) {
+      map['pesanan_id'] = Variable<String>(pesananId.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -20907,7 +20907,6 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
           ..write('dihapusPada: $dihapusPada, ')
           ..write('usahaId: $usahaId, ')
           ..write('tokoId: $tokoId, ')
-          ..write('pesananId: $pesananId, ')
           ..write('urutan: $urutan, ')
           ..write('barangId: $barangId, ')
           ..write('nama: $nama, ')
@@ -20920,6 +20919,7 @@ class TabelPesananBarisCompanion extends UpdateCompanion<PesananBaris> {
           ..write('diskonPersen: $diskonPersen, ')
           ..write('diskonRupiah: $diskonRupiah, ')
           ..write('catatan: $catatan, ')
+          ..write('pesananId: $pesananId, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -20996,20 +20996,6 @@ class $TabelPesananBiayaTable extends TabelPesananBiaya
       'REFERENCES toko (id)',
     ),
   );
-  static const VerificationMeta _pesananIdMeta = const VerificationMeta(
-    'pesananId',
-  );
-  @override
-  late final GeneratedColumn<String> pesananId = GeneratedColumn<String>(
-    'pesanan_id',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES pesanan_tertahan (id)',
-    ),
-  );
   static const VerificationMeta _urutanMeta = const VerificationMeta('urutan');
   @override
   late final GeneratedColumn<int> urutan = GeneratedColumn<int>(
@@ -21037,6 +21023,20 @@ class $TabelPesananBiayaTable extends TabelPesananBiaya
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _pesananIdMeta = const VerificationMeta(
+    'pesananId',
+  );
+  @override
+  late final GeneratedColumn<String> pesananId = GeneratedColumn<String>(
+    'pesanan_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES pesanan_tertahan (id)',
+    ),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -21045,10 +21045,10 @@ class $TabelPesananBiayaTable extends TabelPesananBiaya
     dihapusPada,
     usahaId,
     tokoId,
-    pesananId,
     urutan,
     nama,
     jumlah,
+    pesananId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -21083,14 +21083,6 @@ class $TabelPesananBiayaTable extends TabelPesananBiaya
     } else if (isInserting) {
       context.missing(_tokoIdMeta);
     }
-    if (data.containsKey('pesanan_id')) {
-      context.handle(
-        _pesananIdMeta,
-        pesananId.isAcceptableOrUnknown(data['pesanan_id']!, _pesananIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_pesananIdMeta);
-    }
     if (data.containsKey('urutan')) {
       context.handle(
         _urutanMeta,
@@ -21114,6 +21106,14 @@ class $TabelPesananBiayaTable extends TabelPesananBiaya
       );
     } else if (isInserting) {
       context.missing(_jumlahMeta);
+    }
+    if (data.containsKey('pesanan_id')) {
+      context.handle(
+        _pesananIdMeta,
+        pesananId.isAcceptableOrUnknown(data['pesanan_id']!, _pesananIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_pesananIdMeta);
     }
     return context;
   }
@@ -21154,10 +21154,6 @@ class $TabelPesananBiayaTable extends TabelPesananBiaya
         DriftSqlType.string,
         data['${effectivePrefix}toko_id'],
       )!,
-      pesananId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}pesanan_id'],
-      )!,
       urutan: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}urutan'],
@@ -21169,6 +21165,10 @@ class $TabelPesananBiayaTable extends TabelPesananBiaya
       jumlah: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}jumlah'],
+      )!,
+      pesananId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pesanan_id'],
       )!,
     );
   }
@@ -21197,10 +21197,10 @@ class PesananBiaya extends DataClass implements Insertable<PesananBiaya> {
   final DateTime? dihapusPada;
   final String usahaId;
   final String tokoId;
-  final String pesananId;
   final int urutan;
   final String nama;
   final int jumlah;
+  final String pesananId;
   const PesananBiaya({
     required this.id,
     required this.dibuatPada,
@@ -21208,10 +21208,10 @@ class PesananBiaya extends DataClass implements Insertable<PesananBiaya> {
     this.dihapusPada,
     required this.usahaId,
     required this.tokoId,
-    required this.pesananId,
     required this.urutan,
     required this.nama,
     required this.jumlah,
+    required this.pesananId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -21234,10 +21234,10 @@ class PesananBiaya extends DataClass implements Insertable<PesananBiaya> {
     }
     map['usaha_id'] = Variable<String>(usahaId);
     map['toko_id'] = Variable<String>(tokoId);
-    map['pesanan_id'] = Variable<String>(pesananId);
     map['urutan'] = Variable<int>(urutan);
     map['nama'] = Variable<String>(nama);
     map['jumlah'] = Variable<int>(jumlah);
+    map['pesanan_id'] = Variable<String>(pesananId);
     return map;
   }
 
@@ -21251,10 +21251,10 @@ class PesananBiaya extends DataClass implements Insertable<PesananBiaya> {
           : Value(dihapusPada),
       usahaId: Value(usahaId),
       tokoId: Value(tokoId),
-      pesananId: Value(pesananId),
       urutan: Value(urutan),
       nama: Value(nama),
       jumlah: Value(jumlah),
+      pesananId: Value(pesananId),
     );
   }
 
@@ -21270,10 +21270,10 @@ class PesananBiaya extends DataClass implements Insertable<PesananBiaya> {
       dihapusPada: serializer.fromJson<DateTime?>(json['dihapusPada']),
       usahaId: serializer.fromJson<String>(json['usahaId']),
       tokoId: serializer.fromJson<String>(json['tokoId']),
-      pesananId: serializer.fromJson<String>(json['pesananId']),
       urutan: serializer.fromJson<int>(json['urutan']),
       nama: serializer.fromJson<String>(json['nama']),
       jumlah: serializer.fromJson<int>(json['jumlah']),
+      pesananId: serializer.fromJson<String>(json['pesananId']),
     );
   }
   @override
@@ -21286,10 +21286,10 @@ class PesananBiaya extends DataClass implements Insertable<PesananBiaya> {
       'dihapusPada': serializer.toJson<DateTime?>(dihapusPada),
       'usahaId': serializer.toJson<String>(usahaId),
       'tokoId': serializer.toJson<String>(tokoId),
-      'pesananId': serializer.toJson<String>(pesananId),
       'urutan': serializer.toJson<int>(urutan),
       'nama': serializer.toJson<String>(nama),
       'jumlah': serializer.toJson<int>(jumlah),
+      'pesananId': serializer.toJson<String>(pesananId),
     };
   }
 
@@ -21300,10 +21300,10 @@ class PesananBiaya extends DataClass implements Insertable<PesananBiaya> {
     Value<DateTime?> dihapusPada = const Value.absent(),
     String? usahaId,
     String? tokoId,
-    String? pesananId,
     int? urutan,
     String? nama,
     int? jumlah,
+    String? pesananId,
   }) => PesananBiaya(
     id: id ?? this.id,
     dibuatPada: dibuatPada ?? this.dibuatPada,
@@ -21311,10 +21311,10 @@ class PesananBiaya extends DataClass implements Insertable<PesananBiaya> {
     dihapusPada: dihapusPada.present ? dihapusPada.value : this.dihapusPada,
     usahaId: usahaId ?? this.usahaId,
     tokoId: tokoId ?? this.tokoId,
-    pesananId: pesananId ?? this.pesananId,
     urutan: urutan ?? this.urutan,
     nama: nama ?? this.nama,
     jumlah: jumlah ?? this.jumlah,
+    pesananId: pesananId ?? this.pesananId,
   );
   PesananBiaya copyWithCompanion(TabelPesananBiayaCompanion data) {
     return PesananBiaya(
@@ -21330,10 +21330,10 @@ class PesananBiaya extends DataClass implements Insertable<PesananBiaya> {
           : this.dihapusPada,
       usahaId: data.usahaId.present ? data.usahaId.value : this.usahaId,
       tokoId: data.tokoId.present ? data.tokoId.value : this.tokoId,
-      pesananId: data.pesananId.present ? data.pesananId.value : this.pesananId,
       urutan: data.urutan.present ? data.urutan.value : this.urutan,
       nama: data.nama.present ? data.nama.value : this.nama,
       jumlah: data.jumlah.present ? data.jumlah.value : this.jumlah,
+      pesananId: data.pesananId.present ? data.pesananId.value : this.pesananId,
     );
   }
 
@@ -21346,10 +21346,10 @@ class PesananBiaya extends DataClass implements Insertable<PesananBiaya> {
           ..write('dihapusPada: $dihapusPada, ')
           ..write('usahaId: $usahaId, ')
           ..write('tokoId: $tokoId, ')
-          ..write('pesananId: $pesananId, ')
           ..write('urutan: $urutan, ')
           ..write('nama: $nama, ')
-          ..write('jumlah: $jumlah')
+          ..write('jumlah: $jumlah, ')
+          ..write('pesananId: $pesananId')
           ..write(')'))
         .toString();
   }
@@ -21362,10 +21362,10 @@ class PesananBiaya extends DataClass implements Insertable<PesananBiaya> {
     dihapusPada,
     usahaId,
     tokoId,
-    pesananId,
     urutan,
     nama,
     jumlah,
+    pesananId,
   );
   @override
   bool operator ==(Object other) =>
@@ -21377,10 +21377,10 @@ class PesananBiaya extends DataClass implements Insertable<PesananBiaya> {
           other.dihapusPada == this.dihapusPada &&
           other.usahaId == this.usahaId &&
           other.tokoId == this.tokoId &&
-          other.pesananId == this.pesananId &&
           other.urutan == this.urutan &&
           other.nama == this.nama &&
-          other.jumlah == this.jumlah);
+          other.jumlah == this.jumlah &&
+          other.pesananId == this.pesananId);
 }
 
 class TabelPesananBiayaCompanion extends UpdateCompanion<PesananBiaya> {
@@ -21390,10 +21390,10 @@ class TabelPesananBiayaCompanion extends UpdateCompanion<PesananBiaya> {
   final Value<DateTime?> dihapusPada;
   final Value<String> usahaId;
   final Value<String> tokoId;
-  final Value<String> pesananId;
   final Value<int> urutan;
   final Value<String> nama;
   final Value<int> jumlah;
+  final Value<String> pesananId;
   final Value<int> rowid;
   const TabelPesananBiayaCompanion({
     this.id = const Value.absent(),
@@ -21402,10 +21402,10 @@ class TabelPesananBiayaCompanion extends UpdateCompanion<PesananBiaya> {
     this.dihapusPada = const Value.absent(),
     this.usahaId = const Value.absent(),
     this.tokoId = const Value.absent(),
-    this.pesananId = const Value.absent(),
     this.urutan = const Value.absent(),
     this.nama = const Value.absent(),
     this.jumlah = const Value.absent(),
+    this.pesananId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   TabelPesananBiayaCompanion.insert({
@@ -21415,20 +21415,20 @@ class TabelPesananBiayaCompanion extends UpdateCompanion<PesananBiaya> {
     this.dihapusPada = const Value.absent(),
     required String usahaId,
     required String tokoId,
-    required String pesananId,
     required int urutan,
     required String nama,
     required int jumlah,
+    required String pesananId,
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        dibuatPada = Value(dibuatPada),
        diubahPada = Value(diubahPada),
        usahaId = Value(usahaId),
        tokoId = Value(tokoId),
-       pesananId = Value(pesananId),
        urutan = Value(urutan),
        nama = Value(nama),
-       jumlah = Value(jumlah);
+       jumlah = Value(jumlah),
+       pesananId = Value(pesananId);
   static Insertable<PesananBiaya> custom({
     Expression<String>? id,
     Expression<int>? dibuatPada,
@@ -21436,10 +21436,10 @@ class TabelPesananBiayaCompanion extends UpdateCompanion<PesananBiaya> {
     Expression<int>? dihapusPada,
     Expression<String>? usahaId,
     Expression<String>? tokoId,
-    Expression<String>? pesananId,
     Expression<int>? urutan,
     Expression<String>? nama,
     Expression<int>? jumlah,
+    Expression<String>? pesananId,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -21449,10 +21449,10 @@ class TabelPesananBiayaCompanion extends UpdateCompanion<PesananBiaya> {
       if (dihapusPada != null) 'dihapus_pada': dihapusPada,
       if (usahaId != null) 'usaha_id': usahaId,
       if (tokoId != null) 'toko_id': tokoId,
-      if (pesananId != null) 'pesanan_id': pesananId,
       if (urutan != null) 'urutan': urutan,
       if (nama != null) 'nama': nama,
       if (jumlah != null) 'jumlah': jumlah,
+      if (pesananId != null) 'pesanan_id': pesananId,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -21464,10 +21464,10 @@ class TabelPesananBiayaCompanion extends UpdateCompanion<PesananBiaya> {
     Value<DateTime?>? dihapusPada,
     Value<String>? usahaId,
     Value<String>? tokoId,
-    Value<String>? pesananId,
     Value<int>? urutan,
     Value<String>? nama,
     Value<int>? jumlah,
+    Value<String>? pesananId,
     Value<int>? rowid,
   }) {
     return TabelPesananBiayaCompanion(
@@ -21477,10 +21477,10 @@ class TabelPesananBiayaCompanion extends UpdateCompanion<PesananBiaya> {
       dihapusPada: dihapusPada ?? this.dihapusPada,
       usahaId: usahaId ?? this.usahaId,
       tokoId: tokoId ?? this.tokoId,
-      pesananId: pesananId ?? this.pesananId,
       urutan: urutan ?? this.urutan,
       nama: nama ?? this.nama,
       jumlah: jumlah ?? this.jumlah,
+      pesananId: pesananId ?? this.pesananId,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -21512,9 +21512,6 @@ class TabelPesananBiayaCompanion extends UpdateCompanion<PesananBiaya> {
     if (tokoId.present) {
       map['toko_id'] = Variable<String>(tokoId.value);
     }
-    if (pesananId.present) {
-      map['pesanan_id'] = Variable<String>(pesananId.value);
-    }
     if (urutan.present) {
       map['urutan'] = Variable<int>(urutan.value);
     }
@@ -21523,6 +21520,9 @@ class TabelPesananBiayaCompanion extends UpdateCompanion<PesananBiaya> {
     }
     if (jumlah.present) {
       map['jumlah'] = Variable<int>(jumlah.value);
+    }
+    if (pesananId.present) {
+      map['pesanan_id'] = Variable<String>(pesananId.value);
     }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
@@ -21539,10 +21539,1915 @@ class TabelPesananBiayaCompanion extends UpdateCompanion<PesananBiaya> {
           ..write('dihapusPada: $dihapusPada, ')
           ..write('usahaId: $usahaId, ')
           ..write('tokoId: $tokoId, ')
-          ..write('pesananId: $pesananId, ')
           ..write('urutan: $urutan, ')
           ..write('nama: $nama, ')
           ..write('jumlah: $jumlah, ')
+          ..write('pesananId: $pesananId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TabelKeranjangTable extends TabelKeranjang
+    with TableInfo<$TabelKeranjangTable, Keranjang> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TabelKeranjangTable(this.attachedDatabase, [this._alias]);
+  @override
+  late final GeneratedColumnWithTypeConverter<JenisPesanan, String> jenis =
+      GeneratedColumn<String>(
+        'jenis',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<JenisPesanan>($TabelKeranjangTable.$converterjenis);
+  static const VerificationMeta _namaMeta = const VerificationMeta('nama');
+  @override
+  late final GeneratedColumn<String> nama = GeneratedColumn<String>(
+    'nama',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _mejaMeta = const VerificationMeta('meja');
+  @override
+  late final GeneratedColumn<String> meja = GeneratedColumn<String>(
+    'meja',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _catatanMeta = const VerificationMeta(
+    'catatan',
+  );
+  @override
+  late final GeneratedColumn<String> catatan = GeneratedColumn<String>(
+    'catatan',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pelangganIdMeta = const VerificationMeta(
+    'pelangganId',
+  );
+  @override
+  late final GeneratedColumn<String> pelangganId = GeneratedColumn<String>(
+    'pelanggan_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES pelanggan (id)',
+    ),
+  );
+  static const VerificationMeta _namaDiskonMeta = const VerificationMeta(
+    'namaDiskon',
+  );
+  @override
+  late final GeneratedColumn<String> namaDiskon = GeneratedColumn<String>(
+    'nama_diskon',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _diskonPersenMeta = const VerificationMeta(
+    'diskonPersen',
+  );
+  @override
+  late final GeneratedColumn<int> diskonPersen = GeneratedColumn<int>(
+    'diskon_persen',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _diskonRupiahMeta = const VerificationMeta(
+    'diskonRupiah',
+  );
+  @override
+  late final GeneratedColumn<int> diskonRupiah = GeneratedColumn<int>(
+    'diskon_rupiah',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _layananPersenMeta = const VerificationMeta(
+    'layananPersen',
+  );
+  @override
+  late final GeneratedColumn<int> layananPersen = GeneratedColumn<int>(
+    'layanan_persen',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _namaPajakMeta = const VerificationMeta(
+    'namaPajak',
+  );
+  @override
+  late final GeneratedColumn<String> namaPajak = GeneratedColumn<String>(
+    'nama_pajak',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pajakPersenMeta = const VerificationMeta(
+    'pajakPersen',
+  );
+  @override
+  late final GeneratedColumn<int> pajakPersen = GeneratedColumn<int>(
+    'pajak_persen',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _perangkatIdMeta = const VerificationMeta(
+    'perangkatId',
+  );
+  @override
+  late final GeneratedColumn<String> perangkatId = GeneratedColumn<String>(
+    'perangkat_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES perangkat (id)',
+    ),
+  );
+  static const VerificationMeta _pesananIdMeta = const VerificationMeta(
+    'pesananId',
+  );
+  @override
+  late final GeneratedColumn<String> pesananId = GeneratedColumn<String>(
+    'pesanan_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES pesanan_tertahan (id)',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    jenis,
+    nama,
+    meja,
+    catatan,
+    pelangganId,
+    namaDiskon,
+    diskonPersen,
+    diskonRupiah,
+    layananPersen,
+    namaPajak,
+    pajakPersen,
+    perangkatId,
+    pesananId,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'keranjang';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Keranjang> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('nama')) {
+      context.handle(
+        _namaMeta,
+        nama.isAcceptableOrUnknown(data['nama']!, _namaMeta),
+      );
+    }
+    if (data.containsKey('meja')) {
+      context.handle(
+        _mejaMeta,
+        meja.isAcceptableOrUnknown(data['meja']!, _mejaMeta),
+      );
+    }
+    if (data.containsKey('catatan')) {
+      context.handle(
+        _catatanMeta,
+        catatan.isAcceptableOrUnknown(data['catatan']!, _catatanMeta),
+      );
+    }
+    if (data.containsKey('pelanggan_id')) {
+      context.handle(
+        _pelangganIdMeta,
+        pelangganId.isAcceptableOrUnknown(
+          data['pelanggan_id']!,
+          _pelangganIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('nama_diskon')) {
+      context.handle(
+        _namaDiskonMeta,
+        namaDiskon.isAcceptableOrUnknown(data['nama_diskon']!, _namaDiskonMeta),
+      );
+    }
+    if (data.containsKey('diskon_persen')) {
+      context.handle(
+        _diskonPersenMeta,
+        diskonPersen.isAcceptableOrUnknown(
+          data['diskon_persen']!,
+          _diskonPersenMeta,
+        ),
+      );
+    }
+    if (data.containsKey('diskon_rupiah')) {
+      context.handle(
+        _diskonRupiahMeta,
+        diskonRupiah.isAcceptableOrUnknown(
+          data['diskon_rupiah']!,
+          _diskonRupiahMeta,
+        ),
+      );
+    }
+    if (data.containsKey('layanan_persen')) {
+      context.handle(
+        _layananPersenMeta,
+        layananPersen.isAcceptableOrUnknown(
+          data['layanan_persen']!,
+          _layananPersenMeta,
+        ),
+      );
+    }
+    if (data.containsKey('nama_pajak')) {
+      context.handle(
+        _namaPajakMeta,
+        namaPajak.isAcceptableOrUnknown(data['nama_pajak']!, _namaPajakMeta),
+      );
+    }
+    if (data.containsKey('pajak_persen')) {
+      context.handle(
+        _pajakPersenMeta,
+        pajakPersen.isAcceptableOrUnknown(
+          data['pajak_persen']!,
+          _pajakPersenMeta,
+        ),
+      );
+    }
+    if (data.containsKey('perangkat_id')) {
+      context.handle(
+        _perangkatIdMeta,
+        perangkatId.isAcceptableOrUnknown(
+          data['perangkat_id']!,
+          _perangkatIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_perangkatIdMeta);
+    }
+    if (data.containsKey('pesanan_id')) {
+      context.handle(
+        _pesananIdMeta,
+        pesananId.isAcceptableOrUnknown(data['pesanan_id']!, _pesananIdMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {perangkatId};
+  @override
+  Keranjang map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Keranjang(
+      jenis: $TabelKeranjangTable.$converterjenis.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}jenis'],
+        )!,
+      ),
+      nama: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nama'],
+      ),
+      meja: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}meja'],
+      ),
+      catatan: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}catatan'],
+      ),
+      pelangganId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pelanggan_id'],
+      ),
+      namaDiskon: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nama_diskon'],
+      ),
+      diskonPersen: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}diskon_persen'],
+      ),
+      diskonRupiah: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}diskon_rupiah'],
+      ),
+      layananPersen: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}layanan_persen'],
+      )!,
+      namaPajak: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nama_pajak'],
+      ),
+      pajakPersen: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}pajak_persen'],
+      )!,
+      perangkatId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}perangkat_id'],
+      )!,
+      pesananId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pesanan_id'],
+      ),
+    );
+  }
+
+  @override
+  $TabelKeranjangTable createAlias(String alias) {
+    return $TabelKeranjangTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<JenisPesanan, String> $converterjenis =
+      const PengubahKode(JenisPesanan.values, cadangan: JenisPesanan.umum);
+  @override
+  bool get isStrict => true;
+}
+
+class Keranjang extends DataClass implements Insertable<Keranjang> {
+  final JenisPesanan jenis;
+  final String? nama;
+  final String? meja;
+  final String? catatan;
+  final String? pelangganId;
+  final String? namaDiskon;
+  final int? diskonPersen;
+  final int? diskonRupiah;
+  final int layananPersen;
+  final String? namaPajak;
+  final int pajakPersen;
+  final String perangkatId;
+
+  /// Pesanan tertahan yang sedang dibuka. Kosong berarti jualan baru.
+  final String? pesananId;
+  const Keranjang({
+    required this.jenis,
+    this.nama,
+    this.meja,
+    this.catatan,
+    this.pelangganId,
+    this.namaDiskon,
+    this.diskonPersen,
+    this.diskonRupiah,
+    required this.layananPersen,
+    this.namaPajak,
+    required this.pajakPersen,
+    required this.perangkatId,
+    this.pesananId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    {
+      map['jenis'] = Variable<String>(
+        $TabelKeranjangTable.$converterjenis.toSql(jenis),
+      );
+    }
+    if (!nullToAbsent || nama != null) {
+      map['nama'] = Variable<String>(nama);
+    }
+    if (!nullToAbsent || meja != null) {
+      map['meja'] = Variable<String>(meja);
+    }
+    if (!nullToAbsent || catatan != null) {
+      map['catatan'] = Variable<String>(catatan);
+    }
+    if (!nullToAbsent || pelangganId != null) {
+      map['pelanggan_id'] = Variable<String>(pelangganId);
+    }
+    if (!nullToAbsent || namaDiskon != null) {
+      map['nama_diskon'] = Variable<String>(namaDiskon);
+    }
+    if (!nullToAbsent || diskonPersen != null) {
+      map['diskon_persen'] = Variable<int>(diskonPersen);
+    }
+    if (!nullToAbsent || diskonRupiah != null) {
+      map['diskon_rupiah'] = Variable<int>(diskonRupiah);
+    }
+    map['layanan_persen'] = Variable<int>(layananPersen);
+    if (!nullToAbsent || namaPajak != null) {
+      map['nama_pajak'] = Variable<String>(namaPajak);
+    }
+    map['pajak_persen'] = Variable<int>(pajakPersen);
+    map['perangkat_id'] = Variable<String>(perangkatId);
+    if (!nullToAbsent || pesananId != null) {
+      map['pesanan_id'] = Variable<String>(pesananId);
+    }
+    return map;
+  }
+
+  TabelKeranjangCompanion toCompanion(bool nullToAbsent) {
+    return TabelKeranjangCompanion(
+      jenis: Value(jenis),
+      nama: nama == null && nullToAbsent ? const Value.absent() : Value(nama),
+      meja: meja == null && nullToAbsent ? const Value.absent() : Value(meja),
+      catatan: catatan == null && nullToAbsent
+          ? const Value.absent()
+          : Value(catatan),
+      pelangganId: pelangganId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pelangganId),
+      namaDiskon: namaDiskon == null && nullToAbsent
+          ? const Value.absent()
+          : Value(namaDiskon),
+      diskonPersen: diskonPersen == null && nullToAbsent
+          ? const Value.absent()
+          : Value(diskonPersen),
+      diskonRupiah: diskonRupiah == null && nullToAbsent
+          ? const Value.absent()
+          : Value(diskonRupiah),
+      layananPersen: Value(layananPersen),
+      namaPajak: namaPajak == null && nullToAbsent
+          ? const Value.absent()
+          : Value(namaPajak),
+      pajakPersen: Value(pajakPersen),
+      perangkatId: Value(perangkatId),
+      pesananId: pesananId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pesananId),
+    );
+  }
+
+  factory Keranjang.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Keranjang(
+      jenis: serializer.fromJson<JenisPesanan>(json['jenis']),
+      nama: serializer.fromJson<String?>(json['nama']),
+      meja: serializer.fromJson<String?>(json['meja']),
+      catatan: serializer.fromJson<String?>(json['catatan']),
+      pelangganId: serializer.fromJson<String?>(json['pelangganId']),
+      namaDiskon: serializer.fromJson<String?>(json['namaDiskon']),
+      diskonPersen: serializer.fromJson<int?>(json['diskonPersen']),
+      diskonRupiah: serializer.fromJson<int?>(json['diskonRupiah']),
+      layananPersen: serializer.fromJson<int>(json['layananPersen']),
+      namaPajak: serializer.fromJson<String?>(json['namaPajak']),
+      pajakPersen: serializer.fromJson<int>(json['pajakPersen']),
+      perangkatId: serializer.fromJson<String>(json['perangkatId']),
+      pesananId: serializer.fromJson<String?>(json['pesananId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'jenis': serializer.toJson<JenisPesanan>(jenis),
+      'nama': serializer.toJson<String?>(nama),
+      'meja': serializer.toJson<String?>(meja),
+      'catatan': serializer.toJson<String?>(catatan),
+      'pelangganId': serializer.toJson<String?>(pelangganId),
+      'namaDiskon': serializer.toJson<String?>(namaDiskon),
+      'diskonPersen': serializer.toJson<int?>(diskonPersen),
+      'diskonRupiah': serializer.toJson<int?>(diskonRupiah),
+      'layananPersen': serializer.toJson<int>(layananPersen),
+      'namaPajak': serializer.toJson<String?>(namaPajak),
+      'pajakPersen': serializer.toJson<int>(pajakPersen),
+      'perangkatId': serializer.toJson<String>(perangkatId),
+      'pesananId': serializer.toJson<String?>(pesananId),
+    };
+  }
+
+  Keranjang copyWith({
+    JenisPesanan? jenis,
+    Value<String?> nama = const Value.absent(),
+    Value<String?> meja = const Value.absent(),
+    Value<String?> catatan = const Value.absent(),
+    Value<String?> pelangganId = const Value.absent(),
+    Value<String?> namaDiskon = const Value.absent(),
+    Value<int?> diskonPersen = const Value.absent(),
+    Value<int?> diskonRupiah = const Value.absent(),
+    int? layananPersen,
+    Value<String?> namaPajak = const Value.absent(),
+    int? pajakPersen,
+    String? perangkatId,
+    Value<String?> pesananId = const Value.absent(),
+  }) => Keranjang(
+    jenis: jenis ?? this.jenis,
+    nama: nama.present ? nama.value : this.nama,
+    meja: meja.present ? meja.value : this.meja,
+    catatan: catatan.present ? catatan.value : this.catatan,
+    pelangganId: pelangganId.present ? pelangganId.value : this.pelangganId,
+    namaDiskon: namaDiskon.present ? namaDiskon.value : this.namaDiskon,
+    diskonPersen: diskonPersen.present ? diskonPersen.value : this.diskonPersen,
+    diskonRupiah: diskonRupiah.present ? diskonRupiah.value : this.diskonRupiah,
+    layananPersen: layananPersen ?? this.layananPersen,
+    namaPajak: namaPajak.present ? namaPajak.value : this.namaPajak,
+    pajakPersen: pajakPersen ?? this.pajakPersen,
+    perangkatId: perangkatId ?? this.perangkatId,
+    pesananId: pesananId.present ? pesananId.value : this.pesananId,
+  );
+  Keranjang copyWithCompanion(TabelKeranjangCompanion data) {
+    return Keranjang(
+      jenis: data.jenis.present ? data.jenis.value : this.jenis,
+      nama: data.nama.present ? data.nama.value : this.nama,
+      meja: data.meja.present ? data.meja.value : this.meja,
+      catatan: data.catatan.present ? data.catatan.value : this.catatan,
+      pelangganId: data.pelangganId.present
+          ? data.pelangganId.value
+          : this.pelangganId,
+      namaDiskon: data.namaDiskon.present
+          ? data.namaDiskon.value
+          : this.namaDiskon,
+      diskonPersen: data.diskonPersen.present
+          ? data.diskonPersen.value
+          : this.diskonPersen,
+      diskonRupiah: data.diskonRupiah.present
+          ? data.diskonRupiah.value
+          : this.diskonRupiah,
+      layananPersen: data.layananPersen.present
+          ? data.layananPersen.value
+          : this.layananPersen,
+      namaPajak: data.namaPajak.present ? data.namaPajak.value : this.namaPajak,
+      pajakPersen: data.pajakPersen.present
+          ? data.pajakPersen.value
+          : this.pajakPersen,
+      perangkatId: data.perangkatId.present
+          ? data.perangkatId.value
+          : this.perangkatId,
+      pesananId: data.pesananId.present ? data.pesananId.value : this.pesananId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Keranjang(')
+          ..write('jenis: $jenis, ')
+          ..write('nama: $nama, ')
+          ..write('meja: $meja, ')
+          ..write('catatan: $catatan, ')
+          ..write('pelangganId: $pelangganId, ')
+          ..write('namaDiskon: $namaDiskon, ')
+          ..write('diskonPersen: $diskonPersen, ')
+          ..write('diskonRupiah: $diskonRupiah, ')
+          ..write('layananPersen: $layananPersen, ')
+          ..write('namaPajak: $namaPajak, ')
+          ..write('pajakPersen: $pajakPersen, ')
+          ..write('perangkatId: $perangkatId, ')
+          ..write('pesananId: $pesananId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    jenis,
+    nama,
+    meja,
+    catatan,
+    pelangganId,
+    namaDiskon,
+    diskonPersen,
+    diskonRupiah,
+    layananPersen,
+    namaPajak,
+    pajakPersen,
+    perangkatId,
+    pesananId,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Keranjang &&
+          other.jenis == this.jenis &&
+          other.nama == this.nama &&
+          other.meja == this.meja &&
+          other.catatan == this.catatan &&
+          other.pelangganId == this.pelangganId &&
+          other.namaDiskon == this.namaDiskon &&
+          other.diskonPersen == this.diskonPersen &&
+          other.diskonRupiah == this.diskonRupiah &&
+          other.layananPersen == this.layananPersen &&
+          other.namaPajak == this.namaPajak &&
+          other.pajakPersen == this.pajakPersen &&
+          other.perangkatId == this.perangkatId &&
+          other.pesananId == this.pesananId);
+}
+
+class TabelKeranjangCompanion extends UpdateCompanion<Keranjang> {
+  final Value<JenisPesanan> jenis;
+  final Value<String?> nama;
+  final Value<String?> meja;
+  final Value<String?> catatan;
+  final Value<String?> pelangganId;
+  final Value<String?> namaDiskon;
+  final Value<int?> diskonPersen;
+  final Value<int?> diskonRupiah;
+  final Value<int> layananPersen;
+  final Value<String?> namaPajak;
+  final Value<int> pajakPersen;
+  final Value<String> perangkatId;
+  final Value<String?> pesananId;
+  final Value<int> rowid;
+  const TabelKeranjangCompanion({
+    this.jenis = const Value.absent(),
+    this.nama = const Value.absent(),
+    this.meja = const Value.absent(),
+    this.catatan = const Value.absent(),
+    this.pelangganId = const Value.absent(),
+    this.namaDiskon = const Value.absent(),
+    this.diskonPersen = const Value.absent(),
+    this.diskonRupiah = const Value.absent(),
+    this.layananPersen = const Value.absent(),
+    this.namaPajak = const Value.absent(),
+    this.pajakPersen = const Value.absent(),
+    this.perangkatId = const Value.absent(),
+    this.pesananId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TabelKeranjangCompanion.insert({
+    required JenisPesanan jenis,
+    this.nama = const Value.absent(),
+    this.meja = const Value.absent(),
+    this.catatan = const Value.absent(),
+    this.pelangganId = const Value.absent(),
+    this.namaDiskon = const Value.absent(),
+    this.diskonPersen = const Value.absent(),
+    this.diskonRupiah = const Value.absent(),
+    this.layananPersen = const Value.absent(),
+    this.namaPajak = const Value.absent(),
+    this.pajakPersen = const Value.absent(),
+    required String perangkatId,
+    this.pesananId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : jenis = Value(jenis),
+       perangkatId = Value(perangkatId);
+  static Insertable<Keranjang> custom({
+    Expression<String>? jenis,
+    Expression<String>? nama,
+    Expression<String>? meja,
+    Expression<String>? catatan,
+    Expression<String>? pelangganId,
+    Expression<String>? namaDiskon,
+    Expression<int>? diskonPersen,
+    Expression<int>? diskonRupiah,
+    Expression<int>? layananPersen,
+    Expression<String>? namaPajak,
+    Expression<int>? pajakPersen,
+    Expression<String>? perangkatId,
+    Expression<String>? pesananId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (jenis != null) 'jenis': jenis,
+      if (nama != null) 'nama': nama,
+      if (meja != null) 'meja': meja,
+      if (catatan != null) 'catatan': catatan,
+      if (pelangganId != null) 'pelanggan_id': pelangganId,
+      if (namaDiskon != null) 'nama_diskon': namaDiskon,
+      if (diskonPersen != null) 'diskon_persen': diskonPersen,
+      if (diskonRupiah != null) 'diskon_rupiah': diskonRupiah,
+      if (layananPersen != null) 'layanan_persen': layananPersen,
+      if (namaPajak != null) 'nama_pajak': namaPajak,
+      if (pajakPersen != null) 'pajak_persen': pajakPersen,
+      if (perangkatId != null) 'perangkat_id': perangkatId,
+      if (pesananId != null) 'pesanan_id': pesananId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TabelKeranjangCompanion copyWith({
+    Value<JenisPesanan>? jenis,
+    Value<String?>? nama,
+    Value<String?>? meja,
+    Value<String?>? catatan,
+    Value<String?>? pelangganId,
+    Value<String?>? namaDiskon,
+    Value<int?>? diskonPersen,
+    Value<int?>? diskonRupiah,
+    Value<int>? layananPersen,
+    Value<String?>? namaPajak,
+    Value<int>? pajakPersen,
+    Value<String>? perangkatId,
+    Value<String?>? pesananId,
+    Value<int>? rowid,
+  }) {
+    return TabelKeranjangCompanion(
+      jenis: jenis ?? this.jenis,
+      nama: nama ?? this.nama,
+      meja: meja ?? this.meja,
+      catatan: catatan ?? this.catatan,
+      pelangganId: pelangganId ?? this.pelangganId,
+      namaDiskon: namaDiskon ?? this.namaDiskon,
+      diskonPersen: diskonPersen ?? this.diskonPersen,
+      diskonRupiah: diskonRupiah ?? this.diskonRupiah,
+      layananPersen: layananPersen ?? this.layananPersen,
+      namaPajak: namaPajak ?? this.namaPajak,
+      pajakPersen: pajakPersen ?? this.pajakPersen,
+      perangkatId: perangkatId ?? this.perangkatId,
+      pesananId: pesananId ?? this.pesananId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (jenis.present) {
+      map['jenis'] = Variable<String>(
+        $TabelKeranjangTable.$converterjenis.toSql(jenis.value),
+      );
+    }
+    if (nama.present) {
+      map['nama'] = Variable<String>(nama.value);
+    }
+    if (meja.present) {
+      map['meja'] = Variable<String>(meja.value);
+    }
+    if (catatan.present) {
+      map['catatan'] = Variable<String>(catatan.value);
+    }
+    if (pelangganId.present) {
+      map['pelanggan_id'] = Variable<String>(pelangganId.value);
+    }
+    if (namaDiskon.present) {
+      map['nama_diskon'] = Variable<String>(namaDiskon.value);
+    }
+    if (diskonPersen.present) {
+      map['diskon_persen'] = Variable<int>(diskonPersen.value);
+    }
+    if (diskonRupiah.present) {
+      map['diskon_rupiah'] = Variable<int>(diskonRupiah.value);
+    }
+    if (layananPersen.present) {
+      map['layanan_persen'] = Variable<int>(layananPersen.value);
+    }
+    if (namaPajak.present) {
+      map['nama_pajak'] = Variable<String>(namaPajak.value);
+    }
+    if (pajakPersen.present) {
+      map['pajak_persen'] = Variable<int>(pajakPersen.value);
+    }
+    if (perangkatId.present) {
+      map['perangkat_id'] = Variable<String>(perangkatId.value);
+    }
+    if (pesananId.present) {
+      map['pesanan_id'] = Variable<String>(pesananId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TabelKeranjangCompanion(')
+          ..write('jenis: $jenis, ')
+          ..write('nama: $nama, ')
+          ..write('meja: $meja, ')
+          ..write('catatan: $catatan, ')
+          ..write('pelangganId: $pelangganId, ')
+          ..write('namaDiskon: $namaDiskon, ')
+          ..write('diskonPersen: $diskonPersen, ')
+          ..write('diskonRupiah: $diskonRupiah, ')
+          ..write('layananPersen: $layananPersen, ')
+          ..write('namaPajak: $namaPajak, ')
+          ..write('pajakPersen: $pajakPersen, ')
+          ..write('perangkatId: $perangkatId, ')
+          ..write('pesananId: $pesananId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TabelKeranjangBarisTable extends TabelKeranjangBaris
+    with TableInfo<$TabelKeranjangBarisTable, KeranjangBaris> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TabelKeranjangBarisTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _urutanMeta = const VerificationMeta('urutan');
+  @override
+  late final GeneratedColumn<int> urutan = GeneratedColumn<int>(
+    'urutan',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _barangIdMeta = const VerificationMeta(
+    'barangId',
+  );
+  @override
+  late final GeneratedColumn<String> barangId = GeneratedColumn<String>(
+    'barang_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES barang (id)',
+    ),
+  );
+  static const VerificationMeta _namaMeta = const VerificationMeta('nama');
+  @override
+  late final GeneratedColumn<String> nama = GeneratedColumn<String>(
+    'nama',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _satuanMeta = const VerificationMeta('satuan');
+  @override
+  late final GeneratedColumn<String> satuan = GeneratedColumn<String>(
+    'satuan',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isiMeta = const VerificationMeta('isi');
+  @override
+  late final GeneratedColumn<int> isi = GeneratedColumn<int>(
+    'isi',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _jumlahMeta = const VerificationMeta('jumlah');
+  @override
+  late final GeneratedColumn<int> jumlah = GeneratedColumn<int>(
+    'jumlah',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _hargaMeta = const VerificationMeta('harga');
+  @override
+  late final GeneratedColumn<int> harga = GeneratedColumn<int>(
+    'harga',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _hargaAsalMeta = const VerificationMeta(
+    'hargaAsal',
+  );
+  @override
+  late final GeneratedColumn<int> hargaAsal = GeneratedColumn<int>(
+    'harga_asal',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _nominalMeta = const VerificationMeta(
+    'nominal',
+  );
+  @override
+  late final GeneratedColumn<int> nominal = GeneratedColumn<int>(
+    'nominal',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _diskonPersenMeta = const VerificationMeta(
+    'diskonPersen',
+  );
+  @override
+  late final GeneratedColumn<int> diskonPersen = GeneratedColumn<int>(
+    'diskon_persen',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _diskonRupiahMeta = const VerificationMeta(
+    'diskonRupiah',
+  );
+  @override
+  late final GeneratedColumn<int> diskonRupiah = GeneratedColumn<int>(
+    'diskon_rupiah',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _catatanMeta = const VerificationMeta(
+    'catatan',
+  );
+  @override
+  late final GeneratedColumn<String> catatan = GeneratedColumn<String>(
+    'catatan',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _perangkatIdMeta = const VerificationMeta(
+    'perangkatId',
+  );
+  @override
+  late final GeneratedColumn<String> perangkatId = GeneratedColumn<String>(
+    'perangkat_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES keranjang (perangkat_id) ON DELETE CASCADE',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    urutan,
+    barangId,
+    nama,
+    satuan,
+    isi,
+    jumlah,
+    harga,
+    hargaAsal,
+    nominal,
+    diskonPersen,
+    diskonRupiah,
+    catatan,
+    perangkatId,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'keranjang_baris';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<KeranjangBaris> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('urutan')) {
+      context.handle(
+        _urutanMeta,
+        urutan.isAcceptableOrUnknown(data['urutan']!, _urutanMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_urutanMeta);
+    }
+    if (data.containsKey('barang_id')) {
+      context.handle(
+        _barangIdMeta,
+        barangId.isAcceptableOrUnknown(data['barang_id']!, _barangIdMeta),
+      );
+    }
+    if (data.containsKey('nama')) {
+      context.handle(
+        _namaMeta,
+        nama.isAcceptableOrUnknown(data['nama']!, _namaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_namaMeta);
+    }
+    if (data.containsKey('satuan')) {
+      context.handle(
+        _satuanMeta,
+        satuan.isAcceptableOrUnknown(data['satuan']!, _satuanMeta),
+      );
+    }
+    if (data.containsKey('isi')) {
+      context.handle(
+        _isiMeta,
+        isi.isAcceptableOrUnknown(data['isi']!, _isiMeta),
+      );
+    }
+    if (data.containsKey('jumlah')) {
+      context.handle(
+        _jumlahMeta,
+        jumlah.isAcceptableOrUnknown(data['jumlah']!, _jumlahMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_jumlahMeta);
+    }
+    if (data.containsKey('harga')) {
+      context.handle(
+        _hargaMeta,
+        harga.isAcceptableOrUnknown(data['harga']!, _hargaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_hargaMeta);
+    }
+    if (data.containsKey('harga_asal')) {
+      context.handle(
+        _hargaAsalMeta,
+        hargaAsal.isAcceptableOrUnknown(data['harga_asal']!, _hargaAsalMeta),
+      );
+    }
+    if (data.containsKey('nominal')) {
+      context.handle(
+        _nominalMeta,
+        nominal.isAcceptableOrUnknown(data['nominal']!, _nominalMeta),
+      );
+    }
+    if (data.containsKey('diskon_persen')) {
+      context.handle(
+        _diskonPersenMeta,
+        diskonPersen.isAcceptableOrUnknown(
+          data['diskon_persen']!,
+          _diskonPersenMeta,
+        ),
+      );
+    }
+    if (data.containsKey('diskon_rupiah')) {
+      context.handle(
+        _diskonRupiahMeta,
+        diskonRupiah.isAcceptableOrUnknown(
+          data['diskon_rupiah']!,
+          _diskonRupiahMeta,
+        ),
+      );
+    }
+    if (data.containsKey('catatan')) {
+      context.handle(
+        _catatanMeta,
+        catatan.isAcceptableOrUnknown(data['catatan']!, _catatanMeta),
+      );
+    }
+    if (data.containsKey('perangkat_id')) {
+      context.handle(
+        _perangkatIdMeta,
+        perangkatId.isAcceptableOrUnknown(
+          data['perangkat_id']!,
+          _perangkatIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_perangkatIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {perangkatId, urutan};
+  @override
+  KeranjangBaris map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return KeranjangBaris(
+      urutan: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}urutan'],
+      )!,
+      barangId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}barang_id'],
+      ),
+      nama: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nama'],
+      )!,
+      satuan: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}satuan'],
+      ),
+      isi: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}isi'],
+      )!,
+      jumlah: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}jumlah'],
+      )!,
+      harga: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}harga'],
+      )!,
+      hargaAsal: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}harga_asal'],
+      ),
+      nominal: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}nominal'],
+      ),
+      diskonPersen: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}diskon_persen'],
+      ),
+      diskonRupiah: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}diskon_rupiah'],
+      ),
+      catatan: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}catatan'],
+      ),
+      perangkatId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}perangkat_id'],
+      )!,
+    );
+  }
+
+  @override
+  $TabelKeranjangBarisTable createAlias(String alias) {
+    return $TabelKeranjangBarisTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class KeranjangBaris extends DataClass implements Insertable<KeranjangBaris> {
+  final int urutan;
+
+  /// Kosong untuk "Ketik harga saja".
+  final String? barangId;
+  final String nama;
+  final String? satuan;
+  final int isi;
+
+  /// Per seribu, dalam [satuan].
+  final int jumlah;
+
+  /// Rupiah per [satuan].
+  final int harga;
+
+  /// Harga sebelum diganti kasir. Kosong berarti bukan harga sementara.
+  final int? hargaAsal;
+
+  /// Rupiah yang diketik di "Jual menurut nominal". Yang ditagih tepat sebesar
+  /// ini, karena [jumlah] sudah dibulatkan.
+  final int? nominal;
+  final int? diskonPersen;
+  final int? diskonRupiah;
+  final String? catatan;
+  final String perangkatId;
+  const KeranjangBaris({
+    required this.urutan,
+    this.barangId,
+    required this.nama,
+    this.satuan,
+    required this.isi,
+    required this.jumlah,
+    required this.harga,
+    this.hargaAsal,
+    this.nominal,
+    this.diskonPersen,
+    this.diskonRupiah,
+    this.catatan,
+    required this.perangkatId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['urutan'] = Variable<int>(urutan);
+    if (!nullToAbsent || barangId != null) {
+      map['barang_id'] = Variable<String>(barangId);
+    }
+    map['nama'] = Variable<String>(nama);
+    if (!nullToAbsent || satuan != null) {
+      map['satuan'] = Variable<String>(satuan);
+    }
+    map['isi'] = Variable<int>(isi);
+    map['jumlah'] = Variable<int>(jumlah);
+    map['harga'] = Variable<int>(harga);
+    if (!nullToAbsent || hargaAsal != null) {
+      map['harga_asal'] = Variable<int>(hargaAsal);
+    }
+    if (!nullToAbsent || nominal != null) {
+      map['nominal'] = Variable<int>(nominal);
+    }
+    if (!nullToAbsent || diskonPersen != null) {
+      map['diskon_persen'] = Variable<int>(diskonPersen);
+    }
+    if (!nullToAbsent || diskonRupiah != null) {
+      map['diskon_rupiah'] = Variable<int>(diskonRupiah);
+    }
+    if (!nullToAbsent || catatan != null) {
+      map['catatan'] = Variable<String>(catatan);
+    }
+    map['perangkat_id'] = Variable<String>(perangkatId);
+    return map;
+  }
+
+  TabelKeranjangBarisCompanion toCompanion(bool nullToAbsent) {
+    return TabelKeranjangBarisCompanion(
+      urutan: Value(urutan),
+      barangId: barangId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(barangId),
+      nama: Value(nama),
+      satuan: satuan == null && nullToAbsent
+          ? const Value.absent()
+          : Value(satuan),
+      isi: Value(isi),
+      jumlah: Value(jumlah),
+      harga: Value(harga),
+      hargaAsal: hargaAsal == null && nullToAbsent
+          ? const Value.absent()
+          : Value(hargaAsal),
+      nominal: nominal == null && nullToAbsent
+          ? const Value.absent()
+          : Value(nominal),
+      diskonPersen: diskonPersen == null && nullToAbsent
+          ? const Value.absent()
+          : Value(diskonPersen),
+      diskonRupiah: diskonRupiah == null && nullToAbsent
+          ? const Value.absent()
+          : Value(diskonRupiah),
+      catatan: catatan == null && nullToAbsent
+          ? const Value.absent()
+          : Value(catatan),
+      perangkatId: Value(perangkatId),
+    );
+  }
+
+  factory KeranjangBaris.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return KeranjangBaris(
+      urutan: serializer.fromJson<int>(json['urutan']),
+      barangId: serializer.fromJson<String?>(json['barangId']),
+      nama: serializer.fromJson<String>(json['nama']),
+      satuan: serializer.fromJson<String?>(json['satuan']),
+      isi: serializer.fromJson<int>(json['isi']),
+      jumlah: serializer.fromJson<int>(json['jumlah']),
+      harga: serializer.fromJson<int>(json['harga']),
+      hargaAsal: serializer.fromJson<int?>(json['hargaAsal']),
+      nominal: serializer.fromJson<int?>(json['nominal']),
+      diskonPersen: serializer.fromJson<int?>(json['diskonPersen']),
+      diskonRupiah: serializer.fromJson<int?>(json['diskonRupiah']),
+      catatan: serializer.fromJson<String?>(json['catatan']),
+      perangkatId: serializer.fromJson<String>(json['perangkatId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'urutan': serializer.toJson<int>(urutan),
+      'barangId': serializer.toJson<String?>(barangId),
+      'nama': serializer.toJson<String>(nama),
+      'satuan': serializer.toJson<String?>(satuan),
+      'isi': serializer.toJson<int>(isi),
+      'jumlah': serializer.toJson<int>(jumlah),
+      'harga': serializer.toJson<int>(harga),
+      'hargaAsal': serializer.toJson<int?>(hargaAsal),
+      'nominal': serializer.toJson<int?>(nominal),
+      'diskonPersen': serializer.toJson<int?>(diskonPersen),
+      'diskonRupiah': serializer.toJson<int?>(diskonRupiah),
+      'catatan': serializer.toJson<String?>(catatan),
+      'perangkatId': serializer.toJson<String>(perangkatId),
+    };
+  }
+
+  KeranjangBaris copyWith({
+    int? urutan,
+    Value<String?> barangId = const Value.absent(),
+    String? nama,
+    Value<String?> satuan = const Value.absent(),
+    int? isi,
+    int? jumlah,
+    int? harga,
+    Value<int?> hargaAsal = const Value.absent(),
+    Value<int?> nominal = const Value.absent(),
+    Value<int?> diskonPersen = const Value.absent(),
+    Value<int?> diskonRupiah = const Value.absent(),
+    Value<String?> catatan = const Value.absent(),
+    String? perangkatId,
+  }) => KeranjangBaris(
+    urutan: urutan ?? this.urutan,
+    barangId: barangId.present ? barangId.value : this.barangId,
+    nama: nama ?? this.nama,
+    satuan: satuan.present ? satuan.value : this.satuan,
+    isi: isi ?? this.isi,
+    jumlah: jumlah ?? this.jumlah,
+    harga: harga ?? this.harga,
+    hargaAsal: hargaAsal.present ? hargaAsal.value : this.hargaAsal,
+    nominal: nominal.present ? nominal.value : this.nominal,
+    diskonPersen: diskonPersen.present ? diskonPersen.value : this.diskonPersen,
+    diskonRupiah: diskonRupiah.present ? diskonRupiah.value : this.diskonRupiah,
+    catatan: catatan.present ? catatan.value : this.catatan,
+    perangkatId: perangkatId ?? this.perangkatId,
+  );
+  KeranjangBaris copyWithCompanion(TabelKeranjangBarisCompanion data) {
+    return KeranjangBaris(
+      urutan: data.urutan.present ? data.urutan.value : this.urutan,
+      barangId: data.barangId.present ? data.barangId.value : this.barangId,
+      nama: data.nama.present ? data.nama.value : this.nama,
+      satuan: data.satuan.present ? data.satuan.value : this.satuan,
+      isi: data.isi.present ? data.isi.value : this.isi,
+      jumlah: data.jumlah.present ? data.jumlah.value : this.jumlah,
+      harga: data.harga.present ? data.harga.value : this.harga,
+      hargaAsal: data.hargaAsal.present ? data.hargaAsal.value : this.hargaAsal,
+      nominal: data.nominal.present ? data.nominal.value : this.nominal,
+      diskonPersen: data.diskonPersen.present
+          ? data.diskonPersen.value
+          : this.diskonPersen,
+      diskonRupiah: data.diskonRupiah.present
+          ? data.diskonRupiah.value
+          : this.diskonRupiah,
+      catatan: data.catatan.present ? data.catatan.value : this.catatan,
+      perangkatId: data.perangkatId.present
+          ? data.perangkatId.value
+          : this.perangkatId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KeranjangBaris(')
+          ..write('urutan: $urutan, ')
+          ..write('barangId: $barangId, ')
+          ..write('nama: $nama, ')
+          ..write('satuan: $satuan, ')
+          ..write('isi: $isi, ')
+          ..write('jumlah: $jumlah, ')
+          ..write('harga: $harga, ')
+          ..write('hargaAsal: $hargaAsal, ')
+          ..write('nominal: $nominal, ')
+          ..write('diskonPersen: $diskonPersen, ')
+          ..write('diskonRupiah: $diskonRupiah, ')
+          ..write('catatan: $catatan, ')
+          ..write('perangkatId: $perangkatId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    urutan,
+    barangId,
+    nama,
+    satuan,
+    isi,
+    jumlah,
+    harga,
+    hargaAsal,
+    nominal,
+    diskonPersen,
+    diskonRupiah,
+    catatan,
+    perangkatId,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is KeranjangBaris &&
+          other.urutan == this.urutan &&
+          other.barangId == this.barangId &&
+          other.nama == this.nama &&
+          other.satuan == this.satuan &&
+          other.isi == this.isi &&
+          other.jumlah == this.jumlah &&
+          other.harga == this.harga &&
+          other.hargaAsal == this.hargaAsal &&
+          other.nominal == this.nominal &&
+          other.diskonPersen == this.diskonPersen &&
+          other.diskonRupiah == this.diskonRupiah &&
+          other.catatan == this.catatan &&
+          other.perangkatId == this.perangkatId);
+}
+
+class TabelKeranjangBarisCompanion extends UpdateCompanion<KeranjangBaris> {
+  final Value<int> urutan;
+  final Value<String?> barangId;
+  final Value<String> nama;
+  final Value<String?> satuan;
+  final Value<int> isi;
+  final Value<int> jumlah;
+  final Value<int> harga;
+  final Value<int?> hargaAsal;
+  final Value<int?> nominal;
+  final Value<int?> diskonPersen;
+  final Value<int?> diskonRupiah;
+  final Value<String?> catatan;
+  final Value<String> perangkatId;
+  final Value<int> rowid;
+  const TabelKeranjangBarisCompanion({
+    this.urutan = const Value.absent(),
+    this.barangId = const Value.absent(),
+    this.nama = const Value.absent(),
+    this.satuan = const Value.absent(),
+    this.isi = const Value.absent(),
+    this.jumlah = const Value.absent(),
+    this.harga = const Value.absent(),
+    this.hargaAsal = const Value.absent(),
+    this.nominal = const Value.absent(),
+    this.diskonPersen = const Value.absent(),
+    this.diskonRupiah = const Value.absent(),
+    this.catatan = const Value.absent(),
+    this.perangkatId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TabelKeranjangBarisCompanion.insert({
+    required int urutan,
+    this.barangId = const Value.absent(),
+    required String nama,
+    this.satuan = const Value.absent(),
+    this.isi = const Value.absent(),
+    required int jumlah,
+    required int harga,
+    this.hargaAsal = const Value.absent(),
+    this.nominal = const Value.absent(),
+    this.diskonPersen = const Value.absent(),
+    this.diskonRupiah = const Value.absent(),
+    this.catatan = const Value.absent(),
+    required String perangkatId,
+    this.rowid = const Value.absent(),
+  }) : urutan = Value(urutan),
+       nama = Value(nama),
+       jumlah = Value(jumlah),
+       harga = Value(harga),
+       perangkatId = Value(perangkatId);
+  static Insertable<KeranjangBaris> custom({
+    Expression<int>? urutan,
+    Expression<String>? barangId,
+    Expression<String>? nama,
+    Expression<String>? satuan,
+    Expression<int>? isi,
+    Expression<int>? jumlah,
+    Expression<int>? harga,
+    Expression<int>? hargaAsal,
+    Expression<int>? nominal,
+    Expression<int>? diskonPersen,
+    Expression<int>? diskonRupiah,
+    Expression<String>? catatan,
+    Expression<String>? perangkatId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (urutan != null) 'urutan': urutan,
+      if (barangId != null) 'barang_id': barangId,
+      if (nama != null) 'nama': nama,
+      if (satuan != null) 'satuan': satuan,
+      if (isi != null) 'isi': isi,
+      if (jumlah != null) 'jumlah': jumlah,
+      if (harga != null) 'harga': harga,
+      if (hargaAsal != null) 'harga_asal': hargaAsal,
+      if (nominal != null) 'nominal': nominal,
+      if (diskonPersen != null) 'diskon_persen': diskonPersen,
+      if (diskonRupiah != null) 'diskon_rupiah': diskonRupiah,
+      if (catatan != null) 'catatan': catatan,
+      if (perangkatId != null) 'perangkat_id': perangkatId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TabelKeranjangBarisCompanion copyWith({
+    Value<int>? urutan,
+    Value<String?>? barangId,
+    Value<String>? nama,
+    Value<String?>? satuan,
+    Value<int>? isi,
+    Value<int>? jumlah,
+    Value<int>? harga,
+    Value<int?>? hargaAsal,
+    Value<int?>? nominal,
+    Value<int?>? diskonPersen,
+    Value<int?>? diskonRupiah,
+    Value<String?>? catatan,
+    Value<String>? perangkatId,
+    Value<int>? rowid,
+  }) {
+    return TabelKeranjangBarisCompanion(
+      urutan: urutan ?? this.urutan,
+      barangId: barangId ?? this.barangId,
+      nama: nama ?? this.nama,
+      satuan: satuan ?? this.satuan,
+      isi: isi ?? this.isi,
+      jumlah: jumlah ?? this.jumlah,
+      harga: harga ?? this.harga,
+      hargaAsal: hargaAsal ?? this.hargaAsal,
+      nominal: nominal ?? this.nominal,
+      diskonPersen: diskonPersen ?? this.diskonPersen,
+      diskonRupiah: diskonRupiah ?? this.diskonRupiah,
+      catatan: catatan ?? this.catatan,
+      perangkatId: perangkatId ?? this.perangkatId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (urutan.present) {
+      map['urutan'] = Variable<int>(urutan.value);
+    }
+    if (barangId.present) {
+      map['barang_id'] = Variable<String>(barangId.value);
+    }
+    if (nama.present) {
+      map['nama'] = Variable<String>(nama.value);
+    }
+    if (satuan.present) {
+      map['satuan'] = Variable<String>(satuan.value);
+    }
+    if (isi.present) {
+      map['isi'] = Variable<int>(isi.value);
+    }
+    if (jumlah.present) {
+      map['jumlah'] = Variable<int>(jumlah.value);
+    }
+    if (harga.present) {
+      map['harga'] = Variable<int>(harga.value);
+    }
+    if (hargaAsal.present) {
+      map['harga_asal'] = Variable<int>(hargaAsal.value);
+    }
+    if (nominal.present) {
+      map['nominal'] = Variable<int>(nominal.value);
+    }
+    if (diskonPersen.present) {
+      map['diskon_persen'] = Variable<int>(diskonPersen.value);
+    }
+    if (diskonRupiah.present) {
+      map['diskon_rupiah'] = Variable<int>(diskonRupiah.value);
+    }
+    if (catatan.present) {
+      map['catatan'] = Variable<String>(catatan.value);
+    }
+    if (perangkatId.present) {
+      map['perangkat_id'] = Variable<String>(perangkatId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TabelKeranjangBarisCompanion(')
+          ..write('urutan: $urutan, ')
+          ..write('barangId: $barangId, ')
+          ..write('nama: $nama, ')
+          ..write('satuan: $satuan, ')
+          ..write('isi: $isi, ')
+          ..write('jumlah: $jumlah, ')
+          ..write('harga: $harga, ')
+          ..write('hargaAsal: $hargaAsal, ')
+          ..write('nominal: $nominal, ')
+          ..write('diskonPersen: $diskonPersen, ')
+          ..write('diskonRupiah: $diskonRupiah, ')
+          ..write('catatan: $catatan, ')
+          ..write('perangkatId: $perangkatId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TabelKeranjangBiayaTable extends TabelKeranjangBiaya
+    with TableInfo<$TabelKeranjangBiayaTable, KeranjangBiaya> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TabelKeranjangBiayaTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _urutanMeta = const VerificationMeta('urutan');
+  @override
+  late final GeneratedColumn<int> urutan = GeneratedColumn<int>(
+    'urutan',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _namaMeta = const VerificationMeta('nama');
+  @override
+  late final GeneratedColumn<String> nama = GeneratedColumn<String>(
+    'nama',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _jumlahMeta = const VerificationMeta('jumlah');
+  @override
+  late final GeneratedColumn<int> jumlah = GeneratedColumn<int>(
+    'jumlah',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _perangkatIdMeta = const VerificationMeta(
+    'perangkatId',
+  );
+  @override
+  late final GeneratedColumn<String> perangkatId = GeneratedColumn<String>(
+    'perangkat_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES keranjang (perangkat_id) ON DELETE CASCADE',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [urutan, nama, jumlah, perangkatId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'keranjang_biaya';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<KeranjangBiaya> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('urutan')) {
+      context.handle(
+        _urutanMeta,
+        urutan.isAcceptableOrUnknown(data['urutan']!, _urutanMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_urutanMeta);
+    }
+    if (data.containsKey('nama')) {
+      context.handle(
+        _namaMeta,
+        nama.isAcceptableOrUnknown(data['nama']!, _namaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_namaMeta);
+    }
+    if (data.containsKey('jumlah')) {
+      context.handle(
+        _jumlahMeta,
+        jumlah.isAcceptableOrUnknown(data['jumlah']!, _jumlahMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_jumlahMeta);
+    }
+    if (data.containsKey('perangkat_id')) {
+      context.handle(
+        _perangkatIdMeta,
+        perangkatId.isAcceptableOrUnknown(
+          data['perangkat_id']!,
+          _perangkatIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_perangkatIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {perangkatId, urutan};
+  @override
+  KeranjangBiaya map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return KeranjangBiaya(
+      urutan: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}urutan'],
+      )!,
+      nama: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nama'],
+      )!,
+      jumlah: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}jumlah'],
+      )!,
+      perangkatId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}perangkat_id'],
+      )!,
+    );
+  }
+
+  @override
+  $TabelKeranjangBiayaTable createAlias(String alias) {
+    return $TabelKeranjangBiayaTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class KeranjangBiaya extends DataClass implements Insertable<KeranjangBiaya> {
+  final int urutan;
+  final String nama;
+  final int jumlah;
+  final String perangkatId;
+  const KeranjangBiaya({
+    required this.urutan,
+    required this.nama,
+    required this.jumlah,
+    required this.perangkatId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['urutan'] = Variable<int>(urutan);
+    map['nama'] = Variable<String>(nama);
+    map['jumlah'] = Variable<int>(jumlah);
+    map['perangkat_id'] = Variable<String>(perangkatId);
+    return map;
+  }
+
+  TabelKeranjangBiayaCompanion toCompanion(bool nullToAbsent) {
+    return TabelKeranjangBiayaCompanion(
+      urutan: Value(urutan),
+      nama: Value(nama),
+      jumlah: Value(jumlah),
+      perangkatId: Value(perangkatId),
+    );
+  }
+
+  factory KeranjangBiaya.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return KeranjangBiaya(
+      urutan: serializer.fromJson<int>(json['urutan']),
+      nama: serializer.fromJson<String>(json['nama']),
+      jumlah: serializer.fromJson<int>(json['jumlah']),
+      perangkatId: serializer.fromJson<String>(json['perangkatId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'urutan': serializer.toJson<int>(urutan),
+      'nama': serializer.toJson<String>(nama),
+      'jumlah': serializer.toJson<int>(jumlah),
+      'perangkatId': serializer.toJson<String>(perangkatId),
+    };
+  }
+
+  KeranjangBiaya copyWith({
+    int? urutan,
+    String? nama,
+    int? jumlah,
+    String? perangkatId,
+  }) => KeranjangBiaya(
+    urutan: urutan ?? this.urutan,
+    nama: nama ?? this.nama,
+    jumlah: jumlah ?? this.jumlah,
+    perangkatId: perangkatId ?? this.perangkatId,
+  );
+  KeranjangBiaya copyWithCompanion(TabelKeranjangBiayaCompanion data) {
+    return KeranjangBiaya(
+      urutan: data.urutan.present ? data.urutan.value : this.urutan,
+      nama: data.nama.present ? data.nama.value : this.nama,
+      jumlah: data.jumlah.present ? data.jumlah.value : this.jumlah,
+      perangkatId: data.perangkatId.present
+          ? data.perangkatId.value
+          : this.perangkatId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KeranjangBiaya(')
+          ..write('urutan: $urutan, ')
+          ..write('nama: $nama, ')
+          ..write('jumlah: $jumlah, ')
+          ..write('perangkatId: $perangkatId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(urutan, nama, jumlah, perangkatId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is KeranjangBiaya &&
+          other.urutan == this.urutan &&
+          other.nama == this.nama &&
+          other.jumlah == this.jumlah &&
+          other.perangkatId == this.perangkatId);
+}
+
+class TabelKeranjangBiayaCompanion extends UpdateCompanion<KeranjangBiaya> {
+  final Value<int> urutan;
+  final Value<String> nama;
+  final Value<int> jumlah;
+  final Value<String> perangkatId;
+  final Value<int> rowid;
+  const TabelKeranjangBiayaCompanion({
+    this.urutan = const Value.absent(),
+    this.nama = const Value.absent(),
+    this.jumlah = const Value.absent(),
+    this.perangkatId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TabelKeranjangBiayaCompanion.insert({
+    required int urutan,
+    required String nama,
+    required int jumlah,
+    required String perangkatId,
+    this.rowid = const Value.absent(),
+  }) : urutan = Value(urutan),
+       nama = Value(nama),
+       jumlah = Value(jumlah),
+       perangkatId = Value(perangkatId);
+  static Insertable<KeranjangBiaya> custom({
+    Expression<int>? urutan,
+    Expression<String>? nama,
+    Expression<int>? jumlah,
+    Expression<String>? perangkatId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (urutan != null) 'urutan': urutan,
+      if (nama != null) 'nama': nama,
+      if (jumlah != null) 'jumlah': jumlah,
+      if (perangkatId != null) 'perangkat_id': perangkatId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TabelKeranjangBiayaCompanion copyWith({
+    Value<int>? urutan,
+    Value<String>? nama,
+    Value<int>? jumlah,
+    Value<String>? perangkatId,
+    Value<int>? rowid,
+  }) {
+    return TabelKeranjangBiayaCompanion(
+      urutan: urutan ?? this.urutan,
+      nama: nama ?? this.nama,
+      jumlah: jumlah ?? this.jumlah,
+      perangkatId: perangkatId ?? this.perangkatId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (urutan.present) {
+      map['urutan'] = Variable<int>(urutan.value);
+    }
+    if (nama.present) {
+      map['nama'] = Variable<String>(nama.value);
+    }
+    if (jumlah.present) {
+      map['jumlah'] = Variable<int>(jumlah.value);
+    }
+    if (perangkatId.present) {
+      map['perangkat_id'] = Variable<String>(perangkatId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TabelKeranjangBiayaCompanion(')
+          ..write('urutan: $urutan, ')
+          ..write('nama: $nama, ')
+          ..write('jumlah: $jumlah, ')
+          ..write('perangkatId: $perangkatId, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -24110,6 +26015,11 @@ abstract class _$DataKasirio extends GeneratedDatabase {
       $TabelPesananBarisTable(this);
   late final $TabelPesananBiayaTable tabelPesananBiaya =
       $TabelPesananBiayaTable(this);
+  late final $TabelKeranjangTable tabelKeranjang = $TabelKeranjangTable(this);
+  late final $TabelKeranjangBarisTable tabelKeranjangBaris =
+      $TabelKeranjangBarisTable(this);
+  late final $TabelKeranjangBiayaTable tabelKeranjangBiaya =
+      $TabelKeranjangBiayaTable(this);
   late final Index pesananTertahanToko = Index(
     'pesanan_tertahan_toko',
     'CREATE INDEX pesanan_tertahan_toko ON pesanan_tertahan (toko_id, dibuat_pada) WHERE dihapus_pada IS NULL',
@@ -24257,6 +26167,9 @@ abstract class _$DataKasirio extends GeneratedDatabase {
     notaBarisAsal,
     tabelPesananBaris,
     tabelPesananBiaya,
+    tabelKeranjang,
+    tabelKeranjangBaris,
+    tabelKeranjangBiaya,
     pesananTertahanToko,
     pesananBarisPesanan,
     pesananBiayaPesanan,
@@ -24486,6 +26399,20 @@ abstract class _$DataKasirio extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.insert,
       ),
       result: [],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'keranjang',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('keranjang_baris', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'keranjang',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('keranjang_biaya', kind: UpdateKind.delete)],
     ),
   ]);
 }

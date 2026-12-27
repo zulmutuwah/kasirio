@@ -89,10 +89,11 @@ Sudah dibuat di tahap 2: `stok_riwayat`, `stok`, dan `stok_lapisan`.
 | `surat_jalan`, `surat_jalan_baris`, `surat_jalan_riwayat` **T** | Nota, penerima, alamat, pengirim, kendaraan, status; barang dan jumlahnya |
 | `pesanan_tertahan` | Jenis (umum, makan di tempat, online, QR meja), nama, meja, catatan, pelanggan, diskon, layanan, pajak, pembuat, selesai, diarsipkan |
 | `pesanan_baris`, `pesanan_biaya` | Isi pesanan: barang, nama, satuan dan isi, jumlah, harga, harga sebelum diganti, nominal yang diketik, diskon, catatan; nama biaya dan jumlah |
+| `keranjang`, `keranjang_baris`, `keranjang_biaya` | Keranjang yang sedang diisi, paling banyak satu per perangkat. Isinya sama dengan pesanan tertahan, ditambah pesanan yang sedang dibuka (kosong = jualan baru). Hanya di perangkat, tidak dikirim ke server, dan tidak ikut cadangan. Isinya dibuang langsung, tanpa ditandai |
 | `cara_bayar` | Per toko: jenis (tunai, QRIS, transfer, kartu, lainnya), nama, aktif, urutan, MDR persen, MDR rupiah. Akun uang tujuannya menyusul di tahap 4 |
 | `diskon`, `pajak`, `biaya` | Per toko, pilihan cepat di kasir. Satu pajak bisa menjadi bawaan, dan biaya bisa masuk sendiri ke setiap nota |
 
-Sudah dibuat di tahap 2: `nota` beserta baris, modal, bayar, dan biayanya, `pesanan_tertahan` beserta baris dan biayanya, `cara_bayar`, `diskon`, `pajak`, dan `biaya`.
+Sudah dibuat di tahap 2: `nota` beserta baris, modal, bayar, dan biayanya, `pesanan_tertahan` dan `keranjang` beserta baris dan biayanya, `cara_bayar`, `diskon`, `pajak`, dan `biaya`.
 
 **Menyimpan nota.** Baris, modal, bayar, dan biaya disimpan dulu, lalu notanya, semuanya dalam satu transaksi. Saat nota masuk, database mencocokkan rinciannya dan menolak kalau berbeda. Setelah itu rinciannya tidak bisa ditambah. Riwayat stok, kasbon, dan uang laci ditulis di transaksi yang sama.
 

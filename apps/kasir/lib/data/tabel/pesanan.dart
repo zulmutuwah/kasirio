@@ -19,18 +19,9 @@ enum JenisPesanan implements Berkode {
   final String nama;
 }
 
-/// Keranjang yang disimpan untuk dibayar nanti. Belum mengurangi stok.
-@DataClassName('PesananTertahan')
-@TableIndex.sql(
-  'CREATE INDEX pesanan_tertahan_toko '
-  'ON pesanan_tertahan (toko_id, dibuat_pada) WHERE dihapus_pada IS NULL',
-)
-class TabelPesananTertahan extends Table with KolomUmum, KolomToko {
-  @override
-  String get tableName => 'pesanan_tertahan';
-
-  late final perangkatId = text().references(TabelPerangkat, #id)();
-  late final stafId = text().references(TabelStaf, #id)();
+/// Pilihan untuk seluruh nota yang belum dibayar. Dipakai pesanan tertahan dan
+/// keranjang, supaya isinya selalu sama lengkap.
+mixin KolomPesanan on Table {
   late final jenis = text().map(
     const PengubahKode(JenisPesanan.values, cadangan: JenisPesanan.umum),
   )();
@@ -47,12 +38,6 @@ class TabelPesananTertahan extends Table with KolomUmum, KolomToko {
   late final namaPajak = text().nullable()();
   late final pajakPersen = integer().withDefault(const Constant(0))();
 
-  /// Semua isinya sudah menjadi nota.
-  late final selesaiPada = integer().map(const PengubahWaktu()).nullable()();
-
-  /// Dihapus kasir, dan masih bisa dilihat di Arsip.
-  late final diarsipkanPada = integer().map(const PengubahWaktu()).nullable()();
-
   @override
   List<String> get customConstraints => const [
     'CHECK (diskon_persen IS NULL OR diskon_rupiah IS NULL)',
@@ -62,13 +47,7 @@ class TabelPesananTertahan extends Table with KolomUmum, KolomToko {
   ];
 }
 
-@DataClassName('PesananBaris')
-@TableIndex(name: 'pesanan_baris_pesanan', columns: {#pesananId})
-class TabelPesananBaris extends Table with KolomUmum, KolomToko {
-  @override
-  String get tableName => 'pesanan_baris';
-
-  late final pesananId = text().references(TabelPesananTertahan, #id)();
+mixin KolomIsiPesanan on Table {
   late final urutan = integer()();
 
   /// Kosong untuk "Ketik harga saja".
@@ -105,17 +84,114 @@ class TabelPesananBaris extends Table with KolomUmum, KolomToko {
   ];
 }
 
-@DataClassName('PesananBiaya')
-@TableIndex(name: 'pesanan_biaya_pesanan', columns: {#pesananId})
-class TabelPesananBiaya extends Table with KolomUmum, KolomToko {
-  @override
-  String get tableName => 'pesanan_biaya';
-
-  late final pesananId = text().references(TabelPesananTertahan, #id)();
+mixin KolomBiayaPesanan on Table {
   late final urutan = integer()();
   late final nama = text()();
   late final jumlah = integer()();
 
   @override
   List<String> get customConstraints => const ['CHECK (jumlah >= 0)'];
+}
+
+/// Keranjang yang disimpan untuk dibayar nanti. Belum mengurangi stok.
+@DataClassName('PesananTertahan')
+@TableIndex.sql(
+  'CREATE INDEX pesanan_tertahan_toko '
+  'ON pesanan_tertahan (toko_id, dibuat_pada) WHERE dihapus_pada IS NULL',
+)
+class TabelPesananTertahan extends Table
+    with KolomUmum, KolomToko, KolomPesanan {
+  @override
+  String get tableName => 'pesanan_tertahan';
+
+  late final perangkatId = text().references(TabelPerangkat, #id)();
+  late final stafId = text().references(TabelStaf, #id)();
+
+  /// Semua isinya sudah menjadi nota.
+  late final selesaiPada = integer().map(const PengubahWaktu()).nullable()();
+
+  /// Dihapus kasir, dan masih bisa dilihat di Arsip.
+  late final diarsipkanPada = integer().map(const PengubahWaktu()).nullable()();
+}
+
+@DataClassName('PesananBaris')
+@TableIndex(name: 'pesanan_baris_pesanan', columns: {#pesananId})
+class TabelPesananBaris extends Table
+    with KolomUmum, KolomToko, KolomIsiPesanan {
+  @override
+  String get tableName => 'pesanan_baris';
+
+  late final pesananId = text().references(TabelPesananTertahan, #id)();
+}
+
+@DataClassName('PesananBiaya')
+@TableIndex(name: 'pesanan_biaya_pesanan', columns: {#pesananId})
+class TabelPesananBiaya extends Table
+    with KolomUmum, KolomToko, KolomBiayaPesanan {
+  @override
+  String get tableName => 'pesanan_biaya';
+
+  late final pesananId = text().references(TabelPesananTertahan, #id)();
+}
+
+/// Keranjang yang sedang diisi, supaya muncul lagi setelah aplikasi mati.
+/// Paling banyak satu per perangkat.
+///
+/// Terpisah dari [TabelPesananTertahan] supaya tidak bisa ikut tampil di
+/// daftarnya. Isinya diganti dan dibuang langsung, tidak dikirim ke server, dan
+/// tidak ikut cadangan.
+@DataClassName('Keranjang')
+class TabelKeranjang extends Table with KolomPesanan {
+  @override
+  String get tableName => 'keranjang';
+
+  late final perangkatId = text().references(TabelPerangkat, #id)();
+
+  /// Pesanan tertahan yang sedang dibuka. Kosong berarti jualan baru.
+  late final pesananId = text().nullable().references(
+    TabelPesananTertahan,
+    #id,
+  )();
+
+  @override
+  Set<Column> get primaryKey => {perangkatId};
+
+  @override
+  bool get isStrict => true;
+}
+
+@DataClassName('KeranjangBaris')
+class TabelKeranjangBaris extends Table with KolomIsiPesanan {
+  @override
+  String get tableName => 'keranjang_baris';
+
+  late final perangkatId = text().references(
+    TabelKeranjang,
+    #perangkatId,
+    onDelete: KeyAction.cascade,
+  )();
+
+  @override
+  Set<Column> get primaryKey => {perangkatId, urutan};
+
+  @override
+  bool get isStrict => true;
+}
+
+@DataClassName('KeranjangBiaya')
+class TabelKeranjangBiaya extends Table with KolomBiayaPesanan {
+  @override
+  String get tableName => 'keranjang_biaya';
+
+  late final perangkatId = text().references(
+    TabelKeranjang,
+    #perangkatId,
+    onDelete: KeyAction.cascade,
+  )();
+
+  @override
+  Set<Column> get primaryKey => {perangkatId, urutan};
+
+  @override
+  bool get isStrict => true;
 }
