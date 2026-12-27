@@ -71,7 +71,7 @@ Batasnya:
 - [x] Struk di layar dan printer, struk yang gagal, dan cetak ulang
 - [x] Ruang khusus nota dan pengingat penyimpanan
 - [x] Shift dan uang laci
-- [ ] Laporan penjualan dan ringkasan harian sederhana
+- [x] Laporan penjualan dan ringkasan harian sederhana
 - [x] Kasir yang masih kosong, langkah pertama, dan Ketik harga saja
 - [x] Layar Pembuka, simpan cadangan, pengingatnya, dan kembalikan dari cadangan
 - [ ] `CHANGELOG.md`, dimulai saat versi pertama dipasang di toko uji
