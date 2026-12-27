@@ -14,6 +14,7 @@ import 'package:kasir/data/tabel/pembayaran.dart';
 import '../data/alat_data.dart';
 import '../data/alat_jualan.dart';
 import '../data/alat_nota.dart';
+import '../data/alat_retur.dart';
 
 void main() {
   Future<List<String>> struk(
@@ -225,6 +226,27 @@ void main() {
       expect(teks.join(), contains(judul));
       expect(teks, punya('TOTAL', '-Rp 10.000'));
     }
+  });
+
+  test('struk retur menyebut nota asal, alasan, dan uang kembali', () async {
+    final toko = await TokoUji.buat();
+    final siti = await toko.pelanggan('Bu Siti');
+    final asal = await toko.jualNota(
+      toko.isiKeranjang([
+        toko.baris(null, jumlah: 3000, harga: 5000),
+      ], pelangganId: siti),
+      bayar: [(JenisBayar.tunai, 12000)],
+      kasbon: true,
+    );
+    final retur = await toko.retur(asal, [1000]);
+    final teks = await struk(toko, retur);
+    expect(teks, punya('Nota asal', asal.nota.nomor));
+    expect(teks.join('\n'), contains('Alasan'));
+    expect(teks, punya('TOTAL', '-Rp 5.000'));
+    expect(teks, punya('Kasbon berkurang', '3.000'));
+    expect(teks, punya('Kembali Tunai', '2.000'));
+    // Tanda tangan hanya untuk yang berhutang.
+    expect(teks.join('\n'), isNot(contains('Tanda tangan')));
   });
 
   test('nama dan nilai yang tidak muat turun, tidak dipotong', () {

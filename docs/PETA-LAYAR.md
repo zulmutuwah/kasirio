@@ -150,6 +150,7 @@ Disetujui 26 Desember 2026, prototipe versi 10. Setiap berkas `TLH` (HP) punya p
 | Transaksi Kasir | `kasir` | Daftar barang, cari, scan, pesanan, bayar, dan layar selesai. Pesanan Tertahan dan menu titik tiga ada di kanan atas | Jualan | 2 |
 | Pisah Nota | `pisah` | Pilih barang yang dibayar sekarang, sisanya ditahan | Jualan | 2 |
 | Batalkan Transaksi | `batal` | Kosongkan pesanan atau batalkan nota | Batalkan nota | 2 |
+| Daftar Nota | - | Cari nota lama, lalu cetak, retur, atau batalkan | Jualan | 2 |
 | Retur Barang | `retur` | Pilih barang dan jumlah yang dikembalikan, atau tukar | Retur barang | 2 |
 
 ## Manajemen
@@ -319,7 +320,7 @@ Yang berbeda dari gambar di printer dan struk, tahap 2 (tangkapan layar di [gamb
 - Saklar cetak otomatis hanya ada di printer utama.
 - Huruf per baris dan baris kosong di akhir bisa diatur, karena ukuran setiap printer berbeda.
 - Logo, poin, dan kode QR di struk menyusul bersama fiturnya.
-- Daftar nota menyusul. Rincian Nota sementara dibuka dari Struk Belum Tercetak.
+- Rincian Nota dibuka dari Daftar Nota dan Struk Belum Tercetak.
 
 Yang berbeda dari gambar di shift, tahap 2 (tangkapan layar di [gambar/shift](gambar/shift)):
 
@@ -329,6 +330,16 @@ Yang berbeda dari gambar di shift, tahap 2 (tangkapan layar di [gambar/shift](ga
 - Hitungan lembar hanya membantu menjumlahkan dan tidak disimpan.
 - Rekap bisa dicetak di printer utama atau dibagikan sebagai teks.
 - Pilihan laci hanya tampil kalau tokonya punya lebih dari satu.
+
+Yang berbeda dari gambar di batal nota dan retur, tahap 2 (tangkapan layar di [gambar/nota](gambar/nota)):
+
+- Daftar Nota adalah halaman sendiri di menu, supaya kasir bisa mencari nota tanpa izin laporan. Daftarnya tidak memuat jumlah penjualan, karena itu ada di Laporan Penjualan.
+- Batal dan retur dibuka dari Rincian Nota, yang juga menampilkan nota terkaitnya.
+- Pembagian uang kembali dan kasbon yang berkurang tampil sebelum disimpan.
+- Tukar barang kembali ke Transaksi Kasir, dengan pengingat selisih yang ditambah atau dikembalikan. Kaitannya hilang kalau aplikasi mati sebelum nota barunya dibayar, tetapi returnya tetap tersimpan.
+- Rincian Nota tetap menampilkan total satu nota, juga saat hitungan shift disembunyikan.
+- Struk batal dan retur tidak tercetak otomatis.
+- Nomor seri dan poin menyusul bersama fiturnya.
 
 ## Absensi
 

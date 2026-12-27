@@ -38,6 +38,17 @@ const _tanyaJawab = [
         'Struk Belum Tercetak di Pengaturan, bagian Printer.',
   ),
   (
+    'Bagaimana kalau pembeli mengembalikan atau menukar barang?',
+    'Buka Daftar Nota, pilih notanya, lalu Retur atau tukar barang. Notanya '
+        'bisa dicari dengan nomor, pelanggan, atau nama barang.',
+  ),
+  (
+    'Bagaimana membatalkan nota yang salah?',
+    'Buka Daftar Nota, pilih notanya, lalu Batalkan nota. Stok, kasbon, dan '
+        'uang laci ikut kembali. Yang sudah diretur sebagian tidak bisa '
+        'dibatalkan, jadi retur saja sisanya.',
+  ),
+  (
     'Printer Bluetooth tidak ada di daftar?',
     'Pasangkan dulu di pengaturan Bluetooth perangkat ini, lalu buka '
         'Pengaturan, bagian Printer, Tambah printer.',
