@@ -31,7 +31,9 @@ class PilihanKasir {
     this.perkiraanUntung = false,
     this.jualNominal = false,
     this.pinBawahModal = true,
+    this.layanan = 0,
     this.pembulatan = 0,
+    this.kasbon = true,
     this.modal = MetodeToko.rataRata,
     this.panduanDitutup = false,
   });
@@ -45,7 +47,11 @@ class PilihanKasir {
   final bool perkiraanUntung;
   final bool jualNominal;
   final bool pinBawahModal;
+
+  /// Perseratus persen, untuk nota baru.
+  final int layanan;
   final int pembulatan;
+  final bool kasbon;
   final MetodeToko modal;
   final bool panduanDitutup;
 }
@@ -198,7 +204,9 @@ class SimpananKasir {
       perkiraanUntung: baca(SetelanKasir.perkiraanUntung),
       jualNominal: baca(SetelanKasir.jualNominal),
       pinBawahModal: baca(SetelanKasir.pinBawahModal),
+      layanan: baca(SetelanKasir.layanan),
       pembulatan: baca(SetelanKasir.pembulatan),
+      kasbon: baca(SetelanKasir.kasbon),
       modal: baca(setelanMetodeModal),
       panduanDitutup: baca(SetelanKasir.panduanDitutup),
     );

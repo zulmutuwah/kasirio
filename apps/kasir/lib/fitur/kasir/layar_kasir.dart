@@ -17,7 +17,7 @@ import 'bagian/daftar_barang.dart';
 import 'bagian/isian_baris.dart';
 import 'bagian/isian_ketik_harga.dart';
 import 'bagian/panel_keranjang.dart';
-import 'hitungan_keranjang.dart';
+import '../../data/hitungan_keranjang.dart';
 import 'kendali_keranjang.dart';
 
 /// Transaksi Kasir. Di HP, daftar barang dan keranjang bergantian. Di layar

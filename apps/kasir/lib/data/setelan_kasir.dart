@@ -47,6 +47,9 @@ abstract final class SetelanKasir {
     bawaan: 0,
   );
 
+  /// Kasir boleh mencatat nota sebagai kasbon. Diatur di halaman Pembayaran.
+  static final kasbon = _toko('bayar_kasbon', bawaan: true);
+
   static final panduanDitutup = Setelan.nyala(
     'panduan_ditutup',
     Lingkup.perangkat,

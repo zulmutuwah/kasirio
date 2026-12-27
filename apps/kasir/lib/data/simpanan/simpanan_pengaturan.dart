@@ -40,6 +40,12 @@ class Setelan<T> {
     (nilai) => nilai.toString(),
   );
 
+  static Setelan<String> teks(
+    String kunci,
+    Lingkup lingkup, {
+    String bawaan = '',
+  }) => Setelan._(kunci, lingkup, bawaan, (teks) => teks, (nilai) => nilai);
+
   static Setelan<T> pilihan<T extends Berkode>(
     String kunci,
     Lingkup lingkup,

@@ -16,7 +16,7 @@ import 'package:kasir/data/simpanan/simpanan_pin.dart';
 import 'package:kasir/data/simpanan/simpanan_potongan.dart';
 import 'package:kasir/data/tabel/staf.dart';
 import 'package:kasir/data/tabel/umum.dart';
-import 'package:kasir/fitur/kasir/hitungan_keranjang.dart';
+import 'package:kasir/data/hitungan_keranjang.dart';
 import 'package:kasir/fitur/kasir/kendali_keranjang.dart';
 
 import '../../data/alat_data.dart';

@@ -1,9 +1,9 @@
 import 'package:inti_dart/inti_dart.dart';
 
-import '../../data/data_kasirio.dart' hide Diskon;
-import '../../data/simpanan/simpanan_barang.dart';
-import '../../data/simpanan/simpanan_kasir.dart';
-import '../../data/simpanan/simpanan_keranjang.dart';
+import 'data_kasirio.dart' hide Diskon;
+import 'simpanan/simpanan_barang.dart';
+import 'simpanan/simpanan_kasir.dart';
+import 'simpanan/simpanan_keranjang.dart';
 
 /// Isi satu baris. Semua angkanya dihitung `inti_dart`.
 extension HitunganBaris on KeranjangBaris {

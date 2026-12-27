@@ -145,3 +145,21 @@ HasilBayar hitungBayar({
 }
 
 int _jumlah(Iterable<Bayar> bayar) => bayar.fold(0, (a, b) => a + b.jumlah);
+
+/// Yang masih harus dibayar setelah menerima [diterima]. Tidak pernah minus.
+int sisaTagihan(int total, int diterima) => max(0, total - diterima);
+
+/// Kembalian dari [diterima], untuk ditampilkan selama kasir mengetik.
+int kembalianDari(int total, int diterima) => max(0, diterima - total);
+
+/// Uang yang mungkin diserahkan pembeli, paling banyak empat pilihan: [total]
+/// dibulatkan ke atas ke lembar uang. Tidak termasuk uang pas.
+List<int> uangCepat(int total) {
+  tidakMinus(total, 'total');
+  if (total == 0) return const [];
+  final pilihan = {
+    for (final lembar in const [5000, 10000, 20000, 50000, 100000])
+      (total + lembar - 1) ~/ lembar * lembar,
+  }..remove(total);
+  return (pilihan.toList()..sort()).take(4).toList();
+}
