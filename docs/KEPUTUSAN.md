@@ -69,6 +69,24 @@
 | 26 Des 2026 | Harga beli tiap barang masuk bisa diperbaiki pemilik untuk stok yang belum terjual. Nota lama tidak berubah. |
 | 26 Des 2026 | Dalam metode rata-rata, modal semua stok dicampur dulu, baru stoknya dikurangi ([contohnya](ATURAN-BISNIS.md#metode-rata-rata)). Aturan sebelumnya membuat total modal salah. |
 | 26 Des 2026 | Nomor urut struk kembali ke 1 setiap hari, kecuali toko memilih yang lain. Dua perangkat bisa punya nomor urut yang sama, tetapi nomor nota tidak pernah sama. |
+| 27 Des 2026 | Harga dan modal untuk jumlah pecahan dibulatkan ke rupiah terdekat, sekali per baris. Jual menurut nominal membulatkan jumlahnya, dan yang ditagih tetap sebesar yang diketik. |
+| 27 Des 2026 | Barang yang datang menutup stok minus dulu. Modal nota lama tidak berubah ([aturannya](ATURAN-BISNIS.md#stok-minus)). |
+| 27 Des 2026 | Retur sebagian mengembalikan modal yang terakhir keluar lebih dulu, ke lapisan asalnya. MDR berkurang sesuai bagian yang diretur. |
+| 27 Des 2026 | Metode harga terakhir mengurangi lapisan stok paling lama. |
+| 27 Des 2026 | Scan kamera memakai paket `mobile_scanner`, dengan pembaca yang menyatu di aplikasi supaya jalan tanpa internet. |
+| 27 Des 2026 | Batas diskon staf dihitung per baris dan untuk seluruh nota, tanpa diskon bawaan dan promosi ([aturannya](ATURAN-BISNIS.md#batas-diskon-staf)). Batas harga modal ikut memeriksa diskon nota. |
+| 27 Des 2026 | Pisah nota hanya mengosongkan diskon, layanan, dan biaya di nota yang dipisah. Sisa pesanannya tidak berubah. |
+| 27 Des 2026 | Di nota yang berisi Ketik harga saja, diskon nota, layanan, dan pembulatan masuk untung hanya sebesar bagian barang yang modalnya diketahui. |
+| 27 Des 2026 | Keranjang yang sedang diisi muncul lagi setelah aplikasi mati ([aturannya](ATURAN-BISNIS.md#keranjang-yang-sedang-diisi)). |
+| 27 Des 2026 | Tutup shift hanya menyimpan jumlah uangnya. Rincian lembar uang tidak disimpan. |
+| 27 Des 2026 | Printer Bluetooth dan USB memakai kode sendiri, tanpa paket baru dan tanpa izin lokasi. Printer Bluetooth dipasangkan dulu di pengaturan perangkat ([batasnya](ARSITEKTUR.md#printer)). |
+| 27 Des 2026 | Cadangan boleh dikunci dengan kata sandi, bawaannya tidak. Kata sandi yang lupa membuat cadangan itu tidak bisa dibuka siapa pun. |
+| 27 Des 2026 | Memilih dan menyimpan file cadangan memakai kode sendiri di Android, tanpa paket baru. Windows menyusul bersama versi Windows. |
+| 27 Des 2026 | Hanya pemilik yang boleh menyimpan cadangan, dengan PIN kalau sudah dibuat. Pengingatnya tetap tampil saat kasir bertugas. |
+| 27 Des 2026 | Setelah cadangan disimpan, pengingatnya muncul lagi kalau cadangan terakhir lebih dari 7 hari dan ada penjualan baru. |
+| 27 Des 2026 | Uang retur dari nota dengan dua cara bayar dikembalikan lewat cara pertama dulu, bukan dibagi menurut jumlahnya. |
+| 27 Des 2026 | Versi untuk dicoba di akhir tahap 2 adalah 0.2.0. |
+| 27 Des 2026 | PIN untuk kasbon baru saat kasbon lama lewat jatuh tempo, dan tempo bawaan per pelanggan, dibuat di tahap 4. |
 
 Urutan acuan kalau berbeda: aturan utama di [PRODUK.md](PRODUK.md#aturan-utama), lalu [ATURAN-BISNIS.md](ATURAN-BISNIS.md), lalu prototipe. Bagian yang masih usulan di [ARSITEKTUR.md](ARSITEKTUR.md) dan isi [RENCANA.md](RENCANA.md) menunggu persetujuan pemilik.
 

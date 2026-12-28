@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kasir/contoh/halaman_contoh.dart';
+import 'package:kasir/data/cadangan/ruang_nota.dart';
 import 'package:kasir/data/data_kasirio.dart';
 import 'package:kasir/main.dart';
 import 'package:material_ui/material_ui.dart';
@@ -33,6 +34,7 @@ void main() {
         await uji.buatPin('2580');
         await uji.ketuk('Sudah saya simpan');
         await uji.ketuk('Lewati');
+        await uji.ke('Pengaturan');
         await uji.ketuk('Profil dan PIN');
         await uji.ketuk('Ganti PIN');
         await uji.ketuk('Lupa PIN', di: uji.dialog);
@@ -92,11 +94,12 @@ void main() {
 
     await uji.ketuk('Nanti saja');
     expect(find.text('PIN bisa dibuat saat dibutuhkan.'), findsOneWidget);
-    expect(find.text('Pengaturan'), findsOneWidget);
+    expect(find.text('Transaksi Kasir'), findsOneWidget);
 
     // Dibuka lagi: langsung ke halaman utama, tidak menawarkan PIN lagi.
     await uji.bukaLagi();
-    expect(find.text('Pengaturan'), findsOneWidget);
+    expect(find.text('Transaksi Kasir'), findsOneWidget);
+    await uji.ke('Pengaturan');
     await uji.ketuk('Profil dan PIN');
     await uji.ketuk('Buat PIN');
     expect(find.text('Buat PIN pemilik'), findsOneWidget);
@@ -143,6 +146,7 @@ void main() {
     );
     await uji.ketuk('Selesai');
     expect(find.text('Toko siap dipakai.'), findsOneWidget);
+    await uji.ke('Pengaturan');
     await uji.ketuk('Profil dan PIN');
     expect(find.textContaining('Sudah disimpan.'), findsOneWidget);
     await uji.tutup();
@@ -192,6 +196,7 @@ void main() {
     final kode = uji.kodeDiLayar();
     await uji.ketuk('Sudah saya simpan');
     await uji.ketuk('Lewati');
+    await uji.ke('Pengaturan');
     await uji.ketuk('Profil dan PIN');
     expect(find.textContaining('Belum dipastikan tersimpan.'), findsOneWidget);
 
@@ -232,6 +237,7 @@ void main() {
     final kode = uji.kodeDiLayar();
     await uji.ketuk('Sudah saya simpan');
     await uji.ketuk('Lewati');
+    await uji.ke('Pengaturan');
     await uji.ketuk('Profil dan PIN');
     await uji.ketuk('Buat kode pemulihan baru');
     expect(find.text('Untuk membuat kode pemulihan baru.'), findsOneWidget);
@@ -245,7 +251,24 @@ void main() {
     final uji = await AplikasiUji.buka(tester, gagal: [Exception('rusak')]);
     expect(find.text('Data toko belum bisa dibuka'), findsOneWidget);
     await uji.ketuk('Coba lagi');
-    expect(find.text('Toko baru'), findsOneWidget);
+    expect(find.text('Mulai toko baru'), findsOneWidget);
+    await uji.tutup();
+  });
+
+  testWidgets('tidak ada ruang untuk cadangan sebelum versi baru', (
+    tester,
+  ) async {
+    final uji = await AplikasiUji.buka(
+      tester,
+      gagal: [const PenyimpananPenuh()],
+    );
+    expect(find.text('Penyimpanan perangkat habis'), findsOneWidget);
+    expect(
+      find.textContaining('Jangan menghapus aplikasi Kasirio'),
+      findsOneWidget,
+    );
+    await uji.ketuk('Coba lagi');
+    expect(find.text('Mulai toko baru'), findsOneWidget);
     await uji.tutup();
   });
 

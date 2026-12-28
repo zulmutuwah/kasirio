@@ -9,6 +9,7 @@ Tanda **[?]** berarti menunggu jawaban pemilik. Jangan membuat bagian itu sebelu
 - Uang selalu rupiah bulat. Tidak ada pecahan rupiah yang disimpan.
 - Jumlah barang boleh pecahan sampai tiga angka di belakang koma, misalnya 22,5 kg.
 - Hasil persen dibulatkan ke rupiah terdekat, sekali untuk setiap bagian total nota. Pecahan tepat setengah dibulatkan ke atas.
+- Harga × jumlah pecahan, dan modalnya, juga dibulatkan ke rupiah terdekat, sekali per baris. Contoh: 0,333 kg × Rp 15.500 = 5.161,5 menjadi Rp 5.162. Kalau satu baris memakai beberapa lapisan stok, modalnya dibulatkan per lapisan.
 
 ## Jenis barang
 
@@ -22,6 +23,10 @@ Tanda **[?]** berarti menunggu jawaban pemilik. Jangan membuat bagian itu sebelu
 | Tambahan (add on) | Dihitung | Menempel ke barang utama, atau dijual sendiri |
 
 - Barang biasa bisa ditandai **stok tidak dihitung**. Barang itu selalu bisa dijual.
+- **Kode** yang dikosongkan dibuatkan dari kode perangkat dan nomor urut, misalnya A1-0001, supaya dua perangkat tanpa internet tidak membuat kode yang sama. Kode barang yang sudah dihapus tidak dipakai lagi. Nama dan kode tidak boleh kembar, tanpa membedakan huruf besar dan kecil.
+- **Harga jual dari persen untung** = harga beli + persennya, dibulatkan ke atas ke kelipatan Rp 100. Contoh: Rp 12.500 dengan untung 25% menjadi Rp 15.625, lalu Rp 15.700. Harga jual tetap boleh diketik sendiri.
+- **Jenis barang** tidak bisa diganti setelah disimpan.
+- **Menghapus barang** hanya menyembunyikannya. Nota, stok, dan riwayatnya tetap ada, dan bisa diurungkan.
 - **Bahan baku** adalah sakelar di isian barang. Barangnya tidak tampil di kasir dan hanya dipakai di paket atau resep. Takarannya boleh pecahan sampai tiga angka, misalnya 0,018 Kg.
 - **Catat nomor seri** juga sakelar di isian barang ([aturannya](#nomor-seri-dan-garansi)).
 - Stok paket atau resep yang tampil = jumlah yang masih bisa dibuat dari isi yang paling sedikit.
@@ -100,7 +105,7 @@ Pemilik mengisi nama satuan kecil, isinya (bilangan bulat, minimal 2), dan harga
 
 Mengganti pelanggan menghitung ulang semua harga di keranjang, kecuali yang memakai harga sementara. Aplikasi meminta persetujuan dulu.
 
-**Jual menurut nominal** (bisa dinyalakan): kasir mengetik Rp 10.000, lalu jumlahnya dihitung. Hanya untuk barang biasa dan tambahan yang dijual sendiri, tanpa diskon baris.
+**Jual menurut nominal** (bisa dinyalakan): kasir mengetik Rp 10.000, lalu jumlahnya dihitung. Hanya untuk barang biasa dan tambahan yang dijual sendiri, tanpa diskon baris. Jumlahnya dibulatkan ke tiga angka di belakang koma, paling sedikit 0,001, dan yang ditagih tetap tepat sebesar yang diketik. Contoh: Rp 10.000 dari harga Rp 15.000 per kg menjadi 0,667 kg, dan ditagih Rp 10.000.
 
 **Ketik harga saja:** kasir menjual tanpa memilih barang dari daftar. Harga wajib diisi, nama boleh kosong dan menjadi "Barang lain". Stok tidak dihitung. Penjualannya masuk omzet, tetapi untungnya tidak dihitung karena modalnya tidak diketahui. Laporan untung menyebutkan jumlah penjualan seperti ini.
 
@@ -120,6 +125,21 @@ Jumlah tambahan = jumlah per barang × jumlah barang utama. Diskon baris tidak m
 ### Batas harga modal
 
 Kalau pengamannya menyala (bawaan menyala untuk staf, tidak berlaku untuk pemilik), staf tidak bisa menjual di bawah modal tanpa PIN pemilik. Modal dibaca menurut metode modal toko.
+
+Yang diperiksa adalah setiap baris setelah diskon baris, lalu seluruh barang setelah diskon nota. Menjual tepat sebesar modal tetap boleh. Barang yang modalnya tidak diketahui tidak diperiksa.
+
+### Batas diskon staf
+
+Potongan yang melebihi batas staf meminta PIN pemilik. Yang diperiksa adalah potongan kasir di setiap baris, lalu jumlah semua potongan kasir di nota itu, termasuk diskon nota yang dipilih kasir.
+
+```
+potongan kasir = harga normal − diskon bawaan − harga setelah diskon
+batasnya       = persen batas × (harga normal − diskon bawaan)
+```
+
+Harga yang diturunkan langsung juga dihitung sebagai potongan. Diskon bawaan barang dan promosi tidak dihitung. Harga yang dinaikkan di satu baris tidak menutup potongan di baris lain.
+
+Batas bawaannya 10%, dan tidak berlaku untuk pemilik. PIN diminta paling lambat saat Bayar. Persetujuannya berlaku untuk isi yang disetujui saja: kalau potongan atau jumlahnya berubah, atau kasirnya berganti, PIN diminta lagi. Batas harga modal memakai cara yang sama, dan mematikan pengamannya butuh PIN pemilik.
 
 ## Total nota
 
@@ -145,6 +165,8 @@ untung bersih = untung nota − biaya MDR − komisi
 ```
 
 Pajak dan biaya lain bukan untung. Laporan memakai untung bersih.
+
+Kalau nota berisi [Ketik harga saja](#harga-satu-baris-barang), untung baris itu tidak dihitung. Diskon nota, layanan, dan pembulatan dibagi menurut subtotal, dan yang masuk untung hanya bagian milik barang yang modalnya diketahui. MDR tetap mengurangi untung seluruhnya.
 
 ### Contoh
 
@@ -179,6 +201,7 @@ Toko memilih satu metode. Metode bisa berbeda antar toko, tetapi hanya pemilik y
 - Setiap stok masuk membuat satu **lapisan**: tanggal, jumlah, dan harga beli. Barang keluar mengurangi lapisan menurut metodenya. Metode rata-rata mengurangi jumlah di lapisan paling lama, tetapi modalnya selalu [rata-rata semua lapisan](#metode-rata-rata).
 - Satu baris nota bisa memakai beberapa lapisan. Modal tiap lapisan disimpan di nota.
 - Lapisan dicatat untuk semua metode, supaya umur stok bisa dibaca dan metode bisa diganti.
+- Metode harga terakhir mengurangi lapisan paling lama. Ini hanya memengaruhi umur stok, karena modalnya selalu harga beli di data barang.
 - Stok yang belum punya lapisan memakai harga beli di data barang.
 - Barang tambahan dan barang tanpa hitungan stok selalu memakai harga beli di data barang.
 - Mengganti metode hanya berlaku untuk nota berikutnya.
@@ -187,6 +210,9 @@ Toko memilih satu metode. Metode bisa berbeda antar toko, tetapi hanya pemilik y
 Selama ada stok, harga beli hanya berubah lewat pembelian, Manajemen Stok, atau perbaikan lapisan, bukan lewat ubah barang. Metode harga terakhir boleh lewat ubah barang.
 
 **Memperbaiki lapisan:** pemilik bisa membetulkan harga beli untuk stok yang belum terjual. Aplikasi Kasir meminta PIN, dan perubahannya masuk catatan aktivitas. Nota lama tidak berubah. Mengganti metode modal juga meminta PIN pemilik di aplikasi Kasir.
+
+- Metode rata-rata: selisih harganya dibagi ke semua lapisan yang tersisa, dan modalnya tidak pernah di bawah nol. Metode lain: modal lapisan itu menjadi sisa × harga yang benar.
+- Kalau yang dibetulkan adalah barang yang terakhir datang, harga beli di data barang ikut dibetulkan.
 
 ### Metode rata-rata
 
@@ -200,23 +226,38 @@ Setiap lapisan menyimpan dua angka: **harga beli asli**, dan **modal** yang dipa
 
 Modal yang terjual ditambah nilai sisa stok harus selalu sama dengan nilai belinya. Contoh ini masuk soal di `packages/contoh_hitungan`.
 
+Supaya tetap sama walaupun nilainya tidak habis dibagi, setiap lapisan menyimpan **nilai sisa** dalam rupiah, dan nota menyimpan nilai modal tiap lapisan yang dipakai. Barang terakhir dari satu lapisan memakai sisa nilainya. Contoh: 3 barang bernilai Rp 100 terjual satu per satu dengan modal 33, 34, dan 33.
+
+### Stok minus
+
+- Barang yang datang atau kembali menutup stok minus dulu, baru sisanya masuk lapisan. Stok −3 lalu datang 10 menjadi lapisan berisi 7.
+- Modal nota lama tidak berubah, walaupun harga beli barang yang menutupnya berbeda.
+
 ## Pembayaran
 
 - Cara bayar bawaan: Tunai, QRIS, Transfer, Kartu, dan cara lain yang ditambahkan toko. Minimal satu harus menyala.
 - **Tunai** boleh lebih dan menghasilkan kembalian. **Selain tunai** tidak boleh melebihi total.
-- **Bagi dua cara bayar:** jumlah pertama harus kurang dari total, keduanya tidak boleh nol, dan jumlahnya minimal sebesar total. Kembalian hanya dari bagian tunai.
-- **MDR** adalah potongan dari penyedia pembayaran: persen dari jumlah yang dibayar lewat cara itu, ditambah rupiah tetap. MDR ditanggung toko, jadi tidak menambah total. Pembayaran ber-MDR harus tepat sebesar tagihan.
+- **Bagi dua cara bayar:** jumlah pertama harus kurang dari total, keduanya tidak boleh nol, dan jumlahnya minimal sebesar total. Kembalian hanya dari bagian tunai. Kedua caranya harus berbeda.
+- Uang tunai yang diterima sudah terisi uang pas. Pilihan cepatnya adalah total yang dibulatkan ke atas ke Rp 5.000, 10.000, 20.000, 50.000, dan 100.000, paling banyak empat.
+- Nota bertotal nol langsung bisa diselesaikan, tanpa cara bayar.
+- Nama cara bayar tidak boleh kembar, dan tidak boleh "Kasbon". Cara bayar bawaan bisa dimatikan, tetapi tidak bisa dihapus atau diganti namanya. Nota lama tidak berubah saat MDR diganti.
+- **MDR** adalah potongan dari penyedia pembayaran: persen dari jumlah yang dibayar lewat cara itu, ditambah rupiah tetap. Persennya dihitung dari jumlah yang benar-benar diterima, dan dibulatkan per cara bayar. MDR ditanggung toko, jadi tidak menambah total. Pembayaran ber-MDR harus tepat sebesar tagihan.
 - Selesai setelah pelanggan, meja, keterangan, dan kasir pelayan diisi kalau perlu. Pelanggan bisa diwajibkan lewat hak akses.
 
-Saat nota selesai, dalam satu kesatuan: nota tersimpan, stok berkurang, kasbon dan poin berubah, dan uang tunai masuk hitungan shift.
+Saat nota selesai, dalam satu kesatuan: nota tersimpan, stok berkurang, kasbon dan poin berubah, dan uang tunai masuk hitungan shift. Kalau salah satunya gagal, tidak ada yang tersimpan dan isi keranjang tetap ada. Menekan Selesaikan dua kali tetap menghasilkan satu nota.
+
+Total, MDR, modal, serta batas potongan dan harga modal staf dihitung lagi saat nota disimpan. Nota yang disetujui dengan PIN masuk catatan aktivitas.
 
 ### Nomor nota
 
 Selain nomor yang tidak pernah kembar ([MODEL-DATA.md](MODEL-DATA.md#aturan-umum)), struk menampilkan **nomor urut** yang pendek. Nomor urut mulai lagi dari 1 setiap hari (bawaan), minggu (mulai Senin), bulan, atau tahun, atau tidak pernah. Di aplikasi Kasir, nomornya juga bisa dimulai lagi dari 1 kapan saja. Dua perangkat bisa punya nomor urut yang sama.
 
+Angka terakhir nomor nota (`0001`) dihitung per perangkat per hari menurut jam perangkat, dan tidak ikut dimulai lagi bersama nomor urut.
+
 ### Kasbon
 
-- Wajib memilih pelanggan. Uang muka harus kurang dari total. Jatuh tempo boleh kosong.
+- Wajib memilih pelanggan. Uang muka harus kurang dari total. Jatuh tempo boleh kosong, atau 1 sampai 999 hari lagi.
+- Kasbon bisa dimatikan di pengaturan Pembayaran. Bawaannya menyala.
 - Tidak bisa memakai cara bayar ber-MDR, dan tidak memberi poin.
 - **Batas kasbon** per pelanggan boleh kosong. Kalau sisa kasbon ditambah kasbon baru melewati batas, aplikasi meminta PIN pemilik dan mencatatnya. Cara bayar lain tetap bisa dipakai.
 - Toko bisa menyalakan PIN untuk kasbon baru selama kasbon lama pelanggan itu lewat jatuh tempo. Bawaannya mati.
@@ -225,14 +266,38 @@ Selain nomor yang tidak pernah kembar ([MODEL-DATA.md](MODEL-DATA.md#aturan-umum
 - Pembayaran dari semua nota sekaligus melunasi yang paling dulu jatuh tempo. Satu nota juga bisa dipilih langsung.
 - Pelanggan di nota tidak bisa diganti setelah ada pembayaran.
 
+## Keranjang yang sedang diisi
+
+- Keranjang tersimpan setiap kali berubah, dan muncul lagi dengan isi yang sama setelah aplikasi mati. Setiap perangkat punya satu.
+- Isinya lengkap: barang, nominal yang diketik, diskon, pajak, layanan, biaya, pelanggan, meja, dan catatan.
+- Keranjang yang berasal dari pesanan tertahan tetap terhubung ke pesanan itu.
+- Keranjang tidak tampil di Pesanan Tertahan atau Arsip, dan tidak mengurangi stok.
+- Setelah dibayar atau disimpan sebagai pesanan, keranjang langsung kosong.
+- Mengosongkan keranjang atau menghapus barang terakhirnya hanya melepas pesanan yang sedang dibuka. Pesanannya tetap tertahan seperti terakhir disimpan.
+- Pajak, layanan, dan biaya bawaan diambil saat keranjang masih kosong. Mengubah bawaannya tidak mengubah keranjang yang sudah berisi.
+- Harga di keranjang tidak ikut berubah kalau harga barangnya diganti. Keranjang memberi tahu harga barunya.
+- Barang yang sama menambah jumlah baris terakhirnya, kecuali baris yang dijual menurut nominal.
+- Kalau keranjang gagal tersimpan, kasir diberi tahu dan tetap bisa berjualan.
+
 ## Pesanan tertahan
 
-- Jenis: Umum, Makan di tempat (bernomor meja), Toko online, dan QR meja. Pesanan yang dihapus masuk **Arsip**.
+- Jenis: Umum, Makan di tempat (bernomor meja), Toko online, dan QR meja. Pesanan yang dihapus masuk **Arsip** dan bisa dipulihkan.
+- Nama pesanan boleh kosong. Yang tampil adalah namanya, lalu nama pelanggan, lalu nomor mejanya.
+- **Membuka pesanan** memindahkan isinya ke keranjang, dan pesanannya tetap tercatat sampai dibayar. Kalau keranjang sedang berisi, isinya ditahan dulu dan kasir diberi tahu.
+- Harga pesanan tidak ikut berubah kalau harga barangnya diganti. Harga baru dan stok yang kurang hanya diberitahukan, tidak menghalangi pembayaran.
+- Pesanan ditutup dalam satu kesatuan dengan notanya, jadi tidak bisa dibayar dua kali.
+- Pesanan yang sedang dibuka di keranjang tidak bisa dihapus atau digabung.
 - **Mode stok** dipilih toko:
   - **Stok fisik:** pesanan belum mengurangi stok yang tampil. Stok diperiksa lagi saat dibayar.
   - **Stok dipesan:** isi pesanan langsung mengurangi stok yang tampil. Stok sebenarnya baru berkurang saat dibayar.
-- **Pisah nota:** pilih barang dan jumlah yang dibayar, sisanya tetap menjadi pesanan. Satuan besar diubah ke satuan terkecil. Diskon baris, diskon nota, layanan, dan biaya dikosongkan, dan pajak kembali ke bawaan.
+- **Pisah nota:** pilih barang dan jumlah yang dibayar, sisanya tetap menjadi pesanan. Satuan besar diubah ke satuan terkecil. Diskon baris, diskon nota, layanan, dan biaya dikosongkan, dan pajak kembali ke bawaan. Ini hanya berlaku untuk nota yang dipisah. Sisa pesanannya tidak berubah.
+  - Bagian yang dibayar menjadi pesanan sendiri sampai notanya selesai. Kalau pembayarannya batal, tidak ada barang yang hilang.
+  - Kalau semua barang dipilih, tidak ada yang dipisah. Bayar langsung dari keranjang.
 - **Gabung pesanan:** barang yang sama dijumlahkan. Diskon, layanan, pajak, biaya, harga sementara, dan catatan barang itu kembali ke bawaan. Aplikasi meminta persetujuan dulu.
+  - Isinya masuk ke pesanan pertama, dan nama semua pesanan disatukan. Pelanggan dan meja memakai yang pertama ada.
+  - Baris "Ketik harga saja" tidak dijumlahkan, karena barangnya belum tentu sama.
+  - Pesanan lainnya ditutup dan tidak masuk Arsip, supaya barangnya tidak terjual dua kali. Gabungan tidak bisa diurungkan.
+  - Kalau salah satu pesanan berubah setelah disetujui, gabungannya batal dan kasir diminta memeriksa lagi.
 - Staf bisa diberi izin terpisah untuk membuat, mengubah, menghapus, dan membayar pesanan.
 
 ## Pesanan pelanggan
@@ -260,6 +325,13 @@ Untuk barang yang dipesan sekarang dan diambil nanti. Berbeda dari pesanan terta
 - Struk yang gagal masuk daftar **Struk Belum Tercetak**. Struk tidak dicetak sendiri saat printer tersambung lagi. Kasir memilih yang mau dicetak.
 - Kalau struk pertama sudah terkirim ke printer, struk berikutnya diberi tulisan **CETAK ULANG**. Kalau belum pernah terkirim, tidak diberi tulisan.
 - Tidak semua printer bisa melaporkan kertas habis, jadi tombol **Cetak lagi** selalu ada.
+- Struk dianggap **terkirim** kalau semua isinya diterima printer. Kertas habis atau sambungan putus di tengah dianggap gagal, jadi struk berikutnya tidak diberi tulisan CETAK ULANG.
+- Daftar Struk Belum Tercetak dan printer berlaku per perangkat. Isi struk berlaku untuk seluruh toko.
+- Mengosongkan daftar tidak menghapus notanya, dan bisa diurungkan. Struk yang dikosongkan masuk lagi kalau gagal dicetak lagi.
+- Cetak otomatis hanya berlaku di printer utama. Lembar per nota 1 sampai 5, dan cetak ulang 1 sampai 3.
+- Angka di struk disalin dari notanya, tidak dihitung ulang. Jumlah pecahan selalu disertai satuannya.
+- Membagikan struk mengirim gambarnya, dan tidak dihitung sebagai cetak.
+- Nota batal dan retur diberi judul di struknya.
 
 ## Catat transaksi terlewat
 
@@ -306,23 +378,34 @@ Kode hanya ditampilkan sekali, hanya bisa dipakai sekali, dan diganti kode baru 
 - Alasan: pelanggan batal, barang rusak, salah input, atau alasan lain.
 - Kasir memilih barang, satuan, varian, atau nomor seri yang kembali. Tambahan ikut kembali bersama barang utamanya.
 - Nilai retur satu barang adalah bagiannya dari total nota, termasuk diskon, pajak, layanan, dan pembulatan. Biaya lain hanya kembali kalau notanya dibatalkan. Retur yang menghabiskan barang memakai sisa nilai, supaya jumlah semua retur sama persis dengan total nota tanpa biaya lain.
-- Stok kembali dengan modal yang tercatat di nota asal.
+- Untuk retur bertahap, setiap bagian dihitung dari semua barang yang sudah kembali, dibulatkan, lalu dikurangi yang sudah dikembalikan sebelumnya. Jadi pembulatannya tidak menumpuk.
+- Stok kembali dengan modal yang tercatat di nota asal, ke lapisan asalnya, dengan tanggal masuk yang sama. Kalau satu baris memakai beberapa lapisan, yang terakhir keluar kembali lebih dulu. Bagian yang dulu terjual saat stok minus masuk sebagai lapisan baru.
+- MDR berkurang sesuai bagian total yang dikembalikan, termasuk rupiah tetapnya. Kalau nota dibatalkan, MDR menjadi nol.
 - Untung, pajak, MDR, dan komisi dihitung ulang. Kasbon berkurang dulu, baru sisanya dikembalikan sebagai uang.
 - Uang tunai yang dikembalikan mengurangi isi laci. Kalau laci tidak cukup, aplikasi memberi tahu.
 - Promosi yang syaratnya tidak lagi terpenuhi tidak dihitung ulang.
 - Poin dari nota itu: **[?]**.
 - Nota yang sudah diretur sebagian tidak bisa dibatalkan. Sisanya diretur.
-- **Tukar barang** adalah retur yang dilanjutkan dengan nota baru.
+- **Tukar barang** adalah retur yang dilanjutkan dengan nota baru. Uang returnya dicatat kembali penuh dan nota barunya dibayar penuh, jadi kasir hanya menyerahkan atau menerima selisihnya.
+- Alasan lain wajib diberi keterangan.
+- Uang kembali lewat cara bayar yang sama seperti saat dibayar, atau lewat satu cara yang dipilih kasir. Kalau notanya dibayar dengan dua cara, cara pertama dihabiskan dulu, lalu sisanya lewat cara kedua. Kasbon yang sudah dilunasi kembali sebagai tunai. Uang tunainya keluar dari shift yang sedang berjalan, bukan shift nota asalnya.
+- Selain pemilik, membatalkan dan meretur nota perlu izin dan PIN pemilik.
+- Laci yang kurang hanya diperingatkan, tidak menolak returnya. Peringatannya tidak tampil kalau hitungan shift disembunyikan dari kasir.
+- Barang rusak tetap kembali ke stok. Yang tidak bisa dijual lagi dikurangi lewat Manajemen Stok.
+- Membatalkan nota tidak membuka lagi pesanan tertahannya.
+- Kasir hanya melihat nota yang dibuatnya sendiri di Daftar Nota. Pemilik dan pengelola melihat semuanya. Kalau hitungan shift disembunyikan, daftar untuk kasir tidak menampilkan total dan cara bayar nota di shift yang masih berjalan.
 
 ## Stok
 
 - Alasan perubahan: stok awal, terjual, pembelian, retur, retur ke supplier, barang datang, rusak, kedaluwarsa, hilang, dipakai sendiri, koreksi, stok opname, dikirim, diterima.
-- **Barang datang** lewat Manajemen Stok wajib mengisi harga beli, karena membuat lapisan baru.
+- **Barang datang** lewat Manajemen Stok wajib mengisi harga beli, karena membuat lapisan baru. Harganya juga menjadi harga beli di data barang. Barang gratis diisi 0, dan harga beli di data barang tidak berubah.
+- **Koreksi yang menambah stok** memakai harga beli di data barang sebagai modalnya.
+- **Mengurangi stok** lewat Manajemen Stok wajib memakai alasan dan tidak boleh melebihi yang tercatat. Kalau hitungan di rak berbeda, pakai Samakan.
 - **Barang multi satuan** bisa masuk atau keluar dalam satuan mana pun, lalu dikali isi: 2 Dus isi 100 menjadi 200 Strip. Riwayat stok mencatat satuan yang dipakai, misalnya "+2 Dus".
-- **Samakan stok** menghitung tiap satuan terpisah, lalu dijumlahkan. Satuan yang dikosongkan dianggap nol.
+- **Samakan stok** menghitung tiap satuan terpisah, lalu dijumlahkan. Satuan yang dikosongkan dianggap nol. Kalau stoknya berubah selama menghitung, misalnya karena terjual, simpanannya ditolak dan stok yang baru ditampilkan.
 - **Stok kurang saat jualan:** kasir melihat sisa stok dan peringatan. Penjualan tetap boleh diteruskan, dan stoknya menjadi minus. Modal untuk jumlah yang minus memakai harga beli di data barang. Barang yang diperiksa termasuk isi paket, bahan baku, dan tambahan.
 - **Stok opname:** isi hitungan fisik, lihat selisih dan nilainya, lalu simpan. Hanya barang yang berbeda yang disesuaikan. Penjualan yang terjadi selama menghitung tidak boleh hilang dari hasilnya.
-- **Stok hampir habis:** stok di bawah batas minimum barang.
+- **Stok hampir habis:** stok di bawah batas minimum barang, tidak termasuk yang tepat sama dengan batasnya. **Habis:** stok nol atau minus.
 - **Impor Excel:** tampilkan hasilnya dulu. Kode yang sudah ada diperbarui, tetapi stoknya tidak berubah.
 
 ### Kedaluwarsa
@@ -407,19 +490,33 @@ Makin besar nilainya, makin lama barang mengendap.
 - Persen naik turun dibandingkan dengan masa sebelumnya yang sama panjang.
 - Margin = (harga jual − harga beli) ÷ harga jual. Markup = (harga jual − harga beli) ÷ harga beli.
 - Semua laporan bisa disaring menurut waktu, staf, dan cara bayar.
+- Menyaring menurut cara bayar menghitung seluruh nota yang memakai cara itu, termasuk yang dibayar dengan dua cara.
+- Batas hari mengikuti jam perangkat, sama seperti nomor nota. Batal dan retur mengurangi hari saat dicatat, bukan hari nota asalnya.
+- Banyak transaksi dihitung dari nota jual saja, termasuk yang kemudian dibatalkan dan nota pengganti barang yang ditukar. Banyak pembatalan dan retur ditulis di sampingnya.
+- Masa yang masih berjalan dibandingkan sampai jam yang sama di masa sebelumnya. Persennya tidak ditulis kalau pembandingnya nol atau minus.
+- Barang yang modalnya tidak diketahui tidak menambah untung. Jumlah penjualannya ditulis terpisah. Barang berharga beli Rp 0 dihitung untung penuh, dengan peringatan.
+- Laporan hanya untuk pemilik dan pengelola. Kalau hitungan laci disembunyikan, nota di shift yang masih berjalan tidak dihitung bagi yang tidak boleh melihatnya, dan laporannya memberi tahu.
+- Laporan Shift memakai tanggal shiftnya dibuka, dan hanya menghitung shift yang sudah ditutup.
 
 ## Shift
 
 - Satu laci hanya dipakai satu staf dalam satu waktu. Satu staf hanya punya satu shift berjalan.
 - Seharusnya di laci = uang awal + penjualan tunai + pembayaran kasbon tunai + kas masuk − kas keluar − pengembalian tunai − pembelian tunai dari laci.
-- Pembayaran selain tunai tidak menambah isi laci. Untuk nota dengan dua cara bayar, hanya bagian tunainya yang dihitung.
+- Pembayaran selain tunai tidak menambah isi laci. Untuk nota dengan dua cara bayar, hanya bagian tunainya yang dihitung, sesudah dikurangi kembalian.
+- Penjualan masuk ke shift kasirnya sendiri. Kalau ia belum membuka shift, masuk ke shift yang terbuka di perangkat itu. Kalau tidak ada, notanya tetap tersimpan tanpa shift.
 - Setiap gerakan uang laci tercatat: waktu, jenis, jumlah, dan saldo setelahnya.
-- Uang awal terisi dari uang yang ditinggal shift sebelumnya.
-- Tutup shift bisa mengetik jumlah atau menghitung lembar, dengan catatan. Uang yang ditinggal tidak boleh melebihi isi laci.
-- Selisih masuk catatan aktivitas dan menyesuaikan saldo uang tunai.
-- Hitungan bisa disembunyikan dari kasir sampai shift ditutup.
+- Shift yang sudah ditutup tidak menerima uang lagi. Nota yang selesai sesudahnya masuk ke shift lain yang terbuka, atau tersimpan tanpa shift.
+- Uang awal terisi dari uang yang ditinggal shift sebelumnya di laci yang sama. Kalau yang dihitung berbeda, kedua angkanya masuk catatan aktivitas.
+- Membuka shift mengikuti izin Jualan. Yang boleh menutupnya: kasirnya sendiri, pemilik, atau pengelola.
+- Kas masuk dan keluar wajib berketerangan. Yang mencatatnya: staf yang uang jualannya masuk ke shift itu, pemilik, atau pengelola. Catatannya tidak dihapus; kalau salah, catat kebalikannya.
+- Staf melihat shiftnya sendiri. Pemilik dan pengelola melihat semua shift.
+- Tutup shift bisa mengetik jumlah atau menghitung lembar, dengan catatan. Yang disimpan hanya jumlah uangnya, bukan rincian lembarnya. Uang yang ditinggal tidak boleh melebihi isi laci, dan kalau tidak diisi, semuanya dianggap ditinggal.
+- Kalau ada uang masuk atau keluar sejak hitungannya dilihat, kasir memeriksanya lagi sebelum shift ditutup.
+- Selisih masuk catatan aktivitas dan menyesuaikan saldo uang tunai. Penyesuaian saldonya menyusul bersama Kas dan Bank di tahap 4.
+- Hitungan bisa disembunyikan dari kasir sampai shift ditutup. Pemilik dan pengelola tetap melihatnya. Selama tersembunyi, penjualan, saldo, dan selisih tidak tampil di mana pun, dan kas keluar yang melebihi isi laci tidak ditolak karena penolakannya membocorkan isi laci.
+- Setiap toko dimulai dengan satu laci dan paling sedikit punya satu. Laci yang sedang dipakai tidak bisa dihapus.
 - Rekap shift bisa dicetak dan diunduh.
-- Buka dan tutup shift tidak butuh internet. Belum buka shift hanya menampilkan pengingat.
+- Buka dan tutup shift tidak butuh internet. Belum buka shift hanya menampilkan pengingat, yang bisa ditutup atau dimatikan.
 
 ## Absensi
 

@@ -48,6 +48,7 @@ class Baris extends StatelessWidget {
     this.awal,
     this.akhir,
     this.terpilih = false,
+    this.panah = true,
     this.ditekan,
   });
 
@@ -58,6 +59,9 @@ class Baris extends StatelessWidget {
 
   /// Pilihan yang sedang aktif di daftar.
   final bool terpilih;
+
+  /// Dimatikan untuk pilihan bercentang yang tidak membuka halaman lain.
+  final bool panah;
   final VoidCallback? ditekan;
 
   @override
@@ -81,7 +85,7 @@ class Baris extends StatelessWidget {
               ),
             ),
             ?akhir,
-            if (ditekan != null)
+            if (ditekan != null && panah)
               const Icon(Icons.chevron_right, size: 22, color: Warna.teksPudar),
           ],
         ),

@@ -33,9 +33,36 @@ const _tanyaJawab = [
         'Catatan lamanya tetap ada.',
   ),
   (
+    'Bagaimana kalau struk tidak keluar?',
+    'Jualan tetap bisa jalan, karena notanya sudah tersimpan. Struknya masuk '
+        'Struk Belum Tercetak di Pengaturan, bagian Printer.',
+  ),
+  (
+    'Bagaimana kalau pembeli mengembalikan atau menukar barang?',
+    'Buka Daftar Nota, pilih notanya, lalu Retur atau tukar barang. Notanya '
+        'bisa dicari dengan nomor, pelanggan, atau nama barang.',
+  ),
+  (
+    'Bagaimana membatalkan nota yang salah?',
+    'Buka Daftar Nota, pilih notanya, lalu Batalkan nota. Stok, kasbon, dan '
+        'uang laci ikut kembali. Yang sudah diretur sebagian tidak bisa '
+        'dibatalkan, jadi retur saja sisanya.',
+  ),
+  (
+    'Printer Bluetooth tidak ada di daftar?',
+    'Pasangkan dulu di pengaturan Bluetooth perangkat ini, lalu buka '
+        'Pengaturan, bagian Printer, Tambah printer.',
+  ),
+  (
     'Di mana data toko disimpan?',
     'Di perangkat ini. Jangan menghapus aplikasi Kasirio, karena data toko '
-        'ikut terhapus.',
+        'ikut terhapus. Simpan cadangan di Pengaturan, bagian Cadangan.',
+  ),
+  (
+    'Bagaimana kalau ganti HP?',
+    'Pemilik menyimpan cadangan di HP lama, lalu memindahkan filenya ke HP '
+        'baru. Di HP baru, pilih Kembalikan dari cadangan di layar pertama. '
+        'Setelah itu berhenti jualan di HP lama.',
   ),
 ];
 

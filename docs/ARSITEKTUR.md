@@ -59,12 +59,40 @@ apps/kasir/
 |---|---|---|
 | `awal` | Toko baru, PIN, dan kode pemulihan | 1 |
 | `staf`, `pengaturan` | Staf, ganti kasir, dan pengaturan | 1 |
-| `kasir` | Barang, keranjang, bayar, dan selesai | 2 |
-| `barang`, `stok`, `pelanggan`, `shift`, `laporan` | Sesuai namanya | 2 |
+| `kasir` | Barang, keranjang, pesanan tertahan, bayar, dan selesai | 2 |
+| `barang` | Barang dan jasa, kategori, stok, dan metode modal | 2 |
+| `pelanggan`, `shift`, `laporan` | Sesuai namanya | 2 |
+| `potongan` | Diskon, Pajak, Biaya | 2 |
+| `nota` | Daftar nota, batal nota, retur, dan tukar barang | 2 |
+| `struk` | Printer, isi struk, struk gagal, dan rincian nota | 2 |
 | `pembelian` | Pembelian supplier dan supplier | 3 |
 | `kasbon`, `keuangan` | Kasbon, hutang, kas, dan bank | 4 |
 
 Fitur tahap 6 mendapat foldernya sendiri saat dibuat. `perangkat/` dimulai di tahap 1 untuk folder data, dan `kirim_data/` di tahap 5.
+
+Fitur yang membuka halaman fitur lain memakai titik sambung, bukan memanggilnya langsung. Untuk kasir ada di `aplikasi/sambungan.dart`: Tambah barang, Bayar, Tahan, dan Atur printer. Yang kosong tidak tampil di layar. Tahan diisi di `aplikasi/sambungan_pesanan.dart`, sedangkan printer dan struk di `aplikasi/sambungan_struk.dart`. Pengingat shift di kasir dan cetak rekap di printer utama ada di `aplikasi/sambungan_shift.dart`. Batal, retur, dan tukar barang dari Rincian Nota ada di `aplikasi/sambungan_nota.dart`.
+
+### Printer
+
+Struk disusun sekali oleh `susunStruk`, lalu dipakai layar, gambar yang dibagikan, dan printer. `Pencetak` mencetak di belakang layar, satu per satu untuk setiap printer, jadi kasir tidak pernah menunggu. Setiap cara sambung mengikuti `JalurPrinter` di `perangkat/printer.dart` dan selalu selesai dalam waktu terbatas.
+
+| Sambungan | Cara kerja | Batas saat ini |
+|---|---|---|
+| Bluetooth | `JembatanPrinter.kt`, hanya printer yang sudah dipasangkan di pengaturan perangkat | Android saja. Bluetooth LE belum didukung |
+| USB | `JembatanPrinter.kt`, printer yang mengaku sebagai printer USB | Android saja. Izinnya ditanyakan lagi setiap kabel dicabut. Dua printer dengan model yang sama tidak bisa dibedakan |
+| Jaringan | Langsung dari Dart ke alamat IP, porta 9100 | Alamatnya diketik, belum dicari sendiri |
+
+Printer di Windows baru bisa lewat jaringan. Izin Android untuk printer: `BLUETOOTH_CONNECT` (Android 12 ke atas), `BLUETOOTH` (Android 11 ke bawah), dan `INTERNET` untuk printer jaringan. Tidak ada izin lokasi.
+
+Kalau aplikasi mati tepat saat struk sedang dikirim, pencetakan itu tidak tercatat. Notanya tetap ada, dan Rincian Nota menulis "Belum pernah tercetak".
+
+Keranjang hanya diubah lewat `KendaliKeranjang`. Setiap perubahan langsung tampil, lalu ditulis satu per satu di belakangnya. Kalau perubahan datang lebih cepat dari penulisannya, yang ditulis berikutnya adalah isi yang paling baru.
+
+Angka laporan hanya dibaca lewat `PembacaLaporan`, yang memeriksa izin dan menjumlahkan semua nota di database dalam satu bacaan. Batas hari, bulan, dan masa sebelumnya dihitung oleh `Masa` di `inti_dart`. Daftar laporannya ada di `aplikasi/halaman_laporan.dart`.
+
+Nota hanya disimpan lewat `SimpananNota`, dalam satu transaksi dengan stok, kasbon, uang laci, dan pengosongan keranjang. ID notanya dibuat saat layar bayar dibuka, jadi mengulang simpan tidak membuat nota kedua. Uang laci hanya ditulis lewat `UangLaci`, yang menolak shift yang sudah ditutup. Buka dan tutup shift lewat `SimpananShift`, yang juga menyaring hitungan tersembunyi sebelum sampai ke layar. Nota lengkap dibaca lewat `PembacaNota`. Batal dan retur disimpan lewat `SimpananRetur` dengan cara yang sama: satu transaksi, dan ID dibuat saat layarnya dibuka.
+
+Pesanan tertahan hanya diubah lewat `SimpananPesanan`. Menahan dan membuka pesanan mengubah keranjang dalam transaksi yang sama, dan pesanan ditutup di transaksi notanya. Layarnya ada di `fitur/kasir/pesanan/`.
 
 Contoh isi satu fitur:
 
@@ -102,15 +130,25 @@ Kalau hitungan server berbeda dari Kasir, nota tetap diterima dan selisihnya dit
 - Tanpa akun, semua fitur di perangkat itu tetap jalan. Akun dibutuhkan untuk perangkat kedua, Back Office, dan cadangan di server.
 - Toko yang dibuat tanpa akun bisa dihubungkan ke akun kapan saja tanpa kehilangan data. Kalau akun itu sudah punya toko, toko ini masuk sebagai toko baru dan tidak digabung.
 - Email akun baru dikonfirmasi lewat tautan. Selama belum dikonfirmasi, jualan tetap jalan. Tautan bisa dikirim ulang, dan email bisa diganti, di halaman Data dan Sinkronisasi.
-- Layar akun baru dinyalakan setelah server ada di tahap 5. Sebelum itu tidak ada tombol akun. Di tahap 1 aplikasi langsung ke pengisian nama toko, dan layar Pembuka menyusul di tahap 2 bersama "Kembalikan dari cadangan".
+- Layar akun baru dinyalakan setelah server ada di tahap 5. Sebelum itu tidak ada tombol akun. Layar Pembuka hanya berisi **Mulai toko baru** dan **Kembalikan dari cadangan**.
 
 ## Cadangan tanpa akun
 
 - Toko tanpa akun diingatkan menyimpan cadangan setelah penjualan pertama, lalu seminggu sekali sampai cadangan disimpan. Pengingat tidak menghalangi jualan.
 - **Kembalikan dari cadangan** ada di layar Pembuka dan tidak butuh internet. Isi cadangan (nama toko, tanggal, jumlah barang, pelanggan, dan nota) ditampilkan dulu sebelum dipakai.
-- File yang salah atau rusak ditolak tanpa mengubah data di perangkat.
+- File yang salah, rusak, atau dari Kasirio yang lebih baru ditolak tanpa mengubah data di perangkat.
 - PIN dan kode pemulihan lama tetap berlaku.
-- Perangkat baru memakai kode perangkat baru, supaya nomor notanya tidak kembar dengan perangkat lama.
+- Perangkat baru memakai kode perangkat baru yang diacak, misalnya K47, supaya nomor notanya tidak kembar dengan perangkat lama, atau dengan perangkat lain yang memakai cadangan yang sama. Kemungkinan dua perangkat mendapat kode yang sama sekitar 1 banding 2.000.
+- Kalau pemilik punya PIN, perangkat baru mulai dalam keadaan terkunci. Printer dipasangkan lagi. Pengaturan perangkat yang lain ikut.
+- Hanya pemilik yang boleh menyimpan cadangan, dengan PIN kalau sudah dibuat. Pengingatnya tetap tampil saat kasir bertugas.
+- Cadangan boleh dikunci dengan kata sandi, paling sedikit 8 huruf. Kata sandi yang lupa tidak bisa dipulihkan siapa pun. Cadangan tanpa kata sandi bisa dibaca siapa saja yang memegang filenya.
+
+Cara kerjanya:
+
+- Isi database disalin dengan `VACUUM INTO` lewat sambungan terpisah, jadi salinannya utuh walaupun kasir sedang menyimpan nota. Yang hanya berlaku di perangkat (petugas, percobaan PIN, keranjang, printer) dibuang dari salinan.
+- File `.kasirio` berisi tanda pengenal, versi, lalu database yang dipadatkan. Tanpa kata sandi, isinya dijaga SHA-256. Dengan kata sandi, isinya dikunci ChaCha20-Poly1305, dan kuncinya dibuat dengan Argon2id (32 MiB, 3 putaran).
+- Pengembalian disiapkan di file terpisah: dibuka, diperiksa, dinaikkan ke versi terbaru, lalu diberi kode perangkat baru. Data di perangkat baru diganti di langkah terakhir dengan satu kali ganti nama. Perangkat yang sudah punya toko ditolak.
+- Memilih dan menyimpan file memakai jendela file Android lewat kode sendiri, tanpa paket baru dan tanpa izin penyimpanan. Windows menyusul bersama versi Windows, dan sampai saat itu tombolnya tidak tampil.
 
 ## Perangkat baru dengan akun
 
@@ -132,8 +170,10 @@ Layar hanya menampilkan "Mode Online", "Mode Offline", dan jumlah data yang belu
 - Setiap simpanan ditulis sampai ke disk sebelum dianggap selesai, supaya data tidak hilang saat baterai habis.
 - Data toko tidak ikut cadangan otomatis Android. Kalau ikut, datanya terkirim ke akun Google, dan dua perangkat bisa memakai kode yang sama. Pindah perangkat memakai cadangan Kasirio atau akun.
 - Data dari aplikasi yang lebih baru tidak dibuka oleh aplikasi lama, supaya tidak rusak.
-- Kasirio menyisihkan ruang khusus, supaya nota tetap bisa disimpan saat perangkat penuh. Sasarannya sekitar 5.000 nota. Ukurannya perlu diukur dengan data sungguhan.
-- Pengingat muncul saat ruang mulai sedikit. Saat genting, foto barang baru belum disimpan, tetapi jualan tetap jalan.
+- Kasirio menyisihkan ruang khusus 40 MB di file `ruang-nota.bin`, supaya nota tetap bisa disimpan saat perangkat penuh. Dengan data contoh, satu nota berisi 5 baris memakai sekitar 7 KB, jadi 5.000 nota butuh sekitar 34 MB. Perlu diukur lagi dengan data sungguhan.
+- Kalau database gagal menulis karena penuh, ruang itu dilepas 4 MB, lalu seluruh simpanannya diulang. Setelah ada ruang lagi, ruang khususnya diisi kembali. Ruang khusus tidak disisihkan kalau akibatnya sisa penyimpanan kurang dari 50 MB.
+- Kalau ruang khusus juga habis, nota ditolak dengan pesan yang jelas dan keranjangnya tetap ada.
+- Pengingat muncul saat sisanya di bawah 300 MB, dan menjadi genting di bawah 50 MB. Kalau ditutup, muncul lagi besok. Saat genting, foto barang baru belum disimpan (menyusul bersama fitur foto), tetapi jualan tetap jalan.
 
 ## PIN dan kode pemulihan
 
@@ -146,6 +186,7 @@ Layar hanya menampilkan "Mode Online", "Mode Offline", dan jumlah data yang belu
 
 - Pengingat versi baru tidak menghalangi jualan.
 - Data dicadangkan otomatis sebelum versi baru dipasang. Kalau pembaruan dipasang dari luar aplikasi, misalnya lewat Play Store, cadangan dibuat saat versi baru pertama dibuka, sebelum datanya diubah.
+- Cadangan otomatis hanya dibuat kalau versi baru mengubah susunan data, satu untuk setiap versi lama, dan disimpan di perangkat tanpa kata sandi. Kalau gagal dibuat, misalnya karena penyimpanan penuh, data tidak diubah dan aplikasi menjelaskan cara memperbaikinya.
 - Versi yang terlalu lama tetap bisa jualan. Pengiriman data ditahan sampai aplikasi diperbarui, dan datanya tetap tersimpan di perangkat.
 
 ## Aturan server
@@ -161,6 +202,11 @@ Layar hanya menampilkan "Mode Online", "Mode Offline", dan jumlah data yang belu
 Android dibuat lebih dulu, lalu Windows. iPhone belum dijadwalkan.
 
 Printer, kamera, scanner, lokasi, dan tombol bagikan diakses lewat satu lapisan. Layar tidak memanggil perangkat langsung.
+
+- Alat scan USB dan Bluetooth bekerja seperti papan ketik. `perangkat/alat_scan.dart` mengumpulkan ketikan cepat sampai Enter atau Tab, selama tidak ada kolom yang sedang diisi dan tidak ada dialog di depan.
+- Scan kamera ada di `perangkat/kamera_ponsel.dart`, memakai paket `mobile_scanner` yang bekerja tanpa internet. Hanya berkas itu yang mengenal paketnya. Di perangkat yang belum bisa, `penyediaScanKamera` kosong dan tombolnya tidak tampil.
+- Kode yang sama dihitung lagi setelah hilang 1,2 detik dari kamera. Kalau ada beberapa kode, barcode garis didahulukan, dan yang meragukan dilewati.
+- Pembaca kode di Android adalah ML Kit dari Google. Gambar dan isi kodenya diolah di HP, tetapi ML Kit bisa mengirim data teknis (jenis HP, versi aplikasi, kecepatan, dan kode kesalahan) ke Google saat ada internet. Ini wajib ditulis di kebijakan privasi dan formulir Data safety sebelum aplikasi terbit ([keterangan Google](https://developers.google.com/ml-kit/android-data-disclosure)).
 
 | Fitur | Android | Komputer Windows | iPhone |
 |---|---|---|---|

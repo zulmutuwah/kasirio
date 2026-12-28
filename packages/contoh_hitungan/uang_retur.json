@@ -1,0 +1,12 @@
+{
+  "hitungan": "uang_retur",
+  "soal": [
+    { "nama": "Lunas satu cara", "nilai": 10500, "sisa_kasbon": 0, "dibayar": [33500], "hasil": { "potong_kasbon": 0, "uang_kembali": 10500, "per_cara": [10500], "di_luar": 0 } },
+    { "nama": "Kasbon berkurang dulu, sisanya uang", "nilai": 10500, "sisa_kasbon": 7000, "dibayar": [26500], "hasil": { "potong_kasbon": 7000, "uang_kembali": 3500, "per_cara": [3500], "di_luar": 0 } },
+    { "nama": "Seluruhnya mengurangi kasbon", "nilai": 10500, "sisa_kasbon": 20000, "dibayar": [], "hasil": { "potong_kasbon": 10500, "uang_kembali": 0, "per_cara": [], "di_luar": 0 } },
+    { "nama": "Batal nota dua cara bayar, tiap cara kembali sebesar yang dibayar", "nilai": 100000, "sisa_kasbon": 0, "dibayar": [60000, 40000], "hasil": { "potong_kasbon": 0, "uang_kembali": 100000, "per_cara": [60000, 40000], "di_luar": 0 } },
+    { "nama": "Retur melewati sisa cara pertama", "nilai": 30000, "sisa_kasbon": 0, "dibayar": [60000, 40000], "sudah_kembali": [50000, 0], "hasil": { "potong_kasbon": 0, "uang_kembali": 30000, "per_cara": [10000, 20000], "di_luar": 0 } },
+    { "nama": "Kasbon yang sudah dilunasi belakangan", "nilai": 50000, "sisa_kasbon": 10000, "dibayar": [15000], "hasil": { "potong_kasbon": 10000, "uang_kembali": 40000, "per_cara": [15000], "di_luar": 25000 } },
+    { "nama": "Dulu dikembalikan lewat cara lain, melebihi yang dibayar lewat cara itu", "nilai": 20000, "sisa_kasbon": 0, "dibayar": [10000, 50000], "sudah_kembali": [30000, 0], "hasil": { "potong_kasbon": 0, "uang_kembali": 20000, "per_cara": [0, 20000], "di_luar": 0 } }
+  ]
+}

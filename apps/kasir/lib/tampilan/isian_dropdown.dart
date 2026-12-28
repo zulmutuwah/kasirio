@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'isian_cari.dart';
 import 'tema.dart';
 import 'warna.dart';
 
@@ -13,6 +14,8 @@ class IsianDropdown<T> extends StatefulWidget {
     required this.daftar,
     required this.terpilih,
     required this.dipilih,
+    this.salah,
+    this.tambah,
   });
 
   final String label;
@@ -24,6 +27,10 @@ class IsianDropdown<T> extends StatefulWidget {
   final Map<T, String> daftar;
   final T? terpilih;
   final ValueChanged<T> dipilih;
+  final String? salah;
+
+  /// Tulisan dan tindakan di bawah daftarnya, misalnya "Kategori baru".
+  final (String, VoidCallback)? tambah;
 
   @override
   State<IsianDropdown<T>> createState() => _IsianDropdownState<T>();
@@ -32,9 +39,16 @@ class IsianDropdown<T> extends StatefulWidget {
 class _IsianDropdownState<T> extends State<IsianDropdown<T>> {
   final _kunciDaftar = GlobalKey();
   bool _terbuka = false;
+  String _cari = '';
+
+  /// Menurut docs/DESAIN.md, lebih dari 8 pilihan diberi kolom cari.
+  bool get _panjang => widget.daftar.length > 8;
 
   void _bukaTutup() {
-    setState(() => _terbuka = !_terbuka);
+    setState(() {
+      _terbuka = !_terbuka;
+      _cari = '';
+    });
     if (!_terbuka) return;
     // Papan ketik ditutup, supaya tidak menutupi daftarnya.
     FocusManager.instance.primaryFocus?.unfocus();
@@ -74,8 +88,12 @@ class _IsianDropdownState<T> extends State<IsianDropdown<T>> {
             shape: RoundedRectangleBorder(
               borderRadius: sudutTombol,
               side: BorderSide(
-                color: _terbuka ? Warna.utama : Warna.garisIsian,
-                width: _terbuka ? 2 : 1,
+                color: _terbuka
+                    ? Warna.utama
+                    : widget.salah != null
+                    ? Warna.bahaya
+                    : Warna.garisIsian,
+                width: _terbuka || widget.salah != null ? 2 : 1,
               ),
             ),
             clipBehavior: Clip.antiAlias,
@@ -120,16 +138,75 @@ class _IsianDropdownState<T> extends State<IsianDropdown<T>> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  for (final MapEntry(key: nilai, value: nama)
-                      in widget.daftar.entries)
-                    _Butir(
-                      nama,
-                      aktif: nilai != null && nilai == terpilih,
-                      ditekan: () => _pilih(nilai),
+                  if (_panjang)
+                    Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: IsianCari(
+                        petunjuk: 'Cari',
+                        berubah: (teks) => setState(() => _cari = teks),
+                      ),
                     ),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxHeight: _panjang ? 280 : double.infinity,
+                    ),
+                    child: SingleChildScrollView(
+                      primary: false,
+                      physics: _panjang
+                          ? null
+                          : const NeverScrollableScrollPhysics(),
+                      child: _butir(terpilih),
+                    ),
+                  ),
+                  if (widget.tambah case (final teks, final tindakan)) ...[
+                    const Divider(),
+                    _Butir(
+                      teks,
+                      aktif: false,
+                      ikon: Icons.add,
+                      ditekan: () {
+                        setState(() => _terbuka = false);
+                        tindakan();
+                      },
+                    ),
+                  ],
                 ],
               ),
             ),
+          ),
+        if (widget.salah case final salah?) ...[
+          const SizedBox(height: 6),
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              salah,
+              style: Huruf.label.copyWith(fontSize: 13, color: Warna.bahaya),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _butir(T? terpilih) {
+    final cari = _cari.trim().toLowerCase();
+    final cocok = [
+      for (final e in widget.daftar.entries)
+        if (cari.isEmpty || e.value.toLowerCase().contains(cari)) e,
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (cocok.isEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 8, 14, 14),
+            child: Text('Tidak ada yang cocok.', style: Huruf.keterangan),
+          ),
+        for (final MapEntry(key: nilai, value: nama) in cocok)
+          _Butir(
+            nama,
+            aktif: nilai != null && nilai == terpilih,
+            ditekan: () => _pilih(nilai),
           ),
       ],
     );
@@ -137,11 +214,17 @@ class _IsianDropdownState<T> extends State<IsianDropdown<T>> {
 }
 
 class _Butir extends StatelessWidget {
-  const _Butir(this.nama, {required this.aktif, required this.ditekan});
+  const _Butir(
+    this.nama, {
+    required this.aktif,
+    required this.ditekan,
+    this.ikon,
+  });
 
   final String nama;
   final bool aktif;
   final VoidCallback ditekan;
+  final IconData? ikon;
 
   @override
   Widget build(BuildContext context) {
@@ -157,8 +240,20 @@ class _Butir extends StatelessWidget {
             color: aktif ? Warna.sekunder : null,
             child: Row(
               children: [
+                if (ikon != null)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: Icon(ikon, size: 20, color: Warna.utamaDitekan),
+                  ),
                 Expanded(
-                  child: Text(nama, style: aktif ? Huruf.baris : Huruf.isian),
+                  child: Text(
+                    nama,
+                    style: ikon != null
+                        ? Huruf.baris.copyWith(color: Warna.utamaDitekan)
+                        : aktif
+                        ? Huruf.baris
+                        : Huruf.isian,
+                  ),
                 ),
                 if (aktif)
                   const Icon(Icons.check, size: 20, color: Warna.utamaDitekan),

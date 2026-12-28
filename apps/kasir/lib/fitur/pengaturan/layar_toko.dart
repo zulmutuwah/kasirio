@@ -104,36 +104,11 @@ class _LayarTokoState extends ConsumerState<LayarToko> {
     Navigator.of(context).pop();
   }
 
-  Future<void> _tanyaBuang() async {
-    final buang = await bukaDialog<bool>(
-      context,
-      judul: 'Perubahan belum disimpan',
-      isi: (context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 10,
-        children: [
-          Text('Kalau keluar sekarang, perubahannya hilang.', style: Huruf.isi),
-          Tombol('Lanjut mengisi', ditekan: () => Navigator.of(context).pop()),
-          Tombol(
-            'Buang perubahan',
-            jenis: JenisTombol.bahaya,
-            ditekan: () => Navigator.of(context).pop(true),
-          ),
-        ],
-      ),
-    );
-    if (buang != true || !mounted) return;
-    setState(() => _berubah = false);
-    Navigator.of(context).pop();
-  }
-
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      canPop: !_berubah && !_menyimpan,
-      onPopInvokedWithResult: (sudah, _) {
-        if (!sudah && !_menyimpan) _tanyaBuang();
-      },
+    return JagaPerubahan(
+      berubah: _berubah,
+      menyimpan: _menyimpan,
       child: FutureBuilder(
         future: _data,
         builder: (context, data) => Halaman(

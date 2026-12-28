@@ -9,6 +9,7 @@
 | Bagaimana cara membangunnya? | [ARSITEKTUR.md](ARSITEKTUR.md) |
 | Bagaimana tampilan dan bahasanya? | [DESAIN.md](DESAIN.md) |
 | Apa yang dikerjakan sekarang? | [RENCANA.md](RENCANA.md) |
+| Apa yang dicoba di HP sebelum tahap 2 selesai? | [UJI-TAHAP-2.md](UJI-TAHAP-2.md) |
 | Apa yang sudah dan belum diputuskan? | [KEPUTUSAN.md](KEPUTUSAN.md) |
 
 Kalau dua acuan berbeda, yang lebih atas menang:

@@ -1,0 +1,20 @@
+{
+  "hitungan": "shift",
+  "soal": [
+    {
+      "nama": "Semua jenis gerakan, uang kurang",
+      "gerakan": [["uang_awal", 200000], ["penjualan", 107000], ["kasbon", 50000], ["kas_masuk", 20000], ["kas_keluar", 15000], ["pengembalian", 10500], ["pembelian", 40000]],
+      "saldo": [200000, 307000, 357000, 377000, 362000, 351500, 311500],
+      "terhitung": 311000, "ditinggal": 200000,
+      "hasil": { "seharusnya": 311500, "selisih": -500, "diambil": 111000 }
+    },
+    { "nama": "Uang lebih, semua ditinggal", "gerakan": [["uang_awal", 100000], ["penjualan", 5000]], "saldo": [100000, 105000], "terhitung": 106000, "ditinggal": 106000, "hasil": { "seharusnya": 105000, "selisih": 1000, "diambil": 0 } },
+    { "nama": "Beberapa gerakan sejenis dijumlahkan", "gerakan": [["uang_awal", 0], ["penjualan", 14000], ["kas_keluar", 5000], ["penjualan", 6500], ["kas_keluar", 2500]], "saldo": [0, 14000, 9000, 15500, 13000], "per_jenis": { "uang_awal": 0, "penjualan": 20500, "kas_keluar": 7500 }, "terhitung": 13000, "ditinggal": 0, "hasil": { "seharusnya": 13000, "selisih": 0, "diambil": 13000 } },
+    { "nama": "Kas keluar melebihi catatan", "gerakan": [["uang_awal", 10000], ["kas_keluar", 15000]], "saldo": [10000, -5000], "per_jenis": { "uang_awal": 10000, "kas_keluar": 15000 }, "terhitung": 2000, "ditinggal": 2000, "hasil": { "seharusnya": -5000, "selisih": 7000, "diambil": 0 } },
+    { "nama": "Laci kosong", "gerakan": [], "saldo": [], "per_jenis": {}, "terhitung": 0, "ditinggal": 0, "hasil": { "seharusnya": 0, "selisih": 0, "diambil": 0 } }
+  ],
+  "lembar": [
+    { "nama": "Lembar dan koin", "lembar": { "100000": 2, "50000": 1, "500": 3 }, "hasil": 251500 },
+    { "nama": "Tidak ada uang", "lembar": { "100000": 0 }, "hasil": 0 }
+  ]
+}

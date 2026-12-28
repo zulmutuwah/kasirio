@@ -1,0 +1,19 @@
+{
+  "hitungan": "harga_jual",
+  "dari_untung": [
+    { "modal": 3200, "persen": 2000, "harga": 3900 },
+    { "modal": 5000, "persen": 2000, "harga": 6000 },
+    { "modal": 10000, "persen": 0, "harga": 10000 },
+    { "modal": 1001, "persen": 0, "harga": 1100 },
+    { "modal": 0, "persen": 2000, "harga": 0 },
+    { "modal": 10000, "persen": 1250, "harga": 11300 }
+  ],
+  "persen_untung": [
+    { "harga": 5000, "modal": 3200, "persen": 56 },
+    { "harga": 6000, "modal": 5000, "persen": 20 },
+    { "harga": 5000, "modal": 5000, "persen": 0 },
+    { "harga": 1005, "modal": 1000, "persen": 1 },
+    { "harga": 4000, "modal": 5000, "persen": null },
+    { "harga": 4000, "modal": 0, "persen": null }
+  ]
+}

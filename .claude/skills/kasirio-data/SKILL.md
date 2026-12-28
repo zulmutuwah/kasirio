@@ -31,7 +31,12 @@ Sumber: `docs/MODEL-DATA.md` dan bagian Aturan offline di `docs/ARSITEKTUR.md`.
 - Setiap perubahan dan catatan aktivitasnya disimpan dalam satu transaksi.
 - Pilihan disimpan sebagai kode (`Berkode`). Kode yang sudah dipakai tidak boleh diganti.
 - Setelah tabel berubah, jalankan `dart run build_runner build` dan `dart run drift_dev schema dump lib/data/data_kasirio.dart drift_schemas/`, lalu simpan hasilnya di commit yang sama. GitHub menolak PR yang hasilnya tidak cocok.
-- Setelah aplikasi dibagikan, setiap perubahan tabel menaikkan `schemaVersion` dan membawa migrasi. `drift_schemas` versi lama tidak diubah.
+- Sesudah itu jalankan juga `dart run drift_dev schema steps drift_schemas/ lib/data/migrasi/versi_tabel.dart`. `test/data/migrasi_test.dart` gagal kalau langkah ini terlewat.
+- Setelah aplikasi dibagikan, setiap perubahan tabel menaikkan `schemaVersion` dan membawa migrasi di `lib/data/migrasi`. `drift_schemas` versi lama tidak diubah.
+- Penjaga data ada di `lib/data/tabel/aturan.drift`. Tabel **T** yang baru wajib ditambahkan ke sana.
+- Nota disimpan setelah baris, modal, bayar, dan biayanya, dalam satu transaksi.
+- Memantau beberapa tabel sekaligus memakai `setiapBerubah` di `simpanan/umum.dart`. Jangan menulis `customSelect` yang SQL-nya sama untuk tabel yang berbeda: Drift menganggapnya satu pantauan, dan layarnya tidak ikut berubah.
+- Isi `transaction` bisa dijalankan lebih dari sekali kalau penyimpanan penuh. Jangan mencetak, mengirim, atau mengubah keadaan layar di dalamnya. Lakukan setelah transaksinya selesai.
 
 ## Pengiriman data
 

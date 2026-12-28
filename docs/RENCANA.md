@@ -8,7 +8,7 @@ Status: ✅ selesai · 🟡 berjalan · ⚪ belum mulai
 |---|---|---|
 | 0. Persiapan | Dokumen, prototipe, repo baru | 🟡 |
 | 1. Kerangka | Proyek, model data, menu, komponen | ✅ |
-| 2. Jualan | Kasir sampai struk, shift | ⚪ |
+| 2. Jualan | Kasir sampai struk, shift | ✅ |
 | 3. Barang | Barang lengkap, stok, pembelian | ⚪ |
 | 4. Uang | Kasbon, hutang, keuangan, laporan | ⚪ |
 | 5. Tim | Server, banyak perangkat, hak akses, Back Office | ⚪ |
@@ -45,21 +45,41 @@ Menu yang halamannya belum jadi tidak ditampilkan.
 
 ## Tahap 2: Jualan
 
-- [ ] Barang dasar: nama, kode, harga, satuan, stok
-- [ ] Kasir: cari, scan, keranjang, diskon, pajak, biaya layanan, biaya, pembulatan
-- [ ] Lapisan stok dan metode modal
-- [ ] Bayar: tunai, QRIS, transfer, kartu, MDR, kasbon, pisah bayar, pisah nota
-- [ ] Pesanan tertahan dengan mode stok, gabung pesanan, batal nota, retur, dan tukar barang
-- [ ] Struk di layar dan printer, struk yang gagal, dan cetak ulang
-- [ ] Ruang khusus nota dan pengingat penyimpanan
-- [ ] Shift dan uang laci
-- [ ] Laporan penjualan dan ringkasan harian sederhana
-- [ ] Kasir yang masih kosong, langkah pertama, dan Ketik harga saja
-- [ ] Layar Pembuka, simpan cadangan, pengingatnya, dan kembalikan dari cadangan
-- [ ] `CHANGELOG.md`, dimulai saat versi pertama dipasang di toko uji
-- [ ] `SECURITY.md`: cara melaporkan celah keamanan, sebelum dipakai toko sungguhan
+Dikerjakan dalam 12 tugas, disetujui 27 Desember 2026. Hasil tiap tugas digabung ke branch lokal `tahap-2`, lalu diunggah sebagai satu PR setelah semuanya selesai.
 
-**Selesai jika:** satu hari jualan penuh bisa dijalankan tanpa internet, uang laci cocok, dan struk tercetak di printer sungguhan.
+| Gelombang | Tugas |
+|---|---|
+| A | 1. Hitungan jualan · 2. Tabel dan migrasi |
+| B | 3. Barang dan stok · 4. Kasir dan keranjang |
+| C | 5. Bayar dan nota selesai |
+| D | 6. Pesanan tertahan · 7. Struk dan printer · 8. Shift dan uang laci |
+| E | 9. Batal, retur, dan tukar barang · 10. Cadangan, layar Pembuka, dan ruang khusus nota |
+| F | 11. Laporan dan Ringkasan Harian |
+| G | 12. Uji akhir, `CHANGELOG.md`, dan `SECURITY.md` |
+
+Batasnya:
+
+- Pesanan tertahan memakai mode **Stok fisik**. Mode **Stok dipesan** menyusul setelah layarnya digambar.
+- Kasbon hanya dicatat. Pembayaran dan batasnya di tahap 4.
+
+- [x] Barang dasar: nama, kode, harga, satuan, stok
+- [x] Kasir: cari, scan, keranjang, diskon, pajak, biaya layanan, biaya, pembulatan
+- [x] Lapisan stok dan metode modal
+- [x] Bayar: tunai, QRIS, transfer, kartu, MDR, kasbon, dan bagi dua cara bayar
+- [x] Pesanan tertahan dengan mode Stok fisik, pisah nota, dan gabung pesanan
+- [x] Batal nota, retur, dan tukar barang
+- [x] Struk di layar dan printer, struk yang gagal, dan cetak ulang
+- [x] Ruang khusus nota dan pengingat penyimpanan
+- [x] Shift dan uang laci
+- [x] Laporan penjualan dan ringkasan harian sederhana
+- [x] Kasir yang masih kosong, langkah pertama, dan Ketik harga saja
+- [x] Layar Pembuka, simpan cadangan, pengingatnya, dan kembalikan dari cadangan
+- [x] `CHANGELOG.md`, dimulai saat versi pertama dipasang di toko uji
+- [x] `SECURITY.md`: cara melaporkan celah keamanan
+- [x] Dicoba di HP dan printer sungguhan ([UJI-TAHAP-2.md](UJI-TAHAP-2.md))
+- [ ] Pelaporan celah secara pribadi dinyalakan pemilik di pengaturan repo, sebelum dipakai toko sungguhan
+
+**Selesai jika:** satu hari jualan penuh bisa dijalankan tanpa internet, uang laci cocok, dan struk tercetak di printer sungguhan. Langkahnya ada di [UJI-TAHAP-2.md](UJI-TAHAP-2.md).
 
 ## Sebelum dibagikan ke umum
 
@@ -83,6 +103,7 @@ Tidak terikat pada satu tahap.
 ## Tahap 4: Uang
 
 - [ ] Kasbon dan hutang dengan jatuh tempo, dan batas kasbon pelanggan
+- [ ] PIN untuk kasbon baru saat kasbon lama lewat jatuh tempo, dan tempo bawaan per pelanggan
 - [ ] Pesanan pelanggan dengan uang muka
 - [ ] Barang titipan, surat jalan, dan faktur
 - [ ] Keuangan, kas, dan bank

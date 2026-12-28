@@ -1,7 +1,7 @@
 name: kasir
 description: Aplikasi Kasir Kasirio.
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: ^3.14.4
@@ -16,7 +16,9 @@ dependencies:
   inti_dart:
     path: ../../packages/inti_dart
   material_ui: ^1.1.0
+  mobile_scanner: ^7.5.1
   share_plus: ^13.3.1
+  sqlite3: ^3.9.4
   uuid: ^4.7.0
 
 dev_dependencies:
@@ -25,7 +27,6 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   drift_dev: ^2.36.0
   build_runner: ^2.17.2
-  sqlite3: ^3.9.4
 
 flutter:
   uses-material-design: true

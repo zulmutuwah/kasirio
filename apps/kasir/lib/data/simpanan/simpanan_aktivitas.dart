@@ -18,12 +18,64 @@ enum Tindakan implements Berkode {
   /// Ganti kasir.
   kasirMasuk('kasir_masuk'),
   pengaturanDiubah('pengaturan_diubah'),
+  caraBayarDitambah('cara_bayar_ditambah'),
+  caraBayarDiubah('cara_bayar_diubah'),
+  caraBayarDihapus('cara_bayar_dihapus'),
+
+  /// Potongan melebihi batas atau harga di bawah modal, disetujui pemilik.
+  notaDisetujui('nota_disetujui'),
+  notaDibatalkan('nota_dibatalkan'),
+  notaDiretur('nota_diretur'),
+  pesananDitahan('pesanan_ditahan'),
+  pesananDiubah('pesanan_diubah'),
+
+  /// Masuk Arsip.
+  pesananDihapus('pesanan_dihapus'),
+  pesananDipulihkan('pesanan_dipulihkan'),
+  pesananDipisah('pesanan_dipisah'),
+  pesananDigabung('pesanan_digabung'),
+  pelangganDitambah('pelanggan_ditambah'),
+  pelangganDiubah('pelanggan_diubah'),
+
+  /// Diskon, pajak, atau biaya.
+  potonganDitambah('potongan_ditambah'),
+  potonganDiubah('potongan_diubah'),
+  potonganDihapus('potongan_dihapus'),
   pinDibuat('pin_dibuat'),
   pinDiganti('pin_diganti'),
 
   /// Lupa PIN, lalu dibuat ulang dengan kode pemulihan.
   pinDibuatUlang('pin_dibuat_ulang'),
-  kodePemulihanDibuat('kode_pemulihan_dibuat');
+  kodePemulihanDibuat('kode_pemulihan_dibuat'),
+  barangDitambah('barang_ditambah'),
+  barangDiubah('barang_diubah'),
+  barangDihapus('barang_dihapus'),
+
+  /// Hapus barang diurungkan.
+  barangDipulihkan('barang_dipulihkan'),
+  kategoriDitambah('kategori_ditambah'),
+  kategoriDiubah('kategori_diubah'),
+  kategoriDihapus('kategori_dihapus'),
+
+  /// Harga beli stok yang belum terjual dibetulkan.
+  hargaBeliDiperbaiki('harga_beli_diperbaiki'),
+  printerDitambah('printer_ditambah'),
+  printerDiubah('printer_diubah'),
+  printerDihapus('printer_dihapus'),
+  shiftDibuka('shift_dibuka'),
+  shiftDitutup('shift_ditutup'),
+
+  /// Uang di laci berbeda dari hitungan saat shift ditutup.
+  shiftSelisih('shift_selisih'),
+  laciDitambah('laci_ditambah'),
+  laciDiubah('laci_diubah'),
+  laciDihapus('laci_dihapus'),
+
+  /// Pemilik menyimpan cadangan ke file.
+  cadanganDisimpan('cadangan_disimpan'),
+
+  /// Data di perangkat ini berasal dari file cadangan.
+  cadanganDikembalikan('cadangan_dikembalikan');
 
   const Tindakan(this.kode);
 

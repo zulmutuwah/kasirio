@@ -78,6 +78,13 @@ Disetujui 26 Desember 2026. Setiap berkas `TBH` (HP) punya pasangan `TBP` (kompu
 | `TBHHarga` | Harga setiap satuan di Rincian Barang (`barang`) | 3 |
 | `TBHKasir` | Pilih satuan saat jualan | 3 |
 
+Yang berbeda dari gambar selama tahap 2:
+
+- Jenis barang baru ada dua: Barang biasa, dan Jasa atau tanpa stok. Foto, scan kode, dan Tambah cepat menyusul di tahap 3.
+- Manajemen hanya berisi halaman yang sudah jadi.
+- Barang dan Jasa memakai susunan yang sama di HP dan layar lebar.
+- Mengubah stok memakai dialog, dari Manajemen Stok dan dari Rincian Barang.
+
 ## Memecah satuan
 
 Disetujui 26 Desember 2026. Setiap berkas `PSH` (HP) punya pasangan `PSP` (komputer).
@@ -143,6 +150,7 @@ Disetujui 26 Desember 2026, prototipe versi 10. Setiap berkas `TLH` (HP) punya p
 | Transaksi Kasir | `kasir` | Daftar barang, cari, scan, pesanan, bayar, dan layar selesai. Pesanan Tertahan dan menu titik tiga ada di kanan atas | Jualan | 2 |
 | Pisah Nota | `pisah` | Pilih barang yang dibayar sekarang, sisanya ditahan | Jualan | 2 |
 | Batalkan Transaksi | `batal` | Kosongkan pesanan atau batalkan nota | Batalkan nota | 2 |
+| Daftar Nota | - | Cari nota lama, lalu cetak, retur, atau batalkan | Jualan | 2 |
 | Retur Barang | `retur` | Pilih barang dan jumlah yang dikembalikan, atau tukar | Retur barang | 2 |
 
 ## Manajemen
@@ -270,12 +278,85 @@ Disetujui 26 Desember 2026, prototipe versi 10. Setiap berkas `TLH` (HP) punya p
 
 Yang berbeda dari gambar selama tahap 1:
 
-- Aplikasi dibuka di Pengaturan, karena layar Kasir baru ada di tahap 2.
 - Kotak cari di Pengaturan menyusul saat isinya sudah banyak.
-- Lainnya berisi versi dan lisensi. Hapus data menyusul bersama cadangan, dan keluar bersama akun.
+- Lainnya berisi versi dan lisensi. Hapus data belum dibuat, dan keluar bersama akun.
 - Nomor HP staf belum ditanyakan.
 - Pusat Bantuan hanya menjelaskan yang sudah ada di aplikasi. Hubungi kami menunggu nomor dan alamat bantuan.
 - Halaman tanpa izin disembunyikan. Membukanya sekali dengan PIN pemilik menyusul bersama hak akses di tahap 5.
+
+Yang berbeda dari gambar di Transaksi Kasir dan halamannya, tahap 2 (tangkapan layar di [gambar/kasir](gambar/kasir)):
+
+- Kasir adalah halaman pertama setelah masuk. Yang tidak berizin Jualan masuk ke Pengaturan.
+- Kolom cari selalu tampil di HP, bukan di balik ikon.
+- Pelanggan, Meja, Diskon, Pajak, Biaya, dan Catatan ada di dalam keranjang, dan tulisannya memuat isinya. Peran tanpa izin diskon tidak melihat tombol Diskon.
+- Barang yang ditimbang atau diukur menanyakan jumlahnya dulu, dengan pilihan ¼ sampai 2. Jumlah pecahan bisa diketik untuk semua barang.
+- "Jual menurut nominal" tampil sebagai pilihan **Uang pembeli**.
+- Mengosongkan keranjang boleh untuk semua yang berjualan, dengan Urungkan. Izin Batalkan nota hanya untuk nota yang sudah jadi.
+- Di HP, Tambah barang dan Ketik harga saja ada di menu titik tiga, supaya Pesanan Tertahan muat di kanan atas.
+- Transaksi (`trxset`) belum berisi scan terus-menerus dan nota terlewat. Kamera selalu tetap menyala sampai Selesai ditekan. Layanan dan pembulatan diatur di Pembayaran.
+
+Yang berbeda dari gambar di pesanan tertahan, tahap 2 (tangkapan layar di [gambar/pesanan](gambar/pesanan)):
+
+- Pesanan Tertahan adalah halaman sendiri dengan kotak cari. Pilihannya Semua, Umum, Makan di tempat, dan Arsip. Toko online dan QR meja menyusul bersama fiturnya.
+- Menekan pesanan menampilkan isinya dulu, beserta stok yang kurang dan harga yang berubah.
+- Pisah nota bisa dibuka dari keranjang yang belum ditahan, dan langsung lanjut ke pembayaran.
+- Gabung menampilkan hasil dan totalnya sebelum disetujui.
+- Semua yang berizin Jualan bisa memakai pesanan. Izin rincinya menyusul di tahap 5.
+
+Yang berbeda dari gambar di pembayaran, tahap 2 (tangkapan layar di [gambar/bayar](gambar/bayar)):
+
+- Uang diterima sudah terisi uang pas, dan angka pertama yang ditekan menggantikannya.
+- Kasbon dan Bagi dua berada sejajar dengan cara bayar. Sisa uang tunai yang kurang bisa langsung dicatat sebagai kasbon.
+- Potongan bank tidak ditampilkan ke kasir.
+- Setelah selesai, HP kembali ke daftar barang.
+- Cetak dan bagikan struk tampil setelah fiturnya disambungkan. Poin, komisi, dan nomor seri menyusul bersama fiturnya.
+- Nomor urut struk diatur di Transaksi (`trxset`), bukan di halaman struk. Saklar kasbon ada di Pembayaran (`bayarset`).
+
+Yang berbeda dari gambar di printer dan struk, tahap 2 (tangkapan layar di [gambar/struk](gambar/struk)):
+
+- Isi struk dan Struk Belum Tercetak dibuka dari halaman Printer. Kasir bisa membuka halaman ini untuk memeriksa printer, tetapi tidak mengaturnya.
+- Tambah Printer hanya menampilkan cara sambung yang bekerja di perangkat itu. Bluetooth hanya menampilkan printer yang sudah dipasangkan di pengaturan perangkat.
+- Kategori per printer dan struk dapur menyusul.
+- Saklar cetak otomatis hanya ada di printer utama.
+- Huruf per baris dan baris kosong di akhir bisa diatur, karena ukuran setiap printer berbeda.
+- Logo, poin, dan kode QR di struk menyusul bersama fiturnya.
+- Rincian Nota dibuka dari Daftar Nota dan Struk Belum Tercetak.
+
+Yang berbeda dari gambar di shift, tahap 2 (tangkapan layar di [gambar/shift](gambar/shift)):
+
+- Riwayat Shift sederhana ada di halaman Shift Kasir. Laporan Shift (`lshift`) ada di menu Laporan.
+- Pengingat tampil sebagai pita di atas layar kasir, setelah pita struk yang belum tercetak kalau ada. Kalau ditutup, tampil lagi setelah aplikasi dibuka ulang.
+- Rincian Shift memuat setiap gerakan uang dengan isi laci setelahnya.
+- Hitungan lembar hanya membantu menjumlahkan dan tidak disimpan.
+- Rekap bisa dicetak di printer utama atau dibagikan sebagai teks.
+- Pilihan laci hanya tampil kalau tokonya punya lebih dari satu.
+
+Yang berbeda dari gambar di batal nota dan retur, tahap 2 (tangkapan layar di [gambar/nota](gambar/nota)):
+
+- Daftar Nota adalah halaman sendiri di menu, supaya kasir bisa mencari nota tanpa izin laporan. Daftarnya tidak memuat jumlah penjualan, karena itu ada di Laporan Penjualan.
+- Batal dan retur dibuka dari Rincian Nota, yang juga menampilkan nota terkaitnya.
+- Pembagian uang kembali dan kasbon yang berkurang tampil sebelum disimpan.
+- Tukar barang kembali ke Transaksi Kasir, dengan pengingat selisih yang ditambah atau dikembalikan. Kaitannya hilang kalau aplikasi mati sebelum nota barunya dibayar, tetapi returnya tetap tersimpan.
+- Rincian Nota tetap menampilkan total satu nota, juga saat hitungan shift disembunyikan.
+- Struk batal dan retur tidak tercetak otomatis.
+- Nomor seri dan poin menyusul bersama fiturnya.
+
+Yang berbeda dari gambar di laporan, tahap 2 (tangkapan layar di [gambar/laporan](gambar/laporan)):
+
+- Menu Laporan hanya memuat empat laporan yang sudah jadi. Kotak carinya menyusul saat laporannya bertambah di tahap 4.
+- Grafiknya batang untuk satu angka saja: omzet, untung, atau transaksi. Batangnya bisa ditekan untuk melihat angkanya.
+- Rincian dari omzet ke untung ada di Ringkasan Harian dan Laporan Penjualan. Penjualan yang harga modalnya tidak diketahui ditulis terpisah.
+- Ringkasan Harian belum memuat hutang ke supplier, karena pembelian baru ada di tahap 3.
+- Laporan Shift memisahkan uang kurang dan uang lebih, supaya tidak saling menutupi.
+- Unduh laporan menyusul di tahap 4, jadi tombolnya belum ada.
+
+Yang berbeda dari gambar di Pembuka, cadangan, dan penyimpanan, tahap 2 (tangkapan layar di [gambar/cadangan](gambar/cadangan)):
+
+- Pembuka berisi Mulai toko baru dan Kembalikan dari cadangan. Tombol akun menyusul di tahap 5.
+- Cadangan dan Penyimpanan punya halaman sendiri di Pengaturan sampai Data dan Sinkronisasi dibuat. Cadangan hanya tampil untuk pemilik.
+- Cadangan bisa disimpan ke file atau dibagikan, dan bisa dikunci dengan kata sandi. File terkunci meminta kata sandinya sebelum isinya tampil.
+- Kalimat tentang foto barang belum ditampilkan, karena foto barang belum ada.
+- Pengingat genting hanya menulis "Jualan tetap jalan" di halaman Penyimpanan, dan hanya kalau ruang khusus notanya memang ada.
 
 ## Absensi
 

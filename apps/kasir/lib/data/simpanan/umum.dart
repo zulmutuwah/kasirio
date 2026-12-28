@@ -1,3 +1,7 @@
+import 'package:drift/drift.dart' show ResultSetImplementation;
+
+import '../data_kasirio.dart';
+
 /// Simpanan ditolak karena melanggar aturan. [pesan] boleh ditampilkan.
 class TidakBisaDisimpan implements Exception {
   const TidakBisaDisimpan(this.pesan);
@@ -39,4 +43,20 @@ String wajibDiisi(String teks, String pesan) {
 String? bolehKosong(String? teks) {
   final rapi = teks?.trim() ?? '';
   return rapi.isEmpty ? null : rapi;
+}
+
+extension PantauTabel on DataKasirio {
+  /// Menjalankan [baca] sekarang, dan lagi setiap salah satu [tabel] berubah.
+  Stream<T> setiapBerubah<T>(
+    Set<ResultSetImplementation<dynamic, dynamic>> tabel,
+    Future<T> Function() baca,
+  ) {
+    // Drift menganggap dua pantauan sama kalau SQL-nya sama, walaupun tabelnya
+    // berbeda. Karena itu nama tabelnya ikut ditulis.
+    final nama = [for (final t in tabel) t.entityName]..sort();
+    return customSelect(
+      'SELECT 1 /* ${nama.join(', ')} */',
+      readsFrom: tabel,
+    ).watch().asyncMap((_) => baca());
+  }
 }

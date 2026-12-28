@@ -1,5 +1,7 @@
+import 'package:drift/drift.dart' show QueryExecutor;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kasir/aplikasi/gerbang.dart';
 import 'package:kasir/aplikasi/penyedia.dart';
@@ -12,23 +14,37 @@ import 'data/alat_data.dart';
 
 /// Menjalankan aplikasi dari layar pertama dengan data di memori.
 class AplikasiUji {
-  AplikasiUji._(this.tester, this._gagal, this._bingkai);
+  AplikasiUji._(this.tester, this._gagal, this._bingkai, this._penyimpanan);
 
   final WidgetTester tester;
+
+  /// Pengganti penyedia, misalnya titik sambung ke fitur lain.
+  List<Override> ganti = const [];
   final List<Object> _gagal;
   final Widget Function(Widget aplikasi) _bingkai;
+  final QueryExecutor? _penyimpanan;
   DateTime _jam = DateTime.utc(2026, 12, 26, 8);
-  late final DataKasirio data = dataUji(null, () => _jam);
+  late final DataKasirio data = dataUji(_penyimpanan, () => _jam);
   String? disalin;
   var _ke = 0;
 
-  /// [gagal] adalah kesalahan yang muncul lebih dulu saat data dibuka.
+  /// Berhenti di isian toko baru, atau di layar Pembuka kalau [pembuka].
+  /// [gagal] adalah kesalahan yang muncul lebih dulu saat data dibuka. Tanpa
+  /// [penyimpanan], datanya di memori.
   static Future<AplikasiUji> buka(
     WidgetTester tester, {
     List<Object> gagal = const [],
     Widget Function(Widget aplikasi)? bingkai,
+    bool pembuka = false,
+    List<Override> ganti = const [],
+    QueryExecutor? penyimpanan,
   }) async {
-    final uji = AplikasiUji._(tester, [...gagal], bingkai ?? (a) => a);
+    final uji = AplikasiUji._(
+      tester,
+      [...gagal],
+      bingkai ?? (a) => a,
+      penyimpanan,
+    )..ganti = ganti;
     final kurir = tester.binding.defaultBinaryMessenger;
     kurir.setMockMethodCallHandler(SystemChannels.platform, (p) async {
       if (p.method == 'Clipboard.setData') {
@@ -40,6 +56,7 @@ class AplikasiUji {
       () => kurir.setMockMethodCallHandler(SystemChannels.platform, null),
     );
     await uji.bukaLagi();
+    if (!pembuka && gagal.isEmpty) await uji.ketuk('Mulai toko baru');
     return uji;
   }
 
@@ -54,6 +71,7 @@ class AplikasiUji {
             return data;
           }),
           penyediaHash.overrideWithValue(const HashUji()),
+          ...ganti,
         ],
         child: _bingkai(const AplikasiKasir(Gerbang())),
       ),
@@ -87,6 +105,9 @@ class AplikasiUji {
   }
 
   Future<void> isiToko([String nama = 'Toko Kenanga']) async {
+    if (find.text('Mulai toko baru').evaluate().isNotEmpty) {
+      await ketuk('Mulai toko baru');
+    }
     await tester.enterText(find.byType(TextField).first, nama);
     await ketuk('Lanjut');
   }
@@ -104,8 +125,8 @@ class AplikasiUji {
     await ketuk('Simpan PIN');
   }
 
-  /// Dari toko baru sampai ke Pengaturan, dengan PIN 2580 kalau [pin].
-  Future<void> siap({bool pin = true}) async {
+  /// Dari toko baru sampai ke [halaman], dengan PIN 2580 kalau [pin].
+  Future<void> siap({bool pin = true, String halaman = 'Pengaturan'}) async {
     await isiToko();
     if (pin) {
       await buatPin('2580');
@@ -115,6 +136,13 @@ class AplikasiUji {
       await ketuk('Nanti saja');
     }
     await kabarHilang();
+    if (halaman != 'Transaksi Kasir') await ke(halaman);
+  }
+
+  /// Membuka halaman lewat menu samping.
+  Future<void> ke(String halaman) async {
+    await bukaMenu();
+    await ketuk(halaman, di: find.byType(Drawer));
   }
 
   /// Menunggu kabar singkat di bawah layar hilang.

@@ -1,0 +1,198 @@
+{
+  "hitungan": "modal",
+  "soal": [
+    {
+      "nama": "Tiga lapisan, FIFO",
+      "metode": "fifo",
+      "kejadian": [
+        { "masuk": "A", "jumlah": 10000, "harga": 100 }, { "masuk": "B", "jumlah": 10000, "harga": 200 }, { "masuk": "C", "jumlah": 10000, "harga": 400 },
+        { "keluar": 25000, "harga_barang": 400, "nilai": 5000, "modal": [["A", 10000, 1000], ["B", 10000, 2000], ["C", 5000, 2000]] }
+      ],
+      "hasil": { "lapisan": [["A", 0, 0], ["B", 0, 0], ["C", 5000, 2000]], "minus": 0, "nilai_stok": 2000 }
+    },
+    {
+      "nama": "Tiga lapisan, LIFO",
+      "metode": "lifo",
+      "kejadian": [
+        { "masuk": "A", "jumlah": 10000, "harga": 100 }, { "masuk": "B", "jumlah": 10000, "harga": 200 }, { "masuk": "C", "jumlah": 10000, "harga": 400 },
+        { "keluar": 25000, "harga_barang": 400, "nilai": 6500, "modal": [["C", 10000, 4000], ["B", 10000, 2000], ["A", 5000, 500]] }
+      ],
+      "hasil": { "lapisan": [["A", 5000, 500], ["B", 0, 0], ["C", 0, 0]], "minus": 0, "nilai_stok": 500 }
+    },
+    {
+      "nama": "Tiga lapisan, rata-rata",
+      "metode": "rata_rata",
+      "kejadian": [
+        { "masuk": "A", "jumlah": 10000, "harga": 100 }, { "masuk": "B", "jumlah": 10000, "harga": 200 }, { "masuk": "C", "jumlah": 10000, "harga": 400 },
+        { "keluar": 25000, "harga_barang": 400, "nilai": 5833, "modal": [["A", 10000, 2333], ["B", 10000, 2333], ["C", 5000, 1167]] }
+      ],
+      "hasil": { "lapisan": [["A", 0, 0], ["B", 0, 0], ["C", 5000, 1167]], "minus": 0, "nilai_stok": 1167 }
+    },
+    {
+      "nama": "Tiga lapisan, harga terakhir",
+      "metode": "harga_terakhir",
+      "kejadian": [
+        { "masuk": "A", "jumlah": 10000, "harga": 100 }, { "masuk": "B", "jumlah": 10000, "harga": 200 }, { "masuk": "C", "jumlah": 10000, "harga": 400 },
+        { "keluar": 25000, "harga_barang": 400, "nilai": 10000, "modal": [["A", 10000, 4000], ["B", 10000, 4000], ["C", 5000, 2000]] }
+      ],
+      "hasil": { "lapisan": [["A", 0, 0], ["B", 0, 0], ["C", 5000, 2000]], "minus": 0, "nilai_stok": 2000, "harga_barang": 400 }
+    },
+    {
+      "nama": "Harga terakhir, harga baru mengganti modal semua stok",
+      "metode": "harga_terakhir",
+      "kejadian": [
+        { "masuk": "A", "jumlah": 10000, "harga": 100 },
+        { "keluar": 5000, "harga_barang": 100, "nilai": 500, "modal": [["A", 5000, 500]] },
+        { "masuk": "B", "jumlah": 5000, "harga": 120 },
+        { "keluar": 6000, "harga_barang": 120, "nilai": 720, "modal": [["A", 5000, 600], ["B", 1000, 120]] }
+      ],
+      "hasil": { "lapisan": [["A", 0, 0], ["B", 4000, 480]], "minus": 0, "nilai_stok": 480, "harga_barang": 120 }
+    },
+    {
+      "nama": "Contoh rata-rata di ATURAN-BISNIS.md",
+      "metode": "rata_rata",
+      "kejadian": [
+        { "masuk": "A", "jumlah": 10000, "harga": 100 }, { "masuk": "B", "jumlah": 10000, "harga": 200 },
+        { "keluar": 10000, "harga_barang": 200, "nilai": 1500, "modal": [["A", 10000, 1500]] },
+        { "keluar": 10000, "harga_barang": 200, "nilai": 1500, "modal": [["B", 10000, 1500]] }
+      ],
+      "hasil": { "lapisan": [["A", 0, 0], ["B", 0, 0]], "minus": 0, "nilai_stok": 0 }
+    },
+    {
+      "nama": "Rata-rata menyamakan modal lapisan yang tersisa",
+      "metode": "rata_rata",
+      "kejadian": [
+        { "masuk": "A", "jumlah": 10000, "harga": 100 }, { "masuk": "B", "jumlah": 10000, "harga": 200 },
+        { "keluar": 5000, "harga_barang": 200, "nilai": 750, "modal": [["A", 5000, 750]] }
+      ],
+      "hasil": { "lapisan": [["A", 5000, 750], ["B", 10000, 1500]], "minus": 0, "nilai_stok": 2250 }
+    },
+    {
+      "nama": "Nilai Rp 100 untuk 3 barang habis tanpa selisih",
+      "metode": "rata_rata",
+      "kejadian": [
+        { "masuk": "A", "jumlah": 2000, "harga": 33 }, { "masuk": "B", "jumlah": 1000, "harga": 34 },
+        { "keluar": 1000, "harga_barang": 34, "nilai": 33, "modal": [["A", 1000, 33]] },
+        { "keluar": 1000, "harga_barang": 34, "nilai": 34, "modal": [["A", 1000, 34]] },
+        { "keluar": 1000, "harga_barang": 34, "nilai": 33, "modal": [["B", 1000, 33]] }
+      ],
+      "hasil": { "lapisan": [["A", 0, 0], ["B", 0, 0]], "minus": 0, "nilai_stok": 0 }
+    },
+    {
+      "nama": "Keluar 0,333 kg",
+      "metode": "fifo",
+      "kejadian": [
+        { "masuk": "A", "jumlah": 10000, "harga": 12345 },
+        { "keluar": 333, "harga_barang": 12345, "nilai": 4111, "modal": [["A", 333, 4111]] }
+      ],
+      "hasil": { "lapisan": [["A", 9667, 119339]], "minus": 0, "nilai_stok": 119339 }
+    },
+    {
+      "nama": "Keluar nol",
+      "metode": "rata_rata",
+      "kejadian": [
+        { "masuk": "A", "jumlah": 1000, "harga": 500 },
+        { "keluar": 0, "harga_barang": 500, "nilai": 0, "modal": [] }
+      ],
+      "hasil": { "lapisan": [["A", 1000, 500]], "minus": 0, "nilai_stok": 500 }
+    },
+    {
+      "nama": "Stok minus memakai harga di data barang, lalu ditutup barang datang",
+      "metode": "fifo",
+      "kejadian": [
+        { "masuk": "A", "jumlah": 2000, "harga": 100 },
+        { "keluar": 5000, "harga_barang": 150, "nilai": 650, "modal": [["A", 2000, 200], [null, 3000, 450]] },
+        { "masuk": "B", "jumlah": 10000, "harga": 160, "nilai_penutup": 480 }
+      ],
+      "hasil": { "lapisan": [["A", 0, 0], ["B", 7000, 1120]], "minus": 0, "nilai_stok": 1120 }
+    },
+    {
+      "nama": "Barang datang belum cukup menutup stok minus",
+      "metode": "rata_rata",
+      "kejadian": [
+        { "keluar": 5000, "harga_barang": 150, "nilai": 750, "modal": [[null, 5000, 750]] },
+        { "masuk": "A", "jumlah": 2000, "harga": 160, "nilai_penutup": 320 }
+      ],
+      "hasil": { "lapisan": [["A", 0, 0]], "minus": 3000, "nilai_stok": 0 }
+    },
+    {
+      "nama": "Kembali ke lapisan asal",
+      "metode": "fifo",
+      "kejadian": [
+        { "masuk": "A", "jumlah": 1000, "harga": 100 }, { "masuk": "B", "jumlah": 5000, "harga": 200 },
+        { "keluar": 3000, "harga_barang": 200, "nilai": 500, "modal": [["A", 1000, 100], ["B", 2000, 400]] },
+        { "kembali": [["B", 2000, 400], ["A", 500, 50]], "lapisan_baru": "R" }
+      ],
+      "hasil": { "lapisan": [["A", 500, 50], ["B", 5000, 1000]], "minus": 0, "nilai_stok": 1050 }
+    },
+    {
+      "nama": "Kembali menutup stok minus dulu",
+      "metode": "fifo",
+      "kejadian": [
+        { "masuk": "A", "jumlah": 2000, "harga": 100 },
+        { "keluar": 3000, "harga_barang": 150, "nilai": 350, "modal": [["A", 2000, 200], [null, 1000, 150]] },
+        { "kembali": [[null, 1000, 150], ["A", 1000, 100]], "lapisan_baru": "R", "nilai_penutup": 150 }
+      ],
+      "hasil": { "lapisan": [["A", 1000, 100]], "minus": 0, "nilai_stok": 100 }
+    },
+    {
+      "nama": "Yang terjual saat minus kembali sebagai lapisan baru",
+      "metode": "fifo",
+      "kejadian": [
+        { "keluar": 3000, "harga_barang": 150, "nilai": 450, "modal": [[null, 3000, 450]] },
+        { "masuk": "A", "jumlah": 5000, "harga": 200, "nilai_penutup": 600 },
+        { "kembali": [[null, 1000, 150]], "lapisan_baru": "R" }
+      ],
+      "hasil": { "lapisan": [["A", 2000, 400], ["R", 1000, 150]], "minus": 0, "nilai_stok": 550 }
+    },
+    {
+      "nama": "Perbaiki harga beli, FIFO: hanya lapisan itu",
+      "metode": "fifo",
+      "kejadian": [
+        { "masuk": "A", "jumlah": 10000, "harga": 100 }, { "masuk": "B", "jumlah": 10000, "harga": 200 },
+        { "keluar": 4000, "harga_barang": 200, "nilai": 400, "modal": [["A", 4000, 400]] },
+        { "perbaiki": "A", "harga_lama": 100, "harga_baru": 110 }
+      ],
+      "hasil": { "lapisan": [["A", 6000, 660], ["B", 10000, 2000]], "minus": 0, "nilai_stok": 2660, "modal_satuan": 110 }
+    },
+    {
+      "nama": "Perbaiki harga beli, LIFO: penjualan berikutnya memakai yang terbaru",
+      "metode": "lifo",
+      "kejadian": [
+        { "masuk": "A", "jumlah": 10000, "harga": 100 }, { "masuk": "B", "jumlah": 10000, "harga": 200 },
+        { "perbaiki": "B", "harga_lama": 200, "harga_baru": 180 }
+      ],
+      "hasil": { "lapisan": [["A", 10000, 1000], ["B", 10000, 1800]], "minus": 0, "nilai_stok": 2800, "modal_satuan": 180 }
+    },
+    {
+      "nama": "Perbaiki harga beli, rata-rata: selisihnya dibagi ke semua stok",
+      "metode": "rata_rata",
+      "kejadian": [
+        { "masuk": "A", "jumlah": 10000, "harga": 100 }, { "masuk": "B", "jumlah": 10000, "harga": 200 },
+        { "keluar": 10000, "harga_barang": 200, "nilai": 1500, "modal": [["A", 10000, 1500]] },
+        { "masuk": "C", "jumlah": 10000, "harga": 250 },
+        { "perbaiki": "C", "harga_lama": 250, "harga_baru": 230 }
+      ],
+      "hasil": { "lapisan": [["A", 0, 0], ["B", 10000, 1900], ["C", 10000, 1900]], "minus": 0, "nilai_stok": 3800, "modal_satuan": 190 }
+    },
+    {
+      "nama": "Perbaiki harga beli, rata-rata: nilai stok tidak sampai minus",
+      "metode": "rata_rata",
+      "kejadian": [
+        { "masuk": "A", "jumlah": 10000, "harga": 100 }, { "masuk": "B", "jumlah": 10000, "harga": 200 },
+        { "keluar": 10000, "harga_barang": 200, "nilai": 1500, "modal": [["A", 10000, 1500]] },
+        { "perbaiki": "B", "harga_lama": 200, "harga_baru": 10 }
+      ],
+      "hasil": { "lapisan": [["A", 0, 0], ["B", 10000, 0]], "minus": 0, "nilai_stok": 0, "modal_satuan": 0 }
+    },
+    {
+      "nama": "Perbaiki harga beli untuk sisa 0,333 kg",
+      "metode": "fifo",
+      "kejadian": [
+        { "masuk": "A", "jumlah": 333, "harga": 12000 },
+        { "perbaiki": "A", "harga_lama": 12000, "harga_baru": 12345 }
+      ],
+      "hasil": { "lapisan": [["A", 333, 4111]], "minus": 0, "nilai_stok": 4111, "modal_satuan": 12345 }
+    }
+  ]
+}
