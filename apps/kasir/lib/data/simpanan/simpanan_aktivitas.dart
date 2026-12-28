@@ -17,6 +17,9 @@ enum Tindakan implements Berkode {
 
   /// Ganti kasir.
   kasirMasuk('kasir_masuk'),
+
+  /// PIN pemilik lupa, dan staf "Kasir" dibuat supaya tetap bisa jualan.
+  jualanSebagaiKasir('jualan_sebagai_kasir'),
   pengaturanDiubah('pengaturan_diubah'),
   caraBayarDitambah('cara_bayar_ditambah'),
   caraBayarDiubah('cara_bayar_diubah'),
@@ -44,7 +47,8 @@ enum Tindakan implements Berkode {
   pinDibuat('pin_dibuat'),
   pinDiganti('pin_diganti'),
 
-  /// Lupa PIN, lalu dibuat ulang dengan kode pemulihan.
+  /// Dua ini hanya ada di catatan versi lama yang memakai kode pemulihan.
+  /// Kodenya tidak boleh dipakai untuk hal lain.
   pinDibuatUlang('pin_dibuat_ulang'),
   kodePemulihanDibuat('kode_pemulihan_dibuat'),
   barangDitambah('barang_ditambah'),

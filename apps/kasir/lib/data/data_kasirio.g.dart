@@ -1993,6 +1993,9 @@ class Staf extends DataClass implements Insertable<Staf> {
 
   /// Hash, tidak pernah angka aslinya. Kosong berarti belum punya PIN.
   final String? pinHash;
+
+  /// Tidak dipakai lagi. Dibiarkan supaya data dan cadangan lama tetap terbuka
+  /// tanpa mengubah susunan tabel.
   final String? kodePemulihanHash;
   final bool kodePemulihanDipastikan;
   const Staf({

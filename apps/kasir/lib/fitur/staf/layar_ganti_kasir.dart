@@ -116,10 +116,13 @@ class _LayarGantiKasirState extends ConsumerState<LayarGantiKasir> {
       sisaTunggu: () => sesi.sisaTunggu(staf.id),
       cocok: _kabariMasuk,
       tulisanLupa: pemilik ? 'Lupa PIN' : 'Lupa PIN staf',
-      lupa: () => pemilik
-          ? bukaLupaPin(context, widget.tempat)
-          : _jelaskanLupaPin(staf),
+      lupa: () => pemilik ? _lupaPinPemilik() : _jelaskanLupaPin(staf),
     );
+  }
+
+  Future<void> _lupaPinPemilik() async {
+    final pilihOrang = await bukaLupaPin(context, widget.tempat);
+    if (pilihOrang && mounted) _batal();
   }
 
   Future<void> _jelaskanLupaPin(Staf staf) => bukaDialog<void>(

@@ -1,5 +1,6 @@
 import 'package:inti_dart/inti_dart.dart';
 
+import 'data_kasirio.dart';
 import 'tabel/staf.dart';
 
 /// Potongan terbesar tanpa PIN pemilik: 10%. Batas per staf menyusul di
@@ -26,6 +27,12 @@ extension IzinPeran on Peran {
 
   /// Isinya seluruh data toko. Khusus pemilik, dengan PIN kalau sudah dibuat.
   bool get bolehSimpanCadangan => this == Peran.pemilik;
+}
+
+extension GantikanJualan on Staf {
+  /// Bisa melayani pembeli saat pemilik tidak bisa masuk.
+  bool get bisaGantikanJualan =>
+      aktif && peran != Peran.pemilik && peran.bolehJualan;
 }
 
 /// Nota yang sudah jadi. Selain pemilik, setiap tindakannya tetap meminta PIN

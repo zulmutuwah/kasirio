@@ -429,6 +429,41 @@ void main() {
     });
   });
 
+  test('pemilik tanpa PIN bisa mengatur modal, dan tetap tercatat', () async {
+    final id = await toko.barangBaru('Gula', hargaBeli: 100, stok: 1000);
+    final lapisan = (await toko.rincian(id)).lapisan.single.id;
+    Future<void> atur() async {
+      await toko.stokToko.gantiMetode(
+        toko.tempat,
+        toko.pemilik,
+        null,
+        MetodeToko.lamaDulu,
+      );
+      await toko.stokToko.perbaikiHarga(
+        toko.tempat,
+        toko.pemilik,
+        null,
+        lapisan,
+        hargaBeli: 120,
+      );
+    }
+
+    await atur();
+    expect(
+      await toko.tindakan(),
+      containsAll(['pengaturan_diubah', 'harga_beli_diperbaiki']),
+    );
+    final kasir = await toko.staf(Peran.kasir);
+    await expectLater(
+      toko.stokToko.gantiMetode(toko.tempat, kasir, null, MetodeToko.baruDulu),
+      ditolak('Anda belum punya izin mengatur modal.'),
+    );
+
+    // Begitu PIN ada, PIN-nya wajib diisi.
+    await toko.isiPinPemilik();
+    await expectLater(atur(), ditolak('Perlu PIN pemilik.'));
+  });
+
   test('izin tiap peran', () async {
     final id = await toko.barangBaru('Gula', stok: 5000);
     final bukti = await toko.bukti();

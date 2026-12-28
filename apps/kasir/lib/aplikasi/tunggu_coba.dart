@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
-/// Hitung mundur setelah terlalu banyak salah mengisi PIN atau kode.
+/// Hitung mundur setelah terlalu banyak salah mengisi PIN.
 mixin TungguCoba<T extends StatefulWidget> on State<T> {
   Timer? _detak;
   int _detik = 0;

@@ -9,36 +9,10 @@ import '../../data/cadangan/ruang_nota.dart';
 import '../../data/data_kasirio.dart';
 import '../../data/simpanan/simpanan_pin.dart';
 import '../../data/simpanan/umum.dart';
-import '../../data/tabel/staf.dart';
 import '../../perangkat/berkas.dart';
 import '../../tampilan/tampilan.dart';
 
 const _sandiTerpendek = 8;
-
-/// Hasil memastikan yang meminta adalah pemilik. [bukti] kosong kalau pemilik
-/// belum punya PIN.
-typedef IzinCadangan = ({BuktiPemilik? bukti});
-
-/// Kosong kalau dibatalkan atau bukan pemilik.
-Future<IzinCadangan?> mintaIzinCadangan(
-  BuildContext context,
-  WidgetRef ref, {
-  required Tempat tempat,
-  required Staf petugas,
-}) async {
-  final pemilik = await ref.read(penyediaSimpananPin).pemilik(tempat);
-  if (!context.mounted) return null;
-  if (pemilik.pinHash == null && petugas.peran == Peran.pemilik) {
-    return (bukti: null);
-  }
-  final bukti = await mintaPinPemilik(
-    context,
-    ref,
-    tempat,
-    untuk: 'menyimpan cadangan',
-  );
-  return bukti == null ? null : (bukti: bukti);
-}
 
 /// Meminta PIN pemilik kalau ada, lalu menyimpan atau membagikan cadangan.
 Future<void> bukaSimpanCadangan(
@@ -47,11 +21,12 @@ Future<void> bukaSimpanCadangan(
   required Tempat tempat,
   required Staf petugas,
 }) async {
-  final izin = await mintaIzinCadangan(
+  final izin = await mintaIzinPemilik(
     context,
     ref,
-    tempat: tempat,
+    tempat,
     petugas: petugas,
+    untuk: 'menyimpan cadangan',
   );
   if (izin == null || !context.mounted) return;
   final kabar = await bukaDialog<String>(

@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import '../data/cadangan/ruang_nota.dart';
 import '../data/data_kasirio.dart';
 import '../data/simpanan/umum.dart';
-import '../fitur/awal/alur_pin.dart';
 import '../fitur/awal/layar_pembuka.dart';
 import '../fitur/awal/layar_pulih.dart';
 import '../fitur/awal/layar_toko_baru.dart';
@@ -25,7 +24,6 @@ class Gerbang extends ConsumerStatefulWidget {
 }
 
 class _GerbangState extends ConsumerState<Gerbang> {
-  bool _tawarkanPin = false;
   _Awal _awal = _Awal.pembuka;
 
   void _ke(_Awal awal) => setState(() => _awal = awal);
@@ -44,7 +42,7 @@ class _GerbangState extends ConsumerState<Gerbang> {
       child: LayarTokoBaru(
         kembali: () => _ke(_Awal.pembuka),
         dibuat: () {
-          _tawarkanPin = true;
+          kabari(context, 'Toko siap dipakai.');
           ref.invalidate(penyediaTempat);
         },
       ),
@@ -70,13 +68,6 @@ class _GerbangState extends ConsumerState<Gerbang> {
           _GagalDibuka(salah, cobaLagi: () => ref.invalidate(penyediaData)),
       data: (tempat) {
         if (tempat == null) return _belumAda();
-        if (_tawarkanPin) {
-          return AlurPin(
-            tempat: tempat,
-            tujuan: const PinTokoBaru(),
-            selesai: (_) => setState(() => _tawarkanPin = false),
-          );
-        }
         return _Petugas(tempat);
       },
     );

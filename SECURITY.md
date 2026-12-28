@@ -19,6 +19,6 @@ Kasirio belum dirilis untuk umum. Perbaikan hanya dibuat untuk versi terbaru.
 ## Yang perlu diketahui
 
 - Data toko disimpan di perangkat dan tidak dikirim ke server.
-- PIN dan kode pemulihan disimpan sebagai hash.
+- PIN disimpan sebagai hash.
 - File cadangan bisa dibaca siapa pun yang memilikinya, kecuali dikunci dengan kata sandi.
 - Data di HP tidak dikunci dengan sandi tersendiri. Pakai kunci layar HP.

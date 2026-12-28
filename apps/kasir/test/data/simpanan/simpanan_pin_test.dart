@@ -1,7 +1,9 @@
+import 'package:drift/drift.dart' show Value;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kasir/data/data_kasirio.dart';
 import 'package:kasir/data/simpanan/pemeriksa_pin.dart';
 import 'package:kasir/data/simpanan/simpanan_pin.dart';
+import 'package:kasir/data/simpanan/umum.dart';
 
 import '../alat_data.dart';
 
@@ -19,10 +21,8 @@ void main() {
   Future<Staf> pemilik() => simpanan.pemilik(uji.tempat);
   Future<HasilPeriksa<BuktiPemilik>> pin(String v) =>
       simpanan.periksaPin(uji.tempat, v);
-  Future<HasilPeriksa<BuktiPemilik>> kode(String v) =>
-      simpanan.periksaKode(uji.tempat, v);
-  Future<PinBaru> buat([String v = '2580']) =>
-      simpanan.buatPertama(uji.tempat, v);
+  Future<BuktiPemilik> buat([String v = '2580']) =>
+      simpanan.buatPertama(uji.tempat, uji.pemilik, v);
   Future<BuktiPemilik> bukti(Future<HasilPeriksa<BuktiPemilik>> hasil) async =>
       (await hasil as Cocok<BuktiPemilik>).bukti;
 
@@ -35,11 +35,9 @@ void main() {
   );
 
   test('PIN pertama disimpan sebagai hash dan dicatat', () async {
-    final baru = await buat();
+    await buat();
     final p = await pemilik();
     expect(p.pinHash, 'uji:2580');
-    expect(p.kodePemulihanHash, 'uji:${baru.kode}');
-    expect(p.kodePemulihanDipastikan, isFalse);
     expect(await uji.tindakan(), ['toko_dibuat', 'pin_dibuat']);
     final catatan = await uji.data.select(uji.data.tabelAktivitas).get();
     expect(catatan.last.keterangan, isNull);
@@ -58,52 +56,59 @@ void main() {
     expect((await pemilik()).pinHash, isNull);
   });
 
-  test('kode dibaca tanpa membedakan huruf besar dan tanda hubung', () async {
-    final k = (await buat()).kode.toLowerCase();
-    final ditulis =
-        '${k.substring(0, 4)}-${k.substring(4, 8)} '
-        '${k.substring(8)}';
-    expect(await kode(ditulis), isA<Cocok<BuktiPemilik>>());
+  test('hanya pemilik yang bisa membuat PIN pertama', () async {
+    await expectLater(
+      simpanan.buatPertama(uji.tempat, const Pelaku('orang-lain'), '2580'),
+      ditolak('Hanya pemilik yang bisa membuat PIN ini.'),
+    );
+    expect((await pemilik()).pinHash, isNull);
   });
 
-  test('lupa PIN: kode hanya bisa dipakai sekali', () async {
-    final lama = (await buat()).kode;
-    await simpanan.pastikanKode(uji.tempat);
-    final b = await bukti(kode(lama));
+  test('mengganti PIN membuat bukti dan PIN lama tidak berlaku', () async {
+    final lama = await buat();
+    final b = await bukti(pin('2580'));
     final baru = await simpanan.ganti(uji.tempat, b, '7391');
-
-    expect(baru.kode, isNot(lama));
     expect(await pin('7391'), isA<Cocok<BuktiPemilik>>());
     expect(await pin('2580'), isA<TidakCocok>());
-    expect(await kode(lama), isA<TidakCocok>());
-    expect((await pemilik()).kodePemulihanDipastikan, isFalse);
-    expect(await uji.tindakan(), contains('pin_dibuat_ulang'));
+    expect(await uji.tindakan(), contains('pin_diganti'));
+    for (final usang in [lama, b]) {
+      await expectLater(
+        simpanan.ganti(uji.tempat, usang, '1111'),
+        ditolak('PIN sudah diganti. Ulangi dari awal.'),
+      );
+    }
+    await simpanan.ganti(uji.tempat, baru, '8264');
+  });
+
+  test('bukti wajib hanya kalau PIN sudah dibuat', () async {
+    await simpanan.pastikanBukti(uji.tempat, null);
+    final lama = await buat();
     await expectLater(
-      simpanan.ganti(uji.tempat, b, '1111'),
+      simpanan.pastikanBukti(uji.tempat, null),
+      ditolak('Perlu PIN pemilik.'),
+    );
+    await simpanan.pastikanBukti(uji.tempat, lama);
+    await simpanan.ganti(uji.tempat, lama, '7391');
+    await expectLater(
+      simpanan.pastikanBukti(uji.tempat, lama),
       ditolak('PIN sudah diganti. Ulangi dari awal.'),
     );
   });
 
-  test('kode tetap berlaku kalau PIN baru belum jadi dibuat', () async {
-    final k = (await buat()).kode;
-    await kode(k);
-    expect(await kode(k), isA<Cocok<BuktiPemilik>>());
-  });
-
-  test('mengganti PIN dengan PIN lama', () async {
+  test('sisa kode pemulihan versi lama tidak mengganggu', () async {
     await buat();
+    await uji.data
+        .update(uji.data.tabelStaf)
+        .write(
+          const TabelStafCompanion(
+            kodePemulihanHash: Value('uji:K7QM4TXR92HD'),
+            kodePemulihanDipastikan: Value(true),
+          ),
+        );
+    expect(await pin('K7QM4TXR92HD'), isA<TidakCocok>());
     await simpanan.ganti(uji.tempat, await bukti(pin('2580')), '7391');
-    expect(await uji.tindakan(), contains('pin_diganti'));
-  });
-
-  test('kode baru tidak mengubah PIN', () async {
-    final lama = (await buat()).kode;
-    final b = await bukti(pin('2580'));
-    final baru = await simpanan.buatKodeBaru(uji.tempat, b);
-    expect(await kode(lama), isA<TidakCocok>());
-    expect(await kode(baru.kode), isA<Cocok<BuktiPemilik>>());
-    expect(await pin('2580'), isA<Cocok<BuktiPemilik>>());
-    expect(await uji.tindakan(), contains('kode_pemulihan_dibuat'));
+    final p = await pemilik();
+    expect((p.kodePemulihanHash, p.kodePemulihanDipastikan), (null, false));
   });
 
   group('salah 5 kali', () {
@@ -123,14 +128,6 @@ void main() {
       jam = jam.add(const Duration(seconds: 40));
       expect(await pin('0000'), tidakCocok(4));
       expect(await pin('2580'), isA<Cocok<BuktiPemilik>>());
-    });
-
-    test('PIN dan kode dihitung bersama', () async {
-      await pin('0000');
-      await pin('0000');
-      await kode('AAAABBBBCCCC');
-      expect(await kode('AAAABBBBCCCC'), tidakCocok(1));
-      expect(await pin('0000'), menunggu(60));
     });
 
     test('hitungan tidak hilang saat aplikasi dibuka lagi', () async {

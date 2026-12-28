@@ -37,6 +37,12 @@ Versi pertama yang bisa dipakai jualan. Masih untuk dicoba dengan toko contoh, b
 - Simpan cadangan ke file, bisa dikunci dengan kata sandi, lalu kembalikan di HP baru.
 - Pengingat kalau penjualan belum dicadangkan atau penyimpanan HP hampir penuh.
 
+### Staf dan PIN
+
+- Toko baru langsung bisa dipakai jualan. PIN pemilik baru dibuat saat menambah staf, atau dari Profil dan PIN.
+- PIN pemilik yang lupa belum bisa dibuat ulang, jadi catat di tempat aman. Kode pemulihan dari versi percobaan tidak berlaku lagi.
+- Kalau PIN pemilik lupa dan tidak ada staf, tombol Jualan sebagai kasir membuat jualan tetap jalan.
+
 ### Yang perlu diketahui
 
 - Data hanya ada di HP ini. Menghapus aplikasi ikut menghapus data toko, jadi simpan cadangan dulu.

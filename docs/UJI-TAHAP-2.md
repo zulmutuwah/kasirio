@@ -17,7 +17,7 @@ Kerjakan berurutan. Beri tanda di kotak kalau hasilnya sesuai. Kalau tidak, tuli
 ## A. Menyiapkan toko
 
 - [ ] 1\. Buka aplikasi yang baru dipasang. Layar pertama berisi **Mulai toko baru** dan **Kembalikan dari cadangan**.
-- [ ] 2\. Buat toko dan PIN. Simpan kode pemulihannya.
+- [ ] 2\. Buat toko, lalu buat PIN dari Pengaturan, Profil dan PIN. Catat PIN-nya.
 - [ ] 3\. Tambah dua barang di Manajemen, Barang dan Jasa: Teh, beli 3.000, jual 5.000, stok 20. Beras, beli 12.000, jual 15.000, stok 10.
 - [ ] 4\. Tambah satu staf dengan tugas Kasir dan PIN sendiri di Pengaturan, Staf.
 

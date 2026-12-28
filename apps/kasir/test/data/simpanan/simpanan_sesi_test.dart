@@ -98,6 +98,78 @@ void main() {
     await expectLater(masuk('7391'), ditolak('Staf ini sudah tidak aktif.'));
   });
 
+  group('jualan sebagai kasir', () {
+    Future<String> jualan() => sesi.jualanSebagaiKasir(uji.tempat);
+    Future<void> matikanSari() =>
+        staf.aturAktif(uji.tempat, uji.pemilik, sari, aktif: false);
+
+    test('membuat staf tanpa PIN, bertugas, dan tercatat', () async {
+      await matikanSari();
+      await sesi.kunci();
+      expect(await jualan(), 'Kasir');
+      final kasir = (await sesi.pantau().first)!;
+      expect(
+        (kasir.nama, kasir.peran, kasir.pinHash),
+        ('Kasir', Peran.kasir, null),
+      );
+      final catatan = (await uji.data.select(uji.data.tabelAktivitas).get())
+          .singleWhere((c) => c.tindakan == 'jualan_sebagai_kasir');
+      expect((catatan.stafId, catatan.keterangan), (kasir.id, 'Kasir'));
+
+      // Terkunci lagi: Kasir dipilih dari daftar, tidak dibuat dua kali.
+      await sesi.kunci();
+      await expectLater(
+        jualan(),
+        ditolak('Masih ada staf yang bisa jualan. Pilih namanya.'),
+      );
+      expect(await sesi.masuk(uji.tempat, kasir.id), isA<Cocok<Staf>>());
+    });
+
+    test('nama yang sudah dipakai diberi nomor', () async {
+      await staf.ubah(
+        uji.tempat,
+        uji.pemilik,
+        sari,
+        nama: 'KASIR',
+        peran: Peran.kasir,
+      );
+      await matikanSari();
+      await sesi.kunci();
+      expect(await jualan(), 'Kasir 2');
+    });
+
+    test('admin stok tidak bisa jualan, jadi tidak dihitung', () async {
+      await staf.ubah(
+        uji.tempat,
+        uji.pemilik,
+        sari,
+        nama: 'Sari',
+        peran: Peran.adminStok,
+      );
+      await sesi.kunci();
+      expect(await jualan(), 'Kasir');
+    });
+
+    test('ditolak kalau ada staf, ada yang bertugas, atau tanpa PIN', () async {
+      await sesi.kunci();
+      await expectLater(
+        jualan(),
+        ditolak('Masih ada staf yang bisa jualan. Pilih namanya.'),
+      );
+      await matikanSari();
+      await jualan();
+      await expectLater(jualan(), ditolak('Masih ada yang bertugas.'));
+
+      final baru = await TokoUji.buat();
+      final sesiBaru = SimpananSesi(baru.data, hash: const HashUji());
+      await sesiBaru.kunci();
+      await expectLater(
+        sesiBaru.jualanSebagaiKasir(baru.tempat),
+        ditolak('Pemilik bisa masuk tanpa PIN.'),
+      );
+    });
+  });
+
   test('PIN pemilik tidak bisa diganti lewat halaman staf', () async {
     await expectLater(
       staf.ubah(

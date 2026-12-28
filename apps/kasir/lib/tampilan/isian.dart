@@ -17,7 +17,6 @@ class Isian extends StatefulWidget {
     this.awalan,
     this.akhiran,
     this.rahasia = false,
-    this.kode = false,
     this.besarkanKata = false,
     this.langsungIsi = false,
     this.papanKetik,
@@ -42,9 +41,6 @@ class Isian extends StatefulWidget {
 
   /// Tulisannya disembunyikan, dengan tombol Lihat.
   final bool rahasia;
-
-  /// Isian kode, misalnya kode pemulihan: hurufnya besar dan di tengah.
-  final bool kode;
 
   /// Papan ketik memulai setiap kata dengan huruf besar, untuk nama.
   final bool besarkanKata;
@@ -86,15 +82,10 @@ class _IsianState extends State<Isian> {
             focusNode: widget.fokus,
             onTap: widget.ditekan,
             autofocus: widget.langsungIsi,
-            style: widget.kode ? Huruf.isianKode : Huruf.isian,
-            textAlign: widget.kode ? TextAlign.center : TextAlign.start,
-            textCapitalization: widget.kode
-                ? TextCapitalization.characters
-                : widget.besarkanKata
+            style: Huruf.isian,
+            textCapitalization: widget.besarkanKata
                 ? TextCapitalization.words
                 : TextCapitalization.none,
-            autocorrect: !widget.kode,
-            enableSuggestions: !widget.kode,
             obscureText: widget.rahasia && !_lihat,
             keyboardType: widget.papanKetik,
             inputFormatters: widget.penyaring,
@@ -108,9 +99,7 @@ class _IsianState extends State<Isian> {
               suffixText: widget.akhiran,
               suffixStyle: Huruf.isian.copyWith(color: Warna.teksKedua),
               hintText: widget.contoh,
-              hintStyle: (widget.kode ? Huruf.isianKode : Huruf.isian).copyWith(
-                color: Warna.teksPudar,
-              ),
+              hintStyle: Huruf.isian.copyWith(color: Warna.teksPudar),
               filled: true,
               fillColor: Warna.permukaan,
               constraints: const BoxConstraints(minHeight: 48),

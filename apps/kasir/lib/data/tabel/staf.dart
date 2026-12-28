@@ -34,13 +34,16 @@ class TabelStaf extends Table with KolomUmum {
 
   /// Hash, tidak pernah angka aslinya. Kosong berarti belum punya PIN.
   late final pinHash = text().nullable()();
+
+  /// Tidak dipakai lagi. Dibiarkan supaya data dan cadangan lama tetap terbuka
+  /// tanpa mengubah susunan tabel.
   late final kodePemulihanHash = text().nullable()();
   late final kodePemulihanDipastikan = boolean().withDefault(
     const Constant(false),
   )();
 }
 
-/// Berapa kali salah mengisi PIN atau kode pemulihan. Disimpan, supaya menutup
+/// Berapa kali salah mengisi PIN. Disimpan, supaya menutup
 /// aplikasi tidak menghapus hitungannya.
 ///
 /// Hanya untuk perangkat ini: tidak dikirim ke server dan tidak ikut cadangan.

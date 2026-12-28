@@ -9,7 +9,7 @@ import '../../alat_aplikasi.dart';
 import '../../data/alat_barang.dart';
 import '../../data/alat_data.dart';
 
-/// Aplikasi yang tokonya sudah siap dengan PIN 2580, beserta datanya.
+/// Aplikasi yang tokonya sudah siap, dengan PIN 2580 kecuali diminta tanpa PIN.
 class LayarUji {
   LayarUji._(this.aplikasi, this.toko);
 
@@ -19,9 +19,10 @@ class LayarUji {
   static Future<LayarUji> buka(
     WidgetTester tester, {
     Widget Function(Widget aplikasi)? bingkai,
+    bool pin = true,
   }) async {
     final aplikasi = await AplikasiUji.buka(tester, bingkai: bingkai);
-    await aplikasi.siap();
+    await aplikasi.siap(pin: pin);
     final data = aplikasi.data;
     final tempat = (await SimpananToko(data).tempat())!;
     final pemilik = await data.select(data.tabelStaf).getSingle();

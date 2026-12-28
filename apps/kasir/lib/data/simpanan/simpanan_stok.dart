@@ -153,11 +153,11 @@ class SimpananStok {
   Future<void> perbaikiHarga(
     Tempat tempat,
     Pelaku pelaku,
-    BuktiPemilik bukti,
+    BuktiPemilik? bukti,
     String lapisanId, {
     required int hargaBeli,
   }) => _data.transaction(() async {
-    await _pastikanPemilik(tempat, pelaku);
+    await _pastikanPemilik(tempat, pelaku, bukti);
     final t = _data.tabelStokLapisan;
     final lama =
         await (_data.select(t)..where(
@@ -197,7 +197,7 @@ class SimpananStok {
       }
       await _aktivitas.catat(
         tempat,
-        Pelaku(pelaku.stafId, disetujuiOleh: bukti.stafId),
+        Pelaku(pelaku.stafId, disetujuiOleh: bukti?.stafId),
         Tindakan.hargaBeliDiperbaiki,
         keterangan:
             '${buku.barang.nama}, ${tulisJumlah(lama.sisa)} '
@@ -211,13 +211,13 @@ class SimpananStok {
   Future<void> gantiMetode(
     Tempat tempat,
     Pelaku pelaku,
-    BuktiPemilik bukti,
+    BuktiPemilik? bukti,
     MetodeToko metode,
   ) => _data.transaction(() async {
-    await _pastikanPemilik(tempat, pelaku);
+    await _pastikanPemilik(tempat, pelaku, bukti);
     await _pengaturan.simpan(
       tempat,
-      Pelaku(pelaku.stafId, disetujuiOleh: bukti.stafId),
+      Pelaku(pelaku.stafId, disetujuiOleh: bukti?.stafId),
       setelanMetodeModal,
       metode,
     );
@@ -286,14 +286,22 @@ class SimpananStok {
     await ubah(tempat, pelaku, kerja);
   });
 
-  /// Persetujuan pemilik tidak cukup. Yang bertugas harus pemilik sendiri.
-  Future<void> _pastikanPemilik(Tempat tempat, Pelaku pelaku) => pastikanIzin(
-    _data,
-    tempat,
-    Pelaku(pelaku.stafId),
-    (p) => p.bolehAturModal,
-    untuk: 'mengatur modal',
-  );
+  /// Persetujuan pemilik tidak cukup. Yang bertugas harus pemilik sendiri,
+  /// dan PIN-nya diisi kalau sudah dibuat.
+  Future<void> _pastikanPemilik(
+    Tempat tempat,
+    Pelaku pelaku,
+    BuktiPemilik? bukti,
+  ) async {
+    await pastikanIzin(
+      _data,
+      tempat,
+      Pelaku(pelaku.stafId),
+      (p) => p.bolehAturModal,
+      untuk: 'mengatur modal',
+    );
+    await SimpananPin(_data).pastikanBukti(tempat, bukti);
+  }
 
   static const _jumlahKosong = TidakBisaDisimpan('Isi jumlahnya dulu.');
 }

@@ -1,6 +1,6 @@
 # Aplikasi Kasir
 
-Dibangun dengan Flutter, untuk Android dulu. Saat ini sudah ada toko baru, PIN pemilik, kode pemulihan, ganti kasir, staf, pengaturan, dan layar kasir sampai keranjang. Pembayaran belum ada, jadi belum bisa dipakai jualan. Layar dan urutannya ada di [PETA-LAYAR.md](../../docs/PETA-LAYAR.md).
+Dibangun dengan Flutter, untuk Android dulu. Saat ini sudah ada toko baru, PIN pemilik, ganti kasir, staf, pengaturan, dan layar kasir sampai keranjang. Pembayaran belum ada, jadi belum bisa dipakai jualan. Layar dan urutannya ada di [PETA-LAYAR.md](../../docs/PETA-LAYAR.md).
 
 ## Menjalankan
 
