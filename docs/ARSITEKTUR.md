@@ -126,10 +126,15 @@ Kalau hitungan server berbeda dari Kasir, nota tetap diterima dan selisihnya dit
 ## Akun
 
 - Saat pertama dibuka, aplikasi menawarkan daftar akun atau masuk, dengan tombol **Nanti saja**.
-- Akun memakai email dan kata sandi.
+- Daftar dengan Google, atau dengan email, nomor HP, dan kata sandi. Nomor HP wajib kalau tidak memakai Google, dan tidak diverifikasi.
+- Masuk dengan Google, kata sandi, atau kode 6 angka lewat email. Kodenya berlaku 10 menit, dan mati setelah 5 kali salah.
+- Nomor HP belum dipakai untuk masuk atau menerima kode.
 - Tanpa akun, semua fitur di perangkat itu tetap jalan. Akun dibutuhkan untuk perangkat kedua, Back Office, dan cadangan di server.
 - Toko yang dibuat tanpa akun bisa dihubungkan ke akun kapan saja tanpa kehilangan data. Kalau akun itu sudah punya toko, toko ini masuk sebagai toko baru dan tidak digabung.
-- Email akun baru dikonfirmasi lewat tautan. Selama belum dikonfirmasi, jualan tetap jalan. Tautan bisa dikirim ulang, dan email bisa diganti, di halaman Data dan Sinkronisasi.
+- Email yang didaftarkan sendiri dikonfirmasi dengan kode 6 angka yang sama. Selama belum dikonfirmasi, jualan tetap jalan. Kode bisa dikirim ulang, dan email bisa diganti, di halaman Data dan Sinkronisasi.
+- Kalau email yang belum dikonfirmasi kemudian dipakai masuk lewat Google, kata sandi lamanya dibatalkan. Kalau tidak, orang yang mendaftarkan email itu lebih dulu bisa ikut masuk.
+- Toko yang sudah punya PIN pemilik meminta PIN itu sebelum dihubungkan ke akun.
+- Setelah akun ada, membuat PIN pemilik butuh akun dengan email yang sudah dikonfirmasi. PIN yang lupa dibuat ulang lewat kode ke email atau kata sandi akun. Caranya butuh internet, dan pemilik diberi tahu lewat email.
 - Layar akun baru dinyalakan setelah server ada di tahap 5. Sebelum itu tidak ada tombol akun. Layar Pembuka hanya berisi **Mulai toko baru** dan **Kembalikan dari cadangan**.
 
 ## Cadangan tanpa akun
