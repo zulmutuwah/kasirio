@@ -1,6 +1,6 @@
 # Peta Layar
 
-Semua halaman di prototipe versi 1, ditambah layar awal dari versi 2, layar gangguan dari versi 3, layar tambah barang dari versi 4, dan layar memecah satuan dari versi 6 dan 7. Pilihan satuan di Back Office ada di versi 8, dan [kebutuhan khusus toko](#kebutuhan-khusus-toko) di versi 9, serta [modal, promosi, dan izin rinci](#modal-promosi-dan-izin-rinci) di versi 10. Halaman yang tidak ada di sini tidak dibuat sebelum disetujui pemilik. Layar yang masih perlu digambar ada di [KEPUTUSAN.md](KEPUTUSAN.md#belum-ada-di-prototipe).
+Semua halaman di prototipe versi 1, ditambah layar awal dari versi 2, layar gangguan dari versi 3, layar tambah barang dari versi 4, dan layar memecah satuan dari versi 6 dan 7. Pilihan satuan di Back Office ada di versi 8, dan [kebutuhan khusus toko](#kebutuhan-khusus-toko) di versi 9, serta [modal, promosi, dan izin rinci](#modal-promosi-dan-izin-rinci) di versi 10. Pendaftaran yang berlaku ada di versi 11. Hutang Piutang dan PIN sementara ada di versi 12. Halaman yang tidak ada di sini tidak dibuat sebelum disetujui pemilik. Layar yang masih perlu digambar ada di [KEPUTUSAN.md](KEPUTUSAN.md#belum-ada-di-prototipe).
 
 - **Kode** adalah nama halaman di dalam berkas prototipe.
 - **Izin** adalah izin yang dibutuhkan staf. Tanda "-" berarti terbuka untuk semua.
@@ -10,29 +10,28 @@ Semua halaman di prototipe versi 1, ditambah layar awal dari versi 2, layar gang
 
 ## Layar awal
 
-Disetujui 26 Desember 2026. Setiap berkas `LAH` (HP) punya pasangan `LAP` (layar lebar). Seluruh alurnya ada di `LAHPembuka` dan `LAPPembuka`.
+Disetujui 26 Desember 2026, dan PIN sementara 28 Desember 2026. Setiap berkas `LAH` (HP) punya pasangan `LAP` (layar lebar). Seluruh alurnya ada di `LAHPembuka` dan `LAPPembuka`.
 
 | Layar | Berkas | Isi | Tahap |
 |---|---|---|---|
-| Pembuka | `LAHPembuka` | Buat akun, masuk, Nanti saja, atau kembalikan dari cadangan | 2 |
-| Buat akun | `LAHDaftar`, `LAHDaftarSalah`, `LAHDaftarAda`, `LAHDaftarLuring` | Email dan kata sandi, termasuk salah isi, email sudah dipakai, dan tanpa internet | 5 |
-| Masuk | `LAHMasuk`, `LAHMasukSalah` | Email dan kata sandi | 5 |
-| Lupa kata sandi | `LAHLupa`, `LAHTerkirim` | Kirim tautan ke email | 5 |
+| Pembuka | `LAHPembuka` | Lanjut dengan Google, daftar dengan email, masuk, Nanti saja, atau kembalikan dari cadangan | 2, tanpa akun |
+| Buat akun | `LAHGoogle`, `LAHDaftar`, `LAHDaftarSalah`, `LAHDaftarAda`, `LAHDaftarLuring` | Google, atau email, nomor HP, dan kata sandi, termasuk salah isi, email sudah dipakai, dan tanpa internet | 5 |
+| Masuk | `LAHMasuk`, `LAHMasukSalah` | Google, atau email dan kata sandi | 5 |
+| Masuk dengan kode | `LAHMintaKode`, `LAHKodeEmail`, `LAHKodeEmailSalah` | Kode 6 angka lewat email, juga untuk yang lupa kata sandi | 5 |
 | Pilih toko | `LAHPilihToko` | Toko yang ada di akun, atau buat toko baru | 5 |
 | Mengambil data toko | `LAHAmbil`, `LAHAmbilPutus` | Kemajuan, dan keadaan internet terputus | 5 |
 | Toko baru | `LAHTokoBaru` | Nama toko. Jenis usaha, nomor HP, dan alamat boleh kosong | 1 |
-| Buat PIN pemilik | `LAHPin`, `LAHPinUlang`, `LAHPertamaPin` | Saat toko baru, atau saat pertama kali dibutuhkan | 1 |
-| Kode pemulihan | `LAHKode`, `LAHPastikan` | Salin, bagikan, dan pastikan tersimpan | 1 |
-| Lupa PIN | `LAHLupaPin`, `LAHLupaPinTanpa`, `LAHKodeSalah` | Pakai kode pemulihan | 1 |
-| Lupa PIN lewat akun | `LAHLewatAkun` | Pakai kata sandi akun | 5 |
-| Buat PIN baru | `LAHPinBaru`, `LAHKodeBaru` | PIN dan kode pengganti | 1 |
+| Buat PIN pemilik, tanpa akun | `LAHSPin`, `LAHSUlang`, `LAHSProfil` | Saat menambah staf pertama, atau dari Profil dan PIN | Sebelum 3 |
+| Lupa PIN, tanpa akun | `LAHSLupaAda`, `LAHSLupaTanpa`, `LAHSKasir` | Menjelaskan bahwa PIN belum bisa dibuat ulang, dan Jualan sebagai kasir | Sebelum 3 |
+| Buat PIN pemilik | `LAHPerluAkun`, `LAHPin`, `LAHPinUlang` | Menggantikan yang tanpa akun. Butuh akun lebih dulu | 5 |
+| Lupa PIN lewat akun | `LAHLupaPin`, `LAHLupaPinKode`, `LAHLewatAkun`, `LAHPinBaru` | Pakai kode ke email atau kata sandi akun, lalu buat PIN baru | 5 |
 | Ganti kasir | `LAHKunci`, `LAHIsiPin`, `LAHPinSalah`, `LAHPinTunggu` | Pilih orang dan isi PIN | 1 |
 | Kasir masih kosong | `LAHKosong`, `LAHBarangKosong` | Langkah pertama, Ketik harga saja, dan tambah barang | 2 |
 | Pengingat cadangan | `LAHIngat` | Muncul setelah penjualan pertama | 2 |
 | Kembalikan dari cadangan | `LAHPulih`, `LAHPulihSalah`, `LAHPulihIsi` | Pilih file dan periksa isinya | 2 |
-| Hubungkan ke akun | `LAHData`, `LAHTerhubung`, `LAHKonfirmasi` | Hubungkan toko, dan konfirmasi email | 5 |
+| Hubungkan ke akun | `LAHData`, `LAHHubungPin`, `LAHTerhubung`, `LAHKonfirmasi` | Hubungkan toko setelah mengisi PIN, dan konfirmasi email | 5 |
 
-Sebelum ada akun di tahap 5, layar Lupa PIN hanya menampilkan cara dengan kode pemulihan.
+Papan kode pemulihan dan tautan email di versi 2 tidak berlaku lagi. Daftarnya ada di [prototipe](../prototipe/README.md).
 
 Rincian di gambar yang belum ditanyakan khusus ke pemilik:
 
@@ -198,6 +197,16 @@ Disetujui 26 Desember 2026, prototipe versi 10. Setiap berkas `TLH` (HP) punya p
 | Sesuaikan Harga Jual | `beliharga` | Sesuaikan harga jual setelah harga beli berubah | Tambah dan ubah barang | 3 |
 | Draf Pembelian | `belidraf` | Pembelian yang belum disimpan | Pembelian | 3 |
 | Rincian Draf | `belidd` | Isi satu draf | Pembelian | 3 |
+
+## Hutang Piutang
+
+Menu sendiri di bawah Keuangan. Kasbon Pelanggan dan Hutang ke Supplier di Manajemen tetap ada. Setiap berkas `TGH` (HP) punya pasangan `TGP` (komputer).
+
+| Layar | Kode | Berkas | Isi | Izin | Tahap |
+|---|---|---|---|---|---|
+| Hutang Piutang | `hutpiut` | `TGHHutang` | Jumlah piutang dan hutang, dan yang lewat atau dekat jatuh tempo | Terima kasbon atau Bayar hutang | 4 |
+| Buat kasbon | `hutpiut` | `TGHKasbonBaru` | Pilih atau tambah pelanggan, lalu isi jumlahnya | Terima kasbon | 4 |
+| Catat hutang | `hutpiut` | `TGHHutangBaru` | Pilih atau tambah supplier, lalu isi jumlahnya | Bayar hutang | 4 |
 
 ## Keuangan
 

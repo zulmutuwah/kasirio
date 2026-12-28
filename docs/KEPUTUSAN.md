@@ -87,6 +87,18 @@
 | 27 Des 2026 | Uang retur dari nota dengan dua cara bayar dikembalikan lewat cara pertama dulu, bukan dibagi menurut jumlahnya. |
 | 27 Des 2026 | Versi untuk dicoba di akhir tahap 2 adalah 0.2.0. |
 | 27 Des 2026 | PIN untuk kasbon baru saat kasbon lama lewat jatuh tempo, dan tempo bawaan per pelanggan, dibuat di tahap 4. |
+| 26 Des 2026 | Akun dibuat dengan Google, atau dengan email, nomor HP, dan kata sandi. Nomor HP wajib kalau tidak memakai Google, dan tidak diverifikasi. Menggantikan pendaftaran dengan email dan kata sandi saja. Akun tetap boleh dilewati ([aturannya](ARSITEKTUR.md#akun)). |
+| 26 Des 2026 | Masuk dengan Google, kata sandi, atau kode 6 angka lewat email. Kode ini menggantikan tautan lupa kata sandi dan tautan konfirmasi email. Kode ke nomor HP ditunda karena biayanya. |
+| 26 Des 2026 | Kode pemulihan dihapus. Menggantikan semua keputusan tentang kode pemulihan di atas. |
+| 28 Des 2026 | Akun dan server tetap dibuat di tahap 5. Tahap 3 dan 4 tidak menunggunya. |
+| 28 Des 2026 | PIN pemilik tidak ditawarkan saat toko dibuat. PIN dibuat saat menambah staf pertama, atau dari Profil dan PIN. Sampai tahap 5, PIN dibuat tanpa akun. |
+| 28 Des 2026 | Selama PIN belum dibuat, tindakan pemilik cukup dikonfirmasi biasa dan tetap dicatat. |
+| 28 Des 2026 | Sampai akun ada, PIN yang lupa tidak bisa dibuat ulang. Aplikasi mengatakannya saat PIN dibuat. |
+| 28 Des 2026 | Kalau PIN pemilik lupa, aplikasinya terkunci, dan tidak ada staf aktif yang bisa jualan, tombol "Jualan sebagai kasir" membuat staf bernama Kasir tanpa PIN, dan mencatatnya. |
+| 28 Des 2026 | Mulai tahap 5, toko yang sudah punya PIN mengisi PIN sebelum dihubungkan ke akun, supaya staf tidak bisa mengambil alih toko. PIN yang lupa sebelum toko terhubung tetap tidak bisa dibuat ulang. |
+| 28 Des 2026 | Menu Hutang Piutang ditambah di bawah Keuangan. Kasbon dan Hutang di Manajemen tetap ada. Toko Online pindah ke Akun dan Bantuan, di atas Pengaturan. |
+| 28 Des 2026 | Pelanggan atau supplier baru bisa ditambah langsung di isian Buat kasbon dan Catat hutang ([aturannya](ATURAN-BISNIS.md#kasbon-dan-hutang)). |
+| 28 Des 2026 | Gambar versi 11 (pendaftaran) dan versi 12 (Hutang Piutang dan PIN sementara) disetujui ([PETA-LAYAR.md](PETA-LAYAR.md#layar-awal)). |
 
 Urutan acuan kalau berbeda: aturan utama di [PRODUK.md](PRODUK.md#aturan-utama), lalu [ATURAN-BISNIS.md](ATURAN-BISNIS.md), lalu prototipe. Bagian yang masih usulan di [ARSITEKTUR.md](ARSITEKTUR.md) dan isi [RENCANA.md](RENCANA.md) menunggu persetujuan pemilik.
 

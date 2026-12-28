@@ -464,6 +464,11 @@ Makin besar nilainya, makin lama barang mengendap.
 - Pembayaran melunasi nota yang paling dulu jatuh tempo, kecuali satu nota dipilih langsung.
 - Pembayaran tunai bisa dimasukkan ke hitungan laci.
 - Penagihan memakai template pesan yang bisa diubah toko.
+- Halaman **Hutang Piutang** terlihat dengan izin Terima kasbon atau Bayar hutang. Isinya hanya bagian yang diizinkan.
+- Di **Buat kasbon** dan **Catat hutang**, nama harus dipilih dan tidak terisi sendiri.
+- Pelanggan atau supplier baru bisa ditambah di isian yang sama. Nama wajib, nomor HP boleh kosong. Orang dan catatannya tersimpan sekaligus, atau tidak sama sekali.
+- Nama yang sudah ada ditolak, tanpa membedakan huruf besar dan kecil. Nomor HP yang sudah ada juga ditolak, dan awalan 62 dianggap 0. Isian lain tidak hilang.
+- Menambah pelanggan butuh izin Jualan. Menambah supplier butuh izin Pembelian.
 
 ## Keuangan
 
