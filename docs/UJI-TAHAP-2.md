@@ -2,7 +2,7 @@
 
 Daftar yang dicoba pemilik sebelum tahap 2 dinyatakan selesai.
 
-**Hasil:** dicoba pemilik dengan versi 0.2.0 dan dilaporkan sesuai semua pada 28 Desember 2026. Jenis HP, jenis printer, dan cara sambungnya belum dicatat.
+**Hasil:** dicoba pemilik dengan versi 0.2.0 dan dilaporkan sesuai semua pada 28 Desember 2026. HP: Samsung Galaxy A51. Printer: EPPOS EP-RPP02. Cara sambung printernya belum dicatat.
 
 Kerjakan berurutan. Beri tanda di kotak kalau hasilnya sesuai. Kalau tidak, tulis nomor langkahnya dan foto layarnya.
 

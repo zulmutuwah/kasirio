@@ -77,7 +77,7 @@ Batasnya:
 - [x] `CHANGELOG.md`, dimulai saat versi pertama dipasang di toko uji
 - [x] `SECURITY.md`: cara melaporkan celah keamanan
 - [x] Dicoba di HP dan printer sungguhan ([UJI-TAHAP-2.md](UJI-TAHAP-2.md))
-- [ ] Pelaporan celah secara pribadi dinyalakan pemilik di pengaturan repo, sebelum dipakai toko sungguhan
+- [x] Pelaporan celah secara pribadi dinyalakan pemilik di pengaturan repo, sebelum dipakai toko sungguhan
 
 **Selesai jika:** satu hari jualan penuh bisa dijalankan tanpa internet, uang laci cocok, dan struk tercetak di printer sungguhan. Langkahnya ada di [UJI-TAHAP-2.md](UJI-TAHAP-2.md).
 
