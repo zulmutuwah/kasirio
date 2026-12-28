@@ -142,7 +142,7 @@ Kalau hitungan server berbeda dari Kasir, nota tetap diterima dan selisihnya dit
 - Toko tanpa akun diingatkan menyimpan cadangan setelah penjualan pertama, lalu seminggu sekali sampai cadangan disimpan. Pengingat tidak menghalangi jualan.
 - **Kembalikan dari cadangan** ada di layar Pembuka dan tidak butuh internet. Isi cadangan (nama toko, tanggal, jumlah barang, pelanggan, dan nota) ditampilkan dulu sebelum dipakai.
 - File yang salah, rusak, atau dari Kasirio yang lebih baru ditolak tanpa mengubah data di perangkat.
-- PIN dan kode pemulihan lama tetap berlaku.
+- PIN lama tetap berlaku. Kode pemulihan dari versi lama tidak berlaku lagi.
 - Perangkat baru memakai kode perangkat baru yang diacak, misalnya K47, supaya nomor notanya tidak kembar dengan perangkat lama, atau dengan perangkat lain yang memakai cadangan yang sama. Kemungkinan dua perangkat mendapat kode yang sama sekitar 1 banding 2.000.
 - Kalau pemilik punya PIN, perangkat baru mulai dalam keadaan terkunci. Printer dipasangkan lagi. Pengaturan perangkat yang lain ikut.
 - Hanya pemilik yang boleh menyimpan cadangan, dengan PIN kalau sudah dibuat. Pengingatnya tetap tampil saat kasir bertugas.
@@ -180,11 +180,12 @@ Layar hanya menampilkan "Mode Online", "Mode Offline", dan jumlah data yang belu
 - Kalau ruang khusus juga habis, nota ditolak dengan pesan yang jelas dan keranjangnya tetap ada.
 - Pengingat muncul saat sisanya di bawah 300 MB, dan menjadi genting di bawah 50 MB. Kalau ditutup, muncul lagi besok. Saat genting, foto barang baru belum disimpan (menyusul bersama fitur foto), tetapi jualan tetap jalan.
 
-## PIN dan kode pemulihan
+## PIN
 
 - Disimpan sebagai hash Argon2id (19 MiB, 2 putaran) dengan garam acak. Ukurannya ikut tertulis di hash, jadi bisa dinaikkan tanpa membuat PIN lama tidak berlaku.
 - Setiap percobaan dihitung salah dulu, baru diperiksa. Menutup aplikasi tidak memberi kesempatan tambahan.
-- PIN dan kode pemulihan satu orang memakai hitungan yang sama.
+- PIN pemilik diperiksa lagi saat menyimpan perubahan modal, bukan hanya di layar.
+- Kolom kode pemulihan di tabel `staf` tidak dipakai lagi, tetapi dibiarkan supaya data dan cadangan lama tetap terbuka. Isinya dikosongkan saat PIN pemilik diganti.
 - PIN menahan orang di toko, bukan orang yang membongkar isi perangkat. PIN 4 angka tetap bisa ditebak kalau file datanya sudah diambil.
 
 ## Versi aplikasi

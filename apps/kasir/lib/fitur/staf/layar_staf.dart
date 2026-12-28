@@ -20,13 +20,13 @@ class LayarStaf extends ConsumerWidget {
     final pemilik = await ref.read(penyediaSimpananPin).pemilik(tempat);
     if (!context.mounted) return;
     if (pemilik.pinHash == null) {
-      final bukti = await mintaPinPemilik(
+      final jadi = await buatPinPemilik(
         context,
-        ref,
         tempat,
-        untuk: 'menambah staf',
+        pelaku,
+        untukStaf: true,
       );
-      if (bukti == null || !context.mounted) return;
+      if (!jadi || !context.mounted) return;
     }
     await _buka(context, null);
   }

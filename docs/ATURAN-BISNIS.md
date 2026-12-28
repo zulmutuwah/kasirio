@@ -90,7 +90,7 @@ Pemilik mengisi nama satuan kecil, isinya (bilangan bulat, minimal 2), dan harga
 
 **Syaratnya**
 
-- Hanya pemilik, dan masuk catatan aktivitas. Aplikasi Kasir meminta PIN pemilik sebelum menyimpan. Back Office hanya meminta konfirmasi terakhir, dan tombolnya hanya tampil untuk pemilik yang sudah masuk.
+- Hanya pemilik, dan masuk catatan aktivitas. Aplikasi Kasir meminta PIN pemilik sebelum menyimpan, atau konfirmasi biasa kalau PIN belum dibuat. Back Office hanya meminta konfirmasi terakhir, dan tombolnya hanya tampil untuk pemilik yang sudah masuk.
 - Isian Ubah barang yang belum disimpan harus disimpan dulu.
 - Tidak bisa dibatalkan, jadi hasilnya ditampilkan dulu. Kalau isinya salah, betulkan isi satuannya, lalu cocokkan stok lewat stok opname.
 - Mengganti pilihan Satuan di Ubah barang hanya mengganti nama dan tidak mengubah stok. Keterangan di sana mengarahkan ke Pecah satuan.
@@ -209,7 +209,7 @@ Toko memilih satu metode. Metode bisa berbeda antar toko, tetapi hanya pemilik y
 
 Selama ada stok, harga beli hanya berubah lewat pembelian, Manajemen Stok, atau perbaikan lapisan, bukan lewat ubah barang. Metode harga terakhir boleh lewat ubah barang.
 
-**Memperbaiki lapisan:** pemilik bisa membetulkan harga beli untuk stok yang belum terjual. Aplikasi Kasir meminta PIN, dan perubahannya masuk catatan aktivitas. Nota lama tidak berubah. Mengganti metode modal juga meminta PIN pemilik di aplikasi Kasir.
+**Memperbaiki lapisan:** pemilik bisa membetulkan harga beli untuk stok yang belum terjual. Aplikasi Kasir meminta PIN, dan perubahannya masuk catatan aktivitas. Nota lama tidak berubah. Mengganti metode modal juga meminta PIN pemilik di aplikasi Kasir. Kalau pemilik belum punya PIN, keduanya cukup dikonfirmasi.
 
 - Metode rata-rata: selisih harganya dibagi ke semua lapisan yang tersisa, dan modalnya tidak pernah di bawah nol. Metode lain: modal lapisan itu menjadi sisa × harga yang benar.
 - Kalau yang dibetulkan adalah barang yang terakhir datang, harga beli di data barang ikut dibetulkan.
@@ -351,26 +351,28 @@ PIN terdiri dari 4 sampai 6 angka. Diminta saat staf:
 - memperbaiki jam absen
 - menghapus semua data di perangkat
 
-PIN pemilik ditawarkan setelah toko baru dibuat, dan boleh dilewati. Kalau dilewati, aplikasi meminta PIN dibuat saat pertama kali dibutuhkan, lalu tindakan tadi dilanjutkan. PIN pemilik wajib dibuat sebelum menambah staf pertama, supaya staf tidak bisa membuatnya lebih dulu.
+PIN pemilik dibuat saat menambah staf pertama, atau dari halaman Profil dan PIN. Tidak butuh akun dan tidak ditawarkan saat toko baru dibuat. PIN wajib ada sebelum staf pertama ditambah, dan PIN pertama hanya bisa dibuat pemilik yang sedang bertugas, supaya staf tidak membuatnya lebih dulu.
 
-Salah PIN atau kode pemulihan 5 kali membuat orang itu menunggu 1 menit. Staf lain tetap bisa masuk dan jualan.
+Selama PIN pemilik belum dibuat, pemilik cukup mengonfirmasi hal yang biasanya meminta PIN-nya, misalnya mengganti metode modal. Tindakannya tetap dicatat.
+
+Salah PIN 5 kali membuat orang itu menunggu 1 menit. Staf lain tetap bisa masuk dan jualan.
 
 ### Lupa PIN pemilik
 
-Ada dua cara membuat PIN baru:
+PIN belum bisa dibuat ulang. Aplikasi mengingatkan untuk mencatatnya saat PIN dibuat dan saat diulangi. Membuat ulang lewat akun menyusul di tahap 5.
 
-- masuk ulang dengan akun pemilik, atau
-- memakai **kode pemulihan** yang diberikan saat PIN dibuat. Cara ini tidak butuh akun atau internet.
+Jualan tidak boleh ikut berhenti. Isi layar Lupa PIN tergantung keadaannya:
 
-Tanpa kode dan tanpa akun, PIN tidak bisa dibuat ulang. Jualan tetap jalan.
+| Keadaan | Yang ditawarkan |
+|---|---|
+| Terkunci, ada staf yang bisa jualan | Pilih siapa yang bertugas |
+| Terkunci, tidak ada staf yang bisa jualan | Jualan sebagai kasir |
+| Pemilik masih bertugas | Hanya penjelasan, dan peringatan supaya jangan ganti kasir dulu |
+| Staf sedang bertugas | Hanya penjelasan |
 
-### Kode pemulihan
+**Jualan sebagai kasir** membuat staf bernama Kasir tanpa PIN dengan peran Kasir, langsung bertugas, dan masuk catatan aktivitas. Kalau namanya sudah dipakai, menjadi Kasir 2 dan seterusnya. Admin stok dan staf yang tidak aktif tidak dihitung sebagai staf yang bisa jualan.
 
-- 12 huruf dan angka dalam bentuk XXXX-XXXX-XXXX, tanpa 0, O, 1, I, dan L. Huruf besar atau kecil sama saja.
-- Dipastikan dengan mengetik 4 huruf terakhir. Boleh dilewati.
-- Kalau dilewati, halaman Profil dan PIN menampilkan "belum dipastikan tersimpan" dan tombol **Buat kode baru**, yang meminta PIN.
-
-Kode hanya ditampilkan sekali, hanya bisa dipakai sekali, dan diganti kode baru setiap PIN pemilik dibuat ulang. Di perangkat, PIN dan kode disimpan sebagai hash. Pembuatan ulang PIN masuk catatan aktivitas.
+Pembatalan nota, retur, laporan, cadangan, staf, dan pengaturan toko tetap terkunci. Menambah staf dari layar terkunci tidak boleh tanpa PIN pemilik.
 
 ## Pembatalan dan retur
 

@@ -77,7 +77,7 @@ extension BarangUji on TokoUji {
 
   Future<BuktiPemilik> bukti() async {
     final pin = SimpananPin(data, hash: const HashUji());
-    return (await pin.buatPertama(tempat, '2580')).bukti;
+    return pin.buatPertama(tempat, pemilik, '2580');
   }
 
   Future<void> pakaiMetode(MetodeToko metode) =>

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:inti_dart/inti_dart.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../aplikasi/minta_pin.dart';
@@ -52,13 +53,21 @@ class _IsianHargaLapisanState extends ConsumerState<IsianHargaLapisan> {
       setState(() => _salah = 'Harganya masih sama.');
       return;
     }
-    final bukti = await mintaPinPemilik(
+    final izin = await mintaIzinPemilik(
       context,
       ref,
       widget.tempat,
+      petugas: widget.petugas,
       untuk: 'mengubah harga beli',
+      tanya: (
+        judul: 'Ubah harga beli?',
+        isi:
+            'Dari ${tulisRupiah(widget.lapisan.hargaBeli)} menjadi '
+            '${tulisRupiah(harga)}. Nota lama tidak berubah.',
+        tombol: 'Ubah harga beli',
+      ),
     );
-    if (bukti == null || !mounted) return;
+    if (izin == null || !mounted) return;
     setState(() {
       _menyimpan = true;
       _salah = null;
@@ -69,7 +78,7 @@ class _IsianHargaLapisanState extends ConsumerState<IsianHargaLapisan> {
           .perbaikiHarga(
             widget.tempat,
             Pelaku(widget.petugas.id),
-            bukti,
+            izin.bukti,
             widget.lapisan.id,
             hargaBeli: harga,
           );

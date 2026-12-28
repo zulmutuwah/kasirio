@@ -137,13 +137,12 @@ void main() {
     await uji.siap(pin: false);
     await uji.ketuk('Staf');
     await uji.ketuk('Tambah staf');
-    expect(
-      find.text('Menambah staf butuh PIN pemilik. Buat dulu, sekali saja.'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Supaya staf tidak bisa'), findsOneWidget);
+    // Tidak jadi: tidak ada staf yang bisa ditambah.
+    await uji.kembali();
+    expect(find.text('Simpan'), findsNothing);
+    await uji.ketuk('Tambah staf');
     await uji.buatPin('2580');
-    await uji.ketuk('Sudah saya simpan');
-    await uji.ketuk('Lewati');
 
     // Langsung dilanjutkan ke isian staf.
     await uji.ketuk('Simpan', di: uji.dialog);
@@ -183,26 +182,60 @@ void main() {
     await uji.tutup();
   });
 
-  testWidgets('pemilik lupa PIN dari layar ganti kasir', (tester) async {
+  testWidgets('pemilik lupa PIN tanpa staf: jualan sebagai kasir', (
+    tester,
+  ) async {
     final uji = await AplikasiUji.buka(tester);
-    await uji.isiToko();
-    await uji.buatPin('2580');
-    final kode = uji.kodeDiLayar();
-    await uji.ketuk('Sudah saya simpan');
-    await uji.ketuk('Lewati');
-    await uji.ke('Pengaturan');
+    await uji.siap();
     await uji.gantiKasir();
     await uji.ketuk('Kasir Utama');
     await uji.ketuk('Lupa PIN');
-    await uji.ketuk('Pakai kode pemulihan');
-    await tester.enterText(find.byType(TextField), kode);
-    await uji.ketuk('Lanjut');
-    await uji.buatPin('7391');
-    await uji.ketuk('Sudah saya simpan');
-    await uji.ketuk('Lewati');
-    await uji.ketikPin('7391');
-    await uji.ketuk('Masuk');
-    expect(find.text('Kasir Utama sekarang bertugas.'), findsOneWidget);
+    await uji.ketuk('Coba PIN lagi');
+    expect(find.text('PIN Kasir Utama'), findsOneWidget);
+    await uji.ketuk('Lupa PIN');
+    await uji.ketuk('Jualan sebagai kasir');
+    expect(
+      find.text('Sekarang Kasir yang bertugas. Ini tercatat.'),
+      findsOneWidget,
+    );
+    expect(find.text('Transaksi Kasir'), findsOneWidget);
+    await uji.kabarHilang();
+
+    // Izinnya hanya kasir, dan masih bertugas setelah dibuka lagi.
+    await uji.bukaLagi();
+    expect(find.text('Transaksi Kasir'), findsOneWidget);
+    await uji.ke('Pengaturan');
+    expect(find.text('Staf'), findsNothing);
+    expect(find.text('Cadangan'), findsNothing);
+    await uji.gantiKasir();
+    await uji.ketuk('Kasir Utama');
+    await uji.ketuk('Lupa PIN');
+    expect(find.text('Jualan sebagai kasir'), findsNothing);
+    expect(find.textContaining('Kasir tetap bisa masuk'), findsOneWidget);
+    await uji.tutup();
+  });
+
+  testWidgets('pemilik lupa PIN dan ada staf: pilih yang bertugas', (
+    tester,
+  ) async {
+    final uji = await AplikasiUji.buka(tester);
+    await uji.siap();
+    await uji.ketuk('Staf');
+    await uji.tambahStaf('Sari');
+    await uji.tambahStaf('Dimas');
+    await uji.tambahStaf('Budi', tugas: 'Admin stok');
+    await uji.kembali();
+    await uji.gantiKasir();
+    await uji.ketuk('Kasir Utama');
+    await uji.ketuk('Lupa PIN');
+    expect(
+      find.textContaining('Dimas dan Sari tetap bisa masuk'),
+      findsOneWidget,
+    );
+    await uji.ketuk('Pilih siapa yang bertugas');
+    expect(find.text('PIN Kasir Utama'), findsNothing);
+    await uji.ketuk('Sari');
+    expect(find.text('Sari sekarang bertugas.'), findsOneWidget);
     await uji.tutup();
   });
 
@@ -216,8 +249,6 @@ void main() {
     await uji.ketikPin('2580');
     await uji.ketuk('Lanjut');
     await uji.buatPin('7391');
-    await uji.ketuk('Sudah saya simpan');
-    await uji.ketuk('Lewati');
     await uji.ketuk('Ganti kasir');
     await uji.ketuk('Kasir Utama');
     await uji.ketikPin('2580');

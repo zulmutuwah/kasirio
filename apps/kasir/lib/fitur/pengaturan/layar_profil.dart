@@ -68,19 +68,12 @@ class LayarProfil extends ConsumerWidget {
           ada ? 'Ganti PIN' : 'Buat PIN',
           keterangan: ada
               ? 'Sudah dibuat'
-              : 'Belum dibuat. Diminta saat pertama kali dibutuhkan.',
-          ditekan: () => gantiPinPemilik(context, ref, tempat),
+              : 'Belum dibuat. Baru perlu kalau ada staf.',
+          ditekan: () => ada
+              ? gantiPinPemilik(context, ref, tempat)
+              : buatPinPemilik(context, tempat, Pelaku(pemilik.id)),
         ),
-        if (ada) ...[
-          Baris(
-            'Buat kode pemulihan baru',
-            keterangan: pemilik.kodePemulihanDipastikan
-                ? 'Sudah disimpan. Kode baru membuat kode lama tidak berlaku.'
-                : 'Belum dipastikan tersimpan. Buat kode baru kalau hilang.',
-            ditekan: () => buatKodePemulihanBaru(context, ref, tempat),
-          ),
-          Baris('Lupa PIN', ditekan: () => bukaLupaPin(context, tempat)),
-        ],
+        if (ada) Baris('Lupa PIN', ditekan: () => bukaLupaPin(context, tempat)),
       ],
     );
   }

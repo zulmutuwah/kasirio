@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:inti_dart/inti_dart.dart';
 import 'package:test/test.dart';
 
@@ -20,19 +18,5 @@ void main() {
     for (final pin in ['2580', '1122', '1357', '11', '123']) {
       expect(pinMudahDitebak(pin), isFalse, reason: pin);
     }
-  });
-
-  test('kode pemulihan 12 huruf tanpa huruf yang mudah tertukar', () {
-    final acak = Random(1);
-    final semua = {for (var i = 0; i < 500; i++) kodePemulihanBaru(acak)};
-    expect(semua, hasLength(500));
-    expect(semua, everyElement(matches(RegExp(r'^[A-HJKMNP-Z2-9]{12}$'))));
-  });
-
-  test('kode ditulis berkelompok dan dibaca bebas', () {
-    expect(tulisKode('K7QM4TXR92HD'), 'K7QM-4TXR-92HD');
-    expect(tulisKode('K7QM4'), 'K7QM-4');
-    expect(tulisKode(''), '');
-    expect(rapikanKode(' k7qm-4txr 92hd '), 'K7QM4TXR92HD');
   });
 }

@@ -81,6 +81,54 @@ void main() {
     ('hp', const Size(360, 780)),
     ('lebar', const Size(1366, 768)),
   ]) {
+    testWidgets('PIN pemilik $nama', (tester) async {
+      aturLayar(tester, ukuran);
+      final uji = await AplikasiUji.buka(tester, bingkai: bingkai);
+      Future<void> potret(String layar) => simpan(tester, 'pin/$layar-$nama');
+
+      await uji.isiToko();
+      await potret('01-toko-siap');
+      await uji.kabarHilang();
+      await uji.ke('Pengaturan');
+      await uji.ketuk('Metode Modal');
+      await uji.ketuk('Barang lama dulu');
+      await uji.ketuk('Pakai Barang lama dulu');
+      await potret('02-tanpa-pin');
+      await tester.tap(find.byTooltip('Tutup'));
+      await tester.pumpAndSettle();
+      await uji.kembali();
+      await uji.ketuk('Staf');
+      await uji.ketuk('Tambah staf');
+      await uji.ketikPin('2580');
+      await potret('03-buat-pin');
+      await uji.ketuk('Lanjut');
+      await potret('04-ulangi-pin');
+      await uji.ketikPin('2580');
+      await uji.ketuk('Simpan PIN');
+      await tester.tap(find.byTooltip('Tutup'));
+      await tester.pumpAndSettle();
+      await uji.kabarHilang();
+      await uji.kembali();
+      await uji.ketuk('Profil dan PIN');
+      await potret('05-profil');
+      await uji.ketuk('Lupa PIN');
+      await potret('06-pemilik-masih-masuk');
+      await uji.ketuk('Kembali');
+      await uji.ketuk('Ganti kasir');
+      await uji.ketuk('Kasir Utama');
+      await uji.ketuk('Lupa PIN');
+      await potret('07-tanpa-staf');
+      await uji.ketuk('Jualan sebagai kasir');
+      await potret('08-jualan-sebagai-kasir');
+      await uji.kabarHilang();
+      await uji.ke('Pengaturan');
+      await uji.gantiKasir();
+      await uji.ketuk('Kasir Utama');
+      await uji.ketuk('Lupa PIN');
+      await potret('09-ada-staf');
+      await uji.tutup();
+    });
+
     testWidgets('menu dan staf $nama', (tester) async {
       aturLayar(tester, ukuran);
       final uji = await AplikasiUji.buka(tester, bingkai: bingkai);

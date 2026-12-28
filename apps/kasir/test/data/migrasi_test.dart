@@ -63,7 +63,8 @@ void main() {
     expect(toko.alamat, "Jl. Contoh No. 1, dekat 'pasar'");
     expect(staf.map((s) => s.nama), unorderedEquals(['Kasir Utama', 'Sari']));
     expect(staf.map((s) => s.pinHash), everyElement(startsWith('argon2id')));
-    expect(pemilik.kodePemulihanDipastikan, isTrue);
+    // Kode pemulihan lama tetap terbaca, tetapi hilang begitu PIN diganti.
+    expect(pemilik.kodePemulihanHash, isNotNull);
     expect(
       await SimpananPengaturan(data)
           .ambil(tempat, Setelan.nyala('contoh', Lingkup.toko, bawaan: false)),

@@ -128,12 +128,14 @@ class AplikasiUji {
   /// Dari toko baru sampai ke [halaman], dengan PIN 2580 kalau [pin].
   Future<void> siap({bool pin = true, String halaman = 'Pengaturan'}) async {
     await isiToko();
+    await kabarHilang();
     if (pin) {
+      await ke('Pengaturan');
+      await ketuk('Profil dan PIN');
+      await ketuk('Buat PIN');
       await buatPin('2580');
-      await ketuk('Sudah saya simpan');
-      await ketuk('Lewati');
-    } else {
-      await ketuk('Nanti saja');
+      await kembali();
+      await kembali();
     }
     await kabarHilang();
     if (halaman != 'Transaksi Kasir') await ke(halaman);
@@ -178,12 +180,6 @@ class AplikasiUji {
     await ketuk('Profil dan PIN');
     await ketuk('Ganti kasir');
   }
-
-  String kodeDiLayar() => tester
-      .widget<Text>(
-        find.textContaining(RegExp(r'^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$')),
-      )
-      .data!;
 
   /// Wajib di akhir test, supaya tidak ada yang masih menunggu.
   Future<void> tutup() async {

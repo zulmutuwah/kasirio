@@ -16,8 +16,9 @@ const _tanyaJawab = [
   ),
   (
     'Bagaimana kalau pemilik lupa PIN?',
-    'Di layar Ganti kasir, pilih nama pemilik, lalu Lupa PIN. Siapkan kode '
-        'pemulihan yang disimpan saat PIN dibuat.',
+    'PIN pemilik belum bisa dibuat ulang, jadi catat PIN-nya di tempat aman. '
+        'Jualan tetap bisa: di layar Ganti kasir, pilih nama pemilik, lalu '
+        'Lupa PIN.',
   ),
   (
     'Bagaimana kalau staf lupa PIN?',

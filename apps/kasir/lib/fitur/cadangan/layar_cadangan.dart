@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../aplikasi/minta_pin.dart';
 import '../../aplikasi/penyedia_cadangan.dart';
 import '../../data/data_kasirio.dart';
 import '../../data/simpanan/umum.dart';
@@ -22,11 +23,12 @@ class LayarCadangan extends ConsumerWidget {
     WidgetRef ref,
     CadanganOtomatis cadangan,
   ) async {
-    final izin = await mintaIzinCadangan(
+    final izin = await mintaIzinPemilik(
       context,
       ref,
-      tempat: tempat,
+      tempat,
       petugas: petugas,
+      untuk: 'menyimpan cadangan',
     );
     if (izin == null || !context.mounted) return;
     try {

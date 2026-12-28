@@ -33,13 +33,21 @@ class _LayarMetodeModalState extends ConsumerState<LayarMetodeModal> {
 
   Future<void> _simpan(MetodeToko metode) async {
     if (_menyimpan) return;
-    final bukti = await mintaPinPemilik(
+    final izin = await mintaIzinPemilik(
       context,
       ref,
       widget.tempat,
+      petugas: widget.petugas,
       untuk: 'mengganti metode modal',
+      tanya: (
+        judul: 'Ganti metode modal?',
+        isi:
+            'Mulai nota berikutnya, modal dihitung dengan ${metode.nama}. Nota '
+            'dan stok yang sudah ada tidak diubah.',
+        tombol: 'Ganti metode',
+      ),
     );
-    if (bukti == null || !mounted) return;
+    if (izin == null || !mounted) return;
     setState(() {
       _menyimpan = true;
       _gagal = null;
@@ -47,7 +55,12 @@ class _LayarMetodeModalState extends ConsumerState<LayarMetodeModal> {
     try {
       await ref
           .read(penyediaSimpananStok)
-          .gantiMetode(widget.tempat, Pelaku(widget.petugas.id), bukti, metode);
+          .gantiMetode(
+            widget.tempat,
+            Pelaku(widget.petugas.id),
+            izin.bukti,
+            metode,
+          );
     } on Exception catch (e) {
       if (!mounted) return;
       setState(() {

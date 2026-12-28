@@ -37,10 +37,6 @@ abstract final class Huruf {
   static final judulKartu = _gaya(15, 700, 1.4);
   static final isi = _gaya(15, 400, 1.55).copyWith(color: Warna.teksKedua);
   static final isian = _gaya(16, 400, 1.3);
-  static final isianKode = _gaya(20, 700, 1.3).copyWith(letterSpacing: 1.2);
-
-  /// Kode pemulihan yang harus disalin.
-  static final kode = _gaya(27, 800, 1.3).copyWith(letterSpacing: 1.35);
   static final baris = _gaya(15, 600, 1.4);
   static final label = _gaya(14, 600, 1.4);
   static final keterangan = _gaya(

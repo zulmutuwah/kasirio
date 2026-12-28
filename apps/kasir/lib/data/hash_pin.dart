@@ -5,7 +5,7 @@ import 'dart:math';
 import 'package:cryptography/dart.dart';
 import 'package:cryptography/helpers.dart';
 
-/// Mengubah PIN dan kode pemulihan menjadi hash, supaya angka aslinya tidak
+/// Mengubah PIN menjadi hash, supaya angka aslinya tidak
 /// pernah tersimpan.
 abstract interface class HashPin {
   Future<String> buat(String rahasia);

@@ -90,7 +90,7 @@ Tidak terikat pada satu tahap.
 
 ## Sebelum tahap 3
 
-- [ ] PIN pemilik tanpa akun dan tanpa kode pemulihan, dan Jualan sebagai kasir
+- [x] PIN pemilik tanpa akun dan tanpa kode pemulihan, dan Jualan sebagai kasir
 
 ## Tahap 3: Barang
 

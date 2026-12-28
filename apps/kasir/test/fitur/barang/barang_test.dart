@@ -250,6 +250,41 @@ void main() {
     await uji.tutup();
   });
 
+  testWidgets('pemilik tanpa PIN: harga beli dan metode cukup dikonfirmasi', (
+    tester,
+  ) async {
+    final uji = await LayarUji.buka(tester, pin: false);
+    final id = await uji.barang('Gula', hargaBeli: 100, stok: 10000);
+    await uji.manajemen('Barang dan Jasa');
+    await uji.ketuk('Gula');
+    await uji.ketuk('Ubah harga');
+    await uji.isi('Harga beli per Pcs', '120');
+    await uji.ketuk('Simpan', di: uji.dialog);
+    expect(find.text('Ubah harga beli?'), findsOneWidget);
+    expect(find.text('Buat PIN pemilik'), findsNothing);
+    await uji.ketuk('Ubah harga beli', di: find.byType(Tombol));
+    expect(find.text('Harga beli diperbaiki.'), findsOneWidget);
+    expect(
+      (await uji.kerjakan(uji.toko.rincian(id))).lapisan.single.hargaBeli,
+      120,
+    );
+    await uji.kabarHilang();
+
+    await uji.kembali();
+    await uji.kembali();
+    await uji.menu('Pengaturan');
+    await uji.ketuk('Metode Modal');
+    await uji.ketuk('Barang lama dulu');
+    await uji.ketuk('Pakai Barang lama dulu');
+    await tester.tap(find.byTooltip('Tutup'));
+    await tester.pumpAndSettle();
+    expect(find.text('Rata-rata (dipakai)'), findsOneWidget);
+    await uji.ketuk('Pakai Barang lama dulu');
+    await uji.ketuk('Ganti metode');
+    expect(find.text('Barang lama dulu (dipakai)'), findsOneWidget);
+    await uji.tutup();
+  });
+
   testWidgets('ganti metode modal meminta PIN', (tester) async {
     final uji = await LayarUji.buka(tester);
     await uji.ketuk('Metode Modal');
