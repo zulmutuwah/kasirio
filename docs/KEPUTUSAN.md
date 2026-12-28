@@ -7,7 +7,7 @@
 | 26 Des 2026 | Kasirio dibangun ulang dari nol. Tidak ada kode proyek lama yang disalin atau ditulis ulang. |
 | 26 Des 2026 | Prototipe menjadi acuan utama. Semua dokumen lama diganti. |
 | 26 Des 2026 | Proyek baru memakai folder dan repo baru dengan riwayat bersih. |
-| 26 Des 2026 | Aplikasi Kasir dibangun dengan Flutter. Back Office dan server tetap terpisah, jadi hitungan ditulis dan diuji dua kali. |
+| 26 Des 2026 | Aplikasi Kasir dibangun dengan Flutter. Back Office dan server tetap terpisah, jadi hitungan ditulis dan diuji dua kali ([alasannya](#alasan-memilih-flutter)). |
 | 26 Des 2026 | Browser hanya melayani Back Office. Untuk saat ini tidak ada Kasir versi browser. |
 | 26 Des 2026 | Membuat akun ditawarkan di awal, tetapi boleh dilewati dengan "Nanti saja". |
 | 26 Des 2026 | Pemilik masuk dengan email dan kata sandi. |
@@ -101,6 +101,26 @@
 | 28 Des 2026 | Gambar versi 11 (pendaftaran) dan versi 12 (Hutang Piutang dan PIN sementara) disetujui ([PETA-LAYAR.md](PETA-LAYAR.md#layar-awal)). |
 
 Urutan acuan kalau berbeda: aturan utama di [PRODUK.md](PRODUK.md#aturan-utama), lalu [ATURAN-BISNIS.md](ATURAN-BISNIS.md), lalu prototipe. Bagian yang masih usulan di [ARSITEKTUR.md](ARSITEKTUR.md) dan isi [RENCANA.md](RENCANA.md) menunggu persetujuan pemilik.
+
+## Alasan memilih Flutter
+
+- **Satu kode untuk Android dan Windows.** Android dibuat dulu, Windows menyusul, dan iPhone tetap mungkin.
+- **Jalan tanpa internet.** Aplikasi terpasang dan datanya disimpan di perangkat, sesuai aturan "Kasir tidak pernah terkunci".
+- **Akses perangkat toko.** Printer dan kamera lebih leluasa dijangkau daripada lewat browser.
+- **Tampilan seragam** di berbagai merek HP.
+
+Kekurangan yang diterima:
+
+- Hitungan ditulis dua kali kalau server dan Back Office memakai TypeScript. Keduanya diuji dengan `packages/contoh_hitungan`.
+- Dukungan printer belum pasti, terutama Bluetooth di Windows dan USB di Android. Keduanya perlu diuji di printer sungguhan.
+
+Pilihan lain yang dibandingkan:
+
+| Pilihan | Kenapa tidak dipilih |
+|---|---|
+| React Native | Hitungan bisa ditulis sekali, tetapi dukungan Windows terpisah dari proyek utamanya |
+| Aplikasi web | Akses printer terbatas, dan data di browser lebih berisiko terhapus |
+| Kotlin khusus Android | Versi Windows butuh banyak pekerjaan tambahan |
 
 ## Yang berubah dari prototipe
 
