@@ -4,7 +4,8 @@ Salinan dari kanvas "Desain ulang Kasirio". Mulai versi 6, layar memecah satuan 
 
 | Versi | Diambil | Tempat | Isi |
 |---|---|---|---|
-| **11, berlaku** | 26 Des 2026, setelah pendaftaran dengan Google dan email disetujui | [`versi-11/`](versi-11), lalu `versi-10/`, `versi-9/`, `versi-8/`, `versi-7/`, `versi-6/`, `versi-5/`, `versi-4/`, `versi-3/`, dan `versi-2/` | 38 papan layar awal yang baru atau berubah, 2 berkas utama layar awal yang berubah, dan `canvas-pecah-satuan.json` yang terbaru |
+| **12, berlaku** | 28 Des 2026, setelah menu Hutang Piutang dan PIN tanpa akun disetujui | [`versi-12/`](versi-12), lalu `versi-11/`, `versi-10/`, `versi-9/`, `versi-8/`, `versi-7/`, `versi-6/`, `versi-5/`, `versi-4/`, `versi-3/`, dan `versi-2/` | 20 papan baru, 4 berkas utama yang berubah (aplikasi Kasir dan layar awal), dan `canvas-pecah-satuan.json` yang terbaru |
+| 11 | 26 Des 2026, setelah pendaftaran dengan Google dan email disetujui | [`versi-11/`](versi-11) | 38 papan layar awal yang baru atau berubah, 2 berkas utama layar awal yang berubah, dan `canvas-pecah-satuan.json` |
 | 10 | 26 Des 2026, setelah metode modal, promosi dua barang, dan pelengkap lain disetujui | [`versi-10/`](versi-10) | 32 papan baru, 4 berkas utama yang berubah (aplikasi Kasir dan Back Office), dan `canvas-pecah-satuan.json` |
 | 9 | 26 Des 2026, setelah kebutuhan kelontong, grosir, dan apotek disetujui | [`versi-9/`](versi-9) | 90 papan baru, 4 berkas utama yang berubah (aplikasi Kasir dan Back Office), dan `canvas-pecah-satuan.json` |
 | 8 | 26 Des 2026, setelah pilihan satuan di stok dan pembelian Back Office disetujui | [`versi-8/`](versi-8) | 10 papan baru, 2 berkas utama Back Office yang berubah, dan `canvas-pecah-satuan.json` |
@@ -16,12 +17,19 @@ Salinan dari kanvas "Desain ulang Kasirio". Mulai versi 6, layar memecah satuan 
 | 2 | 26 Des 2026, setelah layar awal disetujui | [`versi-2/`](versi-2) | Seluruh kanvas saat itu: 456 papan dan `canvas.json` |
 | 1 | 26 Des 2026 | folder ini | Empat berkas utama dan `canvas.json` |
 
-Versi 3 sampai 11 hanya menyimpan berkas yang baru atau berubah. Untuk mencari sebuah berkas, mulai dari `versi-11`, lalu `versi-10`, `versi-9`, `versi-8`, `versi-7`, `versi-6`, `versi-5`, `versi-4`, `versi-3`, dan `versi-2`. Yang pertama ditemukan adalah yang berlaku, termasuk untuk `canvas.json`. Kanvas kedua punya daftar papan sendiri, yaitu `versi-11/canvas-pecah-satuan.json`.
+Versi 3 sampai 12 hanya menyimpan berkas yang baru atau berubah. Untuk mencari sebuah berkas, mulai dari `versi-12`, lalu `versi-11`, `versi-10`, `versi-9`, `versi-8`, `versi-7`, `versi-6`, `versi-5`, `versi-4`, `versi-3`, dan `versi-2`. Yang pertama ditemukan adalah yang berlaku, termasuk untuk `canvas.json`. Kanvas kedua punya daftar papan sendiri, yaitu `versi-12/canvas-pecah-satuan.json`.
 
+- **Baru di versi 12:** menu Hutang Piutang, dan PIN pemilik sebelum ada akun. Setiap papan ada untuk HP (`…H…`) dan komputer (`…P…`).
+  - **Hutang Piutang** (`TGHHutang`, `TGPHutang`), halaman `hutpiut`: menu baru di bawah Keuangan. Isinya jumlah piutang dan hutang, yang lewat atau dekat jatuh tempo, dan tombol Buat kasbon dan Catat hutang. Terlihat kalau punya izin Terima kasbon atau Bayar hutang.
+  - **Pelanggan atau supplier baru** (`TG…KasbonBaru`, `TG…HutangBaru`) bisa ditambah langsung di isian Buat kasbon dan Catat hutang. Nama harus dipilih dulu, dan nama atau nomor HP yang sudah ada ditolak.
+  - **Toko Online** pindah ke kelompok Akun dan Bantuan, di atas Pengaturan.
+  - **PIN sementara, tanpa akun** (`LAHS…`, `LAPS…`), dipakai sebelum akun ada di tahap 5: `SPin`, `SUlang`, `SLupaAda`, `SLupaTanpa`, `SKasir`, dan `SProfil`. PIN dibuat tanpa akun dan tanpa kode pemulihan, dan PIN yang lupa belum bisa dibuat ulang. Kalau aplikasi terkunci dan tidak ada karyawan, tombol "Jualan sebagai kasir" membuat karyawan bernama Kasir yang hanya bisa jualan.
+  - **Tahap 5** (`LAHHubungPin`, `LAPHubungPin`): toko yang sudah punya PIN mengisi PIN sebelum dihubungkan ke akun.
+  - Dari layar yang terkunci, "Tambah karyawan" sekarang meminta PIN pemilik.
 - **Baru di versi 11:** pendaftaran dan masuk (`LAH…` untuk HP, `LAP…` untuk layar lebar).
   - Daftar dengan Google, atau dengan email, nomor HP, dan kata sandi. Tetap bisa dilewati dengan "Nanti saja".
   - Masuk dengan Google, kata sandi, atau kode 6 angka lewat email. Kode ini juga dipakai untuk mengonfirmasi email.
-  - PIN pemilik tidak muncul saat mendaftar, tetapi dibuat saat menambah karyawan pertama. Toko perlu punya akun dulu.
+  - PIN pemilik tidak muncul saat mendaftar, tetapi dibuat saat menambah karyawan pertama. Toko perlu punya akun dulu. Ini berlaku mulai tahap 5; sebelum itu pakai papan PIN sementara dari versi 12.
   - Kode pemulihan dihapus. Lupa PIN memakai kode lewat email atau kata sandi akun.
   - **Tidak berlaku lagi** di `versi-2`: papan `Kode`, `KodeBaru`, `KodeSalah`, `Pastikan`, `LupaPinTanpa`, `PertamaPin`, `Lupa`, dan `Terkirim`, untuk `LAH` dan `LAP`.
 - **Baru di versi 10:** 16 papan aplikasi Kasir (`TL…`) dan 16 papan Back Office (`TO…`), untuk HP dan komputer.
@@ -46,7 +54,7 @@ Versi 3 sampai 11 hanya menyimpan berkas yang baru atau berubah. Untuk mencari s
 
 ## Berkas utama
 
-Delapan berkas memuat seluruh alur. Aplikasi Kasir dan Back Office ada di `versi-10`, layar awal di `versi-11`, dan layar gangguan di `versi-3`:
+Delapan berkas memuat seluruh alur. Aplikasi Kasir dan layar awal ada di `versi-12`, Back Office di `versi-10`, dan layar gangguan di `versi-3`:
 
 | Berkas | Isi |
 |---|---|

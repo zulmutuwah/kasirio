@@ -57,9 +57,9 @@ Kalau dua aturan bertentangan, nomor yang lebih kecil menang.
 | Kelompok | Menu |
 |---|---|
 | Di luar kelompok, paling atas | **Transaksi (Kasir)** |
-| Kelola Toko | Pembelian Supplier, Manajemen, Keuangan, PPOB |
-| Operasional | Toko Online, Laporan, Absensi, Shift |
-| Akun dan Bantuan | Pengaturan, Back Office, Pusat Bantuan, Ajak Teman, Status Akun |
+| Kelola Toko | Pembelian Supplier, Manajemen, Keuangan, Hutang Piutang, PPOB |
+| Operasional | Laporan, Absensi, Shift |
+| Akun dan Bantuan | Toko Online, Pengaturan, Back Office, Pusat Bantuan, Ajak Teman, Status Akun |
 
 Menu yang tidak diizinkan untuk seorang staf tidak ditampilkan. PPOB masih berupa halaman "Segera hadir".
 

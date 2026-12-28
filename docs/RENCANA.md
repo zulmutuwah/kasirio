@@ -77,7 +77,7 @@ Batasnya:
 - [x] `CHANGELOG.md`, dimulai saat versi pertama dipasang di toko uji
 - [x] `SECURITY.md`: cara melaporkan celah keamanan
 - [x] Dicoba di HP dan printer sungguhan ([UJI-TAHAP-2.md](UJI-TAHAP-2.md))
-- [ ] Pelaporan celah secara pribadi dinyalakan pemilik di pengaturan repo, sebelum dipakai toko sungguhan
+- [x] Pelaporan celah secara pribadi dinyalakan pemilik di pengaturan repo, sebelum dipakai toko sungguhan
 
 **Selesai jika:** satu hari jualan penuh bisa dijalankan tanpa internet, uang laci cocok, dan struk tercetak di printer sungguhan. Langkahnya ada di [UJI-TAHAP-2.md](UJI-TAHAP-2.md).
 
@@ -87,6 +87,10 @@ Tidak terikat pada satu tahap.
 
 - [ ] `LICENSE`, sebelum promosi. Jenisnya menunggu keputusan pemilik ([KEPUTUSAN.md](KEPUTUSAN.md))
 - [ ] Kebijakan privasi, sebelum masuk Play Store
+
+## Sebelum tahap 3
+
+- [x] PIN pemilik tanpa akun dan tanpa kode pemulihan, dan Jualan sebagai kasir
 
 ## Tahap 3: Barang
 
@@ -102,7 +106,7 @@ Tidak terikat pada satu tahap.
 
 ## Tahap 4: Uang
 
-- [ ] Kasbon dan hutang dengan jatuh tempo, dan batas kasbon pelanggan
+- [ ] Kasbon dan hutang dengan jatuh tempo, menu Hutang Piutang, dan batas kasbon pelanggan
 - [ ] PIN untuk kasbon baru saat kasbon lama lewat jatuh tempo, dan tempo bawaan per pelanggan
 - [ ] Pesanan pelanggan dengan uang muka
 - [ ] Barang titipan, surat jalan, dan faktur
@@ -114,10 +118,11 @@ Tidak terikat pada satu tahap.
 ## Tahap 5: Tim
 
 - [ ] Inti TypeScript yang lulus semua contoh hitungan
-- [ ] Akun, server, dan pengiriman data
+- [ ] Akun (Google, email, dan kode lewat email), server, dan pengiriman data
+- [ ] Membuat dan memulihkan PIN pemilik lewat akun
 - [ ] Data yang perlu diperiksa pemilik
 - [ ] Pengingat versi baru, dan pengiriman yang ditahan untuk versi terlalu lama
-- [ ] Menghubungkan toko tanpa akun ke akun baru
+- [ ] Menghubungkan toko tanpa akun ke akun baru, dengan PIN pemilik kalau sudah dibuat
 - [ ] Banyak perangkat dalam satu toko
 - [ ] Hak akses di aplikasi dan di server
 - [ ] Back Office inti
