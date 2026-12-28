@@ -4,7 +4,7 @@
 
 Aplikasi kasir dan pengelolaan toko untuk UMKM Indonesia. Kasir tetap bisa berjualan tanpa internet.
 
-**Status:** tahap 2, jualan, sudah bisa dicoba dengan toko contoh. Belum diuji dengan printer sungguhan, jadi belum untuk toko sungguhan. Yang baru ada di [CHANGELOG.md](CHANGELOG.md), dan celah keamanan dilaporkan lewat [SECURITY.md](SECURITY.md).
+**Status:** tahap 2, jualan, sudah selesai dan dicoba di HP dan printer. Berikutnya tahap 3, barang. Masih untuk toko contoh, belum untuk toko sungguhan. Yang baru ada di [CHANGELOG.md](CHANGELOG.md), dan celah keamanan dilaporkan lewat [SECURITY.md](SECURITY.md).
 
 ## Isi repo
 

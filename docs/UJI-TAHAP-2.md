@@ -1,6 +1,8 @@
 # Uji Tahap 2 di HP
 
-Daftar yang dicoba pemilik sebelum tahap 2 dinyatakan selesai. Belum ada langkah di sini yang pernah dijalankan di HP atau printer sungguhan.
+Daftar yang dicoba pemilik sebelum tahap 2 dinyatakan selesai.
+
+**Hasil:** dicoba pemilik dengan versi 0.2.0 dan dilaporkan sesuai semua pada 28 Desember 2026. Jenis HP, jenis printer, dan cara sambungnya belum dicatat.
 
 Kerjakan berurutan. Beri tanda di kotak kalau hasilnya sesuai. Kalau tidak, tulis nomor langkahnya dan foto layarnya.
 
